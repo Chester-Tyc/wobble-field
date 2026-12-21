@@ -1,0 +1,24 @@
+{
+  "name": "wobble-field",
+  "version": "0.1.0",
+  "private": true,
+  "description": "摇摇战地 WOBBLE FIELD · M1 核心战斗与抢旗闭环（Three.js + TypeScript + Vite）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5174",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4174 --strictPort",
+    "test:e2e": "node tests/e2e-m1.mjs",
+    "test:e2e:m1b": "node tests/e2e-m1b.mjs"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.170.0",
+    "playwright-core": "^1.49.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}

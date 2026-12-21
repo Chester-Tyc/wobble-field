@@ -1,0 +1,300 @@
+{
+  "when": "2026-12-21T09:12:03.165Z",
+  "headed": true,
+  "chromePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "total": 39,
+  "passed": 39,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "menu 标题界面加载",
+      "ok": true,
+      "detail": "state=menu units=24 webgl=WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    {
+      "name": "初始票数 250v250",
+      "ok": true,
+      "detail": "[250,250] [0,null,null,null,1]"
+    },
+    {
+      "name": "24 个模型已就绪",
+      "ok": true,
+      "detail": "rigs=24 free=[0,0]"
+    },
+    {
+      "name": "点击开始进入战斗",
+      "ok": true,
+      "detail": "state=playing pos=[-72.52,0.5,2.44]"
+    },
+    {
+      "name": "蓝队出生在 A 侧、FPS 相机在眼高",
+      "ok": true,
+      "detail": "pos=-72.52,0.5,2.44 cam=-72.5,2.1,2.4 view=fps"
+    },
+    {
+      "name": "武器初始：步枪 30 发 + 手雷 3 枚",
+      "ok": true,
+      "detail": "rifle 30 3"
+    },
+    {
+      "name": "Web Audio 已初始化",
+      "ok": true,
+      "detail": "{\"ctx\":\"running\",\"muted\":false,\"sr\":48000}"
+    },
+    {
+      "name": "站进 B 据点圈→进度推进并翻蓝",
+      "ok": true,
+      "detail": "ctrlStart=0.032 ctrlMax=1 owner=[0,0,null,null,1] contestedSeen=false took=6328ms captures=1"
+    },
+    {
+      "name": "占点计入 captures",
+      "ok": true,
+      "detail": "captures=1"
+    },
+    {
+      "name": "W 前进（面向 +X）",
+      "ok": true,
+      "detail": "dx=4.68 dz=0.00"
+    },
+    {
+      "name": "Shift 冲刺明显快于步行",
+      "ok": true,
+      "detail": "walk=4.68m/s sprint=7.61m/s"
+    },
+    {
+      "name": "空格跳跃离地",
+      "ok": true,
+      "detail": "h=1.13"
+    },
+    {
+      "name": "按 V 切到 TPS（相机拉到身后越过肩膀）",
+      "ok": true,
+      "detail": "view=tps camOff=(-4.20,1.70,0.90) dist=4.62 fov=74"
+    },
+    {
+      "name": "TPS 贴墙相机防穿模",
+      "ok": true,
+      "detail": "cam.x=-82.7 (wall maxX=-83)"
+    },
+    {
+      "name": "再按 V 切回 FPS",
+      "ok": true,
+      "detail": "view=fps eyeDy=1.60"
+    },
+    {
+      "name": "左键全自动步枪开火（弹药扣除 + 曳光/粒子特效）",
+      "ok": true,
+      "detail": "ammo=25 hud=25 effects=30"
+    },
+    {
+      "name": "右键举镜 FOV 收窄并恢复",
+      "ok": true,
+      "detail": "fov 74 -> ads 50 -> back 74"
+    },
+    {
+      "name": "切手枪（2 键）并单发",
+      "ok": true,
+      "detail": "weapon=pistol ammo=11"
+    },
+    {
+      "name": "切回步枪（1 键）",
+      "ok": true,
+      "detail": "weapon=rifle ammo=25"
+    },
+    {
+      "name": "R 换弹：过程动画 + 弹匣补满",
+      "ok": true,
+      "detail": "started=true mid=true end=false ammo=30"
+    },
+    {
+      "name": "步枪击杀红队 AI（掉票 + 击杀计数 + killfeed）",
+      "ok": true,
+      "detail": "kills=1 redDeaths=2 tickets=[247,243] attempts=1 firstDist=41.68 feed=\"闪电 击倒 年糕你 击倒 铁锤铁锤 击倒 蓝胖\""
+    },
+    {
+      "name": "阵亡 AI 生成布娃娃（含飞头盔）",
+      "ok": true,
+      "detail": "corpses=5"
+    },
+    {
+      "name": "G 抛掷手雷（库存 3→2 + 抛物线弹体）",
+      "ok": true,
+      "detail": "grenades=2 active=1"
+    },
+    {
+      "name": "手雷引信爆炸（冲击波/粒子特效峰值）",
+      "ok": true,
+      "detail": "maxEffects=10 redDeathsDelta=1 hp=100"
+    },
+    {
+      "name": "M 静音开关切换",
+      "ok": true,
+      "detail": "on=true off=false"
+    },
+    {
+      "name": "按住 Tab 战绩板显示 12v12",
+      "ok": true,
+      "detail": "shown=true hiddenAfter=true rows=26"
+    },
+    {
+      "name": "Esc 暂停并显示暂停层",
+      "ok": true,
+      "detail": "paused=true"
+    },
+    {
+      "name": "点击继续战斗恢复",
+      "ok": true,
+      "detail": "paused=false state=playing"
+    },
+    {
+      "name": "阵亡触发慢镜（timeScale 0.3 + 阵亡横幅）",
+      "ok": true,
+      "detail": "state=dead timeScale=0.3 alive=false banner=true"
+    },
+    {
+      "name": "2.5s 后进入俯视大地图部署",
+      "ok": true,
+      "detail": "state=deploy cam=0,172,58 fov=55 slowmoMs≈1837 markers=5 blueOwned=3"
+    },
+    {
+      "name": "点选我方据点→空降部署（高空缓降）",
+      "ok": true,
+      "detail": "clicked=true disabled=false state=playing chuting=true alt=22.4"
+    },
+    {
+      "name": "落地并恢复战斗状态",
+      "ok": true,
+      "detail": "landed=true y=0.5 floor=0.5 hp=100 ammo=30 nades=3 took=3220ms"
+    },
+    {
+      "name": "12v12 AI 自主推进/交火（双方都有阵亡，占点发生变化）",
+      "ok": true,
+      "detail": "redDeaths=8 blueDeaths=11 aiKills=17 movedFar=19/24 modes={\"advancing\":17,\"capturing\":0} tickets=[239,231] owners=[0,0,1,0,1] t=33.02s"
+    },
+    {
+      "name": "红队票归零→结算胜利界面",
+      "ok": true,
+      "detail": "state=result title=胜利！ sub=红队兵力票归零 took=1534ms"
+    },
+    {
+      "name": "再来一局：票数/据点/单位/布娃娃/特效/战绩全部重置",
+      "ok": true,
+      "detail": "tickets=[250,250] control=[1,0,0,0,-1] owners=[0,null,null,null,1] alive=12/12 corpses=0 fx=0 grenades=0 rigs=24 free=[3,3] kills=0 pos=[-72.74,0.5,2.27]"
+    },
+    {
+      "name": "蓝队票归零→战败结算",
+      "ok": true,
+      "detail": "title=战败…"
+    },
+    {
+      "name": "返回标题回到 menu 并重置",
+      "ok": true,
+      "detail": "state=menu tickets=[250,250]"
+    },
+    {
+      "name": "默认页（真实 Pointer Lock/兜底路径）可正常开局并移动",
+      "ok": true,
+      "detail": "locked=true fallback=false moved=2.15m"
+    },
+    {
+      "name": "控制台 0 报错 / 0 未捕获异常",
+      "ok": true,
+      "detail": "errors=0 pageErrors=0 warnings=0"
+    }
+  ],
+  "shots": [
+    "01-menu.png",
+    "02-fps-start.png",
+    "03-capturing-B.png",
+    "04-captured-B.png",
+    "05-tps-view.png",
+    "06-tps-anticlip-wall.png",
+    "07-firing-fps.png",
+    "08-ads-fps.png",
+    "09-kill-ragdoll.png",
+    "10-ragdoll-bounce.png",
+    "11-grenade-flight.png",
+    "12-grenade-explosion.png",
+    "13-scoreboard.png",
+    "14-pause.png",
+    "15-death-slowmo.png",
+    "16-deploy-map.png",
+    "17-parachute.png",
+    "18-landed.png",
+    "19-victory.png",
+    "20-again-reset.png",
+    "21-defeat.png",
+    "22-back-to-menu.png",
+    "23-pointerlock-mode.png"
+  ],
+  "notes": {
+    "headed": true,
+    "executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "drawInfo": {
+      "calls": 849,
+      "triangles": 45450,
+      "geometries": 130,
+      "textures": 5
+    },
+    "audio": {
+      "ctx": "running",
+      "muted": false,
+      "sr": 48000
+    },
+    "rafFps": 118,
+    "fpsEstimate": 114,
+    "battle": {
+      "matchTime": 33.02,
+      "tickets": [
+        239,
+        231
+      ],
+      "pointOwner": [
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "control": [
+        1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "aiAlive": 17,
+      "movedFar": 19,
+      "aiKills": 17,
+      "aiModes": {
+        "advancing": 17,
+        "capturing": 0
+      },
+      "blueDeaths": 11,
+      "redDeaths": 8,
+      "rafFps": 118,
+      "fpsEst": 114
+    },
+    "resultWin": {
+      "title": "胜利！",
+      "sub": "红队兵力票归零",
+      "stats": "1击杀\n      1阵亡\n      1占点\n      0:33用时"
+    },
+    "resultLose": {
+      "title": "战败…"
+    },
+    "pointerLock": {
+      "state": "playing",
+      "pointerLocked": true,
+      "fallbackAim": false,
+      "lockedAfterStart": true,
+      "fallbackAfterStart": false,
+      "moved": 2.1499999999999915,
+      "errors2": []
+    },
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "pageErrors": []
+  }
+}
