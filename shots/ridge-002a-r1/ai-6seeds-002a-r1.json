@@ -1,0 +1,2581 @@
+[
+ {
+  "seed": 12345,
+  "tickets": [
+   166,
+   117
+  ],
+  "owners": [
+   0,
+   1,
+   1,
+   0,
+   1
+  ],
+  "cFlips": 2,
+  "stuck": 2,
+  "stuckLog": [
+   {
+    "t": 103.9,
+    "x": -37,
+    "z": -6,
+    "reason": "stuck@-37,-6",
+    "team": 1,
+    "id": 26,
+    "dur": 3,
+    "mode": "advance",
+    "role": "rear",
+    "sq": 6,
+    "target": 3,
+    "wpX": -33.5,
+    "wpZ": -5.3
+   },
+   {
+    "t": 178.6,
+    "x": 17,
+    "z": 51,
+    "reason": "stuck@3,50",
+    "team": 0,
+    "id": 14,
+    "dur": 3,
+    "mode": "advance",
+    "role": "rear",
+    "sq": 3,
+    "target": 1,
+    "wpX": 18.1,
+    "wpZ": 53.9
+   }
+  ],
+  "routeFails": 0,
+  "coverEntries": 739,
+  "peeks": 88,
+  "flankDispatches": 2,
+  "southFlankArrivals": 2,
+  "reinforceEvents": 4,
+  "stuckEvents": 2,
+  "flankLog": [
+   {
+    "t": 23.6,
+    "team": 1,
+    "squadId": 6,
+    "x": 3,
+    "z": 1,
+    "kind": "dispatch"
+   },
+   {
+    "t": 23.6,
+    "team": 1,
+    "squadId": 6,
+    "x": -3,
+    "z": 1,
+    "kind": "arrival"
+   },
+   {
+    "t": 65.3,
+    "team": 0,
+    "squadId": 4,
+    "x": -112,
+    "z": -8,
+    "kind": "dispatch"
+   },
+   {
+    "t": 108.8,
+    "team": 0,
+    "squadId": 4,
+    "x": 48,
+    "z": 86,
+    "kind": "arrival"
+   }
+  ],
+  "timeline": [
+   {
+    "t": 30,
+    "owners": [
+     0,
+     null,
+     0,
+     null,
+     1
+    ],
+    "tickets": [
+     247,
+     243
+    ]
+   },
+   {
+    "t": 60,
+    "owners": [
+     0,
+     null,
+     1,
+     null,
+     1
+    ],
+    "tickets": [
+     231,
+     220
+    ]
+   },
+   {
+    "t": 90,
+    "owners": [
+     0,
+     0,
+     1,
+     null,
+     1
+    ],
+    "tickets": [
+     216,
+     204
+    ]
+   },
+   {
+    "t": 120,
+    "owners": [
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "tickets": [
+     199,
+     155
+    ]
+   },
+   {
+    "t": 150,
+    "owners": [
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "tickets": [
+     187,
+     129
+    ]
+   },
+   {
+    "t": 180,
+    "owners": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "tickets": [
+     166,
+     117
+    ]
+   }
+  ],
+  "evidence": [
+   {
+    "arrival": {
+     "t": 23.6,
+     "team": 1,
+     "squadId": 6,
+     "x": -3,
+     "z": 1,
+     "kind": "arrival"
+    },
+    "frames": [
+     {
+      "t": 5,
+      "cOwner": null,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 0,
+      "tickets": [
+       250,
+       250
+      ]
+     },
+     {
+      "t": 10,
+      "cOwner": null,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 0,
+      "tickets": [
+       250,
+       250
+      ]
+     },
+     {
+      "t": 15,
+      "cOwner": null,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 0,
+      "tickets": [
+       250,
+       250
+      ]
+     },
+     {
+      "t": 20,
+      "cOwner": null,
+      "cContested": false,
+      "blueNearC": 3,
+      "redNearC": 0,
+      "tickets": [
+       250,
+       250
+      ]
+     },
+     {
+      "t": 25,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 2,
+      "redNearC": 0,
+      "tickets": [
+       249,
+       248
+      ]
+     },
+     {
+      "t": 30,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 1,
+      "redNearC": 0,
+      "tickets": [
+       247,
+       243
+      ]
+     },
+     {
+      "t": 35,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 4,
+      "redNearC": 1,
+      "tickets": [
+       247,
+       241
+      ]
+     },
+     {
+      "t": 40,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 2,
+      "redNearC": 2,
+      "tickets": [
+       246,
+       238
+      ]
+     },
+     {
+      "t": 45,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 2,
+      "tickets": [
+       244,
+       235
+      ]
+     }
+    ]
+   },
+   {
+    "arrival": {
+     "t": 108.8,
+     "team": 0,
+     "squadId": 4,
+     "x": 48,
+     "z": 86,
+     "kind": "arrival"
+    },
+    "frames": [
+     {
+      "t": 85,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 3,
+      "tickets": [
+       221,
+       205
+      ]
+     },
+     {
+      "t": 90,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 7,
+      "tickets": [
+       216,
+       204
+      ]
+     },
+     {
+      "t": 95,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 8,
+      "tickets": [
+       212,
+       200
+      ]
+     },
+     {
+      "t": 100,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 8,
+      "tickets": [
+       210,
+       190
+      ]
+     },
+     {
+      "t": 105,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 10,
+      "tickets": [
+       207,
+       179
+      ]
+     },
+     {
+      "t": 110,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 10,
+      "tickets": [
+       203,
+       170
+      ]
+     },
+     {
+      "t": 115,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 11,
+      "tickets": [
+       200,
+       163
+      ]
+     },
+     {
+      "t": 120,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 1,
+      "redNearC": 11,
+      "tickets": [
+       199,
+       155
+      ]
+     },
+     {
+      "t": 125,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 3,
+      "redNearC": 5,
+      "tickets": [
+       197,
+       148
+      ]
+     },
+     {
+      "t": 130,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 2,
+      "redNearC": 2,
+      "tickets": [
+       194,
+       144
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "seed": 20261222,
+  "tickets": [
+   156,
+   155
+  ],
+  "owners": [
+   1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "cFlips": 2,
+  "stuck": 1,
+  "stuckLog": [
+   {
+    "t": 110.6,
+    "x": 17,
+    "z": 51,
+    "reason": "stuck@17,50",
+    "team": 0,
+    "id": 16,
+    "dur": 3,
+    "mode": "advance",
+    "role": "front",
+    "sq": 4,
+    "target": 3,
+    "wpX": 18.8,
+    "wpZ": 53.7
+   }
+  ],
+  "routeFails": 0,
+  "coverEntries": 695,
+  "peeks": 44,
+  "flankDispatches": 2,
+  "southFlankArrivals": 2,
+  "reinforceEvents": 6,
+  "stuckEvents": 1,
+  "flankLog": [
+   {
+    "t": 50.1,
+    "team": 1,
+    "squadId": 6,
+    "x": 90,
+    "z": -4,
+    "kind": "dispatch"
+   },
+   {
+    "t": 57.1,
+    "team": 1,
+    "squadId": 6,
+    "x": 5,
+    "z": 7,
+    "kind": "arrival"
+   },
+   {
+    "t": 128.5,
+    "team": 0,
+    "squadId": 2,
+    "x": 12,
+    "z": 54,
+    "kind": "dispatch"
+   },
+   {
+    "t": 128.5,
+    "team": 0,
+    "squadId": 2,
+    "x": -18,
+    "z": 46,
+    "kind": "arrival"
+   }
+  ],
+  "timeline": [
+   {
+    "t": 30,
+    "owners": [
+     0,
+     null,
+     null,
+     null,
+     1
+    ],
+    "tickets": [
+     248,
+     247
+    ]
+   },
+   {
+    "t": 60,
+    "owners": [
+     0,
+     null,
+     0,
+     null,
+     1
+    ],
+    "tickets": [
+     236,
+     226
+    ]
+   },
+   {
+    "t": 90,
+    "owners": [
+     0,
+     0,
+     1,
+     null,
+     1
+    ],
+    "tickets": [
+     229,
+     196
+    ]
+   },
+   {
+    "t": 120,
+    "owners": [
+     0,
+     0,
+     1,
+     null,
+     1
+    ],
+    "tickets": [
+     217,
+     188
+    ]
+   },
+   {
+    "t": 150,
+    "owners": [
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "tickets": [
+     201,
+     165
+    ]
+   },
+   {
+    "t": 180,
+    "owners": [
+     1,
+     1,
+     1,
+     0,
+     1
+    ],
+    "tickets": [
+     156,
+     155
+    ]
+   }
+  ],
+  "evidence": [
+   {
+    "arrival": {
+     "t": 57.1,
+     "team": 1,
+     "squadId": 6,
+     "x": 5,
+     "z": 7,
+     "kind": "arrival"
+    },
+    "frames": [
+     {
+      "t": 35,
+      "cOwner": null,
+      "cContested": false,
+      "blueNearC": 4,
+      "redNearC": 1,
+      "tickets": [
+       247,
+       247
+      ]
+     },
+     {
+      "t": 40,
+      "cOwner": null,
+      "cContested": false,
+      "blueNearC": 3,
+      "redNearC": 0,
+      "tickets": [
+       244,
+       247
+      ]
+     },
+     {
+      "t": 45,
+      "cOwner": null,
+      "cContested": false,
+      "blueNearC": 5,
+      "redNearC": 0,
+      "tickets": [
+       244,
+       241
+      ]
+     },
+     {
+      "t": 50,
+      "cOwner": null,
+      "cContested": false,
+      "blueNearC": 4,
+      "redNearC": 2,
+      "tickets": [
+       243,
+       241
+      ]
+     },
+     {
+      "t": 55,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 1,
+      "redNearC": 2,
+      "tickets": [
+       240,
+       231
+      ]
+     },
+     {
+      "t": 60,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 1,
+      "redNearC": 3,
+      "tickets": [
+       236,
+       226
+      ]
+     },
+     {
+      "t": 65,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 1,
+      "redNearC": 5,
+      "tickets": [
+       236,
+       222
+      ]
+     },
+     {
+      "t": 70,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 4,
+      "tickets": [
+       235,
+       214
+      ]
+     },
+     {
+      "t": 75,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 4,
+      "tickets": [
+       235,
+       210
+      ]
+     },
+     {
+      "t": 80,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 4,
+      "tickets": [
+       234,
+       203
+      ]
+     }
+    ]
+   },
+   {
+    "arrival": {
+     "t": 128.5,
+     "team": 0,
+     "squadId": 2,
+     "x": -18,
+     "z": 46,
+     "kind": "arrival"
+    },
+    "frames": [
+     {
+      "t": 105,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 6,
+      "tickets": [
+       225,
+       191
+      ]
+     },
+     {
+      "t": 110,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 14,
+      "tickets": [
+       221,
+       191
+      ]
+     },
+     {
+      "t": 115,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 14,
+      "tickets": [
+       221,
+       190
+      ]
+     },
+     {
+      "t": 120,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 11,
+      "tickets": [
+       217,
+       188
+      ]
+     },
+     {
+      "t": 125,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 9,
+      "tickets": [
+       214,
+       184
+      ]
+     },
+     {
+      "t": 130,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 8,
+      "tickets": [
+       210,
+       181
+      ]
+     },
+     {
+      "t": 135,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 3,
+      "tickets": [
+       207,
+       176
+      ]
+     },
+     {
+      "t": 140,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 5,
+      "tickets": [
+       206,
+       172
+      ]
+     },
+     {
+      "t": 145,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 2,
+      "tickets": [
+       203,
+       168
+      ]
+     },
+     {
+      "t": 150,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 3,
+      "tickets": [
+       201,
+       165
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "seed": 777,
+  "tickets": [
+   145,
+   156
+  ],
+  "owners": [
+   1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "cFlips": 2,
+  "stuck": 4,
+  "stuckLog": [
+   {
+    "t": 145.7,
+    "x": -167,
+    "z": 21,
+    "reason": "stuck@-167,20",
+    "team": 1,
+    "id": 33,
+    "dur": 3,
+    "mode": "advance",
+    "role": "front",
+    "sq": 8,
+    "target": 0,
+    "wpX": -163.6,
+    "wpZ": 19.6
+   },
+   {
+    "t": 158,
+    "x": -168,
+    "z": 20,
+    "reason": "stuck@2,-3",
+    "team": 1,
+    "id": 47,
+    "dur": 3,
+    "mode": "advance",
+    "role": "rear",
+    "sq": 11,
+    "target": 3,
+    "wpX": -164.3,
+    "wpZ": 18.7
+   },
+   {
+    "t": 172.7,
+    "x": -160,
+    "z": 21,
+    "reason": "stuck@-167,20",
+    "team": 1,
+    "id": 33,
+    "dur": 3,
+    "mode": "advance",
+    "role": "front",
+    "sq": 8,
+    "target": 0,
+    "wpX": -161.8,
+    "wpZ": 24.4
+   },
+   {
+    "t": 173.7,
+    "x": 17,
+    "z": 51,
+    "reason": "stuck@17,50",
+    "team": 0,
+    "id": 4,
+    "dur": 3,
+    "mode": "advance",
+    "role": "guard",
+    "sq": 1,
+    "target": 2,
+    "wpX": 15.4,
+    "wpZ": 47.6
+   }
+  ],
+  "routeFails": 0,
+  "coverEntries": 658,
+  "peeks": 22,
+  "flankDispatches": 3,
+  "southFlankArrivals": 3,
+  "reinforceEvents": 5,
+  "stuckEvents": 4,
+  "flankLog": [
+   {
+    "t": 30.2,
+    "team": 1,
+    "squadId": 6,
+    "x": -1,
+    "z": 3,
+    "kind": "dispatch"
+   },
+   {
+    "t": 30.2,
+    "team": 1,
+    "squadId": 6,
+    "x": -1,
+    "z": 3,
+    "kind": "arrival"
+   },
+   {
+    "t": 67.4,
+    "team": 0,
+    "squadId": 1,
+    "x": -102,
+    "z": -23,
+    "kind": "dispatch"
+   },
+   {
+    "t": 93.7,
+    "team": 0,
+    "squadId": 1,
+    "x": 39,
+    "z": 85,
+    "kind": "arrival"
+   },
+   {
+    "t": 141.2,
+    "team": 0,
+    "squadId": 2,
+    "x": -88,
+    "z": 53,
+    "kind": "dispatch"
+   },
+   {
+    "t": 141.2,
+    "team": 0,
+    "squadId": 2,
+    "x": 11,
+    "z": 48,
+    "kind": "arrival"
+   }
+  ],
+  "timeline": [
+   {
+    "t": 30,
+    "owners": [
+     0,
+     null,
+     null,
+     null,
+     1
+    ],
+    "tickets": [
+     249,
+     247
+    ]
+   },
+   {
+    "t": 60,
+    "owners": [
+     0,
+     0,
+     0,
+     null,
+     1
+    ],
+    "tickets": [
+     237,
+     220
+    ]
+   },
+   {
+    "t": 90,
+    "owners": [
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "tickets": [
+     222,
+     198
+    ]
+   },
+   {
+    "t": 120,
+    "owners": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "tickets": [
+     200,
+     175
+    ]
+   },
+   {
+    "t": 150,
+    "owners": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "tickets": [
+     171,
+     163
+    ]
+   },
+   {
+    "t": 180,
+    "owners": [
+     1,
+     1,
+     1,
+     0,
+     1
+    ],
+    "tickets": [
+     145,
+     156
+    ]
+   }
+  ],
+  "evidence": [
+   {
+    "arrival": {
+     "t": 30.2,
+     "team": 1,
+     "squadId": 6,
+     "x": -1,
+     "z": 3,
+     "kind": "arrival"
+    },
+    "frames": [
+     {
+      "t": 10,
+      "cOwner": null,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 0,
+      "tickets": [
+       250,
+       250
+      ]
+     },
+     {
+      "t": 15,
+      "cOwner": null,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 0,
+      "tickets": [
+       250,
+       250
+      ]
+     },
+     {
+      "t": 20,
+      "cOwner": null,
+      "cContested": false,
+      "blueNearC": 1,
+      "redNearC": 0,
+      "tickets": [
+       250,
+       250
+      ]
+     },
+     {
+      "t": 25,
+      "cOwner": null,
+      "cContested": false,
+      "blueNearC": 2,
+      "redNearC": 0,
+      "tickets": [
+       249,
+       247
+      ]
+     },
+     {
+      "t": 30,
+      "cOwner": null,
+      "cContested": false,
+      "blueNearC": 2,
+      "redNearC": 0,
+      "tickets": [
+       249,
+       247
+      ]
+     },
+     {
+      "t": 35,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 1,
+      "redNearC": 0,
+      "tickets": [
+       247,
+       244
+      ]
+     },
+     {
+      "t": 40,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 3,
+      "redNearC": 0,
+      "tickets": [
+       247,
+       241
+      ]
+     },
+     {
+      "t": 45,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 1,
+      "redNearC": 2,
+      "tickets": [
+       245,
+       239
+      ]
+     },
+     {
+      "t": 50,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 1,
+      "redNearC": 6,
+      "tickets": [
+       244,
+       235
+      ]
+     },
+     {
+      "t": 55,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 10,
+      "tickets": [
+       240,
+       231
+      ]
+     }
+    ]
+   },
+   {
+    "arrival": {
+     "t": 93.7,
+     "team": 0,
+     "squadId": 1,
+     "x": 39,
+     "z": 85,
+     "kind": "arrival"
+    },
+    "frames": [
+     {
+      "t": 70,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 11,
+      "tickets": [
+       235,
+       218
+      ]
+     },
+     {
+      "t": 75,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 10,
+      "tickets": [
+       232,
+       215
+      ]
+     },
+     {
+      "t": 80,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 7,
+      "tickets": [
+       229,
+       208
+      ]
+     },
+     {
+      "t": 85,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 8,
+      "tickets": [
+       227,
+       204
+      ]
+     },
+     {
+      "t": 90,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 7,
+      "tickets": [
+       222,
+       198
+      ]
+     },
+     {
+      "t": 95,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 5,
+      "tickets": [
+       218,
+       192
+      ]
+     },
+     {
+      "t": 100,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 7,
+      "tickets": [
+       215,
+       185
+      ]
+     },
+     {
+      "t": 105,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 4,
+      "tickets": [
+       215,
+       183
+      ]
+     },
+     {
+      "t": 110,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 1,
+      "tickets": [
+       208,
+       178
+      ]
+     },
+     {
+      "t": 115,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 4,
+      "tickets": [
+       204,
+       177
+      ]
+     }
+    ]
+   },
+   {
+    "arrival": {
+     "t": 141.2,
+     "team": 0,
+     "squadId": 2,
+     "x": 11,
+     "z": 48,
+     "kind": "arrival"
+    },
+    "frames": [
+     {
+      "t": 120,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 1,
+      "tickets": [
+       200,
+       175
+      ]
+     },
+     {
+      "t": 125,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 1,
+      "tickets": [
+       196,
+       174
+      ]
+     },
+     {
+      "t": 130,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 1,
+      "tickets": [
+       193,
+       174
+      ]
+     },
+     {
+      "t": 135,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 0,
+      "tickets": [
+       188,
+       170
+      ]
+     },
+     {
+      "t": 140,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 1,
+      "tickets": [
+       182,
+       168
+      ]
+     },
+     {
+      "t": 145,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 2,
+      "tickets": [
+       179,
+       165
+      ]
+     },
+     {
+      "t": 150,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 2,
+      "tickets": [
+       171,
+       163
+      ]
+     },
+     {
+      "t": 155,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 2,
+      "tickets": [
+       168,
+       163
+      ]
+     },
+     {
+      "t": 160,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 1,
+      "tickets": [
+       165,
+       161
+      ]
+     },
+     {
+      "t": 165,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 2,
+      "tickets": [
+       160,
+       158
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "seed": 42,
+  "tickets": [
+   130,
+   163
+  ],
+  "owners": [
+   1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "cFlips": 1,
+  "stuck": 7,
+  "stuckLog": [
+   {
+    "t": 137.5,
+    "x": 17,
+    "z": 51,
+    "reason": "stuck@17,51",
+    "team": 0,
+    "id": 20,
+    "dur": 3,
+    "mode": "advance",
+    "role": "front",
+    "sq": 5,
+    "target": 2,
+    "wpX": 18.4,
+    "wpZ": 53.8
+   },
+   {
+    "t": 142.3,
+    "x": -57,
+    "z": -67,
+    "reason": "stuck@-58,-67",
+    "team": 1,
+    "id": 29,
+    "dur": 3,
+    "mode": "advance",
+    "role": "guard",
+    "sq": 7,
+    "target": 0,
+    "wpX": -55.5,
+    "wpZ": -70.1
+   },
+   {
+    "t": 155.8,
+    "x": -57,
+    "z": -67,
+    "reason": "stuck@-56,-67",
+    "team": 1,
+    "id": 29,
+    "dur": 3,
+    "mode": "advance",
+    "role": "guard",
+    "sq": 7,
+    "target": 0,
+    "wpX": -58,
+    "wpZ": -64
+   },
+   {
+    "t": 158.8,
+    "x": -57,
+    "z": -67,
+    "reason": "stuck@-57,-67",
+    "team": 1,
+    "id": 29,
+    "dur": 3,
+    "mode": "advance",
+    "role": "guard",
+    "sq": 7,
+    "target": 0,
+    "wpX": -55.6,
+    "wpZ": -70.2
+   },
+   {
+    "t": 171.6,
+    "x": -167,
+    "z": 21,
+    "reason": "stuck@-167,21",
+    "team": 1,
+    "id": 44,
+    "dur": 3,
+    "mode": "advance",
+    "role": "front",
+    "sq": 11,
+    "target": 3,
+    "wpX": -170.1,
+    "wpZ": 21.8
+   }
+  ],
+  "routeFails": 0,
+  "coverEntries": 780,
+  "peeks": 52,
+  "flankDispatches": 1,
+  "southFlankArrivals": 1,
+  "reinforceEvents": 4,
+  "stuckEvents": 7,
+  "flankLog": [
+   {
+    "t": 52.4,
+    "team": 0,
+    "squadId": 0,
+    "x": -92,
+    "z": 3,
+    "kind": "dispatch"
+   },
+   {
+    "t": 52.7,
+    "team": 0,
+    "squadId": 0,
+    "x": -42,
+    "z": -10,
+    "kind": "arrival"
+   }
+  ],
+  "timeline": [
+   {
+    "t": 30,
+    "owners": [
+     0,
+     null,
+     null,
+     null,
+     1
+    ],
+    "tickets": [
+     248,
+     248
+    ]
+   },
+   {
+    "t": 60,
+    "owners": [
+     0,
+     null,
+     1,
+     0,
+     1
+    ],
+    "tickets": [
+     231,
+     238
+    ]
+   },
+   {
+    "t": 90,
+    "owners": [
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "tickets": [
+     219,
+     211
+    ]
+   },
+   {
+    "t": 120,
+    "owners": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "tickets": [
+     200,
+     185
+    ]
+   },
+   {
+    "t": 150,
+    "owners": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "tickets": [
+     170,
+     174
+    ]
+   },
+   {
+    "t": 180,
+    "owners": [
+     1,
+     1,
+     1,
+     0,
+     1
+    ],
+    "tickets": [
+     130,
+     163
+    ]
+   }
+  ],
+  "evidence": [
+   {
+    "arrival": {
+     "t": 52.7,
+     "team": 0,
+     "squadId": 0,
+     "x": -42,
+     "z": -10,
+     "kind": "arrival"
+    },
+    "frames": [
+     {
+      "t": 30,
+      "cOwner": null,
+      "cContested": false,
+      "blueNearC": 1,
+      "redNearC": 2,
+      "tickets": [
+       248,
+       248
+      ]
+     },
+     {
+      "t": 35,
+      "cOwner": null,
+      "cContested": false,
+      "blueNearC": 4,
+      "redNearC": 1,
+      "tickets": [
+       247,
+       248
+      ]
+     },
+     {
+      "t": 40,
+      "cOwner": null,
+      "cContested": false,
+      "blueNearC": 6,
+      "redNearC": 2,
+      "tickets": [
+       246,
+       247
+      ]
+     },
+     {
+      "t": 45,
+      "cOwner": null,
+      "cContested": false,
+      "blueNearC": 2,
+      "redNearC": 2,
+      "tickets": [
+       243,
+       245
+      ]
+     },
+     {
+      "t": 50,
+      "cOwner": null,
+      "cContested": false,
+      "blueNearC": 2,
+      "redNearC": 5,
+      "tickets": [
+       242,
+       244
+      ]
+     },
+     {
+      "t": 55,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 1,
+      "redNearC": 4,
+      "tickets": [
+       237,
+       239
+      ]
+     },
+     {
+      "t": 60,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 10,
+      "tickets": [
+       231,
+       238
+      ]
+     },
+     {
+      "t": 65,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 9,
+      "tickets": [
+       230,
+       238
+      ]
+     },
+     {
+      "t": 70,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 10,
+      "tickets": [
+       229,
+       232
+      ]
+     },
+     {
+      "t": 75,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 11,
+      "tickets": [
+       228,
+       229
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "seed": 9001,
+  "tickets": [
+   121,
+   165
+  ],
+  "owners": [
+   0,
+   1,
+   1,
+   0,
+   1
+  ],
+  "cFlips": 2,
+  "stuck": 4,
+  "stuckLog": [
+   {
+    "t": 37.5,
+    "x": -162,
+    "z": 21,
+    "reason": "stuck@-160,21",
+    "team": 0,
+    "id": 10,
+    "dur": 3,
+    "mode": "advance",
+    "role": "rear",
+    "sq": 2,
+    "target": 1,
+    "wpX": -162.8,
+    "wpZ": 24.6
+   },
+   {
+    "t": 40.5,
+    "x": -162,
+    "z": 21,
+    "reason": "stuck@-162,21",
+    "team": 0,
+    "id": 10,
+    "dur": 3,
+    "mode": "advance",
+    "role": "rear",
+    "sq": 2,
+    "target": 1,
+    "wpX": -163,
+    "wpZ": 24.6
+   },
+   {
+    "t": 82,
+    "x": -39,
+    "z": -4,
+    "reason": "stuck@-39,-4",
+    "team": 1,
+    "id": 42,
+    "dur": 3,
+    "mode": "advance",
+    "role": "rear",
+    "sq": 10,
+    "target": 1,
+    "wpX": -42.7,
+    "wpZ": -3.8
+   },
+   {
+    "t": 103.4,
+    "x": -167,
+    "z": 20,
+    "reason": "stuck@-167,20",
+    "team": 0,
+    "id": 19,
+    "dur": 3,
+    "mode": "advance",
+    "role": "rear",
+    "sq": 4,
+    "target": 3,
+    "wpX": -164.1,
+    "wpZ": 19.3
+   }
+  ],
+  "routeFails": 0,
+  "coverEntries": 716,
+  "peeks": 62,
+  "flankDispatches": 2,
+  "southFlankArrivals": 1,
+  "reinforceEvents": 6,
+  "stuckEvents": 4,
+  "flankLog": [
+   {
+    "t": 38.1,
+    "team": 1,
+    "squadId": 6,
+    "x": 184,
+    "z": -30,
+    "kind": "dispatch"
+   },
+   {
+    "t": 81.3,
+    "team": 0,
+    "squadId": 1,
+    "x": -63,
+    "z": -54,
+    "kind": "dispatch"
+   },
+   {
+    "t": 121.4,
+    "team": 0,
+    "squadId": 1,
+    "x": 40,
+    "z": 82,
+    "kind": "arrival"
+   }
+  ],
+  "timeline": [
+   {
+    "t": 30,
+    "owners": [
+     0,
+     null,
+     null,
+     null,
+     1
+    ],
+    "tickets": [
+     247,
+     246
+    ]
+   },
+   {
+    "t": 60,
+    "owners": [
+     0,
+     null,
+     0,
+     null,
+     1
+    ],
+    "tickets": [
+     238,
+     228
+    ]
+   },
+   {
+    "t": 90,
+    "owners": [
+     0,
+     0,
+     1,
+     null,
+     1
+    ],
+    "tickets": [
+     224,
+     217
+    ]
+   },
+   {
+    "t": 120,
+    "owners": [
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "tickets": [
+     200,
+     192
+    ]
+   },
+   {
+    "t": 150,
+    "owners": [
+     1,
+     1,
+     1,
+     0,
+     1
+    ],
+    "tickets": [
+     175,
+     176
+    ]
+   },
+   {
+    "t": 180,
+    "owners": [
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "tickets": [
+     121,
+     165
+    ]
+   }
+  ],
+  "evidence": [
+   {
+    "arrival": {
+     "t": 121.4,
+     "team": 0,
+     "squadId": 1,
+     "x": 40,
+     "z": 82,
+     "kind": "arrival"
+    },
+    "frames": [
+     {
+      "t": 100,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 4,
+      "tickets": [
+       215,
+       211
+      ]
+     },
+     {
+      "t": 105,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 5,
+      "tickets": [
+       212,
+       210
+      ]
+     },
+     {
+      "t": 110,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 4,
+      "tickets": [
+       210,
+       203
+      ]
+     },
+     {
+      "t": 115,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 2,
+      "tickets": [
+       204,
+       195
+      ]
+     },
+     {
+      "t": 120,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 4,
+      "tickets": [
+       200,
+       192
+      ]
+     },
+     {
+      "t": 125,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 2,
+      "tickets": [
+       198,
+       188
+      ]
+     },
+     {
+      "t": 130,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 0,
+      "tickets": [
+       196,
+       183
+      ]
+     },
+     {
+      "t": 135,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 0,
+      "tickets": [
+       191,
+       181
+      ]
+     },
+     {
+      "t": 140,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 2,
+      "tickets": [
+       188,
+       180
+      ]
+     },
+     {
+      "t": 145,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 1,
+      "tickets": [
+       186,
+       179
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "seed": 31415,
+  "tickets": [
+   186,
+   123
+  ],
+  "owners": [
+   0,
+   1,
+   1,
+   0,
+   0
+  ],
+  "cFlips": 2,
+  "stuck": 0,
+  "stuckLog": [],
+  "routeFails": 0,
+  "coverEntries": 729,
+  "peeks": 117,
+  "flankDispatches": 4,
+  "southFlankArrivals": 3,
+  "reinforceEvents": 10,
+  "stuckEvents": 0,
+  "flankLog": [
+   {
+    "t": 23.5,
+    "team": 1,
+    "squadId": 6,
+    "x": -2,
+    "z": 2,
+    "kind": "dispatch"
+   },
+   {
+    "t": 23.5,
+    "team": 1,
+    "squadId": 6,
+    "x": 4,
+    "z": 2,
+    "kind": "arrival"
+   },
+   {
+    "t": 27.6,
+    "team": 1,
+    "squadId": 7,
+    "x": 84,
+    "z": -2,
+    "kind": "dispatch"
+   },
+   {
+    "t": 40.4,
+    "team": 1,
+    "squadId": 7,
+    "x": 12,
+    "z": 7,
+    "kind": "arrival"
+   },
+   {
+    "t": 81.4,
+    "team": 0,
+    "squadId": 1,
+    "x": -92,
+    "z": -30,
+    "kind": "dispatch"
+   },
+   {
+    "t": 125.2,
+    "team": 0,
+    "squadId": 1,
+    "x": 47,
+    "z": 78,
+    "kind": "arrival"
+   },
+   {
+    "t": 175.2,
+    "team": 0,
+    "squadId": 2,
+    "x": 103,
+    "z": -10,
+    "kind": "dispatch"
+   }
+  ],
+  "timeline": [
+   {
+    "t": 30,
+    "owners": [
+     0,
+     null,
+     0,
+     null,
+     1
+    ],
+    "tickets": [
+     247,
+     242
+    ]
+   },
+   {
+    "t": 60,
+    "owners": [
+     0,
+     null,
+     0,
+     null,
+     1
+    ],
+    "tickets": [
+     236,
+     216
+    ]
+   },
+   {
+    "t": 90,
+    "owners": [
+     0,
+     0,
+     1,
+     null,
+     1
+    ],
+    "tickets": [
+     228,
+     200
+    ]
+   },
+   {
+    "t": 120,
+    "owners": [
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "tickets": [
+     207,
+     179
+    ]
+   },
+   {
+    "t": 150,
+    "owners": [
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "tickets": [
+     196,
+     149
+    ]
+   },
+   {
+    "t": 180,
+    "owners": [
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "tickets": [
+     186,
+     123
+    ]
+   }
+  ],
+  "evidence": [
+   {
+    "arrival": {
+     "t": 23.5,
+     "team": 1,
+     "squadId": 6,
+     "x": 4,
+     "z": 2,
+     "kind": "arrival"
+    },
+    "frames": [
+     {
+      "t": 5,
+      "cOwner": null,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 0,
+      "tickets": [
+       250,
+       250
+      ]
+     },
+     {
+      "t": 10,
+      "cOwner": null,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 0,
+      "tickets": [
+       250,
+       250
+      ]
+     },
+     {
+      "t": 15,
+      "cOwner": null,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 0,
+      "tickets": [
+       250,
+       250
+      ]
+     },
+     {
+      "t": 20,
+      "cOwner": null,
+      "cContested": false,
+      "blueNearC": 2,
+      "redNearC": 0,
+      "tickets": [
+       250,
+       250
+      ]
+     },
+     {
+      "t": 25,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 1,
+      "redNearC": 1,
+      "tickets": [
+       248,
+       248
+      ]
+     },
+     {
+      "t": 30,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 0,
+      "tickets": [
+       247,
+       242
+      ]
+     },
+     {
+      "t": 35,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 5,
+      "redNearC": 0,
+      "tickets": [
+       247,
+       240
+      ]
+     },
+     {
+      "t": 40,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 3,
+      "redNearC": 2,
+      "tickets": [
+       245,
+       237
+      ]
+     },
+     {
+      "t": 45,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 5,
+      "redNearC": 0,
+      "tickets": [
+       245,
+       231
+      ]
+     }
+    ]
+   },
+   {
+    "arrival": {
+     "t": 40.4,
+     "team": 1,
+     "squadId": 7,
+     "x": 12,
+     "z": 7,
+     "kind": "arrival"
+    },
+    "frames": [
+     {
+      "t": 20,
+      "cOwner": null,
+      "cContested": false,
+      "blueNearC": 2,
+      "redNearC": 0,
+      "tickets": [
+       250,
+       250
+      ]
+     },
+     {
+      "t": 25,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 1,
+      "redNearC": 1,
+      "tickets": [
+       248,
+       248
+      ]
+     },
+     {
+      "t": 30,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 0,
+      "tickets": [
+       247,
+       242
+      ]
+     },
+     {
+      "t": 35,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 5,
+      "redNearC": 0,
+      "tickets": [
+       247,
+       240
+      ]
+     },
+     {
+      "t": 40,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 3,
+      "redNearC": 2,
+      "tickets": [
+       245,
+       237
+      ]
+     },
+     {
+      "t": 45,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 5,
+      "redNearC": 0,
+      "tickets": [
+       245,
+       231
+      ]
+     },
+     {
+      "t": 50,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 2,
+      "redNearC": 0,
+      "tickets": [
+       243,
+       227
+      ]
+     },
+     {
+      "t": 55,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 1,
+      "redNearC": 1,
+      "tickets": [
+       239,
+       221
+      ]
+     },
+     {
+      "t": 60,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 5,
+      "tickets": [
+       236,
+       216
+      ]
+     },
+     {
+      "t": 65,
+      "cOwner": 0,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 5,
+      "tickets": [
+       235,
+       212
+      ]
+     }
+    ]
+   },
+   {
+    "arrival": {
+     "t": 125.2,
+     "team": 0,
+     "squadId": 1,
+     "x": 47,
+     "z": 78,
+     "kind": "arrival"
+    },
+    "frames": [
+     {
+      "t": 105,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 10,
+      "tickets": [
+       216,
+       187
+      ]
+     },
+     {
+      "t": 110,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 12,
+      "tickets": [
+       215,
+       187
+      ]
+     },
+     {
+      "t": 115,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 14,
+      "tickets": [
+       211,
+       186
+      ]
+     },
+     {
+      "t": 120,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 12,
+      "tickets": [
+       207,
+       179
+      ]
+     },
+     {
+      "t": 125,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 13,
+      "tickets": [
+       205,
+       173
+      ]
+     },
+     {
+      "t": 130,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 10,
+      "tickets": [
+       202,
+       167
+      ]
+     },
+     {
+      "t": 135,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 8,
+      "tickets": [
+       201,
+       165
+      ]
+     },
+     {
+      "t": 140,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 4,
+      "tickets": [
+       199,
+       160
+      ]
+     },
+     {
+      "t": 145,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 5,
+      "tickets": [
+       197,
+       157
+      ]
+     },
+     {
+      "t": 150,
+      "cOwner": 1,
+      "cContested": false,
+      "blueNearC": 0,
+      "redNearC": 1,
+      "tickets": [
+       196,
+       149
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

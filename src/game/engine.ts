@@ -109,9 +109,9 @@ export class Engine {
 
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0x9ac6e8);
-    this.scene.fog = new THREE.Fog(0xcadff0, 108, 280);
+    this.scene.fog = new THREE.Fog(0xcadff0, 140, 430);
 
-    this.camera = new THREE.PerspectiveCamera(BASE_FOV, 16 / 9, 0.08, 560);
+    this.camera = new THREE.PerspectiveCamera(BASE_FOV, 16 / 9, 0.08, 1400);
     this.camera.rotation.order = 'YXZ';
     this.scene.add(this.camera);
 

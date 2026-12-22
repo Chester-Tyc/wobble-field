@@ -1,0 +1,617 @@
+{
+  "when": "2026-12-22T02:24:34.643Z",
+  "headed": true,
+  "chromePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "total": 29,
+  "passed": 29,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "4 据点坐标：A(-112,-6) B(-18,-86) C(0,0,+6m) D(116,8)",
+      "ok": true,
+      "detail": "A(-112,0.5,-6) B(-18,0.8,-86) C(0,6,0) D(116,0.5,8)"
+    },
+    {
+      "name": "可玩边界为不规则多边形（28+ 顶点，非圆形）",
+      "ok": true,
+      "detail": "poly=30 area≈96148m² bounds={\"minX\":-232,\"maxX\":232,\"minZ\":-150,\"maxZ\":150}"
+    },
+    {
+      "name": "C 信号铁塔山 +6m 平顶 + 28m 铁塔（塔顶 34m，全图可见）",
+      "ok": true,
+      "detail": "hillTop=6 towerTop=34 antenna=39.1 pos=[0,4.6]"
+    },
+    {
+      "name": "双溪只存在于 |x|∈[62,202]（中心无溪；±120 偏南有溪）",
+      "ok": true,
+      "detail": "z(0)=9999 z(40)=9999 z(120)=49.99 bridges=4 fords=2"
+    },
+    {
+      "name": "浅滩河床 -0.5~-0.7m（可蹚水）",
+      "ok": true,
+      "detail": "fordW=-0.52 fords=[[-124,-0.52],[124,-0.52]]"
+    },
+    {
+      "name": "x≈±38 对称补掩体（东西两侧掩体点数量均衡）",
+      "ok": true,
+      "detail": "cover ±38: east=17 west=19 inBounds=true/true"
+    },
+    {
+      "name": "静态树/石/装饰 InstancedMesh 合批 + 平滑道路条",
+      "ok": true,
+      "detail": "tris=9782 trees=204 rocks=72 roads=10 trenches=8 nav=95 barrels=11"
+    },
+    {
+      "name": "多边形边界判定：中心在内、四角界外",
+      "ok": true,
+      "detail": "center=true (225,0)=false (-180,-130)=false"
+    },
+    {
+      "name": "蓝队出生在 A 西线检查站院内（不再出生在旧开阔大道）",
+      "ok": true,
+      "detail": "pos=[-184.04,0.5,-4.07] yaw=1.57"
+    },
+    {
+      "name": "开局 FPS 直视 C 铁塔（镜头朝 +X / 东）",
+      "ok": true,
+      "detail": "dir=[1,0.08,0] pos=[-184.04,0.5,-4.07]"
+    },
+    {
+      "name": "V 切换 TPS 右肩视角",
+      "ok": true,
+      "detail": "view=tps"
+    },
+    {
+      "name": "TPS 贴墙拉近 <1.4m → 隐藏自身模型（不穿背）",
+      "ok": true,
+      "detail": "wall={\"x\":-204.3,\"z\":-4,\"dist\":0.64} dist=0.64 hidden=true rigVisible=false"
+    },
+    {
+      "name": "TPS 准星视差：屏幕中心 aimPoint 有效（相机射线求交）",
+      "ok": true,
+      "detail": "aimPoint=[161.75,2.27,5.88]"
+    },
+    {
+      "name": "Q 标点：命中敌人后头顶红倒三角 6s + 加分",
+      "ok": true,
+      "detail": "spotRed=1 score=125"
+    },
+    {
+      "name": "C 山交火击杀 + 得分连跳（+100/+50 条目）",
+      "ok": true,
+      "detail": "kills=1 score=125 pops=2"
+    },
+    {
+      "name": "按住 G 显示抛物线预览 + 落点圈（红/绿），松开投掷",
+      "ok": true,
+      "detail": "hold=true land=[-169.3,0.48,-4] afterG=2 active=1"
+    },
+    {
+      "name": "手雷库存/冷却/自动补给计时运行",
+      "ok": true,
+      "detail": "grenades=2 regen=2.1"
+    },
+    {
+      "name": "敌方手雷预警：红圈/小地图红点/屏幕边缘脉冲",
+      "ok": true,
+      "detail": "active=[{\"x\":-180.1,\"z\":-4,\"team\":1,\"fuse\":1.28}] edgeWarn=true"
+    },
+    {
+      "name": "红油桶连锁：被爆炸波及 → 桶隐藏并二次爆炸",
+      "ok": true,
+      "detail": "alive 11→10"
+    },
+    {
+      "name": "AI 会扔手雷（真实抛物线 + 引信 + 敌方预警）",
+      "ok": true,
+      "detail": "ok=true active=[{\"x\":118.7,\"z\":8.1,\"team\":1,\"fuse\":1.18},{\"x\":110.2,\"z\":8.2,\"team\":1,\"fuse\":1.39}]"
+    },
+    {
+      "name": "AI 会躲雷（4.5m 内敌方手雷 → 放弃掩体逃开）",
+      "ok": true,
+      "detail": "dodging=2"
+    },
+    {
+      "name": "票数 <40 顶栏红色脉冲类生效",
+      "ok": true,
+      "detail": "class=\"pulse-low pulse-low-blue\""
+    },
+    {
+      "name": "阵亡慢镜锁定真实凶手（state=dead / timeScale<1 / killerId 对应）",
+      "ok": true,
+      "detail": "state=dead scale=0.3 killerId=19 name=火苗"
+    },
+    {
+      "name": "俯视部署：云朵自动隐藏 + 相机拉高覆盖全图（y>300）",
+      "ok": true,
+      "detail": "state=deploy clouds=false cam=[0,338,98]"
+    },
+    {
+      "name": "阵亡后空降部署 → 落地恢复战斗（A 检查站）",
+      "ok": true,
+      "detail": "chuting=true landed=true pos=[-112.98,0.5,-8.82] state=playing chute=false floor=0.5"
+    },
+    {
+      "name": "draw calls 合批：俯视全图 / 战斗中远低于 M1 基线 849",
+      "ok": true,
+      "detail": "deploy=428 play=419/363 trisDeploy=107968 trisPlay=100714 (m1b: {\"m1Baseline\":849,\"m1bMenu\":{\"calls\":240,\"triangles\":89578,\"geometries\":162},\"m1bPlay\":{\"calls\":64,\"triangles\":71890,\"geometries\":343}})"
+    },
+    {
+      "name": "AI 新地图正常运行（掩体进入 / 掩体状态人数 / 红蓝均有阵亡或交火推进）",
+      "ok": true,
+      "detail": "stats={\"stats\":{\"coverEntries\":81,\"peeks\":5,\"coverFails\":8,\"crouchHides\":66},\"coverMode\":2,\"peeking\":0,\"captureMode\":0,\"advanceMode\":20} blue=11 red=12"
+    },
+    {
+      "name": "再来一局：4 据点/票数/出生点/油桶/手雷全部重置",
+      "ok": true,
+      "detail": "result=true owners=[0,null,null,1] pos=[-183.94,0.5,-3.98] barrels=11/11 grenades=3"
+    },
+    {
+      "name": "控制台 0 报错 / 0 未捕获异常",
+      "ok": true,
+      "detail": "errors=0 pageErrors=0 warnings=0"
+    }
+  ],
+  "shots": [
+    "01-start-fps-tower.png",
+    "02-tps-wall-hide.png",
+    "03-c-hill-fight-minimap-spot-score.png",
+    "04-nade-preview-arc.png",
+    "05-enemy-nade-warning.png",
+    "06-barrel-chain.png",
+    "07-ai-grenade.png",
+    "08-death-slowmo-killer.png",
+    "09-deploy-topdown-no-clouds.png",
+    "10-restart-reset.png"
+  ],
+  "notes": {
+    "headed": true,
+    "executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "world": {
+      "towerTopY": 34,
+      "towerAntennaTopY": 39.1,
+      "towerPos": [
+        0,
+        4.6
+      ],
+      "hillTopY": 6,
+      "cloudsVisible": true,
+      "clouds": 12,
+      "trees": 204,
+      "rocks": 72,
+      "staticTris": 9782,
+      "roads": 10,
+      "navNodes": 95,
+      "coverPoints": 1285,
+      "coverHigh": 900,
+      "coverLow": 385,
+      "fords": [
+        {
+          "x": -124,
+          "halfW": 4.2,
+          "bedY": -0.52
+        },
+        {
+          "x": 124,
+          "halfW": 4.2,
+          "bedY": -0.52
+        }
+      ],
+      "trenches": 8,
+      "trenchesInput": 4,
+      "mounds": [
+        {
+          "x": -48,
+          "z": -24,
+          "h": 2.2,
+          "topY": 2.44
+        },
+        {
+          "x": 48,
+          "z": -24,
+          "h": 2.2,
+          "topY": 2.69
+        },
+        {
+          "x": -52,
+          "z": 26,
+          "h": 2,
+          "topY": 2.39
+        },
+        {
+          "x": 52,
+          "z": 26,
+          "h": 2,
+          "topY": 2.25
+        },
+        {
+          "x": -66,
+          "z": 102,
+          "h": 2.6,
+          "topY": 2.94
+        },
+        {
+          "x": 66,
+          "z": 102,
+          "h": 2.6,
+          "topY": 3
+        },
+        {
+          "x": -36,
+          "z": -108,
+          "h": 2.4,
+          "topY": 3.77
+        },
+        {
+          "x": 36,
+          "z": -108,
+          "h": 2.4,
+          "topY": 2.81
+        },
+        {
+          "x": -158,
+          "z": -84,
+          "h": 2.4,
+          "topY": 2.88
+        },
+        {
+          "x": 158,
+          "z": -84,
+          "h": 2.4,
+          "topY": 2.77
+        }
+      ],
+      "terracing": {
+        "top": 6,
+        "mid": 3.85,
+        "low": 1.95,
+        "foot": 0.56
+      },
+      "bridges": [
+        {
+          "name": "西关石桥",
+          "x": -156,
+          "z": 44.6,
+          "halfW": 4.8,
+          "deckY": 0.9
+        },
+        {
+          "name": "西溪石桥",
+          "x": -84,
+          "z": 44.2,
+          "halfW": 4.8,
+          "deckY": 0.9
+        },
+        {
+          "name": "东溪石桥",
+          "x": 84,
+          "z": 44.2,
+          "halfW": 4.8,
+          "deckY": 0.9
+        },
+        {
+          "name": "东关石桥",
+          "x": 156,
+          "z": 44.6,
+          "halfW": 4.8,
+          "deckY": 0.9
+        }
+      ],
+      "waterY": -0.62,
+      "streamSamples": [
+        [
+          -190,
+          42.8
+        ],
+        [
+          -156,
+          44.6
+        ],
+        [
+          -124,
+          49.9
+        ],
+        [
+          -84,
+          44.2
+        ],
+        [
+          -64,
+          42
+        ],
+        [
+          64,
+          42
+        ],
+        [
+          84,
+          44.2
+        ],
+        [
+          124,
+          49.9
+        ],
+        [
+          156,
+          44.6
+        ],
+        [
+          190,
+          42.8
+        ]
+      ],
+      "staticMeshTris": 9782,
+      "roadMesh": true,
+      "playPoly": 30,
+      "playArea": 96148,
+      "playBounds": {
+        "minX": -232,
+        "maxX": 232,
+        "minZ": -150,
+        "maxZ": 150
+      },
+      "points": [
+        {
+          "id": "A",
+          "x": -112,
+          "y": 0.5,
+          "z": -6
+        },
+        {
+          "id": "B",
+          "x": -18,
+          "y": 0.8,
+          "z": -86
+        },
+        {
+          "id": "C",
+          "x": 0,
+          "y": 6,
+          "z": 0
+        },
+        {
+          "id": "D",
+          "x": 116,
+          "y": 0.5,
+          "z": 8
+        }
+      ],
+      "bases": [
+        {
+          "x": -192,
+          "z": -4
+        },
+        {
+          "x": 192,
+          "z": 6
+        }
+      ],
+      "explosives": 11,
+      "streamSpan": {
+        "x0": 62,
+        "x1": 198
+      }
+    },
+    "points": [
+      {
+        "id": "A",
+        "desc": "西线检查站",
+        "x": -112,
+        "y": 0.5,
+        "z": -6
+      },
+      {
+        "id": "B",
+        "desc": "北线松林",
+        "x": -18,
+        "y": 0.8,
+        "z": -86
+      },
+      {
+        "id": "C",
+        "desc": "信号铁塔山",
+        "x": 0,
+        "y": 6,
+        "z": 0
+      },
+      {
+        "id": "D",
+        "desc": "东线加油站",
+        "x": 116,
+        "y": 0.5,
+        "z": 8
+      }
+    ],
+    "poly": 30,
+    "draw001d": {
+      "play": {
+        "calls": 419,
+        "triangles": 105012,
+        "geometries": 338,
+        "textures": 5,
+        "fps": 104
+      },
+      "deploy": {
+        "calls": 428,
+        "triangles": 107968,
+        "geometries": 360,
+        "textures": 11,
+        "fps": 116
+      },
+      "play2": {
+        "calls": 363,
+        "triangles": 100714,
+        "geometries": 376,
+        "textures": 11,
+        "fps": 120
+      }
+    },
+    "tpsAim": {
+      "aimPoint": [
+        161.75,
+        2.27,
+        5.88
+      ],
+      "tpsCamDist": 4.32
+    },
+    "cWaitMs": 18000,
+    "redsOnC": [
+      [
+        19,
+        145.8,
+        11.2
+      ],
+      [
+        20,
+        147,
+        0.7
+      ],
+      [
+        17,
+        148.2,
+        -3.8
+      ],
+      [
+        12,
+        155.4,
+        12.7
+      ]
+    ],
+    "spot": {
+      "id": 19,
+      "spotted": [
+        {
+          "id": 16,
+          "name": "炭头",
+          "t": 5.9
+        }
+      ],
+      "score": 25
+    },
+    "fight": {
+      "id": 19,
+      "kills": 1,
+      "score": 125,
+      "pops": 2,
+      "spot": 1,
+      "redDeaths": 1
+    },
+    "barrel": {
+      "before": 11,
+      "after": 10,
+      "at": {
+        "x": -182.6,
+        "z": -11.8,
+        "y": 0.5
+      }
+    },
+    "aiNade": {
+      "ok": true,
+      "active": [
+        {
+          "x": 118.7,
+          "z": 8.1,
+          "team": 1,
+          "fuse": 1.18
+        },
+        {
+          "x": 110.2,
+          "z": 8.2,
+          "team": 1,
+          "fuse": 1.39
+        }
+      ],
+      "redNades": 22
+    },
+    "aiDodge": {
+      "dodged": 2,
+      "at": {
+        "id": 19,
+        "name": "火苗",
+        "x": 105.99836415059985,
+        "y": 0.5,
+        "z": 9.857111223704624,
+        "dist": 3.21,
+        "health": 100,
+        "spotT": 0,
+        "enemyId": 0,
+        "bubbleT": 0
+      }
+    },
+    "death": {
+      "state": "dead",
+      "killerId": 19,
+      "lastKiller": "火苗",
+      "timeScale": 0.3
+    },
+    "deploy": {
+      "cloudsVisible": false,
+      "cam": [
+        0,
+        338,
+        98
+      ],
+      "camDir": [
+        0,
+        -0.96,
+        -0.29
+      ]
+    },
+    "drawCompare": {
+      "m1": {
+        "menu": 849
+      },
+      "m1b": {
+        "m1Baseline": 849,
+        "m1bMenu": {
+          "calls": 240,
+          "triangles": 89578,
+          "geometries": 162
+        },
+        "m1bPlay": {
+          "calls": 64,
+          "triangles": 71890,
+          "geometries": 343
+        }
+      },
+      "m1d": {
+        "deploy": {
+          "calls": 428,
+          "triangles": 107968,
+          "geometries": 360,
+          "textures": 11,
+          "fps": 116
+        },
+        "playStart": {
+          "calls": 419,
+          "triangles": 105012,
+          "geometries": 338,
+          "textures": 5,
+          "fps": 104
+        },
+        "play2": {
+          "calls": 363,
+          "triangles": 100714,
+          "geometries": 376,
+          "textures": 11,
+          "fps": 120
+        }
+      }
+    },
+    "aiStats": {
+      "stats": {
+        "coverEntries": 81,
+        "peeks": 5,
+        "coverFails": 8,
+        "crouchHides": 66
+      },
+      "coverMode": 2,
+      "peeking": 0,
+      "captureMode": 0,
+      "advanceMode": 20
+    },
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "pageErrors": []
+  }
+}

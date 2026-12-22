@@ -1,0 +1,173 @@
+[
+ {
+  "name": "spawn",
+  "x": -192,
+  "z": 35,
+  "terrain": 2.57,
+  "ground": 2.57,
+  "bridge": null,
+  "blocked": false
+ },
+ {
+  "name": "town_A",
+  "x": -148,
+  "z": 31,
+  "terrain": 3.53,
+  "ground": 3.53,
+  "bridge": null,
+  "blocked": false
+ },
+ {
+  "name": "pass_cut",
+  "x": -105,
+  "z": 0,
+  "terrain": 5.47,
+  "ground": 5.47,
+  "bridge": null,
+  "blocked": false
+ },
+ {
+  "name": "road_w",
+  "x": -72,
+  "z": -14,
+  "terrain": 4.79,
+  "ground": 4.79,
+  "bridge": null,
+  "blocked": false
+ },
+ {
+  "name": "north_main_peak",
+  "x": -93,
+  "z": -112,
+  "terrain": 45.41,
+  "ground": 45.41,
+  "bridge": null,
+  "blocked": false
+ },
+ {
+  "name": "north_secondary",
+  "x": 112,
+  "z": -124,
+  "terrain": 44.1,
+  "ground": 44.1,
+  "bridge": null,
+  "blocked": false
+ },
+ {
+  "name": "saddle",
+  "x": 8,
+  "z": -108,
+  "terrain": 19.29,
+  "ground": 19.29,
+  "bridge": null,
+  "blocked": false
+ },
+ {
+  "name": "B_pump",
+  "x": -52,
+  "z": -82,
+  "terrain": 14.55,
+  "ground": 14.55,
+  "bridge": null,
+  "blocked": false
+ },
+ {
+  "name": "C_bridgehead",
+  "x": -24,
+  "z": -8,
+  "terrain": 5.23,
+  "ground": 5.23,
+  "bridge": null,
+  "blocked": false
+ },
+ {
+  "name": "C_bridge_deck",
+  "x": 0,
+  "z": 0,
+  "terrain": -0.42,
+  "ground": -0.42,
+  "bridge": 6,
+  "blocked": false
+ },
+ {
+  "name": "under_bridge_ford",
+  "x": 0,
+  "z": 0,
+  "terrain": -0.42,
+  "ground": -0.42,
+  "bridge": 6,
+  "blocked": false
+ },
+ {
+  "name": "under_bridge_north",
+  "x": 0,
+  "z": -7,
+  "terrain": -1.66,
+  "ground": -1.66,
+  "bridge": null,
+  "blocked": false
+ },
+ {
+  "name": "D_freight",
+  "x": 45,
+  "z": 83,
+  "terrain": 1.1,
+  "ground": 1.1,
+  "bridge": null,
+  "blocked": false
+ },
+ {
+  "name": "E_quarry_bench",
+  "x": 150,
+  "z": -24,
+  "terrain": 5.7,
+  "ground": 5.7,
+  "bridge": null,
+  "blocked": false
+ },
+ {
+  "name": "quarry_floor",
+  "x": 166,
+  "z": 12,
+  "terrain": -3.75,
+  "ground": -3.75,
+  "bridge": null,
+  "blocked": false
+ },
+ {
+  "name": "rail_culvert_floor",
+  "x": 52,
+  "z": 107.8,
+  "terrain": 0.9,
+  "ground": 0.9,
+  "bridge": null,
+  "blocked": false
+ },
+ {
+  "name": "south_lowland",
+  "x": 90,
+  "z": 116,
+  "terrain": 4.55,
+  "ground": 4.55,
+  "bridge": null,
+  "blocked": false
+ },
+ {
+  "name": "base_W",
+  "x": -225,
+  "z": 35,
+  "terrain": 1.64,
+  "ground": 1.64,
+  "bridge": null,
+  "blocked": false
+ },
+ {
+  "name": "base_E",
+  "x": 229,
+  "z": -35,
+  "terrain": 7.19,
+  "ground": 7.19,
+  "bridge": null,
+  "blocked": false
+ }
+]

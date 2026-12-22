@@ -1,0 +1,54 @@
+{
+  "shots": [
+    "08-a-exit-ridge-tower-tip.png",
+    "09-mid-hollow-road.png",
+    "10-north-forest-log-road.png",
+    "11-south-flank-bridge-sign.png",
+    "tmp.png",
+    "12-c-contest-frame1.png",
+    "12-c-contest-frame2.png",
+    "12-c-contest-frame3.png",
+    "13-full-match-result.png"
+  ],
+  "notes": {
+    "frames": [
+      {
+        "t": 78,
+        "control": 1,
+        "owners": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "t": 79.1,
+        "control": 1,
+        "contested": true
+      },
+      {
+        "t": 80.2,
+        "control": 1,
+        "contested": true
+      }
+    ],
+    "match": {
+      "duration": 400.6,
+      "ticketsEnd": [
+        0,
+        167
+      ],
+      "ownersEnd": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "state": "result",
+      "contestedC": true,
+      "full": true
+    },
+    "contestedFound": true
+  }
+}

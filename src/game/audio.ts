@@ -252,6 +252,14 @@ export class Sfx {
     this.noiseBurst(t, 0.2, 0.26, 'bandpass', 750, 1.4, 2300);
   }
 
+  /** 敌方手雷引信滴答（越接近爆炸越急） */
+  fuseTick(urgent = false): void {
+    if (!this.ready('fuse', urgent ? 60 : 110)) return;
+    const t = this.t0();
+    this.tone(t, 'square', urgent ? 1900 : 1450, urgent ? 2100 : 1500, 0.035, urgent ? 0.2 : 0.13);
+    this.noiseBurst(t, 0.018, urgent ? 0.16 : 0.1, 'highpass', 3600, 0.8);
+  }
+
   bounce(): void {
     if (!this.ready('bounce', 55)) return;
     const t = this.t0();

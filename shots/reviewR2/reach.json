@@ -1,0 +1,96 @@
+{
+ "u": 1,
+ "e": 24,
+ "results": [
+  {
+   "name": "pass",
+   "cpIdx": 292,
+   "cp": {
+    "x": -103,
+    "y": 11.613355726412067,
+    "z": 13.93,
+    "nx": 0,
+    "nz": 1
+   },
+   "enemyPt": {
+    "x": -99,
+    "z": 7.00179676972449,
+    "gy": 10.736886909920843,
+    "dist": 8,
+    "deg": 30
+   },
+   "unitStart": [
+    -103,
+    15.73
+   ],
+   "selectedStep": 1,
+   "arrivedStep": 9,
+   "bestD": 0.26,
+   "crouchSteps": 22,
+   "peekSteps": 29,
+   "beforeLeave": {
+    "blockedAtHead": false,
+    "mode": "cover",
+    "coverIdx": 292,
+    "crouched": true,
+    "peekT": -0.016666666666666517,
+    "peeks": 1,
+    "dist": 0.26,
+    "pos": [
+     -103,
+     14.19
+    ]
+   },
+   "leftStep": 1,
+   "distAtLeave": 0.29,
+   "afterDist": 3.82,
+   "afterMode": "advance",
+   "afterCoverIdx": -1
+  },
+  {
+   "name": "B",
+   "cpIdx": 332,
+   "cp": {
+    "x": -60.07,
+    "y": 14.55,
+    "z": -72,
+    "nx": 1,
+    "nz": 0
+   },
+   "enemyPt": {
+    "x": -65.72685424949238,
+    "z": -77.65685424949238,
+    "gy": 11.078909331144988,
+    "dist": 8,
+    "deg": 45
+   },
+   "unitStart": [
+    -58.27,
+    -72
+   ],
+   "selectedStep": 1,
+   "arrivedStep": 9,
+   "bestD": 0.26,
+   "crouchSteps": 22,
+   "peekSteps": 29,
+   "beforeLeave": {
+    "blockedAtHead": true,
+    "mode": "cover",
+    "coverIdx": 332,
+    "crouched": true,
+    "peekT": -0.016666666666666517,
+    "peeks": 1,
+    "dist": 0.26,
+    "pos": [
+     -59.81,
+     -72
+    ]
+   },
+   "leftStep": 1,
+   "distAtLeave": 0.29,
+   "afterDist": 2.81,
+   "afterMode": "advance",
+   "afterCoverIdx": -1
+  }
+ ]
+}

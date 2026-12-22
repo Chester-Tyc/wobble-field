@@ -10,7 +10,18 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --port 4174 --strictPort",
     "test:e2e": "node tests/e2e-m1.mjs",
-    "test:e2e:m1b": "node tests/e2e-m1b.mjs"
+    "test:e2e:m1b": "node tests/e2e-m1b.mjs",
+    "test:e2e:m1c": "node tests/e2e-m1c.mjs",
+    "test:e2e:m1d": "node tests/e2e-m1d.mjs",
+    "test:e2e:m1e": "node tests/e2e-m1e.mjs",
+    "test:analysis:m1e": "node tests/run-m1e-analysis.mjs",
+    "test:shots:m1e": "node tests/extra-m1e.mjs",
+    "test:accept:002": "node tests/accept-002.mjs",
+    "test:e2e:002": "node tests/e2e-002.mjs",
+    "test:e2e:002a": "node tests/e2e-002a.mjs",
+    "test:e2e:002a:r1": "node tests/e2e-002a-r1.mjs",
+    "test:e2e:002a:r2": "node tests/e2e-002a-r2.mjs",
+    "test:e2e:002a:r21": "node tests/e2e-002a-r21.mjs"
   },
   "dependencies": {
     "three": "0.170.0"

@@ -1,0 +1,106 @@
+{
+ "mapId": "ridge",
+ "teamSize": 24,
+ "version": "WOBBLE-002A-R2.1",
+ "map": "ridge",
+ "coverPoints": 554,
+ "coverLow": 342,
+ "coverHigh": 212,
+ "coverLowSafe": 9,
+ "coverLowPartial": 333,
+ "coverAudit": {
+  "candidatesLow": 542,
+  "candidatesHigh": 526,
+  "acceptedLow": 342,
+  "acceptedHigh": 212,
+  "acceptedLowSafe": 9,
+  "acceptedLowPartial": 333,
+  "rejectedLowNoCounter": 19,
+  "rejectedLowExposed": 33,
+  "rejectedLowNoCrouchBlock": 33,
+  "rejectedLowNoStandPeek": 19,
+  "rejectedHighNoStandBlock": 4,
+  "rejectedHighNoSidePeek": 65,
+  "rejectedSpatial": 281,
+  "refs": {
+   "senseEye": {
+    "stand": 1.55,
+    "crouch": 1.05
+   },
+   "muzzle": {
+    "stand": 1.58,
+    "crouch": 1.12
+   },
+   "head": {
+    "stand": 1.66,
+    "crouch": 1.12
+   },
+   "torsoTop": {
+    "stand": 1.58,
+    "crouch": 1.05
+   },
+   "chest": {
+    "stand": 1.18,
+    "crouch": 0.8
+   },
+   "playerEye": {
+    "stand": 1.62,
+    "crouch": 1.1
+   }
+  },
+  "note": "R2.1 统一身体参照：敌方枪口(stand 1.58/crouch 1.12) → 蹲姿头心1.12/躯干顶1.05/胸口0.80；站起反击由本方站姿枪口1.58 → 对手实际胸口；全部按真实姿态、落脚点与地形。"
+ },
+ "coverRefs": {
+  "senseEye": {
+   "stand": 1.55,
+   "crouch": 1.05
+  },
+  "muzzle": {
+   "stand": 1.58,
+   "crouch": 1.12
+  },
+  "head": {
+   "stand": 1.66,
+   "crouch": 1.12
+  },
+  "torsoTop": {
+   "stand": 1.58,
+   "crouch": 1.05
+  },
+  "chest": {
+   "stand": 1.18,
+   "crouch": 0.8
+  },
+  "playerEye": {
+   "stand": 1.62,
+   "crouch": 1.1
+  }
+ },
+ "staticProt": {
+  "crouch-safe": 9,
+  "partial-body": 333,
+  "high-safe": 212,
+  "missing": 0
+ },
+ "rocks": 28,
+ "rockSignature": "28:dca03108",
+ "trees": 268,
+ "sandbagSummary": {
+  "total": 131,
+  "ok": 128,
+  "lowExposure": 3,
+  "buriedCenter": 0,
+  "buriedEnd": 0,
+  "minCenterExposure": 0.252,
+  "minAnyExposure": 0.103
+ },
+ "sandbagAuditCount": 131,
+ "groundAuditSummary": {
+  "total": 644,
+  "over10cm": 0,
+  "over50cm": 0
+ },
+ "navEdgesInvalid": 0,
+ "navEdges": 125,
+ "navNodes": 107
+}

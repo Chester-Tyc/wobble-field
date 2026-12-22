@@ -1,0 +1,914 @@
+[
+ {
+  "cp": {
+   "x": -103,
+   "y": 12.06615549715832,
+   "z": 11.07,
+   "stance": 0,
+   "nx": 0,
+   "nz": -1,
+   "coverTopY": 12.453,
+   "coverHeightAboveCpFeet": 0.387
+  },
+  "normalRays": [
+   {
+    "ex": -103,
+    "ez": 16.07,
+    "targetChestY": 12.426,
+    "targetGroundY": 11.246,
+    "dist": 5,
+    "deg": 0,
+    "standBlocked": false,
+    "crouchAiBlocked": false,
+    "crouchPlayerBlocked": false
+   },
+   {
+    "ex": -103,
+    "ez": 17.07,
+    "targetChestY": 12.245,
+    "targetGroundY": 11.065,
+    "dist": 6,
+    "deg": 0,
+    "standBlocked": false,
+    "crouchAiBlocked": false,
+    "crouchPlayerBlocked": false
+   },
+   {
+    "ex": -103,
+    "ez": 19.07,
+    "targetChestY": 11.865,
+    "targetGroundY": 10.685,
+    "dist": 8,
+    "deg": 0,
+    "standBlocked": false,
+    "crouchAiBlocked": false,
+    "crouchPlayerBlocked": false
+   },
+   {
+    "ex": -103,
+    "ez": 21.07,
+    "targetChestY": 11.462,
+    "targetGroundY": 10.282,
+    "dist": 10,
+    "deg": 0,
+    "standBlocked": false,
+    "crouchAiBlocked": false,
+    "crouchPlayerBlocked": false
+   },
+   {
+    "ex": -103,
+    "ez": 23.07,
+    "targetChestY": 11.035,
+    "targetGroundY": 9.855,
+    "dist": 12,
+    "deg": 0,
+    "standBlocked": false,
+    "crouchAiBlocked": false,
+    "crouchPlayerBlocked": false
+   },
+   {
+    "ex": -103,
+    "ez": 27.07,
+    "targetChestY": 10.325,
+    "targetGroundY": 9.145,
+    "dist": 16,
+    "deg": 0,
+    "standBlocked": false,
+    "crouchAiBlocked": false,
+    "crouchPlayerBlocked": false
+   },
+   {
+    "ex": -103,
+    "ez": 31.07,
+    "targetChestY": 9.764,
+    "targetGroundY": 8.584,
+    "dist": 20,
+    "deg": 0,
+    "standBlocked": false,
+    "crouchAiBlocked": false,
+    "crouchPlayerBlocked": false
+   }
+  ],
+  "usableHits": [
+   {
+    "ex": -107.226,
+    "ez": 20.133,
+    "targetChestY": 9.54,
+    "targetGroundY": 8.36,
+    "dist": 10,
+    "deg": 25,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -108.071,
+    "ez": 21.946,
+    "targetChestY": 8.38,
+    "targetGroundY": 7.2,
+    "dist": 12,
+    "deg": 25,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -109.762,
+    "ez": 25.571,
+    "targetChestY": 5.983,
+    "targetGroundY": 4.803,
+    "dist": 16,
+    "deg": 25,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -111.452,
+    "ez": 29.196,
+    "targetChestY": 5.8,
+    "targetGroundY": 4.62,
+    "dist": 20,
+    "deg": 25,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -107,
+    "ez": 17.998,
+    "targetChestY": 10.322,
+    "targetGroundY": 9.142,
+    "dist": 8,
+    "deg": 30,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -108,
+    "ez": 19.73,
+    "targetChestY": 9.103,
+    "targetGroundY": 7.923,
+    "dist": 10,
+    "deg": 30,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -109,
+    "ez": 21.462,
+    "targetChestY": 7.807,
+    "targetGroundY": 6.627,
+    "dist": 12,
+    "deg": 30,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -111,
+    "ez": 24.926,
+    "targetChestY": 5.5,
+    "targetGroundY": 4.32,
+    "dist": 16,
+    "deg": 30,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -93,
+    "ez": 28.391,
+    "targetChestY": 5.842,
+    "targetGroundY": 4.662,
+    "dist": 20,
+    "deg": -30,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -113,
+    "ez": 28.391,
+    "targetChestY": 5.8,
+    "targetGroundY": 4.62,
+    "dist": 20,
+    "deg": 30,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -107.589,
+    "ez": 17.623,
+    "targetChestY": 10.035,
+    "targetGroundY": 8.855,
+    "dist": 8,
+    "deg": 35,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -96.117,
+    "ez": 20.9,
+    "targetChestY": 8.985,
+    "targetGroundY": 7.805,
+    "dist": 12,
+    "deg": -35,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   }
+  ],
+  "totalUsableHits": 37,
+  "note": "0.85m 沙袋顶面低于 AI 蹲姿眼高 0.563m；平地正向蹲姿仍会露出眼睛（约头部/肩部），不是全遮挡；注册依据是实测下坡/斜向射线的蹲姿遮挡",
+  "which": "pass"
+ },
+ {
+  "cp": {
+   "x": -103,
+   "y": 11.613355726412067,
+   "z": 13.93,
+   "stance": 0,
+   "nx": 0,
+   "nz": 1,
+   "coverTopY": 12.453,
+   "coverHeightAboveCpFeet": 0.84
+  },
+  "normalRays": [
+   {
+    "ex": -103,
+    "ez": 8.93,
+    "targetChestY": 13.413,
+    "targetGroundY": 12.233,
+    "dist": 5,
+    "deg": 0,
+    "standBlocked": false,
+    "crouchAiBlocked": false,
+    "crouchPlayerBlocked": false
+   },
+   {
+    "ex": -103,
+    "ez": 7.93,
+    "targetChestY": 13.051,
+    "targetGroundY": 11.871,
+    "dist": 6,
+    "deg": 0,
+    "standBlocked": false,
+    "crouchAiBlocked": false,
+    "crouchPlayerBlocked": false
+   },
+   {
+    "ex": -103,
+    "ez": 5.93,
+    "targetChestY": 11.513,
+    "targetGroundY": 10.333,
+    "dist": 8,
+    "deg": 0,
+    "standBlocked": true,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -103,
+    "ez": 3.93,
+    "targetChestY": 9.429,
+    "targetGroundY": 8.249,
+    "dist": 10,
+    "deg": 0,
+    "standBlocked": true,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -103,
+    "ez": 1.93,
+    "targetChestY": 7.537,
+    "targetGroundY": 6.357,
+    "dist": 12,
+    "deg": 0,
+    "standBlocked": true,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -103,
+    "ez": -2.07,
+    "targetChestY": 6.666,
+    "targetGroundY": 5.486,
+    "dist": 16,
+    "deg": 0,
+    "standBlocked": true,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -103,
+    "ez": -6.07,
+    "targetChestY": 6.666,
+    "targetGroundY": 5.486,
+    "dist": 20,
+    "deg": 0,
+    "standBlocked": true,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   }
+  ],
+  "usableHits": [
+   {
+    "ex": -104.553,
+    "ez": 8.134,
+    "targetChestY": 11.585,
+    "targetGroundY": 10.405,
+    "dist": 6,
+    "deg": -15,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -105.113,
+    "ez": 9.398,
+    "targetChestY": 11.845,
+    "targetGroundY": 10.665,
+    "dist": 5,
+    "deg": -25,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -97.929,
+    "ez": 3.054,
+    "targetChestY": 10.973,
+    "targetGroundY": 9.793,
+    "dist": 12,
+    "deg": 25,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -98,
+    "ez": 5.27,
+    "targetChestY": 11.149,
+    "targetGroundY": 9.969,
+    "dist": 10,
+    "deg": 30,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -97,
+    "ez": 3.538,
+    "targetChestY": 10.216,
+    "targetGroundY": 9.036,
+    "dist": 12,
+    "deg": 30,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -98.411,
+    "ez": 7.377,
+    "targetChestY": 11.427,
+    "targetGroundY": 10.247,
+    "dist": 8,
+    "deg": 35,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -97.264,
+    "ez": 5.738,
+    "targetChestY": 10.447,
+    "targetGroundY": 9.267,
+    "dist": 10,
+    "deg": 35,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -96.117,
+    "ez": 4.1,
+    "targetChestY": 9.301,
+    "targetGroundY": 8.121,
+    "dist": 12,
+    "deg": 35,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -114.472,
+    "ez": -2.453,
+    "targetChestY": 6.399,
+    "targetGroundY": 5.219,
+    "dist": 20,
+    "deg": -35,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -97.858,
+    "ez": 7.802,
+    "targetChestY": 10.933,
+    "targetGroundY": 9.753,
+    "dist": 8,
+    "deg": 40,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -96.572,
+    "ez": 6.27,
+    "targetChestY": 9.755,
+    "targetGroundY": 8.575,
+    "dist": 10,
+    "deg": 40,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -115.856,
+    "ez": -1.391,
+    "targetChestY": 6.28,
+    "targetGroundY": 5.1,
+    "dist": 20,
+    "deg": -40,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   }
+  ],
+  "totalUsableHits": 29,
+  "note": "0.85m 沙袋顶面低于 AI 蹲姿眼高 0.11m；平地正向蹲姿仍会露出眼睛（约头部/肩部），不是全遮挡；注册依据是实测下坡/斜向射线的蹲姿遮挡",
+  "which": "pass"
+ },
+ {
+  "cp": {
+   "x": -62.93,
+   "y": 14.55,
+   "z": -72,
+   "stance": 0,
+   "nx": -1,
+   "nz": 0,
+   "coverTopY": 15.269,
+   "coverHeightAboveCpFeet": 0.719
+  },
+  "normalRays": [
+   {
+    "ex": -57.93,
+    "ez": -72,
+    "targetChestY": 15.729,
+    "targetGroundY": 14.549,
+    "dist": 5,
+    "deg": 0,
+    "standBlocked": false,
+    "crouchAiBlocked": false,
+    "crouchPlayerBlocked": false
+   },
+   {
+    "ex": -56.93,
+    "ez": -72,
+    "targetChestY": 15.577,
+    "targetGroundY": 14.397,
+    "dist": 6,
+    "deg": 0,
+    "standBlocked": false,
+    "crouchAiBlocked": false,
+    "crouchPlayerBlocked": false
+   },
+   {
+    "ex": -54.93,
+    "ez": -72,
+    "targetChestY": 14.791,
+    "targetGroundY": 13.611,
+    "dist": 8,
+    "deg": 0,
+    "standBlocked": false,
+    "crouchAiBlocked": false,
+    "crouchPlayerBlocked": false
+   },
+   {
+    "ex": -52.93,
+    "ez": -72,
+    "targetChestY": 14.095,
+    "targetGroundY": 12.915,
+    "dist": 10,
+    "deg": 0,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": false
+   },
+   {
+    "ex": -50.93,
+    "ez": -72,
+    "targetChestY": 14.015,
+    "targetGroundY": 12.835,
+    "dist": 12,
+    "deg": 0,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": false
+   },
+   {
+    "ex": -46.93,
+    "ez": -72,
+    "targetChestY": 14.339,
+    "targetGroundY": 13.159,
+    "dist": 16,
+    "deg": 0,
+    "standBlocked": false,
+    "crouchAiBlocked": false,
+    "crouchPlayerBlocked": false
+   },
+   {
+    "ex": -42.93,
+    "ez": -72,
+    "targetChestY": 15.73,
+    "targetGroundY": 14.55,
+    "dist": 20,
+    "deg": 0,
+    "standBlocked": false,
+    "crouchAiBlocked": false,
+    "crouchPlayerBlocked": false
+   }
+  ],
+  "usableHits": [
+   {
+    "ex": -50.976,
+    "ez": -73.046,
+    "targetChestY": 14.177,
+    "targetGroundY": 12.997,
+    "dist": 12,
+    "deg": -5,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -55.203,
+    "ez": -69.929,
+    "targetChestY": 13.759,
+    "targetGroundY": 12.579,
+    "dist": 8,
+    "deg": 15,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -53.271,
+    "ez": -69.412,
+    "targetChestY": 13.433,
+    "targetGroundY": 12.253,
+    "dist": 10,
+    "deg": 15,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -57.292,
+    "ez": -69.948,
+    "targetChestY": 13.812,
+    "targetGroundY": 12.632,
+    "dist": 6,
+    "deg": 20,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -53.533,
+    "ez": -68.58,
+    "targetChestY": 12.458,
+    "targetGroundY": 11.278,
+    "dist": 10,
+    "deg": 20,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -51.654,
+    "ez": -67.896,
+    "targetChestY": 13.281,
+    "targetGroundY": 12.101,
+    "dist": 12,
+    "deg": 20,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -52.054,
+    "ez": -66.929,
+    "targetChestY": 13.013,
+    "targetGroundY": 11.833,
+    "dist": 12,
+    "deg": 25,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -52.538,
+    "ez": -66,
+    "targetChestY": 12.666,
+    "targetGroundY": 11.486,
+    "dist": 12,
+    "deg": 30,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -49.074,
+    "ez": -64,
+    "targetChestY": 12.382,
+    "targetGroundY": 11.202,
+    "dist": 16,
+    "deg": 30,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -53.1,
+    "ez": -65.117,
+    "targetChestY": 12.055,
+    "targetGroundY": 10.875,
+    "dist": 12,
+    "deg": 35,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -49.824,
+    "ez": -62.823,
+    "targetChestY": 12.044,
+    "targetGroundY": 10.864,
+    "dist": 16,
+    "deg": 35,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -53.737,
+    "ez": -64.287,
+    "targetChestY": 11.089,
+    "targetGroundY": 9.909,
+    "dist": 12,
+    "deg": 40,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   }
+  ],
+  "totalUsableHits": 18,
+  "note": "0.85m 沙袋顶面低于 AI 蹲姿眼高 0.231m；平地正向蹲姿仍会露出眼睛（约头部/肩部），不是全遮挡；注册依据是实测下坡/斜向射线的蹲姿遮挡",
+  "which": "B"
+ },
+ {
+  "cp": {
+   "x": -60.07,
+   "y": 14.55,
+   "z": -72,
+   "stance": 0,
+   "nx": 1,
+   "nz": 0,
+   "coverTopY": 15.269,
+   "coverHeightAboveCpFeet": 0.719
+  },
+  "normalRays": [
+   {
+    "ex": -65.07,
+    "ez": -72,
+    "targetChestY": 15.567,
+    "targetGroundY": 14.387,
+    "dist": 5,
+    "deg": 0,
+    "standBlocked": false,
+    "crouchAiBlocked": false,
+    "crouchPlayerBlocked": false
+   },
+   {
+    "ex": -66.07,
+    "ez": -72,
+    "targetChestY": 15.309,
+    "targetGroundY": 14.129,
+    "dist": 6,
+    "deg": 0,
+    "standBlocked": false,
+    "crouchAiBlocked": false,
+    "crouchPlayerBlocked": false
+   },
+   {
+    "ex": -68.07,
+    "ez": -72,
+    "targetChestY": 12.045,
+    "targetGroundY": 10.865,
+    "dist": 8,
+    "deg": 0,
+    "standBlocked": true,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -70.07,
+    "ez": -72,
+    "targetChestY": 8.401,
+    "targetGroundY": 7.221,
+    "dist": 10,
+    "deg": 0,
+    "standBlocked": true,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -72.07,
+    "ez": -72,
+    "targetChestY": 9.04,
+    "targetGroundY": 7.86,
+    "dist": 12,
+    "deg": 0,
+    "standBlocked": true,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -76.07,
+    "ez": -72,
+    "targetChestY": 9.47,
+    "targetGroundY": 8.29,
+    "dist": 16,
+    "deg": 0,
+    "standBlocked": true,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -80.07,
+    "ez": -72,
+    "targetChestY": 8.87,
+    "targetGroundY": 7.69,
+    "dist": 20,
+    "deg": 0,
+    "standBlocked": true,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   }
+  ],
+  "usableHits": [
+   {
+    "ex": -79.994,
+    "ez": -73.743,
+    "targetChestY": 9.012,
+    "targetGroundY": 7.832,
+    "dist": 20,
+    "deg": 5,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -75.827,
+    "ez": -74.778,
+    "targetChestY": 9.714,
+    "targetGroundY": 8.534,
+    "dist": 16,
+    "deg": 10,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -79.766,
+    "ez": -75.473,
+    "targetChestY": 9.234,
+    "targetGroundY": 8.054,
+    "dist": 20,
+    "deg": 10,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -65.866,
+    "ez": -73.553,
+    "targetChestY": 14.015,
+    "targetGroundY": 12.835,
+    "dist": 6,
+    "deg": 15,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -75.525,
+    "ez": -76.141,
+    "targetChestY": 9.862,
+    "targetGroundY": 8.682,
+    "dist": 16,
+    "deg": 15,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -79.389,
+    "ez": -77.176,
+    "targetChestY": 10.325,
+    "targetGroundY": 9.145,
+    "dist": 20,
+    "deg": 15,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -64.768,
+    "ez": -73.71,
+    "targetChestY": 14.434,
+    "targetGroundY": 13.254,
+    "dist": 5,
+    "deg": 20,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -65.708,
+    "ez": -69.948,
+    "targetChestY": 13.851,
+    "targetGroundY": 12.671,
+    "dist": 6,
+    "deg": -20,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -65.708,
+    "ez": -74.052,
+    "targetChestY": 13.615,
+    "targetGroundY": 12.435,
+    "dist": 6,
+    "deg": 20,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -75.105,
+    "ez": -77.472,
+    "targetChestY": 10.139,
+    "targetGroundY": 8.959,
+    "dist": 16,
+    "deg": 20,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -64.602,
+    "ez": -74.113,
+    "targetChestY": 14.158,
+    "targetGroundY": 12.978,
+    "dist": 5,
+    "deg": 25,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   },
+   {
+    "ex": -74.571,
+    "ez": -78.762,
+    "targetChestY": 10.937,
+    "targetGroundY": 9.757,
+    "dist": 16,
+    "deg": 25,
+    "standBlocked": false,
+    "crouchAiBlocked": true,
+    "crouchPlayerBlocked": true
+   }
+  ],
+  "totalUsableHits": 21,
+  "note": "0.85m 沙袋顶面低于 AI 蹲姿眼高 0.231m；平地正向蹲姿仍会露出眼睛（约头部/肩部），不是全遮挡；注册依据是实测下坡/斜向射线的蹲姿遮挡",
+  "which": "B"
+ }
+]

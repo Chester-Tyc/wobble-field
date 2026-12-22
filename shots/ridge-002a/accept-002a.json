@@ -1,0 +1,1192 @@
+{
+ "time": "2026-12-22T07:06:26.277Z",
+ "title": "WOBBLE-002A《断岭边境》返修验收",
+ "checks": [
+  {
+   "name": "旧图默认入口仍为 valley 12v12 且 30s 回归无卡死",
+   "ok": true,
+   "detail": "{\"before\":{\"mapId\":\"valley\",\"teamSize\":12,\"world\":{\"navInvalid\":62,\"navAudit\":0}},\"tickets30\":[250,250],\"stuck\":0,\"ai\":23}"
+  },
+  {
+   "name": "ridge 24v24 入口与版本标记 WOBBLE-002A",
+   "ok": true,
+   "detail": "{\"mapId\":\"ridge\",\"version\":\"WOBBLE-002A\",\"teamSize\":24}"
+  },
+  {
+   "name": "导航全部合法（navInvalid=0 且 navAudit=[]）",
+   "ok": true,
+   "detail": "nodes=107 edges=125 invalid=0 audit=0"
+  },
+  {
+   "name": "真实山谷地貌参数：北岭主峰/次峰/鞍部、山口路槽、采石场阶梯、铁路路堤/涵洞",
+   "ok": true,
+   "detail": "{\"peak\":45.4,\"secondary\":44.1,\"saddle\":19.3,\"spurCrest\":15.6,\"passRoad\":5.5,\"quarryFloor\":-3.8,\"quarryBench\":5.7,\"railTop\":5.21}"
+  },
+  {
+   "name": "村镇 10 栋房（含桥头小楼），2 栋可穿行（N2/S1），269 树 29 石，静态合批",
+   "ok": true,
+   "detail": "{\"townHouses\":9,\"houses\":10,\"enterable\":2,\"trees\":268,\"rocks\":29,\"staticTris\":14316,\"cover\":590,\"explosives\":7}"
+  },
+  {
+   "name": "地形高度表：出生/村镇/山口/采石场/涵洞/南北基地符合设计",
+   "ok": true,
+   "detail": "[[\"spawn\",2.57,2.57],[\"town_A\",3.53,3.53],[\"pass_cut\",5.47,5.47],[\"road_w\",4.79,4.79],[\"north_main_peak\",45.41,45.41],[\"north_secondary\",44.1,44.1],[\"saddle\",19.29,19.29],[\"B_pump\",14.55,14.55],[\"C_bridgehead\",5.23,5.23],[\"C_bridge_deck\",-0.42,-0.42],[\"under_bridge_ford\",-0.42,-0.42],[\"under_bridge_north\",-1.66,-1.66],[\"D_freight\",1.1,1.1],[\"E_quarry_bench\",5.7,5.7],[\"quarry_floor\",-3.75,-3.75],[\"rail_culvert_floor\",0.9,0.9],[\"south_lowland\",4.55,4.55],[\"base_W\",1.64,1.64],[\"base_E\",7.19,7.19]]"
+  },
+  {
+   "name": "主桥桥板真实阻挡上下层射线/子弹（0.65m 厚）",
+   "ok": true,
+   "detail": "{\"deckTop\":6,\"supportDeck\":6,\"rayDownDeck\":0.6,\"rayUpFromUnder\":6.45,\"losDeckToUnder\":true,\"losUnderToDeck\":true,\"losCrossUnder\":false,\"losAcrossCanalNorth\":false,\"deckBridge\":6}"
+  },
+  {
+   "name": "桥下低沟东西贯通（无地形鼓包阻断）",
+   "ok": true,
+   "detail": "{\"northCross\":false}"
+  },
+  {
+   "name": "关键点路线长度/高程/通视表已生成",
+   "ok": true,
+   "detail": "[{\"from\":\"A\",\"to\":\"C\",\"straightDist\":130,\"pathLen\":140.6,\"nodes\":12,\"fromY\":3.53,\"toY\":5.23,\"losBlocked\":true},{\"from\":\"C\",\"to\":\"B\",\"straightDist\":79.1,\"pathLen\":110.1,\"nodes\":9,\"fromY\":5.23,\"toY\":14.55,\"losBlocked\":false},{\"from\":\"C\",\"to\":\"D\",\"straightDist\":114.2,\"pathLen\":384.9,\"nodes\":24,\"fromY\":5.23,\"toY\":1.1,\"losBlocked\":true},{\"from\":\"C\",\"to\":\"E\",\"straightDist\":174.7,\"pathLen\":182.6,\"nodes\":12,\"fromY\":5.23,\"toY\":5.7,\"losBlocked\":true}]"
+  },
+  {
+   "name": "开局出生于西岸村镇主街、面向东侧（非检查站开阔直射），可直接读懂主街路线",
+   "ok": true,
+   "detail": "{\"pos\":[-191.97,2.57,34.91],\"yaw\":1.57,\"dir\":[1,0,0],\"view\":\"fps\",\"state\":\"playing\"}"
+  },
+  {
+   "name": "俯视部署覆盖全图且隐藏云朵",
+   "ok": true,
+   "detail": "{\"state\":\"deploy\",\"cloudsVisible\":false,\"cam\":[0,452,214]}"
+  },
+  {
+   "name": "部署可选：基地 + 与前锋同行",
+   "ok": true,
+   "detail": "[{\"i\":0,\"id\":\"A\",\"label\":\"A 西岸村镇主街与南广场\",\"allowed\":true},{\"i\":1,\"id\":\"B\",\"label\":\"B 北岭肩台泵站\",\"allowed\":false},{\"i\":2,\"id\":\"C\",\"label\":\"C 西桥头院（正面/侧沟两向进入）\",\"allowed\":false},{\"i\":3,\"id\":\"D\",\"label\":\"D 铁路路堤北侧货场\",\"allowed\":false},{\"i\":4,\"id\":\"E\",\"label\":\"E 采石场上层料台\",\"allowed\":false},{\"i\":5,\"id\":\"基地\",\"label\":\"西关基地\",\"allowed\":true},{\"i\":6,\"id\":\"前锋\",\"label\":\"与前锋同行（安全集结点）\",\"allowed\":true}]"
+  },
+  {
+   "name": "主街按 W 真实连续行走（无传送）",
+   "ok": true,
+   "detail": "dx=6.70 pts=[{\"i\":0,\"x\":-191.94,\"y\":2.58,\"z\":35,\"alive\":true},{\"i\":20,\"x\":-189.08,\"y\":2.68,\"z\":35,\"alive\":true},{\"i\":40,\"x\":-186.22,\"y\":2.8,\"z\":35,\"alive\":true},{\"i\":47,\"x\":-185.24,\"y\":2.84,\"z\":35,\"alive\":true}]"
+  },
+  {
+   "name": "N2 两坡蓝顶屋：前门→屋内→后门真实穿行",
+   "ok": true,
+   "detail": "{\"inY\":3.48,\"inZ\":18.62,\"outZ\":11.79}"
+  },
+  {
+   "name": "N2 实墙碰撞：偏离门洞直走被挡在墙外",
+   "ok": true,
+   "detail": "{\"i\":41,\"x\":-167.5,\"y\":3.32,\"z\":22.61,\"alive\":true}"
+  },
+  {
+   "name": "N2 可真实上楼至 2F（楼梯 10 级）且停在楼板不穿落",
+   "ok": true,
+   "detail": "{\"climbY\":6.43,\"atWindow\":[-163.24,6.43,21.38]}"
+  },
+  {
+   "name": "二层临街窗为真开口（只控局部路段）：窗口正前可通视/出枪，两侧实墙阻挡",
+   "ok": true,
+   "detail": "{\"pos\":[-163.24,6.43,21.39],\"eye\":8.05,\"losCenter\":false,\"losOpenRight\":false,\"losOpenFarRight\":false,\"losSolidWest\":true,\"losSolidEast\":true,\"rayCenterStreet\":16.7,\"raySolidWest\":1.57,\"raySolidEast\":1.38}"
+  },
+  {
+   "name": "S1 红瓦民居：北门→屋内→南门真实穿行",
+   "ok": true,
+   "detail": "{\"mid\":{\"z\":43.59,\"y\":3.28},\"out\":{\"z\":51.64,\"y\":2.55}}"
+  },
+  {
+   "name": "修车棚宽门可真实进入（棚内 y≈pad）",
+   "ok": true,
+   "detail": "{\"tail\":[{\"i\":40,\"x\":-118,\"y\":4.75,\"z\":30.8,\"alive\":true},{\"i\":50,\"x\":-118,\"y\":4.75,\"z\":32.23,\"alive\":true},{\"i\":54,\"x\":-118,\"y\":4.75,\"z\":32.81,\"alive\":true}],\"pos\":[-118,4.75,32.81]}"
+  },
+  {
+   "name": "主桥真实步行上台：西引道走向桥面，脚底由地形高度抬到桥板 6.0m",
+   "ok": true,
+   "detail": "{\"start\":{\"i\":0,\"x\":-21.94,\"y\":5.75,\"z\":-0.37,\"alive\":true},\"end\":{\"i\":159,\"x\":-0.97,\"y\":6,\"z\":-0.37,\"alive\":true},\"maxY\":6}"
+  },
+  {
+   "name": "主桥桥下沿渠低沟真实步行可通行至东桥台内侧（x -10→11.5，低处水深约 0.2m）",
+   "ok": true,
+   "detail": "{\"start\":{\"i\":0,\"x\":-9.94,\"y\":6,\"z\":0,\"alive\":true},\"end\":{\"i\":159,\"x\":11.51,\"y\":6,\"z\":0,\"alive\":true},\"minY\":6}"
+  },
+  {
+   "name": "铁路路堤排水涵洞：中线真实步行穿过（z 115→<103）且两侧路堤/翼墙实体阻挡（侧走无法横穿）",
+   "ok": true,
+   "detail": "{\"walk\":{\"start\":{\"i\":0,\"x\":52,\"y\":0.9,\"z\":114.94,\"alive\":true},\"end\":{\"i\":89,\"x\":52,\"y\":0.9,\"z\":102.56,\"alive\":true}},\"side\":{\"end\":{\"i\":59,\"x\":49.02,\"y\":3.25,\"z\":107.8,\"alive\":true},\"minX\":49.02},\"block\":{\"centerBlocked\":false,\"centerGround\":0.9,\"wingWestRay\":3.12,\"wingEastRay\":3.12,\"wingWallTop\":true}}"
+  },
+  {
+   "name": "反向走回（C 桥头→西镇主路）真实步行无卡住",
+   "ok": true,
+   "detail": "{\"start\":{\"i\":0,\"x\":-40.06,\"y\":4.94,\"z\":-12,\"alive\":true},\"end\":{\"i\":84,\"x\":-52.08,\"y\":4.76,\"z\":-12,\"alive\":true}}"
+  },
+  {
+   "name": "带高程全图与北岭剖面 SVG 已生成",
+   "ok": true,
+   "detail": "22-elevation-map-002a.svg / 23-north-ridge-profile.svg"
+  },
+  {
+   "name": "Q 标点命中敌方士兵：红倒三角标记 6s 生效并加分",
+   "ok": true,
+   "detail": "{\"marked\":true,\"markT\":5.95,\"score\":25,\"toast\":\"已标记 小椒 · 6 秒全军可见\",\"cd\":0.6}"
+  },
+  {
+   "name": "24v24 六种子 180s AI 对局能持续占点/换手且无路线崩溃（routeFails≈0、卡死少）",
+   "ok": true,
+   "detail": "{\"avgTickets\":[138,136.67],\"cFlips\":17,\"avgCover\":701.67,\"avgPeeks\":70,\"stuck\":29,\"routeFails\":0,\"reinforce\":241}"
+  },
+  {
+   "name": "AI 侧翼包抄真实抵达证据（南线/桥下/C 侧翼，非演戏）",
+   "ok": true,
+   "detail": "[{\"seed\":12345,\"disp\":2,\"arr\":2,\"cFlips\":3},{\"seed\":20261222,\"disp\":3,\"arr\":3,\"cFlips\":3},{\"seed\":777,\"disp\":4,\"arr\":3,\"cFlips\":4},{\"seed\":42,\"disp\":3,\"arr\":3,\"cFlips\":3},{\"seed\":9001,\"disp\":4,\"arr\":3,\"cFlips\":2},{\"seed\":31415,\"disp\":3,\"arr\":3,\"cFlips\":2}]"
+  },
+  {
+   "name": "绘制对比数据已采集（新 002A vs 原版 002 同机位同流程）",
+   "ok": true,
+   "detail": "{\"new\":{\"calls\":422,\"triangles\":123692,\"geometries\":522,\"textures\":1,\"staticTris\":14316,\"trees\":268,\"rocks\":29,\"houses\":10,\"navEdges\":125,\"frames\":5,\"avgMs\":634.62,\"p95Ms\":1600.1,\"avgFps\":1.6},\"baseline\":{\"calls\":415,\"triangles\":76046,\"geometries\":515,\"textures\":1,\"staticTris\":4720,\"trees\":104,\"rocks\":0,\"navEdges\":144,\"frames\":8,\"avgMs\":309.7,\"p95Ms\":641.6,\"avgFps\":3.2},\"delta\":{\"calls\":7,\"triangles\":47646,\"avgMs\":324.92,\"avgFps\":-1.6}}"
+  },
+  {
+   "name": "浏览器运行期无 console/page 错误",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "shots": [
+  "02-spawn-fps-town-street.png",
+  "01-deploy-overview-no-clouds.png",
+  "03-town-street-walk.png",
+  "hud-off-1-spawn-town.png",
+  "04-town-overview.png",
+  "11-pass-cut.png",
+  "hud-off-2-pass-cut.png",
+  "05-N2-inside-1F.png",
+  "06-N2-through-backdoor.png",
+  "07-N2-stairs-top-2F.png",
+  "08-N2-upper-window-local-view.png",
+  "09a-S1-inside-through-house.png",
+  "09b-S1-exited-south.png",
+  "10-repair-shop-wide-door.png",
+  "12-north-ridge-valley-overview.png",
+  "hud-off-3-valley-overview.png",
+  "13-C-bridgehead-gate.png",
+  "14-C-compound-bridge-view.png",
+  "hud-off-4-C-bridgehead.png",
+  "15-bridge-deck-fps.png",
+  "hud-off-5-bridge-deck.png",
+  "16-under-bridge-passage.png",
+  "hud-off-6-under-bridge.png",
+  "17-quarry-benches-E-view.png",
+  "18-rail-culvert-north-portal.png",
+  "19-culvert-south-lowland.png",
+  "20-B-pump-station.png",
+  "22-elevation-map-002a.svg",
+  "23-north-ridge-profile.svg",
+  "21-C-bridgehead-combat-minimap-qping.png",
+  "24-trajectories-seed-12345.svg",
+  "24-trajectories-seed-20261222.svg",
+  "24-trajectories-seed-777.svg",
+  "24-trajectories-seed-42.svg",
+  "24-trajectories-seed-9001.svg",
+  "24-trajectories-seed-31415.svg",
+  "00-baseline-002-spawn-same-view.png"
+ ],
+ "notes": {
+  "valley": {
+   "before": {
+    "mapId": "valley",
+    "teamSize": 12,
+    "world": {
+     "navInvalid": 62,
+     "navAudit": 0
+    }
+   },
+   "tickets30": [
+    250,
+    250
+   ],
+   "stuck": 0,
+   "ai": 23
+  },
+  "terrain": [
+   {
+    "name": "spawn",
+    "x": -192,
+    "z": 35,
+    "terrain": 2.57,
+    "ground": 2.57,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "town_A",
+    "x": -148,
+    "z": 31,
+    "terrain": 3.53,
+    "ground": 3.53,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "pass_cut",
+    "x": -105,
+    "z": 0,
+    "terrain": 5.47,
+    "ground": 5.47,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "road_w",
+    "x": -72,
+    "z": -14,
+    "terrain": 4.79,
+    "ground": 4.79,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "north_main_peak",
+    "x": -93,
+    "z": -112,
+    "terrain": 45.41,
+    "ground": 45.41,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "north_secondary",
+    "x": 112,
+    "z": -124,
+    "terrain": 44.1,
+    "ground": 44.1,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "saddle",
+    "x": 8,
+    "z": -108,
+    "terrain": 19.29,
+    "ground": 19.29,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "B_pump",
+    "x": -52,
+    "z": -82,
+    "terrain": 14.55,
+    "ground": 14.55,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "C_bridgehead",
+    "x": -24,
+    "z": -8,
+    "terrain": 5.23,
+    "ground": 5.23,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "C_bridge_deck",
+    "x": 0,
+    "z": 0,
+    "terrain": -0.42,
+    "ground": -0.42,
+    "bridge": 6,
+    "blocked": false
+   },
+   {
+    "name": "under_bridge_ford",
+    "x": 0,
+    "z": 0,
+    "terrain": -0.42,
+    "ground": -0.42,
+    "bridge": 6,
+    "blocked": false
+   },
+   {
+    "name": "under_bridge_north",
+    "x": 0,
+    "z": -7,
+    "terrain": -1.66,
+    "ground": -1.66,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "D_freight",
+    "x": 45,
+    "z": 83,
+    "terrain": 1.1,
+    "ground": 1.1,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "E_quarry_bench",
+    "x": 150,
+    "z": -24,
+    "terrain": 5.7,
+    "ground": 5.7,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "quarry_floor",
+    "x": 166,
+    "z": 12,
+    "terrain": -3.75,
+    "ground": -3.75,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "rail_culvert_floor",
+    "x": 52,
+    "z": 107.8,
+    "terrain": 0.9,
+    "ground": 0.9,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "south_lowland",
+    "x": 90,
+    "z": 116,
+    "terrain": 4.55,
+    "ground": 4.55,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "base_W",
+    "x": -225,
+    "z": 35,
+    "terrain": 1.64,
+    "ground": 1.64,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "base_E",
+    "x": 229,
+    "z": -35,
+    "terrain": 7.19,
+    "ground": 7.19,
+    "bridge": null,
+    "blocked": false
+   }
+  ],
+  "bridge": {
+   "deckTop": 6,
+   "supportDeck": 6,
+   "rayDownDeck": 0.6,
+   "rayUpFromUnder": 6.45,
+   "losDeckToUnder": true,
+   "losUnderToDeck": true,
+   "losCrossUnder": false,
+   "losAcrossCanalNorth": false,
+   "deckBridge": 6
+  },
+  "visibility": [
+   {
+    "from": "A",
+    "to": "C",
+    "straightDist": 130,
+    "pathLen": 140.6,
+    "nodes": 12,
+    "fromY": 3.53,
+    "toY": 5.23,
+    "losBlocked": true
+   },
+   {
+    "from": "C",
+    "to": "B",
+    "straightDist": 79.1,
+    "pathLen": 110.1,
+    "nodes": 9,
+    "fromY": 5.23,
+    "toY": 14.55,
+    "losBlocked": false
+   },
+   {
+    "from": "C",
+    "to": "D",
+    "straightDist": 114.2,
+    "pathLen": 384.9,
+    "nodes": 24,
+    "fromY": 5.23,
+    "toY": 1.1,
+    "losBlocked": true
+   },
+   {
+    "from": "C",
+    "to": "E",
+    "straightDist": 174.7,
+    "pathLen": 182.6,
+    "nodes": 12,
+    "fromY": 5.23,
+    "toY": 5.7,
+    "losBlocked": true
+   },
+   {
+    "from": "B",
+    "to": "E",
+    "straightDist": 210.2,
+    "pathLen": 233.4,
+    "nodes": 12,
+    "fromY": 14.55,
+    "toY": 5.7,
+    "losBlocked": false
+   },
+   {
+    "from": "spawnW",
+    "to": "A",
+    "straightDist": 44.2,
+    "pathLen": 44.2,
+    "nodes": 0,
+    "fromY": 2.57,
+    "toY": 3.53,
+    "losBlocked": false
+   },
+   {
+    "from": "hilltop",
+    "to": "C",
+    "straightDist": 124.8,
+    "pathLen": 124.8,
+    "nodes": 0,
+    "fromY": 45.41,
+    "toY": 5.23,
+    "losBlocked": true
+   },
+   {
+    "from": "saddle",
+    "to": "C",
+    "straightDist": 105,
+    "pathLen": 105,
+    "nodes": 0,
+    "fromY": 19.29,
+    "toY": 5.23,
+    "losBlocked": false
+   },
+   {
+    "from": "C",
+    "to": "quarryFloor",
+    "straightDist": 191,
+    "pathLen": 191,
+    "nodes": 0,
+    "fromY": 5.23,
+    "toY": -3.75,
+    "losBlocked": true
+   },
+   {
+    "from": "D",
+    "to": "culvert",
+    "straightDist": 26,
+    "pathLen": 26,
+    "nodes": 0,
+    "fromY": 1.1,
+    "toY": 0.9,
+    "losBlocked": false
+   },
+   {
+    "from": "C",
+    "to": "culvert",
+    "straightDist": 138.7,
+    "pathLen": 138.7,
+    "nodes": 0,
+    "fromY": 5.23,
+    "toY": 0.9,
+    "losBlocked": true
+   },
+   {
+    "from": "baseW",
+    "to": "baseE",
+    "straightDist": 459.4,
+    "pathLen": 459.4,
+    "nodes": 0,
+    "fromY": 1.64,
+    "toY": 7.19,
+    "losBlocked": true
+   }
+  ],
+  "spawn": {
+   "pos": [
+    -191.97,
+    2.57,
+    34.91
+   ],
+   "yaw": 1.57,
+   "dir": [
+    1,
+    0,
+    0
+   ],
+   "view": "fps",
+   "state": "playing"
+  },
+  "deploy": {
+   "state": "deploy",
+   "cloudsVisible": false,
+   "camera": {
+    "pos": [
+     0,
+     452,
+     214
+    ],
+    "fov": 56,
+    "dir": [
+     0,
+     -0.91,
+     -0.42
+    ]
+   },
+   "options": [
+    {
+     "i": 0,
+     "id": "A",
+     "label": "A 西岸村镇主街与南广场",
+     "allowed": true
+    },
+    {
+     "i": 1,
+     "id": "B",
+     "label": "B 北岭肩台泵站",
+     "allowed": false
+    },
+    {
+     "i": 2,
+     "id": "C",
+     "label": "C 西桥头院（正面/侧沟两向进入）",
+     "allowed": false
+    },
+    {
+     "i": 3,
+     "id": "D",
+     "label": "D 铁路路堤北侧货场",
+     "allowed": false
+    },
+    {
+     "i": 4,
+     "id": "E",
+     "label": "E 采石场上层料台",
+     "allowed": false
+    },
+    {
+     "i": 5,
+     "id": "基地",
+     "label": "西关基地",
+     "allowed": true
+    },
+    {
+     "i": 6,
+     "id": "前锋",
+     "label": "与前锋同行（安全集结点）",
+     "allowed": true
+    }
+   ]
+  },
+  "walkStreet": [
+   {
+    "i": 0,
+    "x": -191.94,
+    "y": 2.58,
+    "z": 35,
+    "alive": true
+   },
+   {
+    "i": 10,
+    "x": -190.51,
+    "y": 2.63,
+    "z": 35,
+    "alive": true
+   },
+   {
+    "i": 20,
+    "x": -189.08,
+    "y": 2.68,
+    "z": 35,
+    "alive": true
+   },
+   {
+    "i": 30,
+    "x": -187.65,
+    "y": 2.74,
+    "z": 35,
+    "alive": true
+   },
+   {
+    "i": 40,
+    "x": -186.22,
+    "y": 2.8,
+    "z": 35,
+    "alive": true
+   },
+   {
+    "i": 47,
+    "x": -185.24,
+    "y": 2.84,
+    "z": 35,
+    "alive": true
+   }
+  ],
+  "n2": {
+   "in": {
+    "tail": [
+     {
+      "i": 20,
+      "x": -164,
+      "y": 3.33,
+      "z": 22.28,
+      "alive": true
+     },
+     {
+      "i": 30,
+      "x": -164,
+      "y": 3.48,
+      "z": 20.85,
+      "alive": true
+     },
+     {
+      "i": 40,
+      "x": -164,
+      "y": 3.48,
+      "z": 19.42,
+      "alive": true
+     },
+     {
+      "i": 45,
+      "x": -164,
+      "y": 3.48,
+      "z": 18.73,
+      "alive": true
+     }
+    ],
+    "pos": [
+     -164,
+     3.48,
+     18.62
+    ]
+   },
+   "out": {
+    "tail": [
+     {
+      "i": 20,
+      "x": -164,
+      "y": 3.48,
+      "z": 15.53,
+      "alive": true
+     },
+     {
+      "i": 30,
+      "x": -164,
+      "y": 3.48,
+      "z": 14.1,
+      "alive": true
+     },
+     {
+      "i": 40,
+      "x": -164,
+      "y": 3.36,
+      "z": 12.67,
+      "alive": true
+     },
+     {
+      "i": 45,
+      "x": -164,
+      "y": 3.13,
+      "z": 11.94,
+      "alive": true
+     }
+    ],
+    "pos": [
+     -164,
+     3.05,
+     11.79
+    ]
+   }
+  },
+  "window": {
+   "pos": [
+    -163.24,
+    6.43,
+    21.39
+   ],
+   "eye": 8.05,
+   "losCenter": false,
+   "losOpenRight": false,
+   "losOpenFarRight": false,
+   "losSolidWest": true,
+   "losSolidEast": true,
+   "rayCenterStreet": 16.7,
+   "raySolidWest": 1.57,
+   "raySolidEast": 1.38
+  },
+  "s1": {
+   "mid": {
+    "z": 43.59,
+    "y": 3.28
+   },
+   "out": {
+    "z": 51.64,
+    "y": 2.55
+   }
+  },
+  "shop": {
+   "tail": [
+    {
+     "i": 40,
+     "x": -118,
+     "y": 4.75,
+     "z": 30.8,
+     "alive": true
+    },
+    {
+     "i": 50,
+     "x": -118,
+     "y": 4.75,
+     "z": 32.23,
+     "alive": true
+    },
+    {
+     "i": 54,
+     "x": -118,
+     "y": 4.75,
+     "z": 32.81,
+     "alive": true
+    }
+   ],
+   "pos": [
+    -118,
+    4.75,
+    32.81
+   ]
+  },
+  "bridgeWalk": {
+   "start": {
+    "i": 0,
+    "x": -21.94,
+    "y": 5.75,
+    "z": -0.37,
+    "alive": true
+   },
+   "end": {
+    "i": 159,
+    "x": -0.97,
+    "y": 6,
+    "z": -0.37,
+    "alive": true
+   },
+   "maxY": 6
+  },
+  "underWalk": {
+   "start": {
+    "i": 0,
+    "x": -9.94,
+    "y": 6,
+    "z": 0,
+    "alive": true
+   },
+   "end": {
+    "i": 159,
+    "x": 11.51,
+    "y": 6,
+    "z": 0,
+    "alive": true
+   },
+   "minY": 6
+  },
+  "culvert": {
+   "walk": {
+    "start": {
+     "i": 0,
+     "x": 52,
+     "y": 0.9,
+     "z": 114.94,
+     "alive": true
+    },
+    "end": {
+     "i": 89,
+     "x": 52,
+     "y": 0.9,
+     "z": 102.56,
+     "alive": true
+    }
+   },
+   "side": {
+    "end": {
+     "i": 59,
+     "x": 49.02,
+     "y": 3.25,
+     "z": 107.8,
+     "alive": true
+    },
+    "minX": 49.02
+   },
+   "block": {
+    "centerBlocked": false,
+    "centerGround": 0.9,
+    "wingWestRay": 3.12,
+    "wingEastRay": 3.12,
+    "wingWallTop": true
+   }
+  },
+  "reverseWalk": {
+   "start": {
+    "i": 0,
+    "x": -40.06,
+    "y": 4.94,
+    "z": -12,
+    "alive": true
+   },
+   "end": {
+    "i": 84,
+    "x": -52.08,
+    "y": 4.76,
+    "z": -12,
+    "alive": true
+   }
+  },
+  "spot": {
+   "marked": true,
+   "markT": 5.95,
+   "score": 25,
+   "toast": "已标记 小椒 · 6 秒全军可见",
+   "cd": 0.6
+  },
+  "ai": {
+   "seeds": [
+    12345,
+    20261222,
+    777,
+    42,
+    9001,
+    31415
+   ],
+   "avgTickets": [
+    138,
+    136.67
+   ],
+   "totalArrivals": 17,
+   "totalDispatches": 19,
+   "totalCFips": 17,
+   "avgCoverEntries": 701.67,
+   "avgPeeks": 70,
+   "totalStuck": 29,
+   "totalRouteFails": 0,
+   "totalReinforce": 241
+  },
+  "flankEvidence": {
+   "seed": 12345,
+   "arrivals": [
+    {
+     "t": 24.4,
+     "team": 1,
+     "squadId": 6,
+     "x": 6,
+     "z": -1,
+     "kind": "dispatch"
+    },
+    {
+     "t": 24.4,
+     "team": 1,
+     "squadId": 6,
+     "x": 6,
+     "z": -1,
+     "kind": "arrival"
+    },
+    {
+     "t": 62.4,
+     "team": 0,
+     "squadId": 2,
+     "x": -50,
+     "z": -71,
+     "kind": "dispatch"
+    },
+    {
+     "t": 98,
+     "team": 0,
+     "squadId": 2,
+     "x": -41,
+     "z": -14,
+     "kind": "arrival"
+    }
+   ],
+   "evidence": [
+    {
+     "arrival": {
+      "t": 24.4,
+      "team": 1,
+      "squadId": 6,
+      "x": 6,
+      "z": -1,
+      "kind": "arrival"
+     },
+     "frames": [
+      {
+       "t": 5,
+       "cOwner": null,
+       "cContested": false,
+       "blueNearC": 0,
+       "redNearC": 0,
+       "tickets": [
+        250,
+        250
+       ]
+      },
+      {
+       "t": 10,
+       "cOwner": null,
+       "cContested": false,
+       "blueNearC": 0,
+       "redNearC": 0,
+       "tickets": [
+        250,
+        250
+       ]
+      },
+      {
+       "t": 15,
+       "cOwner": null,
+       "cContested": false,
+       "blueNearC": 0,
+       "redNearC": 0,
+       "tickets": [
+        250,
+        250
+       ]
+      },
+      {
+       "t": 20,
+       "cOwner": null,
+       "cContested": false,
+       "blueNearC": 2,
+       "redNearC": 0,
+       "tickets": [
+        250,
+        250
+       ]
+      },
+      {
+       "t": 25,
+       "cOwner": 0,
+       "cContested": false,
+       "blueNearC": 3,
+       "redNearC": 0,
+       "tickets": [
+        250,
+        247
+       ]
+      },
+      {
+       "t": 30,
+       "cOwner": 0,
+       "cContested": false,
+       "blueNearC": 3,
+       "redNearC": 0,
+       "tickets": [
+        250,
+        244
+       ]
+      },
+      {
+       "t": 35,
+       "cOwner": 0,
+       "cContested": false,
+       "blueNearC": 5,
+       "redNearC": 0,
+       "tickets": [
+        250,
+        241
+       ]
+      },
+      {
+       "t": 40,
+       "cOwner": 0,
+       "cContested": false,
+       "blueNearC": 3,
+       "redNearC": 0,
+       "tickets": [
+        250,
+        238
+       ]
+      },
+      {
+       "t": 45,
+       "cOwner": 0,
+       "cContested": false,
+       "blueNearC": 1,
+       "redNearC": 5,
+       "tickets": [
+        248,
+        236
+       ]
+      }
+     ]
+    },
+    {
+     "arrival": {
+      "t": 98,
+      "team": 0,
+      "squadId": 2,
+      "x": -41,
+      "z": -14,
+      "kind": "arrival"
+     },
+     "frames": [
+      {
+       "t": 75,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 0,
+       "redNearC": 10,
+       "tickets": [
+        225,
+        215
+       ]
+      },
+      {
+       "t": 80,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 0,
+       "redNearC": 11,
+       "tickets": [
+        223,
+        213
+       ]
+      },
+      {
+       "t": 85,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 0,
+       "redNearC": 6,
+       "tickets": [
+        220,
+        201
+       ]
+      },
+      {
+       "t": 90,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 0,
+       "redNearC": 3,
+       "tickets": [
+        219,
+        196
+       ]
+      },
+      {
+       "t": 95,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 3,
+       "redNearC": 3,
+       "tickets": [
+        217,
+        194
+       ]
+      },
+      {
+       "t": 100,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 2,
+       "redNearC": 2,
+       "tickets": [
+        210,
+        189
+       ]
+      },
+      {
+       "t": 105,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 1,
+       "redNearC": 4,
+       "tickets": [
+        206,
+        187
+       ]
+      },
+      {
+       "t": 110,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 1,
+       "redNearC": 2,
+       "tickets": [
+        206,
+        181
+       ]
+      },
+      {
+       "t": 115,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 0,
+       "redNearC": 1,
+       "tickets": [
+        202,
+        178
+       ]
+      },
+      {
+       "t": 120,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 1,
+       "redNearC": 0,
+       "tickets": [
+        198,
+        176
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "perf": {
+   "new": {
+    "calls": 422,
+    "triangles": 123692,
+    "geometries": 522,
+    "textures": 1,
+    "staticTris": 14316,
+    "trees": 268,
+    "rocks": 29,
+    "houses": 10,
+    "navEdges": 125,
+    "frames": 5,
+    "avgMs": 634.62,
+    "p95Ms": 1600.1,
+    "avgFps": 1.6
+   },
+   "baseline": {
+    "calls": 415,
+    "triangles": 76046,
+    "geometries": 515,
+    "textures": 1,
+    "staticTris": 4720,
+    "trees": 104,
+    "rocks": 0,
+    "navEdges": 144,
+    "frames": 8,
+    "avgMs": 309.7,
+    "p95Ms": 641.6,
+    "avgFps": 3.2
+   },
+   "delta": {
+    "calls": 7,
+    "triangles": 47646,
+    "avgMs": 324.92,
+    "avgFps": -1.6
+   }
+  }
+ },
+ "errors": [],
+ "ok": true,
+ "failed": []
+}

@@ -1,0 +1,11 @@
+{
+ "candidatesLow": 542,
+ "candidatesHigh": 526,
+ "acceptedLow": 258,
+ "acceptedHigh": 212,
+ "rejectedLowNoCrouchBlock": 127,
+ "rejectedLowNoStandPeek": 19,
+ "rejectedHighNoStandBlock": 4,
+ "rejectedHighNoSidePeek": 64,
+ "rejectedSpatial": 282
+}

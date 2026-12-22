@@ -1,0 +1,574 @@
+{
+  "when": "2026-12-22T03:19:16.786Z",
+  "checks": [
+    {
+      "name": "新版世界：折线山脊 RIDGES + 浅凹 HOLLOWS + 南线包抄通道存在",
+      "ok": true,
+      "detail": "ridges=w_ridge_n,w_ridge_s,e_ridge_n,e_ridge_s,b_bank_n,b_ridge_w,b_ridge_e hollows=[\"w_hollow\",\"e_hollow\",\"log_road\"] flank={\"west\":{\"entry\":[-112,18],\"bridge\":[-84,44],\"exit\":[-8,48]},\"east\":{\"entry\":[116,30],\"bridge\":[84,44],\"exit\":[10,48]}}"
+    },
+    {
+      "name": "导航合法边校验已执行（记录非法边 >0 且总数合理）",
+      "ok": true,
+      "detail": "edges=184 invalid=62"
+    },
+    {
+      "name": "C 山非同心三层山体 + 信号塔坐标不变 + 南线 3 座宽石桥",
+      "ok": true,
+      "detail": "hillTop=6 towerTop=34 bridges=4"
+    },
+    {
+      "name": "getPathToPoint：东西基地 × 全部据点均有合法路线（无空路径/无孤立 1 节点直达）",
+      "ok": true,
+      "detail": "[{\"base\":\"W\",\"pt\":\"A\",\"len\":4,\"first\":[-146,-6]},{\"base\":\"W\",\"pt\":\"B\",\"len\":9,\"first\":[-146,-6]},{\"base\":\"W\",\"pt\":\"C\",\"len\":16,\"first\":[-146,-6]},{\"base\":\"W\",\"pt\":\"D\",\"len\":24,\"first\":[-146,-6]},{\"base\":\"E\",\"pt\":\"A\",\"len\":24,\"first\":[150,8]},{\"base\":\"E\",\"pt\":\"B\",\"len\":17,\"first\":[150,8]},{\"base\":\"E\",\"pt\":\"C\",\"len\":14,\"first\":[150,8]},{\"base\":\"E\",\"pt\":\"D\",\"len\":4,\"first\":[150,8]}]"
+    },
+    {
+      "name": "地形生效：西侧折线山脊高起 + 谷地/林道泥地减速",
+      "ok": true,
+      "detail": "ridge(-64,-4)=8.2m hollowK=0.82 logK=0.8"
+    },
+    {
+      "name": "A 出口只见 C 塔尖：山脊挡住塔基/塔身中段，塔顶可见",
+      "ok": true,
+      "detail": "{\"A_base\":26.8,\"A_mid\":30,\"A_top\":102,\"C_A\":58.2,\"C_D\":64.5,\"C_Wbase\":59.3,\"C_Ebase\":64.4}"
+    },
+    {
+      "name": "C 顶不能压死 A/D/双方出生区（山脊遮挡）",
+      "ok": true,
+      "detail": "C→A=58.2 C→D=64.5 C→Wbase=59.3 C→Ebase=64.4"
+    },
+    {
+      "name": "静态树/石/装饰/云 InstancedMesh 合批 + 道路条（对比旧版 draw calls 显著下降）",
+      "ok": true,
+      "detail": "tris=10038 trees=300 rocks=72 roadMesh=true"
+    },
+    {
+      "name": "开局出生在蓝队基地检查站内（-184,-4 附近），不在开阔大道",
+      "ok": true,
+      "detail": "pos=[-184.09,0.5,-3.98]"
+    },
+    {
+      "name": "开局 FPS 直视 C 塔（yaw 朝 +X，仅见塔尖）",
+      "ok": true,
+      "detail": "dir=[1,0.08,0] view=fps"
+    },
+    {
+      "name": "draw calls 对比：新版（InstancedMesh+合批）低于旧版 001D",
+      "ok": true,
+      "detail": "play old=417 → new=392 (-25); menu old=269 → new=274; tris old=104948 → new=108426; trees old=204 → new=300"
+    },
+    {
+      "name": "V 切换 TPS 右肩视角",
+      "ok": true,
+      "detail": "view=tps"
+    },
+    {
+      "name": "TPS 贴墙拉近 <1.4m → 隐藏自身模型（不穿背）",
+      "ok": true,
+      "detail": "wall={\"x\":-204.3,\"z\":-4,\"dist\":0.64} dist=0.64 hidden=true rigVisible=false"
+    },
+    {
+      "name": "TPS 准星视差修复：屏幕中心 aimPoint 由相机射线求交有效",
+      "ok": true,
+      "detail": "{\"aimPoint\":[157.26,1.91,-29.82],\"target\":{\"id\":12,\"team\":1,\"name\":\"红胡子\",\"alive\":true,\"x\":151.2,\"y\":0.3,\"z\":-28.4,\"mode\":\"advance\",\"cover\":-1,\"peeking\":false,\"entry\":20,\"target\":2,\"enemy\":-1,\"kills\":0,\"deaths\":0,\"health\":100}}"
+    },
+    {
+      "name": "左下角 Canvas 小地图渲染（可见且尺寸合理）",
+      "ok": true,
+      "detail": "minimap=true"
+    },
+    {
+      "name": "C 山交火：Q 标点（红倒三角 +25 分）+ 得分连跳（+100/+50 条目）",
+      "ok": true,
+      "detail": "spot=0 kills=1 score=125 pops=1"
+    },
+    {
+      "name": "票数 <40 顶栏红色脉冲类生效",
+      "ok": true,
+      "detail": "class=\"pulse-low pulse-low-blue\""
+    },
+    {
+      "name": "阵亡慢镜锁定真实凶手（state=dead / timeScale<1 / killerId 对应）",
+      "ok": true,
+      "detail": "state=dead scale=0.3 killerId=14 name=辣条"
+    },
+    {
+      "name": "俯视部署：云朵自动隐藏 + 相机拉高覆盖全图（y>300）",
+      "ok": true,
+      "detail": "state=deploy clouds=false cam=[0,338,98]"
+    },
+    {
+      "name": "新增安全部署点：基地 + 与前锋同行（始终可选）",
+      "ok": true,
+      "detail": "[{\"i\":0,\"id\":\"A\",\"label\":\"A 西线检查站\",\"allowed\":true},{\"i\":1,\"id\":\"B\",\"label\":\"B 北线松林\",\"allowed\":true},{\"i\":2,\"id\":\"C\",\"label\":\"C 信号铁塔山\",\"allowed\":false},{\"i\":3,\"id\":\"D\",\"label\":\"D 东线加油站\",\"allowed\":false},{\"i\":4,\"id\":\"基地\",\"label\":\"西关基地\",\"allowed\":true},{\"i\":5,\"id\":\"前锋\",\"label\":\"与前锋同行（安全集结点）\",\"allowed\":true}]"
+    },
+    {
+      "name": "小队已初始化 6 支且成员分组固定（蓝/红各 3）",
+      "ok": true,
+      "detail": "[{\"id\":0,\"name\":\"蓝先锋队\",\"lane\":1,\"target\":2,\"entry\":15,\"alive\":2},{\"id\":1,\"name\":\"蓝北线队\",\"lane\":0,\"target\":2,\"entry\":29,\"alive\":4},{\"id\":2,\"name\":\"蓝南线队\",\"lane\":2,\"target\":2,\"entry\":118,\"alive\":2},{\"id\":3,\"name\":\"红先锋队\",\"lane\":1,\"target\":2,\"entry\":20,\"alive\":4},{\"id\":4,\"name\":\"红北线队\",\"lane\":0,\"target\":1,\"entry\":44,\"alive\":2},{\"id\":5,\"name\":\"红南线队\",\"lane\":2,\"target\":2,\"entry\":120,\"alive\":3}]"
+    },
+    {
+      "name": "「与前锋同行」部署：选择生效并出生在先锋集结区（-150,-28 附近）",
+      "ok": true,
+      "detail": "label=与前锋同行（安全集结点） state=playing pos=[-150.05,0.22,-30.16]"
+    },
+    {
+      "name": "控制台/页面零 error",
+      "ok": true,
+      "detail": " (0)"
+    }
+  ],
+  "shots": [
+    "02-start-fps-tower.png",
+    "03-tps-wall-hide.png",
+    "04-c-hill-fight-minimap-qping-score.png",
+    "07-kill-score-chain.png",
+    "01-deploy-overview-no-clouds.png",
+    "05-trajectories-old-vs-new.png",
+    "06-metrics-6seeds.png"
+  ],
+  "notes": {
+    "world": {
+      "navNodes": 124,
+      "navEdges": 184,
+      "navEdgesInvalid": 62,
+      "ridges": [
+        {
+          "name": "w_ridge_n",
+          "h": 8.2,
+          "at": [
+            8.2,
+            8.2,
+            8.2,
+            8.2,
+            8.2
+          ]
+        },
+        {
+          "name": "w_ridge_s",
+          "h": 5.8,
+          "at": [
+            5.8,
+            5.8,
+            5.8
+          ]
+        },
+        {
+          "name": "e_ridge_n",
+          "h": 7.8,
+          "at": [
+            7.8,
+            7.8,
+            7.8,
+            7.8,
+            7.8
+          ]
+        },
+        {
+          "name": "e_ridge_s",
+          "h": 5.5,
+          "at": [
+            5.5,
+            5.5,
+            5.5
+          ]
+        },
+        {
+          "name": "b_bank_n",
+          "h": 3.1,
+          "at": [
+            3.1,
+            3.1,
+            3.1,
+            3.1
+          ]
+        },
+        {
+          "name": "b_ridge_w",
+          "h": 3.6,
+          "at": [
+            3.6,
+            3.6,
+            3.6
+          ]
+        },
+        {
+          "name": "b_ridge_e",
+          "h": 3.6,
+          "at": [
+            3.6,
+            3.6,
+            3.6
+          ]
+        }
+      ],
+      "hollows": [
+        {
+          "name": "w_hollow",
+          "slow": 0.82,
+          "at": [
+            -0.52,
+            -0.52,
+            -0.52,
+            -0.52
+          ]
+        },
+        {
+          "name": "e_hollow",
+          "slow": 0.86,
+          "at": [
+            -0.52,
+            -0.52,
+            -0.52,
+            -0.52
+          ]
+        },
+        {
+          "name": "log_road",
+          "slow": 0.8,
+          "at": [
+            -0.52,
+            -0.52,
+            -0.37,
+            -0.08,
+            -0.52,
+            -0.52
+          ]
+        }
+      ],
+      "flankChannel": {
+        "west": {
+          "entry": [
+            -112,
+            18
+          ],
+          "bridge": [
+            -84,
+            44
+          ],
+          "exit": [
+            -8,
+            48
+          ]
+        },
+        "east": {
+          "entry": [
+            116,
+            30
+          ],
+          "bridge": [
+            84,
+            44
+          ],
+          "exit": [
+            10,
+            48
+          ]
+        }
+      },
+      "bridges": [
+        {
+          "name": "西关石桥",
+          "x": -156,
+          "z": 44.6,
+          "halfW": 4.8,
+          "deckY": 0.9
+        },
+        {
+          "name": "西溪石桥",
+          "x": -84,
+          "z": 44.2,
+          "halfW": 4.8,
+          "deckY": 0.9
+        },
+        {
+          "name": "东溪石桥",
+          "x": 84,
+          "z": 44.2,
+          "halfW": 4.8,
+          "deckY": 0.9
+        },
+        {
+          "name": "东关石桥",
+          "x": 156,
+          "z": 44.6,
+          "halfW": 4.8,
+          "deckY": 0.9
+        }
+      ],
+      "clouds": 12,
+      "staticTris": 10038,
+      "trees": 300,
+      "rocks": 72
+    },
+    "draw": {
+      "old": {
+        "menu": {
+          "calls": 269,
+          "triangles": 89228,
+          "geometries": 197,
+          "textures": 5,
+          "fps": 0
+        },
+        "play": {
+          "calls": 417,
+          "triangles": 104948,
+          "geometries": 338,
+          "textures": 5,
+          "fps": 24
+        },
+        "staticTris": 9782,
+        "trees": 204
+      },
+      "new": {
+        "menu": {
+          "calls": 274,
+          "triangles": 95830,
+          "geometries": 198,
+          "textures": 10,
+          "fps": 0
+        },
+        "play": {
+          "calls": 392,
+          "triangles": 108426,
+          "geometries": 338,
+          "textures": 10,
+          "fps": 24
+        },
+        "deploy": {
+          "calls": 493,
+          "triangles": 115350,
+          "geometries": 397,
+          "textures": 11,
+          "fps": 22
+        }
+      }
+    },
+    "navProbe": {
+      "routes": [
+        {
+          "base": "W",
+          "pt": "A",
+          "len": 4,
+          "first": [
+            -146,
+            -6
+          ]
+        },
+        {
+          "base": "W",
+          "pt": "B",
+          "len": 9,
+          "first": [
+            -146,
+            -6
+          ]
+        },
+        {
+          "base": "W",
+          "pt": "C",
+          "len": 16,
+          "first": [
+            -146,
+            -6
+          ]
+        },
+        {
+          "base": "W",
+          "pt": "D",
+          "len": 24,
+          "first": [
+            -146,
+            -6
+          ]
+        },
+        {
+          "base": "E",
+          "pt": "A",
+          "len": 24,
+          "first": [
+            150,
+            8
+          ]
+        },
+        {
+          "base": "E",
+          "pt": "B",
+          "len": 17,
+          "first": [
+            150,
+            8
+          ]
+        },
+        {
+          "base": "E",
+          "pt": "C",
+          "len": 14,
+          "first": [
+            150,
+            8
+          ]
+        },
+        {
+          "base": "E",
+          "pt": "D",
+          "len": 4,
+          "first": [
+            150,
+            8
+          ]
+        }
+      ],
+      "ridgeH": 8.2,
+      "hollowSlow": 0.82,
+      "logSlow": 0.8
+    },
+    "sight": {
+      "A_base": 26.8,
+      "A_mid": 30,
+      "A_top": 102,
+      "C_A": 58.2,
+      "C_D": 64.5,
+      "C_Wbase": 59.3,
+      "C_Ebase": 64.4
+    },
+    "startPos": [
+      -184.09,
+      0.5,
+      -3.98
+    ],
+    "tpsAim": {
+      "aimPoint": [
+        157.26,
+        1.91,
+        -29.82
+      ],
+      "target": {
+        "id": 12,
+        "team": 1,
+        "name": "红胡子",
+        "alive": true,
+        "x": 151.2,
+        "y": 0.3,
+        "z": -28.4,
+        "mode": "advance",
+        "cover": -1,
+        "peeking": false,
+        "entry": 20,
+        "target": 2,
+        "enemy": -1,
+        "kills": 0,
+        "deaths": 0,
+        "health": 100
+      }
+    },
+    "redsOnC": [
+      [
+        17,
+        16,
+        -15
+      ],
+      [
+        14,
+        30,
+        2
+      ],
+      [
+        20,
+        45,
+        7
+      ],
+      [
+        23,
+        68,
+        18
+      ]
+    ],
+    "spot": {
+      "id": 17,
+      "spotted": [
+        {
+          "id": 17,
+          "name": "年糕",
+          "t": 6
+        }
+      ],
+      "score": 25
+    },
+    "fight": {
+      "id": 17,
+      "kills": 1,
+      "score": 125,
+      "pops": 1,
+      "spot": 0,
+      "redDeaths": 9
+    },
+    "death": {
+      "state": "dead",
+      "killerId": 14,
+      "lastKiller": "辣条",
+      "timeScale": 0.3
+    },
+    "deploy": {
+      "cloudsVisible": false,
+      "cam": [
+        0,
+        338,
+        98
+      ],
+      "camDir": [
+        0,
+        -0.96,
+        -0.29
+      ],
+      "options": [
+        {
+          "i": 0,
+          "id": "A",
+          "label": "A 西线检查站",
+          "allowed": true
+        },
+        {
+          "i": 1,
+          "id": "B",
+          "label": "B 北线松林",
+          "allowed": true
+        },
+        {
+          "i": 2,
+          "id": "C",
+          "label": "C 信号铁塔山",
+          "allowed": false
+        },
+        {
+          "i": 3,
+          "id": "D",
+          "label": "D 东线加油站",
+          "allowed": false
+        },
+        {
+          "i": 4,
+          "id": "基地",
+          "label": "西关基地",
+          "allowed": true
+        },
+        {
+          "i": 5,
+          "id": "前锋",
+          "label": "与前锋同行（安全集结点）",
+          "allowed": true
+        }
+      ],
+      "label": "B 北线松林"
+    },
+    "vanguardDeploy": {
+      "label": "与前锋同行（安全集结点）",
+      "pos": [
+        -150.05,
+        0.22,
+        -30.16
+      ],
+      "state": "playing"
+    },
+    "errors": []
+  }
+}

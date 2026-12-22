@@ -1,7 +1,8 @@
 import type { Game } from '../game/game';
 import { BLUE, LOW_TICKET, RED, TEAM_NAMES, TICKETS_MAX, type Team } from '../game/config';
 import { WEAPONS } from '../game/weapons';
-import { POINTS, ROAD_PATHS, BRIDGES, sampleSmooth, streamZ } from '../game/world';
+import { MAP } from '../game/mapRuntime';
+import { canalCenterX, railZ, ridgeTerrain } from '../game/ridge';
 
 function $(id: string): HTMLElement {
   const el = document.getElementById(id);
@@ -70,6 +71,7 @@ export class Hud {
   private deployMarkersEl = $('deploy-markers');
   private deployPointsEl = $('deploy-points');
   private btnDeploy = $('btn-deploy') as HTMLButtonElement;
+  private dpExtra: HTMLElement[] = [];
 
   private flagEls: FlagEl[] = [];
   private markerEls: HTMLButtonElement[] = [];
@@ -89,7 +91,7 @@ export class Hud {
     this.miniCtx = this.miniCanvas.getContext('2d')!;
     // 旗帜状态令牌
     const flags = $('flags');
-    POINTS.forEach((p, i) => {
+    MAP.points.forEach((p, i) => {
       const token = document.createElement('div');
       token.className = 'flag-token';
       token.dataset.i = String(i);
@@ -100,7 +102,7 @@ export class Hud {
     });
 
     // 部署大图 marker
-    POINTS.forEach((p, i) => {
+    MAP.points.forEach((p, i) => {
       const b = document.createElement('button');
       b.className = 'deploy-marker';
       b.innerHTML = `<span>${p.id}</span><small>${p.desc}</small>`;
@@ -109,7 +111,7 @@ export class Hud {
       this.markerEls.push(b);
     });
     // 部署底部据点按钮
-    POINTS.forEach((p, i) => {
+    MAP.points.forEach((p, i) => {
       const b = document.createElement('button');
       b.className = 'deploy-pt';
       b.textContent = `${p.id} ${p.desc}`;
@@ -117,6 +119,11 @@ export class Hud {
       this.deployPointsEl.appendChild(b);
       this.dpEls.push(b);
     });
+    const homeBtn = $('btn-deploy-home');
+    const vanBtn = $('btn-deploy-vanguard');
+    this.dpExtra = [homeBtn, vanBtn];
+    homeBtn.addEventListener('click', () => this.game.selectDeploy(MAP.deployHome));
+    vanBtn.addEventListener('click', () => this.game.selectDeploy(MAP.deployVanguard));
     this.btnDeploy.addEventListener('click', () => this.game.confirmDeploy());
 
     $('btn-start').addEventListener('click', () => this.game.startGame());
@@ -189,103 +196,219 @@ export class Hud {
 
   /* ---------- 左下角 Canvas 战术小地图 ---------- */
 
+  private nadeWarnEl = $('nade-warn');
+  private nadeWarnOn = false;
+
   private buildMinimapBase(): void {
     const S = 420;
+    const { k, cx, cz } = MAP.scale;
     const base = document.createElement('canvas');
     base.width = S;
     base.height = S;
     const c = base.getContext('2d')!;
-    const k = S / 300;
-    const X = (x: number) => S / 2 + x * k;
-    const Y = (z: number) => S / 2 + z * k;
-    // 草地底
-    const grad = c.createRadialGradient(S / 2, S / 2, 30, S / 2, S / 2, S * 0.62);
-    grad.addColorStop(0, '#7fcd66');
-    grad.addColorStop(1, '#569f48');
-    c.fillStyle = grad;
+    const X = (x: number) => S / 2 + (x - cx) * k;
+    const Y = (z: number) => S / 2 + (z - cz) * k;
+    const F = MAP.features;
+    c.fillStyle = MAP.id === 'ridge' ? '#31452f' : '#33543a';
     c.fillRect(0, 0, S, S);
-    // 四周山丘围边
-    c.strokeStyle = 'rgba(52, 104, 56, 0.72)';
-    c.lineWidth = 26;
+    // 可玩边界填充 + 裁剪
     c.beginPath();
-    c.arc(S / 2, S / 2, 124 * k, 0, Math.PI * 2);
-    c.stroke();
-    // C 信号铁塔山等高线
-    const rings: [number, string][] = [
-      [28, 'rgba(146, 214, 102, 0.62)'],
-      [19, 'rgba(170, 226, 118, 0.78)'],
-      [10, 'rgba(196, 238, 140, 0.9)'],
-    ];
-    for (const [rr, col] of rings) {
-      c.fillStyle = col;
-      c.beginPath();
-      c.arc(X(0), Y(0), rr * k, 0, Math.PI * 2);
-      c.fill();
+    F.playPoly.forEach((p, i) => (i === 0 ? c.moveTo(X(p[0]), Y(p[1])) : c.lineTo(X(p[0]), Y(p[1]))));
+    c.closePath();
+    if (MAP.id === 'ridge') {
+      const grad = c.createLinearGradient(0, 0, S, S);
+      grad.addColorStop(0, '#7fbf72');
+      grad.addColorStop(0.5, '#8cbe6c');
+      grad.addColorStop(1, '#6fae62');
+      c.fillStyle = grad;
+    } else {
+      const grad = c.createLinearGradient(0, 0, S, S);
+      grad.addColorStop(0, '#82cb68');
+      grad.addColorStop(0.55, '#6fba5b');
+      grad.addColorStop(1, '#5da54f');
+      c.fillStyle = grad;
     }
-    // 偏南浅溪（沙岸 + 水面）
-    c.lineCap = 'round';
-    c.lineJoin = 'round';
-    for (const [w, col] of [
-      [12.5 * k, '#e6d3a0'],
-      [7.6 * k, '#55b9ec'],
-    ] as [number, string][]) {
-      c.strokeStyle = col;
-      c.lineWidth = w;
-      c.beginPath();
-      for (let x = -140; x <= 140; x += 4) {
-        const px = X(x);
-        const pz = Y(streamZ(x));
-        if (x === -140) c.moveTo(px, pz);
-        else c.lineTo(px, pz);
+    c.fill();
+    c.save();
+    c.clip();
+    if (MAP.id === 'ridge') {
+      // 002A：直接用真实地形高程栅格画小地图（山脊/支脊/山口/采石场阶梯/铁路路堤/渠沟都来自同一 ridgeTerrain）
+      const cell = 6;
+      for (let py = 0; py < S; py += cell) {
+        for (let px = 0; px < S; px += cell) {
+          const wx = cx + ((px + cell / 2) - S / 2) / k;
+          const wz = cz + ((py + cell / 2) - S / 2) / k;
+          const h = ridgeTerrain(wx, wz);
+          const hx = ridgeTerrain(wx + 2.2, wz), hz = ridgeTerrain(wx, wz + 2.2);
+          const slope = Math.hypot(hx - h, hz - h) / 2.2;
+          const stops: [number, number, number, number][] = [
+            [-3.0, 92, 118, 96], [1.0, 120, 158, 98], [9.0, 136, 165, 104], [17.0, 151, 153, 118],
+            [27.0, 160, 148, 134], [36.0, 180, 176, 164], [46.0, 215, 212, 205],
+          ];
+          let r = 136, g = 165, b = 104;
+          if (h <= stops[0][0]) { r = stops[0][1]; g = stops[0][2]; b = stops[0][3]; }
+          else if (h >= stops[stops.length - 1][0]) { const z = stops[stops.length - 1]; r = z[1]; g = z[2]; b = z[3]; }
+          else for (let i = 0; i < stops.length - 1; i++) {
+            const a = stops[i], c2 = stops[i + 1];
+            if (h <= c2[0]) { const t = (h - a[0]) / (c2[0] - a[0]); r = a[1] + (c2[1] - a[1]) * t; g = a[2] + (c2[2] - a[2]) * t; b = a[3] + (c2[3] - a[3]) * t; break; }
+          }
+          const qd = Math.hypot(wx - 166, wz - 12);
+          if (qd < 54 && wx > 100) {
+            const band = Math.floor((h + 4) / 2.2) % 2;
+            const shadeQ = band === 0 ? 1 : 0.9;
+            r = 190 * shadeQ; g = 174 * shadeQ; b = 148 * shadeQ;
+          } else if (wx >= 24 && Math.abs(wz - railZ(wx)) < 7.5) {
+            r = 124; g = 118; b = 108;
+          } else if (Math.abs(wx - canalCenterX(wz)) < 7.2) {
+            r = 142; g = 134; b = 110;
+          }
+          const bright = Math.max(0.72, Math.min(1.16, 0.92 + ((hx - h) - (hz - h)) * 0.035 - slope * 0.05));
+          c.fillStyle = `rgb(${Math.round(r * bright)},${Math.round(g * bright)},${Math.round(b * bright)})`;
+          c.fillRect(px, py, cell + 0.5, cell + 0.5);
+        }
       }
+      // 南侧高铁路基（深色道砟 + 两条浅轨 + 涵洞标记）
+      c.lineCap = 'round';
+      c.lineJoin = 'round';
+      c.strokeStyle = 'rgba(64,58,50,0.85)';
+      c.lineWidth = 5.4 * k;
+      c.beginPath();
+      for (let x = 24; x <= 238; x += 8) { const px = X(x), py = Y(railZ(x)); if (x === 24) c.moveTo(px, py); else c.lineTo(px, py); }
+      c.stroke();
+      c.strokeStyle = '#d4c29c';
+      c.lineWidth = 0.8;
+      c.beginPath();
+      for (let x = 24; x <= 238; x += 8) { const px = X(x), py = Y(railZ(x)); if (x === 24) c.moveTo(px, py); else c.lineTo(px, py); }
+      c.stroke();
+      c.fillStyle = 'rgba(235,228,205,0.95)';
+      c.fillRect(X(52 - 4), Y(railZ(52) - 5.2), 8 * k, 10.4 * k);
+      // 引水渠：岸台 + 水面 + 桥下浅滩
+      for (const [w, col] of [[12.4 * k, 'rgba(150,138,110,0.75)'], [5.4 * k, '#4bb3e4']] as [number, string][]) {
+        c.strokeStyle = col;
+        c.lineWidth = w;
+        c.beginPath();
+        for (let z = -152; z <= 160; z += 4) {
+          const px = X(canalCenterX(z)), py = Y(z);
+          if (z === -152) c.moveTo(px, py); else c.lineTo(px, py);
+        }
+        c.stroke();
+      }
+      c.strokeStyle = 'rgba(244,236,208,0.95)';
+      c.lineWidth = 4.5;
+      c.beginPath();
+      c.moveTo(X(-7), Y(0));
+      c.lineTo(X(7), Y(0));
+      c.stroke();
+    } else {
+      // 旧图：C 信号铁塔山等高线
+      const rings: [number, string][] = [
+        [36, 'rgba(126, 190, 92, 0.55)'], [28, 'rgba(146, 210, 104, 0.7)'], [20, 'rgba(168, 224, 120, 0.8)'],
+        [14, 'rgba(188, 234, 136, 0.88)'], [10.2, 'rgba(210, 244, 158, 0.95)'],
+      ];
+      for (const [rr, col] of rings) {
+        c.fillStyle = col;
+        c.beginPath();
+        c.arc(X(0), Y(0), rr * k, 0, Math.PI * 2);
+        c.fill();
+      }
+      for (const m of F.mounds) {
+        c.fillStyle = 'rgba(160, 190, 110, 0.55)';
+        c.beginPath();
+        c.arc(X(m.x), Y(m.z), m.r * k, 0, Math.PI * 2);
+        c.fill();
+      }
+      c.lineCap = 'round';
+      c.lineJoin = 'round';
+      for (const sign of [-1, 1]) {
+        for (const [w, col] of [[12 * k, '#e6d3a0'], [6.8 * k, '#55b9ec']] as [number, string][]) {
+          c.strokeStyle = col;
+          c.lineWidth = w;
+          c.beginPath();
+          let first = true;
+          for (let ax = 64; ax <= 198; ax += 3) {
+            const wx = sign * ax;
+            const px = X(wx), pz = Y(F.streamZ(wx));
+            if (first) { c.moveTo(px, pz); first = false; } else c.lineTo(px, pz);
+          }
+          c.stroke();
+        }
+      }
+      for (const f of F.fords) {
+        c.strokeStyle = 'rgba(240, 232, 204, 0.96)';
+        c.lineWidth = 5;
+        c.beginPath();
+        c.moveTo(X(f.x), Y(F.streamZ(f.x) - 5.2));
+        c.lineTo(X(f.x), Y(F.streamZ(f.x) + 5.2));
+        c.stroke();
+      }
+    }
+    // 交通壕
+    c.strokeStyle = 'rgba(120, 92, 56, 0.8)';
+    c.lineWidth = 2.2;
+    for (const t of F.trenches) {
+      c.beginPath();
+      t.pts.forEach((p, i) => (i === 0 ? c.moveTo(X(p[0]), Y(p[1])) : c.lineTo(X(p[0]), Y(p[1]))));
       c.stroke();
     }
-    // 三座石桥
-    c.fillStyle = '#d9dee4';
-    c.strokeStyle = '#7d8794';
-    c.lineWidth = 2;
-    for (const b of BRIDGES) {
+    // 桥梁
+    c.fillStyle = MAP.id === 'ridge' ? '#d76a56' : '#d9dee4';
+    c.strokeStyle = MAP.id === 'ridge' ? '#7c2f27' : '#7d8794';
+    c.lineWidth = 1.8;
+    for (const b of F.bridges) {
       const bx = X(b.x - b.halfW);
-      const bz = Y(b.z - b.halfL - b.ramp);
+      const bz = Y(b.z - b.halfL);
       const bw = b.halfW * 2 * k;
-      const bh = (b.halfL + b.ramp) * 2 * k;
+      const bh = b.halfL * 2 * k;
       c.fillRect(bx, bz, bw, bh);
       c.strokeRect(bx, bz, bw, bh);
     }
     // 道路
-    c.strokeStyle = '#dcb271';
-    for (const road of ROAD_PATHS) {
-      const pts = sampleSmooth(road.pts, 6);
-      c.lineWidth = Math.max(3, road.width * k * 0.92);
+    c.strokeStyle = MAP.id === 'ridge' ? '#d7b077' : '#dcb271';
+    for (const road of F.roads) {
+      const pts = F.sampleSmooth(road.pts, 6);
+      c.lineWidth = Math.max(2.4, road.width * k * 0.9);
       c.beginPath();
-      pts.forEach((p, i) => {
-        if (i === 0) c.moveTo(X(p.x), Y(p.z));
-        else c.lineTo(X(p.x), Y(p.z));
-      });
+      pts.forEach((p, i) => (i === 0 ? c.moveTo(X(p.x), Y(p.z)) : c.lineTo(X(p.x), Y(p.z))));
       c.stroke();
     }
-    // 建筑轮廓（来自世界碰撞体）
-    c.fillStyle = '#8d96a3';
+    // 建筑轮廓
+    c.fillStyle = MAP.id === 'ridge' ? '#95a0ac' : '#8d96a3';
     c.strokeStyle = 'rgba(30, 40, 56, 0.55)';
-    c.lineWidth = 1.5;
+    c.lineWidth = 1.4;
     for (const r of this.game.world.mapRects) {
-      const rx = X(r.minX);
-      const rz = Y(r.minZ);
-      const rw = (r.maxX - r.minX) * k;
-      const rh = (r.maxZ - r.minZ) * k;
+      const rx = X(r.minX), rz = Y(r.minZ);
+      const rw = (r.maxX - r.minX) * k, rh = (r.maxZ - r.minZ) * k;
       c.fillRect(rx, rz, rw, rh);
       c.strokeRect(rx, rz, rw, rh);
     }
-    // C 铁塔图标
-    c.fillStyle = '#e6473d';
+    c.restore();
+    // 可玩边界
+    c.strokeStyle = 'rgba(255,255,255,0.92)';
+    c.lineWidth = 3;
     c.beginPath();
-    c.arc(X(0), Y(4.6), 4.5, 0, Math.PI * 2);
-    c.fill();
-    // 指北
+    F.playPoly.forEach((p, i) => (i === 0 ? c.moveTo(X(p[0]), Y(p[1])) : c.lineTo(X(p[0]), Y(p[1]))));
+    c.closePath();
+    c.stroke();
+    // 地标：旧图信号铁塔 / 新图西镇水塔 + 东料场龙门吊
+    const drawMark = (x: number, z: number, txt: string, bg: string, r: number) => {
+      c.fillStyle = bg;
+      c.beginPath();
+      c.arc(X(x), Y(z), r, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = '#ffffff';
+      c.font = 'bold 11px Arial, sans-serif';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(txt, X(x), Y(z) + 0.5);
+    };
+    if (MAP.id === 'ridge') {
+      drawMark(F.tower.x, F.tower.z, '塔', '#e0e7ee', 8);
+      drawMark(150, -24, '吊', '#e6b92e', 8);
+    } else {
+      drawMark(F.tower.x, F.tower.z, '塔', '#e6473d', 4.5);
+    }
     c.fillStyle = 'rgba(255,255,255,0.9)';
     c.font = 'bold 20px Arial, sans-serif';
-    c.textAlign = 'center';
-    c.textBaseline = 'middle';
     c.fillText('N', S / 2, 22);
     this.minimapBase = base;
   }
@@ -295,16 +418,39 @@ export class Hud {
     if (!this.minimapBase) this.buildMinimapBase();
     const c = this.miniCtx;
     const S = 420;
-    const k = S / 300;
-    const X = (x: number) => S / 2 + x * k;
-    const Y = (z: number) => S / 2 + z * k;
+    const { k, cx, cz } = MAP.scale;
+    const X = (x: number) => S / 2 + (x - cx) * k;
+    const Y = (z: number) => S / 2 + (z - cz) * k;
     c.drawImage(this.minimapBase!, 0, 0);
-    // 队友（浅蓝点）
+    // 活跃手雷点：敌方红圈脉动，己方绿点
+    for (const gn of g.grenadeMarkers()) {
+      const mx = X(gn.x);
+      const my = Y(gn.z);
+      if (gn.team === RED) {
+        const pr = 1 - Math.max(0, Math.min(1, gn.fuse / 1.7));
+        c.strokeStyle = `rgba(255, 70, 60, ${0.55 + 0.45 * Math.sin(g.time * 16)})`;
+        c.lineWidth = 2.4;
+        c.beginPath();
+        c.arc(mx, my, 5 + pr * 9, 0, Math.PI * 2);
+        c.stroke();
+        c.fillStyle = '#ff3b30';
+        c.beginPath();
+        c.arc(mx, my, 3.2, 0, Math.PI * 2);
+        c.fill();
+      } else {
+        c.fillStyle = '#8dff9f';
+        c.beginPath();
+        c.arc(mx, my, 3.2, 0, Math.PI * 2);
+        c.fill();
+      }
+    }
+    // 队友（浅蓝点，24v24 时略小防糊）
+    const dotR = g.teamSize > 12 ? 3.3 : 4.2;
     for (const u of g.units) {
       if (!u.alive || u.isPlayer || u.team !== BLUE) continue;
       c.fillStyle = '#a8c8ff';
       c.beginPath();
-      c.arc(X(u.pos.x), Y(u.pos.z), 4.2, 0, Math.PI * 2);
+      c.arc(X(u.pos.x), Y(u.pos.z), dotR, 0, Math.PI * 2);
       c.fill();
     }
     // 红队：仅显示正在开火（1.4s 内）或已被 Q 标点的敌人
@@ -329,7 +475,7 @@ export class Hud {
       } else {
         c.fillStyle = '#ff6a58';
         c.beginPath();
-        c.arc(mx, my, 4.6, 0, Math.PI * 2);
+        c.arc(mx, my, g.teamSize > 12 ? 3.6 : 4.6, 0, Math.PI * 2);
         c.fill();
       }
     }
@@ -337,8 +483,8 @@ export class Hud {
     c.font = 'bold 18px Arial, sans-serif';
     c.textAlign = 'center';
     c.textBaseline = 'middle';
-    for (let i = 0; i < POINTS.length; i++) {
-      const p = POINTS[i];
+    for (let i = 0; i < MAP.points.length; i++) {
+      const p = MAP.points[i];
       const owner = g.pointOwner[i];
       const mx = X(p.x);
       const my = Y(p.z);
@@ -374,7 +520,6 @@ export class Hud {
       c.restore();
     }
   }
-
   /* ---------- 状态切换（Game 调用） ---------- */
 
   syncPhase(): void {
@@ -412,7 +557,7 @@ export class Hud {
     const g = this.game;
     const parts: string[] = [];
     parts.push('<div class="board-points">');
-    POINTS.forEach((p, i) => {
+    MAP.points.forEach((p, i) => {
       const owner = g.pointOwner[i];
       const cls = owner === BLUE ? 'blue' : owner === RED ? 'red' : '';
       const extra = g.contested[i] ? ' · 争夺' : '';
@@ -513,7 +658,7 @@ export class Hud {
     // 据点令牌
     let bluePts = 0;
     let redPts = 0;
-    for (let i = 0; i < POINTS.length; i++) {
+    for (let i = 0; i < MAP.points.length; i++) {
       const fe = this.flagEls[i];
       const owner = g.pointOwner[i];
       if (owner === BLUE) bluePts++;
@@ -554,16 +699,31 @@ export class Hud {
       this.bleed.className = bleedCls;
     }
 
+    // 敌方手雷边缘预警
+    let warnNear = false;
+    if (g.state === 'playing' && g.player.alive) {
+      for (const gn of g.grenadeMarkers()) {
+        if (gn.team === RED && Math.hypot(gn.x - g.player.pos.x, gn.z - g.player.pos.z) < 13) {
+          warnNear = true;
+          break;
+        }
+      }
+    }
+    if (warnNear !== this.nadeWarnOn) {
+      this.nadeWarnOn = warnNear;
+      this.nadeWarnEl.classList.toggle('show', warnNear);
+    }
+
     // 占点进度条（节流 0.1s，内容变化才写 DOM）
     this.capTimer -= realDt;
     if (this.capTimer <= 0) {
       this.capTimer = 0.1;
       const rows: string[] = [];
       let sig = '';
-      for (let i = 0; i < POINTS.length; i++) {
+      for (let i = 0; i < MAP.points.length; i++) {
         const c = g.control[i];
         const capT = g.capTeam[i];
-        const p = POINTS[i];
+        const p = MAP.points[i];
         if (g.contested[i]) {
           rows.push(`<div class="cap-row contested">⚔ ${p.id} ${p.desc} · 争夺中</div>`);
           sig += `c${i}|`;
@@ -642,8 +802,8 @@ export class Hud {
     const cam = g.engine.camera;
     const v = { x: 0, y: 0, z: 0 };
     let key = `${g.deploySelection}|`;
-    for (let i = 0; i < POINTS.length; i++) {
-      const p = POINTS[i];
+    for (let i = 0; i < MAP.points.length; i++) {
+      const p = MAP.points[i];
       const pos = g.engine.camera.position.clone();
       void pos;
       const vec = g.projectPoint(p.x, p.y + 1.5, p.z, v);
@@ -665,8 +825,12 @@ export class Hud {
     if (key !== this.deployKey) {
       this.deployKey = key;
       this.btnDeploy.disabled = g.deploySelection < 0 || !g.canDeployAt(g.deploySelection);
+      for (const [idx, el] of [[MAP.deployHome, this.dpExtra[0]], [MAP.deployVanguard, this.dpExtra[1]]] as [number, HTMLElement][]) {
+        el.classList.toggle('selected', g.deploySelection === idx);
+        key += `${idx},${g.deploySelection === idx};`;
+      }
       const sel = g.deploySelection;
-      this.btnDeploy.textContent = sel >= 0 ? `空降部署 → ${POINTS[sel].id} ${POINTS[sel].desc}` : '空降部署';
+      this.btnDeploy.textContent = sel >= 0 ? `部署 → ${g.deployLabel(sel)}` : '空降部署';
     }
   }
 }

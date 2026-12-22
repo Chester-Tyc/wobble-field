@@ -1,17 +1,24 @@
 import * as THREE from 'three';
 import { GRAVITY, WATER_Y, JUMP_SPEED } from './config';
-import type { World } from './world';
+import { clamp } from './math';
+import type { WorldLike } from './types';
 
-export const PLAY_RADIUS = 107;
+// WOBBLE-001D：边界改为 world.ts 的 28 边不规则多边形（在 world.resolveCircle 里统一投影回界内）
+export const PLAY_RADIUS = 210;
 
 export interface MoveResult {
   grounded: boolean;
   inWater: boolean;
+  /** 水深（>0 表示在水里；>0.55 为深水重减速 0.5×，浅滩 0.8×） */
+  depth: number;
+  /** 沿移动方向前探 0.6m 的坡度（tan）；>0.42 开始线性减速，下限 0.42× */
+  slope: number;
 }
 
 /**
  * 玩家 / AI 共用的角色移动：
- * 地面高度跟随（地形 + 桥 + 低矮掩体顶）、重力跳跃、碰撞体推挤、河谷边界、浅水减速。
+ * 地面高度跟随（地形 + 桥 + 低矮掩体顶）、重力跳跃、碰撞体推挤、河谷边界、
+ * 分级涉水减速 + 陡坡减速（WOBBLE-001C）。
  */
 export function moveCharacter(
   pos: THREE.Vector3,
@@ -22,12 +29,16 @@ export function moveCharacter(
   jump: boolean,
   dt: number,
   radius: number,
-  world: World,
+  world: WorldLike,
   wasGrounded: boolean,
 ): MoveResult {
   const gNow = world.ground(pos.x, pos.z);
-  const inWater = gNow < WATER_Y - 0.03;
-  const spd = maxSpeed * (inWater ? 0.55 : 1);
+  const depth = WATER_Y - gNow;
+  const inWater = depth > 0.03;
+  // 分级涉水：深水（溪槽 >0.55m）0.5×；浅滩（约 0.13m）0.8×；其余 1×
+  const waterK = depth > 0.55 ? 0.5 : depth > 0.03 ? 0.8 : 1;
+  // WOBBLE-001E：浅凹地/北林下沉伐木道泥地减速（隐蔽路线慢但能藏）
+  const mudK = world.mudSlow(pos.x, pos.z);
 
   let wx = wishX;
   let wz = wishZ;
@@ -36,6 +47,20 @@ export function moveCharacter(
     wx /= wl;
     wz /= wl;
   }
+
+  // 陡坡减速：沿行进方向前探 0.6m；无输入或腾空时不计
+  let slope = 0;
+  let slopeK = 1;
+  if (wasGrounded && wl > 1e-5) {
+    slope = (world.ground(pos.x + wx * 0.6, pos.z + wz * 0.6) - gNow) / 0.6;
+    if (slope > 0.42) slopeK = clamp(1 - (slope - 0.42) * 1.15, 0.42, 1);
+  }
+  // 下坡同样略减速（避免高速冲下陡坎，给防守方反应窗口）
+  if (wasGrounded && wl > 1e-5 && slope < -0.55) {
+    slopeK = Math.min(slopeK, clamp(1 + (slope + 0.55) * 0.7, 0.6, 1));
+  }
+
+  const spd = maxSpeed * waterK * slopeK * mudK;
 
   // 水平加速 / 减速
   const accel = wasGrounded ? 54 : 13;
@@ -63,20 +88,7 @@ export function moveCharacter(
   pos.z += vel.z * dt;
   world.resolveCircle(pos, vel, radius);
 
-  // 河谷自然边界（缓坡围边之外的兜底圆形边界）
-  const rr = Math.hypot(pos.x, pos.z);
-  if (rr > PLAY_RADIUS) {
-    const k = PLAY_RADIUS / rr;
-    pos.x *= k;
-    pos.z *= k;
-    const nx = pos.x / PLAY_RADIUS;
-    const nz = pos.z / PLAY_RADIUS;
-    const vn = vel.x * nx + vel.z * nz;
-    if (vn > 0) {
-      vel.x -= vn * nx;
-      vel.z -= vn * nz;
-    }
-  }
+  // 可玩区边界由 world.resolveCircle → clampToPoly（不规则多边形）处理
 
   // 垂直位移：落到支撑面（地形/桥面/低掩体顶）
   pos.y += vel.y * dt;
@@ -93,5 +105,5 @@ export function moveCharacter(
     grounded = true;
   }
   if (vel.y > 0.5) grounded = false;
-  return { grounded, inWater };
+  return { grounded, inWater, depth: Math.max(0, depth), slope };
 }

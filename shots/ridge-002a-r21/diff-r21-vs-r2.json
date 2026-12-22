@@ -1,0 +1,119 @@
+{
+ "title": "WOBBLE-002A-R2 → R2.1 差异（仅掩体评价口径与测试口径）",
+ "r2": {
+  "coverPointAudit": {
+   "candidatesLow": 542,
+   "candidatesHigh": 526,
+   "acceptedLow": 258,
+   "acceptedHigh": 212,
+   "rejectedLowNoCrouchBlock": 127,
+   "rejectedLowNoStandPeek": 19,
+   "rejectedHighNoStandBlock": 4,
+   "rejectedHighNoSidePeek": 64,
+   "rejectedSpatial": 282
+  },
+  "coverPoints": 470,
+  "coverLow": 258,
+  "coverHigh": 212
+ },
+ "r21": {
+  "coverPointAudit": {
+   "candidatesLow": 542,
+   "candidatesHigh": 526,
+   "acceptedLow": 342,
+   "acceptedHigh": 212,
+   "acceptedLowSafe": 9,
+   "acceptedLowPartial": 333,
+   "rejectedLowNoCounter": 19,
+   "rejectedLowExposed": 33,
+   "rejectedLowNoCrouchBlock": 33,
+   "rejectedLowNoStandPeek": 19,
+   "rejectedHighNoStandBlock": 4,
+   "rejectedHighNoSidePeek": 65,
+   "rejectedSpatial": 281,
+   "refs": {
+    "senseEye": {
+     "stand": 1.55,
+     "crouch": 1.05
+    },
+    "muzzle": {
+     "stand": 1.58,
+     "crouch": 1.12
+    },
+    "head": {
+     "stand": 1.66,
+     "crouch": 1.12
+    },
+    "torsoTop": {
+     "stand": 1.58,
+     "crouch": 1.05
+    },
+    "chest": {
+     "stand": 1.18,
+     "crouch": 0.8
+    },
+    "playerEye": {
+     "stand": 1.62,
+     "crouch": 1.1
+    }
+   },
+   "note": "R2.1 统一身体参照：敌方枪口(stand 1.58/crouch 1.12) → 蹲姿头心1.12/躯干顶1.05/胸口0.80；站起反击由本方站姿枪口1.58 → 对手实际胸口；全部按真实姿态、落脚点与地形。"
+  },
+  "coverPoints": 554,
+  "coverLow": 342,
+  "coverHigh": 212,
+  "coverLowSafe": 9,
+  "coverLowPartial": 333,
+  "refs": {
+   "senseEye": {
+    "stand": 1.55,
+    "crouch": 1.05
+   },
+   "muzzle": {
+    "stand": 1.58,
+    "crouch": 1.12
+   },
+   "head": {
+    "stand": 1.66,
+    "crouch": 1.12
+   },
+   "torsoTop": {
+    "stand": 1.58,
+    "crouch": 1.05
+   },
+   "chest": {
+    "stand": 1.18,
+    "crouch": 0.8
+   },
+   "playerEye": {
+    "stand": 1.62,
+    "crouch": 1.1
+   }
+  },
+  "fixedPass": {
+   "oldHeightsBlocked_0_95_to_1_58": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "newHeadBlocked": false,
+   "newChestBlocked": true,
+   "newVerdict": "partial-body"
+  },
+  "fixedB": {
+   "oldHeightsBlocked_0_95_to_1_58": [
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "newHeadBlocked": true,
+   "newChestBlocked": true,
+   "newVerdict": "crouch-safe"
+  }
+ },
+ "summary": "R2 将所有低掩体按“站姿 1.55 可见 + 蹲姿 0.95 被挡”视为可蹲藏；R2.1 改用敌方真实枪口 1.58/1.12 → 蹲姿头心 1.12/胸口 0.80，并将头部暴露但身体部分遮挡的矮挡降为 partial-body 次选；只有头部被挡且站起可反击才计 crouch-safe 蹲藏。"
+}

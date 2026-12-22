@@ -1,0 +1,477 @@
+{
+ "fixedEval": [
+  {
+   "name": "pass",
+   "cp": {
+    "x": -103,
+    "y": 11.613355726412067,
+    "z": 13.93,
+    "nx": 0,
+    "nz": 1,
+    "stance": 0,
+    "protection": "partial-body"
+   },
+   "enemy": [
+    -99,
+    7.002
+   ],
+   "cpIdx": 340,
+   "enemyFootY": 10.736875974093191,
+   "evalStand": {
+    "enemyPose": "stand",
+    "enemy": {
+     "x": -99,
+     "z": 7.002,
+     "footY": 10.736875974093191,
+     "muzzleY": 12.316875974093191
+    },
+    "own": {
+     "x": -103,
+     "z": 13.93,
+     "footY": 11.613355726412067
+    },
+    "headBlocked": false,
+    "torsoTopBlocked": false,
+    "playerEyeBlocked": false,
+    "chestBlocked": true,
+    "bodyCovered": true,
+    "standHeadBlocked": false,
+    "standChestBlocked": false,
+    "canCounterStandChest": true,
+    "canCounterStandHead": true,
+    "lowVerdict": "partial-body",
+    "highVerdict": "exposed"
+   },
+   "evalCrouch": {
+    "enemyPose": "crouch",
+    "enemy": {
+     "x": -99,
+     "z": 7.002,
+     "footY": 10.736875974093191,
+     "muzzleY": 11.856875974093192
+    },
+    "own": {
+     "x": -103,
+     "z": 13.93,
+     "footY": 11.613355726412067
+    },
+    "headBlocked": false,
+    "torsoTopBlocked": true,
+    "playerEyeBlocked": false,
+    "chestBlocked": true,
+    "bodyCovered": true,
+    "standHeadBlocked": false,
+    "standChestBlocked": false,
+    "canCounterStandChest": true,
+    "canCounterStandHead": true,
+    "lowVerdict": "partial-body",
+    "highVerdict": "exposed"
+   },
+   "oldHeightsBlocked_0_95_to_1_58": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "name": "B",
+   "cp": {
+    "x": -60.07,
+    "y": 14.55,
+    "z": -72,
+    "nx": 1,
+    "nz": 0,
+    "stance": 0,
+    "protection": "partial-body"
+   },
+   "enemy": [
+    -65.72685424949238,
+    -77.65685424949238
+   ],
+   "cpIdx": 396,
+   "enemyFootY": 11.078909331144988,
+   "evalStand": {
+    "enemyPose": "stand",
+    "enemy": {
+     "x": -65.72685424949238,
+     "z": -77.65685424949238,
+     "footY": 11.078909331144988,
+     "muzzleY": 12.658909331144988
+    },
+    "own": {
+     "x": -60.07,
+     "z": -72,
+     "footY": 14.55
+    },
+    "headBlocked": true,
+    "torsoTopBlocked": true,
+    "playerEyeBlocked": true,
+    "chestBlocked": true,
+    "bodyCovered": true,
+    "standHeadBlocked": false,
+    "standChestBlocked": true,
+    "canCounterStandChest": true,
+    "canCounterStandHead": true,
+    "lowVerdict": "crouch-safe",
+    "highVerdict": "exposed"
+   },
+   "evalCrouch": {
+    "enemyPose": "crouch",
+    "enemy": {
+     "x": -65.72685424949238,
+     "z": -77.65685424949238,
+     "footY": 11.078909331144988,
+     "muzzleY": 12.19890933114499
+    },
+    "own": {
+     "x": -60.07,
+     "z": -72,
+     "footY": 14.55
+    },
+    "headBlocked": true,
+    "torsoTopBlocked": true,
+    "playerEyeBlocked": true,
+    "chestBlocked": true,
+    "bodyCovered": true,
+    "standHeadBlocked": false,
+    "standChestBlocked": true,
+    "canCounterStandChest": false,
+    "canCounterStandHead": true,
+    "lowVerdict": "crouch-safe",
+    "highVerdict": "exposed"
+   },
+   "oldHeightsBlocked_0_95_to_1_58": [
+    true,
+    true,
+    true,
+    true,
+    false
+   ]
+  }
+ ],
+ "isolation": [
+  {
+   "name": "pass",
+   "cpIdx": 340,
+   "cp": {
+    "x": -103,
+    "y": 11.613355726412067,
+    "z": 13.93,
+    "nx": 0,
+    "nz": 1,
+    "protection": "partial-body"
+   },
+   "enemyPt": {
+    "x": -99,
+    "z": 7.002,
+    "gy": 10.736875974093191
+   },
+   "selectedStep": 1,
+   "selectedIdxAtArrival": 340,
+   "selectedCp": {
+    "x": -103,
+    "z": 13.93,
+    "stance": 0,
+    "protection": "partial-body"
+   },
+   "improvedPosition": false,
+   "arrivedStep": 11,
+   "bestD": 0.26,
+   "crouchSteps": 9,
+   "peekSteps": 29,
+   "statsDelta": {
+    "coverArrives": 1,
+    "crouchHides": 0,
+    "partialCoverArrivals": 1,
+    "coverEntries": 1
+   },
+   "arriveLog": {
+    "t": 0.37,
+    "unitId": 1,
+    "team": 0,
+    "cpIdx": 340,
+    "cpX": -103,
+    "cpY": 11.613355726412067,
+    "cpZ": 13.93,
+    "stance": 0,
+    "x": -103,
+    "y": 11.522295219813337,
+    "z": 14.47430704537376,
+    "enemyX": -99,
+    "enemyZ": 7.002,
+    "enemyFootY": 10.736875974093191,
+    "enemyCrouched": false,
+    "dist": 8.475575058976371,
+    "headBlocked": false,
+    "torsoTopBlocked": false,
+    "playerEyeBlocked": false,
+    "chestBlocked": true,
+    "bodyCovered": true,
+    "standHeadBlocked": false,
+    "standChestBlocked": false,
+    "canCounterStandChest": true,
+    "canCounterStandHead": true,
+    "headSafe": false,
+    "verdict": "partial-body",
+    "staticProtection": "partial-body",
+    "firstArrival": true
+   },
+   "arrivalLogs": [
+    {
+     "t": 0.37,
+     "unitId": 1,
+     "team": 0,
+     "cpIdx": 340,
+     "cpX": -103,
+     "cpY": 11.613355726412067,
+     "cpZ": 13.93,
+     "stance": 0,
+     "x": -103,
+     "y": 11.522295219813337,
+     "z": 14.47430704537376,
+     "enemyX": -99,
+     "enemyZ": 7.002,
+     "enemyFootY": 10.736875974093191,
+     "enemyCrouched": false,
+     "dist": 8.475575058976371,
+     "headBlocked": false,
+     "torsoTopBlocked": false,
+     "playerEyeBlocked": false,
+     "chestBlocked": true,
+     "bodyCovered": true,
+     "standHeadBlocked": false,
+     "standChestBlocked": false,
+     "canCounterStandChest": true,
+     "canCounterStandHead": true,
+     "headSafe": false,
+     "verdict": "partial-body",
+     "staticProtection": "partial-body",
+     "firstArrival": true
+    }
+   ],
+   "actualEvalAtArrival": {
+    "pos": [
+     -103,
+     11.522295219813337,
+     14.47430704537376
+    ],
+    "enemyPose": "stand",
+    "headBlocked": false,
+    "torsoTopBlocked": false,
+    "playerEyeBlocked": false,
+    "chestBlocked": true,
+    "bodyCovered": true,
+    "standHeadBlocked": false,
+    "standChestBlocked": false,
+    "canCounterStandChest": true,
+    "canCounterStandHead": true,
+    "lowVerdict": "partial-body"
+   },
+   "beforeLeave": {
+    "mode": "cover",
+    "coverIdx": 340,
+    "crouched": false,
+    "peekT": -0.016666666666666517,
+    "peeks": 1,
+    "dist": 0.26,
+    "pos": [
+     -103,
+     14.19
+    ],
+    "coverChecked": true,
+    "coverHeadSafe": false,
+    "coverBodyCovered": true,
+    "coverCounterStand": true,
+    "coverVerdict": "partial-body"
+   },
+   "leftStep": 1,
+   "distAtLeave": 0.29,
+   "afterDist": 3.82,
+   "afterMode": "advance",
+   "afterCoverIdx": -1,
+   "placement": {
+    "kind": "explicit-downgrade",
+    "verdict": "partial-body",
+    "headSafe": false,
+    "bodyCovered": true,
+    "staticProtection": "partial-body"
+   }
+  },
+  {
+   "name": "B",
+   "cpIdx": 396,
+   "cp": {
+    "x": -60.07,
+    "y": 14.55,
+    "z": -72,
+    "nx": 1,
+    "nz": 0,
+    "protection": "partial-body"
+   },
+   "enemyPt": {
+    "x": -65.72685424949238,
+    "z": -77.65685424949238,
+    "gy": 11.078909331144988
+   },
+   "selectedStep": 1,
+   "selectedIdxAtArrival": 396,
+   "selectedCp": {
+    "x": -60.07,
+    "z": -72,
+    "stance": 0,
+    "protection": "partial-body"
+   },
+   "improvedPosition": false,
+   "arrivedStep": 49,
+   "bestD": 0.05,
+   "crouchSteps": 9,
+   "peekSteps": 32,
+   "statsDelta": {
+    "coverArrives": 2,
+    "crouchHides": 1,
+    "partialCoverArrivals": 1,
+    "coverEntries": 2
+   },
+   "arriveLog": {
+    "t": 4.2,
+    "unitId": 1,
+    "team": 0,
+    "cpIdx": 396,
+    "cpX": -60.07,
+    "cpY": 14.55,
+    "cpZ": -72,
+    "stance": 0,
+    "x": -60.25318704614117,
+    "y": 14.55,
+    "z": -72.41687022982603,
+    "enemyX": -65.72685424949238,
+    "enemyZ": -77.65685424949238,
+    "enemyFootY": 11.078909331144988,
+    "enemyCrouched": false,
+    "dist": 7.577497289963312,
+    "headBlocked": true,
+    "torsoTopBlocked": true,
+    "playerEyeBlocked": true,
+    "chestBlocked": true,
+    "bodyCovered": true,
+    "standHeadBlocked": false,
+    "standChestBlocked": false,
+    "canCounterStandChest": true,
+    "canCounterStandHead": true,
+    "headSafe": true,
+    "verdict": "crouch-safe",
+    "staticProtection": "partial-body",
+    "firstArrival": true
+   },
+   "arrivalLogs": [
+    {
+     "t": 2.93,
+     "unitId": 1,
+     "team": 0,
+     "cpIdx": 396,
+     "cpX": -60.07,
+     "cpY": 14.55,
+     "cpZ": -72,
+     "stance": 0,
+     "x": -59.52569295462625,
+     "y": 14.55,
+     "z": -72,
+     "enemyX": -65.72685424949238,
+     "enemyZ": -77.65685424949238,
+     "enemyFootY": 11.078909331144988,
+     "enemyCrouched": false,
+     "dist": 8.393712015845297,
+     "headBlocked": false,
+     "torsoTopBlocked": false,
+     "playerEyeBlocked": false,
+     "chestBlocked": false,
+     "bodyCovered": false,
+     "standHeadBlocked": false,
+     "standChestBlocked": false,
+     "canCounterStandChest": true,
+     "canCounterStandHead": true,
+     "headSafe": false,
+     "verdict": "exposed",
+     "staticProtection": "partial-body",
+     "firstArrival": true
+    },
+    {
+     "t": 4.2,
+     "unitId": 1,
+     "team": 0,
+     "cpIdx": 396,
+     "cpX": -60.07,
+     "cpY": 14.55,
+     "cpZ": -72,
+     "stance": 0,
+     "x": -60.25318704614117,
+     "y": 14.55,
+     "z": -72.41687022982603,
+     "enemyX": -65.72685424949238,
+     "enemyZ": -77.65685424949238,
+     "enemyFootY": 11.078909331144988,
+     "enemyCrouched": false,
+     "dist": 7.577497289963312,
+     "headBlocked": true,
+     "torsoTopBlocked": true,
+     "playerEyeBlocked": true,
+     "chestBlocked": true,
+     "bodyCovered": true,
+     "standHeadBlocked": false,
+     "standChestBlocked": false,
+     "canCounterStandChest": true,
+     "canCounterStandHead": true,
+     "headSafe": true,
+     "verdict": "crouch-safe",
+     "staticProtection": "partial-body",
+     "firstArrival": true
+    }
+   ],
+   "actualEvalAtArrival": {
+    "pos": [
+     -60.25318704614117,
+     14.55,
+     -72.41687022982603
+    ],
+    "enemyPose": "stand",
+    "headBlocked": true,
+    "torsoTopBlocked": true,
+    "playerEyeBlocked": true,
+    "chestBlocked": true,
+    "bodyCovered": true,
+    "standHeadBlocked": false,
+    "standChestBlocked": false,
+    "canCounterStandChest": true,
+    "canCounterStandHead": true,
+    "lowVerdict": "crouch-safe"
+   },
+   "beforeLeave": {
+    "mode": "cover",
+    "coverIdx": 396,
+    "crouched": false,
+    "peekT": -0.016666666666666517,
+    "peeks": 1,
+    "dist": 0.06,
+    "pos": [
+     -60.09,
+     -72.05
+    ],
+    "coverChecked": true,
+    "coverHeadSafe": true,
+    "coverBodyCovered": true,
+    "coverCounterStand": true,
+    "coverVerdict": "crouch-safe"
+   },
+   "leftStep": 1,
+   "distAtLeave": 0,
+   "afterDist": 2.7,
+   "afterMode": "advance",
+   "afterCoverIdx": -1,
+   "placement": {
+    "kind": "stayed-safe"
+   }
+  }
+ ]
+}

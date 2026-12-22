@@ -1,0 +1,122 @@
+[
+ {
+  "from": "A",
+  "to": "C",
+  "straightDist": 130,
+  "pathLen": 140.6,
+  "nodes": 12,
+  "fromY": 3.53,
+  "toY": 5.23,
+  "losBlocked": true
+ },
+ {
+  "from": "C",
+  "to": "B",
+  "straightDist": 79.1,
+  "pathLen": 110.1,
+  "nodes": 9,
+  "fromY": 5.23,
+  "toY": 14.55,
+  "losBlocked": false
+ },
+ {
+  "from": "C",
+  "to": "D",
+  "straightDist": 114.2,
+  "pathLen": 384.9,
+  "nodes": 24,
+  "fromY": 5.23,
+  "toY": 1.1,
+  "losBlocked": true
+ },
+ {
+  "from": "C",
+  "to": "E",
+  "straightDist": 174.7,
+  "pathLen": 182.6,
+  "nodes": 12,
+  "fromY": 5.23,
+  "toY": 5.7,
+  "losBlocked": false
+ },
+ {
+  "from": "B",
+  "to": "E",
+  "straightDist": 210.2,
+  "pathLen": 233.4,
+  "nodes": 12,
+  "fromY": 14.55,
+  "toY": 5.7,
+  "losBlocked": false
+ },
+ {
+  "from": "spawnW",
+  "to": "A",
+  "straightDist": 44.2,
+  "pathLen": 44.2,
+  "nodes": 0,
+  "fromY": 2.57,
+  "toY": 3.53,
+  "losBlocked": false
+ },
+ {
+  "from": "hilltop",
+  "to": "C",
+  "straightDist": 124.8,
+  "pathLen": 124.8,
+  "nodes": 0,
+  "fromY": 45.41,
+  "toY": 5.23,
+  "losBlocked": false
+ },
+ {
+  "from": "saddle",
+  "to": "C",
+  "straightDist": 105,
+  "pathLen": 105,
+  "nodes": 0,
+  "fromY": 19.29,
+  "toY": 5.23,
+  "losBlocked": false
+ },
+ {
+  "from": "C",
+  "to": "quarryFloor",
+  "straightDist": 191,
+  "pathLen": 191,
+  "nodes": 0,
+  "fromY": 5.23,
+  "toY": -3.75,
+  "losBlocked": true
+ },
+ {
+  "from": "D",
+  "to": "culvert",
+  "straightDist": 26,
+  "pathLen": 26,
+  "nodes": 0,
+  "fromY": 1.1,
+  "toY": 0.9,
+  "losBlocked": false
+ },
+ {
+  "from": "C",
+  "to": "culvert",
+  "straightDist": 138.7,
+  "pathLen": 138.7,
+  "nodes": 0,
+  "fromY": 5.23,
+  "toY": 0.9,
+  "losBlocked": true
+ },
+ {
+  "from": "baseW",
+  "to": "baseE",
+  "straightDist": 459.4,
+  "pathLen": 459.4,
+  "nodes": 0,
+  "fromY": 1.64,
+  "toY": 7.19,
+  "losBlocked": true
+ }
+]

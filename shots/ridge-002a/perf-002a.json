@@ -1,0 +1,37 @@
+{
+ "new": {
+  "calls": 422,
+  "triangles": 123692,
+  "geometries": 522,
+  "textures": 1,
+  "staticTris": 14316,
+  "trees": 268,
+  "rocks": 29,
+  "houses": 10,
+  "navEdges": 125,
+  "frames": 5,
+  "avgMs": 634.62,
+  "p95Ms": 1600.1,
+  "avgFps": 1.6
+ },
+ "baseline": {
+  "calls": 415,
+  "triangles": 76046,
+  "geometries": 515,
+  "textures": 1,
+  "staticTris": 4720,
+  "trees": 104,
+  "rocks": 0,
+  "navEdges": 144,
+  "frames": 8,
+  "avgMs": 309.7,
+  "p95Ms": 641.6,
+  "avgFps": 3.2
+ },
+ "delta": {
+  "calls": 7,
+  "triangles": 47646,
+  "avgMs": 324.92,
+  "avgFps": -1.6
+ }
+}

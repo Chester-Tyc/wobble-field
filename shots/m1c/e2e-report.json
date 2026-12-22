@@ -1,0 +1,766 @@
+{
+  "when": "2026-12-21T13:58:04.676Z",
+  "headed": true,
+  "chromePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "total": 58,
+  "passed": 58,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "五据点严格按玩具边境 v2 坐标（A-90/0 B0/-62 C0/0(顶+6.0) D0/62 E90/0）",
+      "ok": true,
+      "detail": "A(-90,0.5,0) B(0,0.5,-62) C(0,6,0) D(0,0.5,62) E(90,0.5,0)"
+    },
+    {
+      "name": "地形严格左右对称（x→-x 最大误差 < 1e-6）",
+      "ok": true,
+      "detail": "maxAsym=0.00e+0"
+    },
+    {
+      "name": "C 信号铁塔山 +6.0m 平顶 + 三层梯田（中台 3.85 / 下台 1.95 / 山脚 <1）",
+      "ok": true,
+      "detail": "terracing={\"top\":6,\"mid\":3.85,\"low\":1.95,\"foot\":0.14}"
+    },
+    {
+      "name": "约 28m 红白信号铁塔（塔顶 34.0m，含天线 >38.6m）",
+      "ok": true,
+      "detail": "towerTopY=34 antenna=39.1 at (0,4.6)"
+    },
+    {
+      "name": "偏南深浅溪（中心河床 -2.0m）+ 2 处浅滩（x=±26 河床 -0.75m 可蹚水）",
+      "ok": true,
+      "detail": "bed(0,50)=-2 fordW=-0.75 fordE=-0.75 fords=[[-26,-0.75],[26,-0.75]]"
+    },
+    {
+      "name": "3 座实心宽石桥（西石桥 / 中南主桥 12m 宽 / 东石桥，桥面 0.9m）",
+      "ok": true,
+      "detail": "mid=0.9 west=0.9 east=0.9 ground(0,50)=0.9 西石桥@x-62 w10m 中南主桥@x0 w12m 东石桥@x62 w10m"
+    },
+    {
+      "name": "地图纵深要素：13 条贴地道路 / 75 导航节点 / 高低双姿态掩体点 / 4 段壕沟 / 4 座土丘 / 树石 InstancedMesh",
+      "ok": true,
+      "detail": "roads=13 nav=75 coverPts=1391(high=851/low=540) trenches=4 mounds=4 trees=160 rocks=62 staticTris=12396 clouds=8"
+    },
+    {
+      "name": "初始票数 250v250 / 归属 A 蓝 E 红",
+      "ok": true,
+      "detail": "[250,250] [0,null,null,null,1]"
+    },
+    {
+      "name": "draw calls 合批：标题俯视全图明显低于 M1 基线 849（且不高于 001B 的 240）",
+      "ok": true,
+      "detail": "menu calls=240 (M1=849, -72%) tris=94182"
+    },
+    {
+      "name": "开局出生在检查站大门前开阔大道（≈ -87.2, 0），FPS 面向 +X",
+      "ok": true,
+      "detail": "pos=[-87.13,0.5,0.06] yaw=1.57"
+    },
+    {
+      "name": "开局第一眼直视 C 信号铁塔（塔身/塔顶通视无遮挡）",
+      "ok": true,
+      "detail": "hitMid=null (dist 89.06m) hitTop=null (dist 92.89m)"
+    },
+    {
+      "name": "出生点正前方 14m 大道无沙袋/队友/掩体挡脸",
+      "ok": true,
+      "detail": "ray(eye→+X,14m)=null"
+    },
+    {
+      "name": "上到 C 信号铁塔山平顶（y=6.0）",
+      "ok": true,
+      "detail": "pos=[0,6,0] floor=6"
+    },
+    {
+      "name": "占下 C 信号铁塔山：+250 占领据点得分连跳",
+      "ok": true,
+      "detail": "owner=[0,null,0,null,1] score +250 pops=\"+250占领据点\" took=6390ms"
+    },
+    {
+      "name": "V 切 TPS：开阔地相机距离 ≈4.6m，自身模型可见",
+      "ok": true,
+      "detail": "view=tps tpsCamDist=4.31 hidden=false rigVisible=true"
+    },
+    {
+      "name": "TPS 贴墙：相机被推近 <1.4m 时自动隐藏自身模型（不穿背）",
+      "ok": true,
+      "detail": "tpsCamDist=0.55 hidden=true rigVisible=false cam=[7.8,1.8,-69.7]"
+    },
+    {
+      "name": "TPS 离墙 2m+：相机距离恢复 >1.4m 并重新显示自身",
+      "ok": true,
+      "detail": "tpsCamDist=2.96 hidden=false rigVisible=true"
+    },
+    {
+      "name": "再按 V 切回 FPS",
+      "ok": true,
+      "detail": "view=fps"
+    },
+    {
+      "name": "TPS 准星视差修复：相机中心射线 aimPoint 落在敌人胸口",
+      "ok": true,
+      "detail": "aimPoint=[24.68,3.21,-3.76] 敌人(21 铁锤) 误差=0.44m 距离=7.67m"
+    },
+    {
+      "name": "TPS 指哪打哪：准星对胸连射命中扣血/击杀（旧版因 0.85m 右肩视差会全部打偏）",
+      "ok": true,
+      "detail": "hpBefore=100 hit=true"
+    },
+    {
+      "name": "Q 键标点：准星瞄到的红兵头顶挂亮红倒三角 ≈6 秒，小地图同步显示",
+      "ok": true,
+      "detail": "spotted=[{\"id\":22,\"name\":\"赤豆\",\"t\":5.8}] unitSpotT=5.8 score +25"
+    },
+    {
+      "name": "击倒得分连跳：+100 击倒敌人（爆头额外 +50 爆头奖励）",
+      "ok": true,
+      "detail": "kills=2 scoreDelta=100 pops=\"+25标记敌人 赤豆+100击倒敌人\""
+    },
+    {
+      "name": "击飞分级：步枪击倒 launch=1×（爆头 1.35×）",
+      "ok": true,
+      "detail": "{\"mode\":\"gun\",\"launch\":1,\"vy\":6.6,\"name\":\"赤豆\"}"
+    },
+    {
+      "name": "后坐力轻微回弹：开火抬枪后自动回落一部分（非全部归位）",
+      "ok": true,
+      "detail": "pitch 0.02 → 开火峰值 0.035 → 回弹后 0.027（kick=0.02 recovered=0.01）"
+    },
+    {
+      "name": "右键开镜 ADS：FOV 64→38 放大、镜筒/照门座隐藏、枪身贴中线前推不遮准星（松开复位）",
+      "ok": true,
+      "detail": "hip={\"fov\":64,\"adsAmt\":0,\"x\":0.26,\"y\":-0.25,\"z\":-0.56,\"hidden\":[false,false]} ads={\"fov\":38,\"adsAmt\":1,\"x\":0,\"y\":-0.113,\"z\":-0.66,\"hidden\":[true,true]} after={\"fov\":64,\"adsAmt\":0,\"x\":0.26,\"y\":-0.25,\"z\":-0.56,\"hidden\":[false,false]}"
+    },
+    {
+      "name": "受击方向弧：右侧中弹指向右（≈+π/2），正前方中弹指向正前（≈0）",
+      "ok": true,
+      "detail": "right=1.57 front=0 classShow=true style=rotate(1.5708rad)"
+    },
+    {
+      "name": "脱战回血：4.5s 内不回血，之后缓慢回满",
+      "ok": true,
+      "detail": "健康值 55 →(2s)55 →(5.8s)67 →(7.3s)80"
+    },
+    {
+      "name": "C 信号铁塔山山脚 ↔ 山顶东缘通视（高低差 6.0m / 距离 27m 无遮挡）",
+      "ok": true,
+      "detail": "ray=null"
+    },
+    {
+      "name": "AI 高低差感知放宽：山脚/山坡红兵（高差≥3.5m、距离≥16m）把山顶玩家锁定为目标",
+      "ok": true,
+      "detail": "命中采样 1 条 例={\"id\":21,\"name\":\"铁锤\",\"x\":50,\"y\":-0.24,\"z\":0.2,\"dy\":-6.24,\"dist\":43}"
+    },
+    {
+      "name": "12v12 AI 自主推进：红队向 C 信号铁塔山进攻到位",
+      "ok": true,
+      "detail": "最近红兵 辣椒 距离=11.47m"
+    },
+    {
+      "name": "C 山交火：FPS 击倒敌人 + 得分连跳 + 红兵头顶 ▼ 标点（画面含小地图）",
+      "ok": true,
+      "detail": "ckill=true popKill=\"+100击倒敌人+50爆头奖励\" spotted=[{\"id\":21,\"name\":\"铁锤\",\"t\":5.9}] pops现在=\"+100击倒敌人+50爆头奖励+25标记敌人 铁锤\""
+    },
+    {
+      "name": "AI 像人一样用掩体：会进高掩体躲避并横向探头开火（coverEntries / peeks 计数）",
+      "ok": true,
+      "detail": "{\"stats\":{\"coverEntries\":85,\"peeks\":5,\"coverFails\":0,\"crouchHides\":67},\"coverMode\":6,\"peeking\":0,\"captureMode\":3,\"advanceMode\":11}"
+    },
+    {
+      "name": "AI 低掩体蹲藏：矮掩体后蹲下藏身（crouchHides 计数 / 场上同时蹲伏采样）",
+      "ok": true,
+      "detail": "crouchHides=67 maxAiCrouched=0"
+    },
+    {
+      "name": "G 手雷：库存 3→2、抛物线弹体、引信爆炸",
+      "ok": true,
+      "detail": "grenades=0 last={\"mode\":\"head\",\"launch\":1.35,\"vy\":8,\"name\":\"铁锤\"}"
+    },
+    {
+      "name": "爆炸 2.5× 击飞分级：手雷炸死的红兵以 2.5× 初速高空翻滚（vy≥10m/s）",
+      "ok": true,
+      "detail": "source=debug-explodeNearest {\"mode\":\"explode\",\"launch\":2.5,\"vy\":23,\"name\":\"红桃\"}"
+    },
+    {
+      "name": "决胜脉冲：蓝队票 <40 时顶栏红脉冲（低票移除后恢复）",
+      "ok": true,
+      "detail": "on=\"pulse-low pulse-low-blue\" anim=lowticket off=\"\""
+    },
+    {
+      "name": "左下角 Canvas 小地图可见（210×210 CSS / 420 画布）",
+      "ok": true,
+      "detail": "{\"w\":210,\"h\":210,\"hidden\":false,\"cw\":420}"
+    },
+    {
+      "name": "AI 沙雕短气泡触发（! / 冲啊! / 我帽子! 等头顶气泡）",
+      "ok": true,
+      "detail": "累计气泡=151 当前显示=3"
+    },
+    {
+      "name": "M 静音开关",
+      "ok": true,
+      "detail": "on=true off=false"
+    },
+    {
+      "name": "按住 Tab 战绩板",
+      "ok": true,
+      "detail": "shown=true rows=26"
+    },
+    {
+      "name": "Esc 暂停",
+      "ok": true,
+      "detail": "paused=true"
+    },
+    {
+      "name": "继续战斗",
+      "ok": true,
+      "detail": "paused=false state=playing"
+    },
+    {
+      "name": "draw calls 合批：战斗中同样显著低于 M1（849）",
+      "ok": true,
+      "detail": "play calls=224 tris=92282 rafFps=120"
+    },
+    {
+      "name": "阵亡触发慢镜并记录真实凶手（killerId / lastKiller）",
+      "ok": true,
+      "detail": "killerId=14 lastKiller=辣条 expect=辣条 timeScale=0.3"
+    },
+    {
+      "name": "阵亡慢镜锁定真实凶手：摄像机朝向凶手（视角夹角 < 45°）",
+      "ok": true,
+      "detail": "夹角=34.65° cam=[42.8,3.2,-8] killer@(80.85,0.5,2.61)"
+    },
+    {
+      "name": "2.5s 慢镜后进入俯视大地图：云朵已隐藏，全图清晰（含 C 铁塔）",
+      "ok": true,
+      "detail": "state=deploy cam=[0,222,54] fov=56 cloudsVisible=false markers=5"
+    },
+    {
+      "name": "点选我方据点空降（高空缓降）",
+      "ok": true,
+      "detail": "target=2 state=playing chuting=true alt=22.38"
+    },
+    {
+      "name": "空降落地恢复战斗",
+      "ok": true,
+      "detail": "landed=true pos=[-2.63,6,-4.29] floor=6"
+    },
+    {
+      "name": "C 蹲伏：eye 降 0.52m / 移速≈0.52× / TPS 玩具兵压扁（rig scaleY 0.64），再按 C 起身恢复",
+      "ok": true,
+      "detail": "eye 2.12→1.6→2.12 scaleY=0.64 站姿 4.78m/s 蹲姿 2.49m/s ratio=0.52"
+    },
+    {
+      "name": "深浅溪涉水减速：深水（floor≈-2.0, depth 2.05）≈0.5× 移速",
+      "ok": true,
+      "detail": "floor=-2 inWater=true v=2.39 ratio=0.5"
+    },
+    {
+      "name": "浅滩蹚水减速：x=26 浅滩（floor≈-0.75, depth 0.13）≈0.8× 移速（明显快于深水）",
+      "ok": true,
+      "detail": "floor=-0.75 inWater=true v=3.89 ratio=0.81 deep=2.39"
+    },
+    {
+      "name": "陡坡/梯田陡坎减速：爬 C 山上层陡坎（tan>0.42）明显慢于平地，且成功登到更高台地",
+      "ok": true,
+      "detail": "v=2.22 ratio=0.47 floor 3.85→5.45"
+    },
+    {
+      "name": "红队票归零→胜利结算（含 得分 统计）",
+      "ok": true,
+      "detail": "title=胜利！ stats=\"4击杀 1阵亡 1占点 800得分 1:07用时\""
+    },
+    {
+      "name": "再来一局：票数/据点/单位/布娃娃/特效/得分/标点/气泡/后坐力 全部重置",
+      "ok": true,
+      "detail": "tickets=[250,250] score=0 spotted=0 bubbleTotal=0 rigs=24 free=[2,3] dup=0 pos=[-87.17,0.5,-0.08]"
+    },
+    {
+      "name": "蓝队票归零→战败结算",
+      "ok": true,
+      "detail": "title=战败…"
+    },
+    {
+      "name": "返回标题回到 menu 并重置",
+      "ok": true,
+      "detail": "state=menu"
+    },
+    {
+      "name": "默认页（真实 Pointer Lock）正常开局并移动",
+      "ok": true,
+      "detail": "locked=true fallback=false moved=3.71m"
+    },
+    {
+      "name": "控制台 0 报错 / 0 未捕获异常",
+      "ok": true,
+      "detail": "errors=0 pageErrors=0 warnings=0"
+    }
+  ],
+  "shots": [
+    "01-menu.png",
+    "02-start-fps-avenue.png",
+    "03-start-fps-tower.png",
+    "10-c-capturing.png",
+    "11-c-capture-pop.png",
+    "04-tps-wall-hidden.png",
+    "05-tps-wall-visible.png",
+    "06-tps-parallax-fight.png",
+    "07-spot-marker.png",
+    "08-kill-scorepop.png",
+    "24-ads-rifle.png",
+    "09-dmg-arc.png",
+    "12a-c-hill-overlook.png",
+    "12-c-hill-fight-spot-score.png",
+    "13-grenade-flight.png",
+    "14-grenade-explosion.png",
+    "14-grenade-explosion.png",
+    "14-grenade-explosion.png",
+    "15-explosion-launch.png",
+    "16-lowticket-pulse.png",
+    "17-death-killer-cam.png",
+    "18-deploy-map-noclouds.png",
+    "19-parachute.png",
+    "25-crouch-fps.png",
+    "26-crouch-tps.png",
+    "27-ford-shallow.png",
+    "28-terraced-hill.png",
+    "20-victory.png",
+    "21-again-reset.png",
+    "22-defeat.png",
+    "23-pointerlock-mode.png"
+  ],
+  "notes": {
+    "headed": true,
+    "executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "world": {
+      "towerTopY": 34,
+      "towerAntennaTopY": 39.1,
+      "towerPos": [
+        0,
+        4.6
+      ],
+      "hillTopY": 6,
+      "cloudsVisible": true,
+      "clouds": 8,
+      "trees": 160,
+      "rocks": 62,
+      "staticTris": 12396,
+      "roads": 13,
+      "navNodes": 75,
+      "coverPoints": 1391,
+      "coverHigh": 851,
+      "coverLow": 540,
+      "fords": [
+        {
+          "x": -26,
+          "halfW": 4.6,
+          "bedY": -0.75
+        },
+        {
+          "x": 26,
+          "halfW": 4.6,
+          "bedY": -0.75
+        }
+      ],
+      "trenches": 4,
+      "mounds": [
+        {
+          "x": -33,
+          "z": 21,
+          "h": 2.5,
+          "topY": 2.5
+        },
+        {
+          "x": 33,
+          "z": 21,
+          "h": 2.5,
+          "topY": 2.5
+        },
+        {
+          "x": -30,
+          "z": -24,
+          "h": 2.3,
+          "topY": 2.45
+        },
+        {
+          "x": 30,
+          "z": -24,
+          "h": 2.3,
+          "topY": 2.45
+        }
+      ],
+      "terracing": {
+        "top": 6,
+        "mid": 3.85,
+        "low": 1.95,
+        "foot": 0.14
+      },
+      "bridges": [
+        {
+          "name": "西石桥",
+          "x": -62,
+          "z": 53.5,
+          "halfW": 5,
+          "deckY": 0.9
+        },
+        {
+          "name": "中南主桥",
+          "x": 0,
+          "z": 50,
+          "halfW": 6,
+          "deckY": 0.9
+        },
+        {
+          "name": "东石桥",
+          "x": 62,
+          "z": 53.5,
+          "halfW": 5,
+          "deckY": 0.9
+        }
+      ],
+      "waterY": -0.62,
+      "streamSamples": [
+        [
+          -124,
+          54.5
+        ],
+        [
+          -90,
+          50
+        ],
+        [
+          -62,
+          53.5
+        ],
+        [
+          -46,
+          55.2
+        ],
+        [
+          -24,
+          52.9
+        ],
+        [
+          0,
+          50
+        ],
+        [
+          24,
+          52.9
+        ],
+        [
+          46,
+          55.2
+        ],
+        [
+          62,
+          53.5
+        ],
+        [
+          90,
+          50
+        ],
+        [
+          124,
+          54.5
+        ]
+      ],
+      "staticMeshTris": 12396,
+      "roadMesh": true
+    },
+    "points": [
+      {
+        "id": "A",
+        "x": -90,
+        "y": 0.5,
+        "z": 0
+      },
+      {
+        "id": "B",
+        "x": 0,
+        "y": 0.5,
+        "z": -62
+      },
+      {
+        "id": "C",
+        "x": 0,
+        "y": 6,
+        "z": 0
+      },
+      {
+        "id": "D",
+        "x": 0,
+        "y": 0.5,
+        "z": 62
+      },
+      {
+        "id": "E",
+        "x": 90,
+        "y": 0.5,
+        "z": 0
+      }
+    ],
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "terracing": {
+      "top": 6,
+      "mid": 3.85,
+      "low": 1.95,
+      "foot": 0.14
+    },
+    "draw": {
+      "m1Baseline": 849,
+      "m1bMenuRef": 240,
+      "m1bPlayRef": 198,
+      "m1cMenu": {
+        "calls": 240,
+        "triangles": 94182,
+        "geometries": 162
+      },
+      "m1cPlay": {
+        "calls": 224,
+        "triangles": 92282,
+        "geometries": 365
+      }
+    },
+    "tpsAim": {
+      "aimErr": 0.44,
+      "aimPlayerDist": 7.67,
+      "hpBefore": 100,
+      "aimPoint": [
+        24.68,
+        3.21,
+        -3.76
+      ],
+      "hit": true
+    },
+    "kill": {
+      "popText": "+25标记敌人 赤豆+100击倒敌人",
+      "launch": {
+        "mode": "gun",
+        "launch": 1,
+        "vy": 6.6,
+        "name": "赤豆"
+      },
+      "scoreDelta": 100,
+      "head": false
+    },
+    "recoil": {
+      "p0": 0.02,
+      "peak": 0.035,
+      "p2": 0.027,
+      "debt0": 0
+    },
+    "ads": {
+      "hip": {
+        "fov": 64,
+        "adsAmt": 0,
+        "x": 0.26,
+        "y": -0.25,
+        "z": -0.56,
+        "hidden": [
+          false,
+          false
+        ]
+      },
+      "ads": {
+        "fov": 38,
+        "adsAmt": 1,
+        "x": 0,
+        "y": -0.113,
+        "z": -0.66,
+        "hidden": [
+          true,
+          true
+        ]
+      },
+      "after": {
+        "fov": 64,
+        "adsAmt": 0,
+        "x": 0.26,
+        "y": -0.25,
+        "z": -0.56,
+        "hidden": [
+          false,
+          false
+        ]
+      }
+    },
+    "dmgArc": {
+      "right": {
+        "angle": 1.57,
+        "t": 0.9
+      },
+      "front": {
+        "angle": 0,
+        "t": 0.9
+      },
+      "style": "rotate(1.5708rad)"
+    },
+    "regen": {
+      "h0": 55,
+      "h1": 55,
+      "h2": 67,
+      "h3": 80
+    },
+    "watchers": {
+      "count": 1,
+      "sample": [
+        {
+          "id": 21,
+          "name": "铁锤",
+          "x": 50,
+          "y": -0.24,
+          "z": 0.2,
+          "dy": -6.24,
+          "dist": 43
+        }
+      ]
+    },
+    "chill": {
+      "ckill": true,
+      "popKill": "+100击倒敌人+50爆头奖励",
+      "pops": "+100击倒敌人+50爆头奖励+25标记敌人 铁锤",
+      "spotted": [
+        {
+          "id": 21,
+          "name": "铁锤",
+          "t": 5.9
+        }
+      ],
+      "score": 700,
+      "kills": 3
+    },
+    "ai": {
+      "stats": {
+        "coverEntries": 85,
+        "peeks": 5,
+        "coverFails": 0,
+        "crouchHides": 67
+      },
+      "coverMode": 6,
+      "peeking": 0,
+      "captureMode": 3,
+      "advanceMode": 11
+    },
+    "aiCrouch": {
+      "crouchHides": 67,
+      "maxAiCrouched": 0
+    },
+    "explodeFallback": {
+      "killed": 1,
+      "lastLaunch": {
+        "mode": "explode",
+        "launch": 2.5,
+        "vy": 23,
+        "name": "红桃"
+      },
+      "name": "红桃"
+    },
+    "grenade": {
+      "gThrow": true,
+      "explKill": false,
+      "explSrc": "debug-explodeNearest",
+      "lastLaunch": {
+        "mode": "explode",
+        "launch": 2.5,
+        "vy": 23,
+        "name": "红桃"
+      }
+    },
+    "minimap": {
+      "w": 210,
+      "h": 210,
+      "hidden": false,
+      "cw": 420
+    },
+    "bubbleTotal": 151,
+    "rafFps": 120,
+    "deathCam": {
+      "camAng": 34.65,
+      "cam": {
+        "pos": [
+          42.8,
+          3.2,
+          -8
+        ],
+        "fov": 60,
+        "dir": [
+          0.64,
+          -0.2,
+          0.74
+        ]
+      },
+      "killer": {
+        "id": 14,
+        "name": "辣条",
+        "team": 1,
+        "alive": true,
+        "health": 100,
+        "x": 80.85,
+        "y": 0.5,
+        "z": 2.61,
+        "spotT": 0,
+        "bubbleT": 0,
+        "bubbleText": "!",
+        "enemyId": 7,
+        "mode": "advance",
+        "crouched": false,
+        "coverLow": false,
+        "kills": 1,
+        "deaths": 1
+      }
+    },
+    "deploy": {
+      "cam": [
+        0,
+        222,
+        54
+      ],
+      "cloudsVisible": false,
+      "tookMs": 2020
+    },
+    "crouch": {
+      "eyeStand": 2.12,
+      "eyeCrouch": 1.6,
+      "crouchScale": 0.64,
+      "landSpd": 4.78,
+      "crouchSpd": 2.49,
+      "ratio": 0.52
+    },
+    "traverse": {
+      "land": 4.78,
+      "deepWater": {
+        "v": 2.39,
+        "ratio": 0.5,
+        "floor": -2,
+        "inWater": true
+      },
+      "ford": {
+        "v": 3.89,
+        "ratio": 0.81,
+        "floor": -0.75,
+        "inWater": true
+      },
+      "slope": {
+        "v": 2.22,
+        "ratio": 0.47,
+        "floor0": 3.85,
+        "floor1": 5.45
+      }
+    },
+    "resultWin": {
+      "title": "胜利！",
+      "stats": "4击杀 1阵亡 1占点 800得分 1:07用时"
+    },
+    "pointerLock": {
+      "locked": true,
+      "fallback": false,
+      "moved": 3.71,
+      "errors2": []
+    },
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "pageErrors": []
+  }
+}

@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { COLORS, MAX_PARTICLES, MAX_TRACERS, type Team } from './config';
 import { randRange } from './math';
-import type { World } from './world';
+import type { WorldLike } from './types';
+import { MAP } from './mapRuntime';
 
 /* ============================================================================
  * 武器数值（M1 突击兵：全自动步枪 + 手枪 + 破片手雷）
@@ -421,13 +422,15 @@ export interface Grenade {
   pos: THREE.Vector3;
   vel: THREE.Vector3;
   fuse: number;
+  fuseMax: number;
   team: Team;
   ownerIsPlayer: boolean;
+  ownerId: number;
   spin: number;
   scaleBase: number;
 }
 
-const GRENADE_FUSE = 2.1;
+export const GRENADE_FUSE = 1.7;
 const GRENADE_GRAVITY = 20;
 
 export class GrenadeManager {
@@ -435,7 +438,7 @@ export class GrenadeManager {
   private sphereGeo = new THREE.SphereGeometry(1, 8, 6);
 
   constructor(scene: THREE.Scene) {
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 16; i++) {
       const mat = new THREE.MeshLambertMaterial({ color: 0x3f5d3a, flatShading: true });
       const mesh = new THREE.Mesh(this.sphereGeo, mat);
       mesh.scale.set(0.16, 0.19, 0.16);
@@ -452,42 +455,57 @@ export class GrenadeManager {
         pos: new THREE.Vector3(),
         vel: new THREE.Vector3(),
         fuse: 0,
+        fuseMax: GRENADE_FUSE,
         team: 0,
         ownerIsPlayer: false,
+        ownerId: -1,
         spin: 0,
         scaleBase: 1,
       });
     }
   }
 
-  throwGrenade(origin: THREE.Vector3, dir: THREE.Vector3, team: Team, ownerIsPlayer: boolean): boolean {
-    let g: Grenade | null = null;
-    for (const c of this.pool) {
-      if (!c.active) {
-        g = c;
-        break;
-      }
-    }
-    if (!g) return false;
+  private acquire(): Grenade | null {
+    for (const c of this.pool) if (!c.active) return c;
+    return null;
+  }
+
+  private launch(g: Grenade, origin: THREE.Vector3, vx: number, vy: number, vz: number, team: Team, ownerIsPlayer: boolean, ownerId: number, fuse: number): void {
     g.active = true;
     g.pos.copy(origin);
-    // 前向初速 + 抬升形成抛物线
-    g.vel.set(dir.x * 14.5, dir.y * 14.5 + 6.4, dir.z * 14.5);
-    g.fuse = GRENADE_FUSE;
+    g.vel.set(vx, vy, vz);
+    g.fuse = fuse;
+    g.fuseMax = fuse;
     g.team = team;
     g.ownerIsPlayer = ownerIsPlayer;
+    g.ownerId = ownerId;
     g.spin = randRange(6, 12);
     g.mat.color.setHex(0x3f5d3a);
     g.mesh.visible = true;
     g.mesh.position.copy(origin);
     g.mesh.scale.set(0.16, 0.19, 0.16);
+  }
+
+  throwGrenade(origin: THREE.Vector3, dir: THREE.Vector3, team: Team, ownerIsPlayer: boolean, ownerId = -1): boolean {
+    const g = this.acquire();
+    if (!g) return false;
+    // 前向初速 + 抬升形成抛物线（按住 G 蓄力时 dir 已由玩家输入决定）
+    this.launch(g, origin, dir.x * 15.5, dir.y * 15.5 + 6.0, dir.z * 15.5, team, ownerIsPlayer, ownerId, GRENADE_FUSE);
+    return true;
+  }
+
+  /** AI 抛物线投掷：直接给初速度与引信（自动解算落点） */
+  lob(origin: THREE.Vector3, vx: number, vy: number, vz: number, team: Team, ownerIsPlayer: boolean, ownerId: number, fuse = 1.7): boolean {
+    const g = this.acquire();
+    if (!g) return false;
+    this.launch(g, origin, vx, vy, vz, team, ownerIsPlayer, ownerId, fuse);
     return true;
   }
 
   update(
     dt: number,
-    world: World,
-    onExplode: (pos: THREE.Vector3, team: Team, ownerIsPlayer: boolean) => void,
+    world: WorldLike,
+    onExplode: (pos: THREE.Vector3, team: Team, ownerIsPlayer: boolean, ownerId: number) => void,
     onBounce?: (pos: THREE.Vector3) => void,
   ): void {
     for (const g of this.pool) {
@@ -531,10 +549,11 @@ export class GrenadeManager {
           if (g.vel.y < 0) g.vel.y = -g.vel.y * 0.25;
         }
       }
-      const rr = Math.hypot(g.pos.x, g.pos.z);
-      if (rr > 106) {
-        g.pos.x *= 106 / rr;
-        g.pos.z *= 106 / rr;
+      // 可玩区为不规则多边形：越界反弹回界内
+      if (!MAP.inBounds(g.pos.x, g.pos.z, 0.5)) {
+        const c = MAP.clampToPoly(g.pos.x, g.pos.z, 0.8);
+        g.pos.x = c.x;
+        g.pos.z = c.z;
         g.vel.x *= -0.4;
         g.vel.z *= -0.4;
       }
@@ -547,7 +566,7 @@ export class GrenadeManager {
         g.mat.color.setHex(blink ? 0xffd23f : 0xe6473d);
       }
       if (g.fuse <= 0) {
-        onExplode(g.pos.clone(), g.team, g.ownerIsPlayer);
+        onExplode(g.pos.clone(), g.team, g.ownerIsPlayer, g.ownerId);
         g.active = false;
         g.mesh.visible = false;
       }

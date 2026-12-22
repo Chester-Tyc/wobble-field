@@ -38,14 +38,17 @@ import {
 } from './config';
 import { approach, clamp, clamp01, lerp, randRange } from './math';
 import { Engine } from './engine';
-import { World, POINTS, INITIAL_CONTROL, getPathToPoint, groundHeight } from './world';
+import { World } from './world';
+import { RidgeWorld, ridgePlayerSpawn } from './ridge';
+import { MAP, setRuntimeMap, type MapId } from './mapRuntime';
 import { Effects, GrenadeManager, WEAPONS, ENEMY_TRACER_COLOR, type WeaponId, type WeaponDef } from './weapons';
 import { Sfx } from './audio';
 import { animateRigAlive, buildRig, buildViewmodel, setRigKind, resetRigPose, type Rig, type Viewmodel } from './soldier';
 import { spawnRagdoll, updateRagdoll, recycleRagdoll, type Ragdoll } from './ragdoll';
 import { moveCharacter } from './physics';
-import { alertAI, createAIState, initAI, updateAI } from './ai';
-import type { Unit, AIContext } from './types';
+import { BODY_REF } from './cover';
+import { alertAI, createAIState, initAI, updateAI, setupSquads, updateSquads, squadSlotOfUnit } from './ai';
+import type { Unit, AIContext, WorldLike } from './types';
 import { Hud } from '../ui/hud';
 
 export type GameState = 'menu' | 'playing' | 'dead' | 'deploy' | 'result';
@@ -83,7 +86,18 @@ export interface PlayerState {
   recoilDebtYaw: number;
   /** Q 标点冷却 */
   spotCooldown: number;
+  /** 蹲伏输入（C 键切换）与平滑过渡量 0..1 */
+  crouch: boolean;
+  crouchAmt: number;
+  /** WOBBLE-001D：按住 G 蓄势（显示抛物线预览），松开投掷 */
+  nadeHold: boolean;
+  nadeHoldT: number;
+  /** 手雷自动补给计时（每 18s 补 1 颗，上限 3） */
+  nadeRegen: number;
 }
+
+const MAX_GRENADES = 3;
+const NADE_REGEN_INTERVAL = 18;
 
 function createPlayerState(): PlayerState {
   return {
@@ -117,6 +131,11 @@ function createPlayerState(): PlayerState {
     recoilDebtPitch: 0,
     recoilDebtYaw: 0,
     spotCooldown: 0,
+    crouch: false,
+    crouchAmt: 0,
+    nadeHold: false,
+    nadeHoldT: 0,
+    nadeRegen: 0,
   };
 }
 
@@ -161,7 +180,9 @@ function rayCylinder(o: THREE.Vector3, d: THREE.Vector3, cx: number, cz: number,
 
 export class Game {
   engine: Engine;
-  world: World;
+  world: WorldLike;
+  mapId: MapId = 'valley';
+  teamSize = 12;
   effects: Effects;
   grenades: GrenadeManager;
   sfx = new Sfx();
@@ -172,10 +193,10 @@ export class Game {
   timeScale = 1;
 
   tickets: [number, number] = [TICKETS_MAX, TICKETS_MAX];
-  control: number[] = [...INITIAL_CONTROL];
-  pointOwner: (Team | null)[] = [BLUE, null, null, null, RED];
-  contested: boolean[] = [false, false, false, false, false];
-  capTeam: (Team | null)[] = [null, null, null, null, null];
+  control: number[] = [];
+  pointOwner: (Team | null)[] = [];
+  contested: boolean[] = [];
+  capTeam: (Team | null)[] = [];
   bleedTimer = 0;
   matchTime = 0;
   time = 0;
@@ -184,6 +205,7 @@ export class Game {
   player!: Unit;
   playerState: PlayerState = createPlayerState();
   aiCtx!: AIContext;
+  private squadNotifyT: Map<string, number> = new Map();
 
   corpses: Ragdoll[] = [];
   private freeRigs: [Rig[], Rig[]] = [[], []];
@@ -210,6 +232,16 @@ export class Game {
   dmgArcT = 0;
   private prevBubble: number[] = [];
   private spotPool: THREE.Mesh[] = [];
+  /** WOBBLE-001D 手雷抛物线预览（按住 G） */
+  private nadeDots: THREE.Mesh[] = [];
+  private nadeDotMat = new THREE.MeshBasicMaterial({ color: 0xffe066, transparent: true, opacity: 0.92, depthTest: false, depthWrite: false });
+  private nadeRing!: THREE.Mesh;
+  private nadeWarnRings: THREE.Mesh[] = [];
+  private nadeLandPos = new THREE.Vector3();
+  private nadeLandValid = false;
+  private nadePreviewOn = false;
+  private chainDepth = 0;
+  private nadeTickT = 0;
   private bubblePool: THREE.Sprite[] = [];
   private bubbleMats = new Map<string, { mat: THREE.SpriteMaterial; w: number; h: number }>();
 
@@ -222,12 +254,23 @@ export class Game {
 
   constructor(public canvas: HTMLCanvasElement) {
     this.engine = new Engine(canvas);
-    this.world = new World(this.engine.scene);
+    const qp = new URLSearchParams(location.search);
+    this.mapId = qp.get('map') === 'ridge' ? 'ridge' : 'valley';
+    const qSize = parseInt(qp.get('size') || '', 10);
+    const qSwap = qp.get('swap') === '1' && this.mapId === 'ridge';
+    setRuntimeMap(this.mapId, qSwap);
+    this.teamSize = qSize === 12 || qSize === 24 ? qSize : MAP.teamSizeDefault;
+    this.world = this.mapId === 'ridge' ? new RidgeWorld(this.engine.scene) : new World(this.engine.scene);
+    this.control = [...MAP.initialControl];
+    this.pointOwner = MAP.points.map((_, i) => (MAP.initialControl[i] > 0.5 ? BLUE : MAP.initialControl[i] < -0.5 ? RED : null));
+    this.contested = MAP.points.map(() => false);
+    this.capTeam = MAP.points.map(() => null);
     this.effects = new Effects(this.engine.scene);
     this.grenades = new GrenadeManager(this.engine.scene);
     this.hud = new Hud(this);
+    this.initNadePreview();
     this.initOverlayPools();
-    this.prevBubble = new Array<number>(24).fill(0);
+    this.prevBubble = new Array<number>(this.teamSize * 2).fill(0);
 
     this.engine.onUnlock = () => {
       if (this.state === 'playing' && !this.paused) this.pause();
@@ -248,10 +291,39 @@ export class Game {
       time: 0,
       control: this.control,
       pointOwner: this.pointOwner,
-      getPathToPoint: (x, z, pointIdx, entry) => getPathToPoint(x, z, pointIdx, entry),
+      contested: this.contested,
+      getPathToPoint: (x, z, pointIdx, entry, avoid) => MAP.getPathToPoint(x, z, pointIdx, entry, avoid),
+      teamSize: this.teamSize,
       aiShoot: (unit, origin, dir) => this.aiShoot(unit, origin, dir),
-      stats: { coverEntries: 0, peeks: 0 },
+      stats: { coverEntries: 0, peeks: 0, coverFails: 0, crouchHides: 0, coverArrives: 0, partialCoverArrivals: 0, entrySwitches: 0, stuckEvents: 0, routeFails: 0, flankDispatches: 0, reinforceEvents: 0, guardAssigns: 0, southFlankArrivals: 0 },
+      coverRecheckLog: [],
+      coverClaims: new Int32Array(this.world.coverPoints.length).fill(-1),
+      throwGrenade: (unit, tx, tz) => this.aiThrowGrenade(unit, tx, tz),
+      activeGrenades: () => this.grenadeMarkers(),
+      onSquadEvent: (evt) => {
+        if (evt.team !== BLUE) return;
+        if (evt.type === 'reinforce') {
+          const key = `reinf:${evt.pointIdx}`;
+          if (this.time - (this.squadNotifyT.get(key) ?? -99) < 3.5) return;
+          this.squadNotifyT.set(key, this.time);
+          const p = MAP.points[evt.pointIdx];
+          this.hud.feed(`<b style="color:#ff7b6b">${p.id} ${p.desc} 遭反攻</b> · ${evt.count} 名队友回援`);
+          this.hud.showToast(`${p.id} 遭反攻 · ${evt.count} 名队友回援`, 2.6);
+        } else if (evt.type === 'guard') {
+          const key = `guard:${evt.pointIdx}`;
+          if (this.time - (this.squadNotifyT.get(key) ?? -99) < 8) return;
+          this.squadNotifyT.set(key, this.time);
+          const p = MAP.points[evt.pointIdx];
+          this.hud.feed(`<b style="color:#8fd3ff">${p.id} ${p.desc}</b> 已占 · 留人守来路`);
+        } else if (evt.type === 'flank') {
+          const key = `flank:${evt.pointIdx}`;
+          if (this.time - (this.squadNotifyT.get(key) ?? -99) < 8) return;
+          this.squadNotifyT.set(key, this.time);
+          this.hud.feed(`<b style="color:#ffd24a">北线受阻</b> · 蓝队小队正在南线绕后`);
+        }
+      },
     };
+    this.squadNotifyT = new Map();
     this.resetMatch();
     this.state = 'menu';
     this.hud.syncPhase();
@@ -264,14 +336,15 @@ export class Game {
    * ====================================================================== */
 
   private buildUnits(): void {
-    for (let i = 0; i < 24; i++) {
-      const team: Team = i < 12 ? BLUE : RED;
+    const T = this.teamSize;
+    for (let i = 0; i < T * 2; i++) {
+      const team: Team = i < T ? BLUE : RED;
       const isPlayer = i === 0;
       const u: Unit = {
         id: i,
         team,
         isPlayer,
-        name: team === BLUE ? BLUE_NAMES[i] : RED_NAMES[i - 12],
+        name: team === BLUE ? (BLUE_NAMES[i] ?? ('蓝兵' + i)) : (RED_NAMES[i - T] ?? ('红兵' + (i - T))),
         pos: new THREE.Vector3(),
         vel: new THREE.Vector3(),
         yaw: team === BLUE ? Math.PI / 2 : -Math.PI / 2,
@@ -289,6 +362,7 @@ export class Game {
         flashTimer: 0,
         aimPitch: 0,
         isChuting: false,
+        crouched: false,
         kills: 0,
         deaths: 0,
         captures: 0,
@@ -303,6 +377,36 @@ export class Game {
       this.units.push(u);
     }
     this.player = this.units[0];
+  }
+
+  private initNadePreview(): void {
+    const geo = new THREE.SphereGeometry(0.085, 6, 5);
+    for (let i = 0; i < 30; i++) {
+      const m = new THREE.Mesh(geo, this.nadeDotMat);
+      m.visible = false;
+      m.renderOrder = 32;
+      m.frustumCulled = false;
+      this.engine.scene.add(m);
+      this.nadeDots.push(m);
+    }
+    const ringGeo = new THREE.RingGeometry(1.55, 1.95, 32);
+    ringGeo.rotateX(-Math.PI / 2);
+    this.nadeRing = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: 0x5cff8a, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthTest: false, depthWrite: false }));
+    this.nadeRing.visible = false;
+    this.nadeRing.renderOrder = 31;
+    this.nadeRing.frustumCulled = false;
+    this.engine.scene.add(this.nadeRing);
+    // 敌方手雷落点红圈（世界空间，4 个复用）
+    const warnGeo = new THREE.RingGeometry(0.94, 1.0, 40);
+    warnGeo.rotateX(-Math.PI / 2);
+    for (let i = 0; i < 4; i++) {
+      const m = new THREE.Mesh(warnGeo, new THREE.MeshBasicMaterial({ color: 0xff3b30, transparent: true, opacity: 0.7, depthWrite: false }));
+      m.visible = false;
+      m.renderOrder = 29;
+      m.frustumCulled = false;
+      this.engine.scene.add(m);
+      this.nadeWarnRings.push(m);
+    }
   }
 
   /* ---------- 头顶标点三角 / 沙雕短气泡 对象池 ---------- */
@@ -391,21 +495,35 @@ export class Game {
     this.freeRigs[rig.team].push(rig);
   }
 
+  /** 基地出生散布点（旧图沿用原位，新图围绕西/东基地按槽位沿 z 排开） */
+  private baseSpawn(team: Team, slot: number): { x: number; z: number } {
+    if (this.mapId === 'ridge') {
+      const b = MAP.teamHome[team];
+      // 24 人基地出生：4 列 × 6 排交错网格（间距 1.8~2.0m），避免开局叠在一个点
+      const idx = ((slot % 24) + 24) % 24;
+      const col = idx % 4;
+      const row = Math.floor(idx / 4);
+      const dir = b.x < 0 ? 1 : -1;
+      return { x: b.x + dir * (7.2 + col * 1.8), z: b.z + (row - 2.5) * 2.0 };
+    }
+    return team === BLUE ? { x: -183, z: -4 + ((slot % 11) - 5) * 0.85 } : { x: 183, z: 6 + ((slot % 12) - 5.5) * 0.85 };
+  }
+
   private findSpawn(px: number, pz: number, spread: number, yHint?: number, minCenterDist = 1.3): THREE.Vector3 {
     for (let i = 0; i < 24; i++) {
       const a = Math.random() * Math.PI * 2;
       const r = minCenterDist + Math.sqrt(Math.random()) * spread;
       const x = px + Math.cos(a) * r;
       const z = pz + Math.sin(a) * r;
-      const gy = groundHeight(x, z);
+      const gy = MAP.groundHeight(x, z);
       if (yHint !== undefined && Math.abs(gy - yHint) > 1.4) continue;
       if (this.world.isBlocked(x, z, 0.62, gy)) continue;
-      if (Math.hypot(x, z) > 103) continue;
+      if (!MAP.inBounds(x, z, 1.5)) continue;
       return new THREE.Vector3(x, gy, z);
     }
     // 兜底：沿 X 轴偏移
     const fx = px + (px <= 0 ? 2.4 : -2.4);
-    return new THREE.Vector3(fx, groundHeight(fx, pz + 1.5), pz + 1.5);
+    return new THREE.Vector3(fx, MAP.groundHeight(fx, pz + 1.5), pz + 1.5);
   }
 
   /** 干净重置一局（不改变 state，由调用方设置） */
@@ -413,8 +531,29 @@ export class Game {
     this.sfx.resume();
     this.effects.clear();
     this.grenades.clear();
+    // 红油桶复位
+    for (const ex of this.world.explosives) {
+      ex.alive = true;
+      ex.mesh.visible = true;
+    }
+    this.chainDepth = 0;
     this.aiCtx.stats.coverEntries = 0;
     this.aiCtx.stats.peeks = 0;
+    this.aiCtx.stats.coverFails = 0;
+    this.aiCtx.stats.crouchHides = 0;
+    this.aiCtx.stats.coverArrives = 0;
+    this.aiCtx.stats.partialCoverArrivals = 0;
+    if (this.aiCtx.coverRecheckLog) this.aiCtx.coverRecheckLog.length = 0;
+    this.aiCtx.stats.entrySwitches = 0;
+    this.aiCtx.stats.stuckEvents = 0;
+    this.aiCtx.stats.routeFails = 0;
+    this.aiCtx.stats.flankDispatches = 0;
+    this.aiCtx.stats.reinforceEvents = 0;
+    this.aiCtx.stats.guardAssigns = 0;
+    this.aiCtx.stats.southFlankArrivals = 0;
+    this.aiCtx.stats.routeKeeps = 0;
+    this.aiCtx.coverClaims.fill(-1);
+    this.squadNotifyT.clear();
 
     // 回收所有布娃娃与存活单位模型
     for (const r of this.corpses) {
@@ -450,9 +589,9 @@ export class Game {
     this.dmgArcAngle = 0;
     this.dmgArcT = 0;
     for (let i = 0; i < this.prevBubble.length; i++) this.prevBubble[i] = 0;
-    for (let i = 0; i < POINTS.length; i++) {
-      this.control[i] = INITIAL_CONTROL[i];
-      this.pointOwner[i] = i === 0 ? BLUE : i === 4 ? RED : null;
+    for (let i = 0; i < MAP.points.length; i++) {
+      this.control[i] = MAP.initialControl[i];
+      this.pointOwner[i] = MAP.initialControl[i] > 0.5 ? BLUE : MAP.initialControl[i] < -0.5 ? RED : null;
       this.contested[i] = false;
       this.capTeam[i] = null;
     }
@@ -478,37 +617,55 @@ export class Game {
       u.flashTimer = 0;
       u.aimPitch = 0;
       u.isChuting = false;
+      u.crouched = false;
       u.animTime = Math.random() * 10;
       u.bubbleText = '';
       u.bubbleT = 0;
       u.spotT = 0;
 
-      // 出生点：检查站大门前的开阔大道，第一眼直视通往 C 信号铁塔的大道与红白铁塔
+      // 出生点（WOBBLE-001E）：
+      //  - 玩家：仍在西关基地 (-184,-4)，开局不被射击；
+      //  - 蓝/红先锋队（小队 0）：在己方 A/D 外侧安全集结点，与敌先锋对称时间出发；
+      //  - 后续北线/南线队：仍由各自基地推进（出发延迟 1.4/2.6s）。
       if (u.isPlayer) {
-        const pos = this.findSpawn(-87.2, 0, 0.05, 0.5, 0.05);
+        // 玩家出生：ridge 对准己方主街/主路正中，旧图仍在西关基地 (-184,-4)
+        const hb = MAP.teamHome[BLUE];
+        const ridgePs = this.mapId === 'ridge' ? (MAP.playerSpawn?.(BLUE) ?? ridgePlayerSpawn(BLUE)) : null;
+        const ps0 = ridgePs ? { x: ridgePs.x, z: ridgePs.z } : { x: -184, z: -4 };
+        const pos = this.findSpawn(ps0.x, ps0.z, 0.05, MAP.terrainHeight(ps0.x, ps0.z), 0.05);
         u.pos.copy(pos);
-        u.yaw = Math.PI / 2;
-      } else if (u.team === BLUE) {
-        const pos = this.findSpawn(-97.6, (u.id - 6.5) * 1.7, 1.0, 0.5, 1.3);
-        u.pos.copy(pos);
-        u.yaw = Math.PI / 2;
+        u.yaw = ridgePs ? ridgePs.yaw + Math.PI : (hb.x < 0 ? Math.PI / 2 : -Math.PI / 2);
       } else {
-        const pos = this.findSpawn(97.6, (u.id - 17.5) * 1.6, 1.3, 0.5, 1.3);
-        u.pos.copy(pos);
-        u.yaw = -Math.PI / 2;
+        const info = squadSlotOfUnit(u.id, this.teamSize);
+        // ridge 开局：先锋与基地都只做 0.2~0.45m 的微抖动，保证 4×6 网格/先锋锚点间距不被随机抖动吃掉
+        // （旧图 valley 保持原散布）。开局不再出现 <0.65m 叠点；后续重生由 spawnAIUnit 同心环隔离采样处理。
+        const tight = this.mapId === 'ridge';
+        if (info.squadIdx === 0) {
+          const rally = MAP.vanguardRally[info.team];
+          const side = info.slot % 2 === 0 ? -1 : 1;
+          const pos = this.findSpawn(rally.x + (info.slot - 1.5) * 1.8, rally.z + side * 1.8, tight ? 0.15 : 1.4, MAP.terrainHeight(rally.x, rally.z), tight ? 0.2 : 0.4);
+          u.pos.copy(pos);
+          u.yaw = MAP.teamHome[info.team].x < 0 ? Math.PI / 2 : -Math.PI / 2;
+        } else {
+          const sp = this.baseSpawn(u.team, info.squadIdx * 4 + info.slot);
+          const pos = this.findSpawn(sp.x, sp.z, tight ? 0.2 : 0.65, MAP.terrainHeight(sp.x, sp.z), tight ? 0.25 : 0.55);
+          u.pos.copy(pos);
+          u.yaw = MAP.teamHome[u.team].x < 0 ? Math.PI / 2 : -Math.PI / 2;
+        }
       }
       const rig = this.acquireRig(u.team);
       setRigKind(rig, 'rifle');
       rig.chute.visible = false;
       rig.root.position.copy(u.pos);
       rig.root.rotation.y = u.yaw;
+      rig.root.scale.set(1, 1, 1);
       rig.root.visible = true;
       u.rig = rig;
     }
 
     // 玩家状态
     const ps = this.playerState;
-    ps.yaw = -Math.PI / 2;
+    ps.yaw = this.mapId === 'ridge' ? (MAP.playerSpawn?.(BLUE)?.yaw ?? -Math.PI / 2) : -Math.PI / 2;
     ps.pitch = 0;
     ps.ads = false;
     ps.adsAmt = 0;
@@ -520,8 +677,13 @@ export class Game {
     ps.reloading = false;
     ps.reloadT = 0;
     ps.switchT = 0;
-    ps.grenades = 3;
+    ps.grenades = MAX_GRENADES;
     ps.grenadeCooldown = 0;
+    ps.nadeHold = false;
+    ps.nadeHoldT = 0;
+    ps.nadeRegen = 0;
+    this.nadePreviewOn = false;
+    this.setNadePreview(false);
     ps.shake = 0;
     ps.bobAmt = 0;
     ps.chuting = false;
@@ -534,13 +696,17 @@ export class Game {
     ps.recoilDebtPitch = 0;
     ps.recoilDebtYaw = 0;
     ps.spotCooldown = 0;
+    ps.crouch = false;
+    ps.crouchAmt = 0;
     if (this.player.rig) setRigKind(this.player.rig, 'rifle');
 
-    // AI 重新分目标
+    // WOBBLE-001E：先建小队（依赖出生位置），再初始化每个 AI 的个体状态
+    this.aiCtx.time = 0;
+    if (this.aiCtx.contested !== this.contested) this.aiCtx.contested = this.contested;
+    setupSquads(this.aiCtx);
     for (const u of this.units) {
       if (!u.isPlayer) initAI(u, this.aiCtx);
     }
-    this.aiCtx.time = 0;
     this.engine.input.reset();
   }
 
@@ -557,7 +723,7 @@ export class Game {
     this.timeScale = 1;
     this.engine.input.reset();
     this.hud.syncPhase();
-    this.hud.showToast('抢下 A～E 据点，把红队 250 票打空！', 3.2);
+    this.hud.showToast(this.mapId === 'ridge' ? '抢下 A～E 五座据点，把红队 250 票打空！C 桥头院与桥下低沟是胜负手' : '抢下 A～D 四座据点，把红队 250 票打空！G 按住瞄准手雷落点', 3.4);
     this.engine.requestLock();
   }
 
@@ -570,7 +736,7 @@ export class Game {
     this.timeScale = 1;
     this.engine.input.reset();
     this.hud.syncPhase();
-    this.hud.showToast('新一局开始！A～E 据点重新洗牌', 2.6);
+    this.hud.showToast(this.mapId === 'ridge' ? '新一局开始！A～E 五座据点重新洗牌' : '新一局开始！A～D 四座据点重新洗牌', 2.6);
     this.engine.requestLock();
   }
 
@@ -602,11 +768,17 @@ export class Game {
   }
 
   canDeployAt(i: number): boolean {
-    if (this.pointOwner[i] === BLUE) return true;
-    // 兜底：蓝队一个点都没有时仍可回 A 基地
-    let any = false;
-    for (let k = 0; k < POINTS.length; k++) if (this.pointOwner[k] === BLUE) any = true;
-    return !any && i === 0;
+    if (i === MAP.deployHome || i === MAP.deployVanguard) return true;
+    if (i < 0 || i >= MAP.points.length) return false;
+    return this.pointOwner[i] === BLUE;
+  }
+
+  /** 部署选项显示名（HUD / 测试共用） */
+  deployLabel(i: number): string {
+    if (i === MAP.deployHome) return '西关基地';
+    if (i === MAP.deployVanguard) return '与前锋同行（安全集结点）';
+    if (i >= 0 && i < MAP.points.length) return `${MAP.points[i].id} ${MAP.points[i].desc}`;
+    return '';
   }
 
   selectDeploy(i: number): void {
@@ -623,45 +795,64 @@ export class Game {
     if (this.state !== 'deploy') return;
     const i = this.deploySelection;
     if (i < 0 || !this.canDeployAt(i)) return;
-    const tp = POINTS[i];
+    const isHome = i === MAP.deployHome;
+    const isVan = i === MAP.deployVanguard;
+    const drop = !isHome && !isVan;
+    const tp = drop ? MAP.points[i] : null;
     const p = this.player;
     const ps = this.playerState;
-    const pos = this.findSpawn(tp.x, tp.z, 4.2, tp.y, 1.6);
+    let pos: THREE.Vector3;
+    const ridgeHomePs = this.mapId === 'ridge' ? (MAP.playerSpawn?.(BLUE) ?? ridgePlayerSpawn(BLUE)) : null;
+    const hs = ridgeHomePs ? { x: ridgeHomePs.x, z: ridgeHomePs.z } : { x: -184, z: -4 };
+    if (isHome) pos = this.findSpawn(hs.x, hs.z, 1.2, MAP.terrainHeight(hs.x, hs.z), 0.5);
+    else if (isVan) pos = this.findSpawn(MAP.vanguardRally[0].x, MAP.vanguardRally[0].z, 2.6, MAP.terrainHeight(MAP.vanguardRally[0].x, MAP.vanguardRally[0].z), 1.2);
+    else pos = this.findSpawn(tp!.x, tp!.z, 4.2, tp!.y, 1.6);
     p.pos.copy(pos);
-    p.pos.y = pos.y + 24;
+    if (drop) p.pos.y = pos.y + 24;
     p.vel.set(0, 0, 0);
     p.alive = true;
     p.health = 100;
-    // 空降保护覆盖整个缓降过程（24m / 5.4 ≈ 4.4s），落地后再给 1.5s
-    p.spawnProtect = 4.8;
-    p.grounded = false;
-    p.isChuting = true;
+    // 空降保护覆盖整个缓降过程；基地/与前锋同行是地面安全出生，给 3s 保护
+    p.spawnProtect = drop ? 4.8 : isVan ? 3.2 : 2.4;
+    p.grounded = !drop;
+    p.isChuting = drop;
     p.startle = 0;
     p.recoil = 0;
     p.moveAmt = 0;
-    // 面向地图中心
-    const dx = -pos.x;
-    const dz = -pos.z;
-    const len = Math.hypot(dx, dz) || 1;
-    ps.yaw = Math.atan2(-dx / len, -dz / len);
-    ps.pitch = -0.1;
-    ps.chuting = true;
+    p.crouched = false;
+    ps.crouch = false;
+    ps.crouchAmt = 0;
+    if (isHome || isVan) {
+      ps.yaw = isHome && ridgeHomePs ? ridgeHomePs.yaw : -Math.PI / 2;
+      ps.pitch = 0;
+    } else {
+      // 面向地图中心
+      const dx = -pos.x;
+      const dz = -pos.z;
+      const len = Math.hypot(dx, dz) || 1;
+      ps.yaw = Math.atan2(-dx / len, -dz / len);
+      ps.pitch = -0.1;
+    }
+    ps.chuting = drop;
     ps.sprinting = false;
     ps.ads = false;
     ps.adsAmt = 0;
     ps.reloading = false;
     ps.switchT = 0;
+    ps.nadeHold = false;
+    ps.nadeHoldT = 0;
     ps.ammo.rifle = WEAPONS.rifle.magSize;
     ps.ammo.pistol = WEAPONS.pistol.magSize;
-    ps.grenades = 3;
+    ps.grenades = MAX_GRENADES;
     ps.grenadeCooldown = 0;
     ps.shake = 0;
     ps.bobAmt = 0;
     const rig = this.acquireRig(BLUE);
     setRigKind(rig, ps.weapon);
-    rig.chute.visible = true;
+    rig.chute.visible = drop;
     rig.root.position.copy(p.pos);
     rig.root.rotation.y = p.yaw;
+    rig.root.scale.set(1, 1, 1);
     rig.root.visible = true;
     p.rig = rig;
 
@@ -670,7 +861,7 @@ export class Game {
     this.timeScale = 1;
     this.sfx.init();
     this.sfx.deploy();
-    this.hud.showToast(`空降部署 → ${tp.id} ${tp.desc}`, 2.4);
+    this.hud.showToast(`部署 → ${this.deployLabel(i)}`, 2.4);
     this.hud.syncPhase();
     this.engine.requestLock();
   }
@@ -696,10 +887,11 @@ export class Game {
     this.handleGlobalKeys();
     // 俯视部署大地图时隐藏云朵，确保 C 铁塔与全图清晰
     this.world.setCloudsHidden(this.state === 'deploy');
+    if (this.state !== 'playing' && this.nadePreviewOn) this.setNadePreview(false);
 
     if (this.state === 'menu') {
       inp.captureMouse = false;
-      this.orbitCamera(time, 0.055, 113, 52, 52);
+      this.orbitCamera(time, 0.055, 205, 86, 52);
       this.engine.updateShadow(ZERO);
       this.world.update(time);
       this.updateWorldVisuals(time);
@@ -711,7 +903,7 @@ export class Game {
 
     if (this.state === 'result') {
       inp.captureMouse = false;
-      this.orbitCamera(time, 0.07, 125, 58, 50);
+      this.orbitCamera(time, 0.07, 214, 92, 50);
       this.engine.updateShadow(ZERO);
       this.world.update(time);
       this.updateWorldVisuals(time);
@@ -800,6 +992,8 @@ export class Game {
 
   /** 俯视部署时相机离地 ~180m，需要放宽雾距避免全图发灰 */
   private setFog(near: number, far: number): void {
+    // 断岭边境：北岭 44m + 两层远景山线，按旧图雾距放宽，避免山体发灰/切边
+    if (this.mapId === 'ridge') { near = Math.max(near, 220); far = Math.max(Math.round(far * 1.45), 900); }
     const fog = this.engine.scene.fog as THREE.Fog | null;
     if (fog && (fog.near !== near || fog.far !== far)) {
       fog.near = near;
@@ -810,9 +1004,9 @@ export class Game {
   private orbitCamera(time: number, speed: number, radius: number, height: number, fov: number): void {
     const cam = this.engine.camera;
     this.setFov(fov);
-    this.setFog(120, 290);
+    this.setFog(160, 520);
     cam.position.set(Math.cos(time * speed) * radius, height, Math.sin(time * speed) * radius);
-    cam.lookAt(0, 2, 0);
+    cam.lookAt(0, 2, -4);
   }
 
   private updatePlayerCamera(realDt: number): void {
@@ -822,7 +1016,7 @@ export class Game {
     const view = ps.chuting ? 'tps' : ps.view;
     const wdef = WEAPONS[ps.weapon];
     this.setFov(lerp(BASE_FOV, wdef.adsFov + (view === 'tps' ? 10 : 0), ps.adsAmt));
-    this.setFog(120, 290);
+    this.setFog(130, 420);
 
     const sh = ps.shake;
     const rightX = Math.cos(ps.yaw);
@@ -830,7 +1024,8 @@ export class Game {
     const damp = 1 - ps.adsAmt * 0.7;
     const bobY = Math.sin(ps.bobPhase * 2) * 0.036 * ps.bobAmt * damp;
     const bobX = Math.cos(ps.bobPhase) * 0.028 * ps.bobAmt * damp;
-    const eyeY = p.pos.y + EYE_HEIGHT;
+    // 蹲伏：眼位随蹲伏量平滑降低约 0.52m
+    const eyeY = p.pos.y + EYE_HEIGHT - 0.52 * ps.crouchAmt;
 
     if (view === 'fps') {
       this.tpsCamDist = 99;
@@ -849,7 +1044,7 @@ export class Game {
       const dirX = -Math.sin(ps.yaw) * cp;
       const dirY = sp;
       const dirZ = -Math.cos(ps.yaw) * cp;
-      const pivot = _v1.set(p.pos.x, p.pos.y + 1.25 + bobY * 0.6, p.pos.z);
+      const pivot = _v1.set(p.pos.x, p.pos.y + 1.25 - 0.4 * ps.crouchAmt + bobY * 0.6, p.pos.z);
       const want = _v2.set(pivot.x - dirX * 4.2 + rightX * 0.85, pivot.y - dirY * 4.2 + 0.45, pivot.z - dirZ * 4.2 + rightZ * 0.85);
       const off = _v3.subVectors(want, pivot);
       const dist = off.length();
@@ -934,7 +1129,7 @@ export class Game {
   private updateDeathCamera(realDt: number): void {
     const cam = this.engine.camera;
     this.setFov(60);
-    this.setFog(120, 290);
+    this.setFog(130, 420);
     const rag = this.deathCorpse;
     const look = rag ? rag.pos : this.player.pos;
     const killer = this.killerId >= 0 ? this.units[this.killerId] : null;
@@ -957,7 +1152,7 @@ export class Game {
         const side = 4.7 + Math.sin(this.deathOrbit) * 0.45;
         const cx = look.x + px * side - ux * 1.9;
         const cz = look.z + pz * side - uz * 1.9;
-        if (Math.hypot(cx, cz) > 127) continue;
+        if (!MAP.inBounds(cx, cz, 1)) continue;
         const gy = this.world.ground(cx, cz) + 1.35;
         const cy = Math.max(look.y + 2.35, gy);
         if (this.world.isBlocked(cx, cz, 0.35, cy - 0.6)) continue;
@@ -983,9 +1178,9 @@ export class Game {
   private updateDeployCamera(): void {
     const cam = this.engine.camera;
     this.setFov(56);
-    this.setFog(380, 780);
-    cam.position.set(0, 222, 54);
-    cam.lookAt(0, 0, 2);
+    this.setFog(620, 1300);
+    if (this.mapId === 'ridge') { cam.position.set(0, 452, 214); cam.lookAt(0, 3, 4); }
+    else { cam.position.set(0, 338, 98); cam.lookAt(0, 0, -4); }
     this.engine.updateShadow(ZERO);
   }
 
@@ -1063,6 +1258,11 @@ export class Game {
     if (inp.pressed('Digit1')) this.switchWeapon('rifle');
     if (inp.pressed('Digit2')) this.switchWeapon('pistol');
     if (inp.pressed('KeyR')) this.startReload();
+    // C 蹲伏切换（低掩体后蹲下躲藏 / 架枪更稳更准；冲刺、跳伞时自动解除）
+    if (inp.pressed('KeyC') && !ps.chuting) {
+      ps.crouch = !ps.crouch;
+      this.sfx.click();
+    }
 
     // 移动输入
     const fwd = (inp.isDown('KeyW') ? 1 : 0) - (inp.isDown('KeyS') ? 1 : 0);
@@ -1083,10 +1283,10 @@ export class Game {
       p.pos.x += p.vel.x * dt;
       p.pos.z += p.vel.z * dt;
       this.world.resolveCircle(p.pos, p.vel, PLAYER_RADIUS);
-      const rr = Math.hypot(p.pos.x, p.pos.z);
-      if (rr > 126) {
-        p.pos.x *= 126 / rr;
-        p.pos.z *= 126 / rr;
+      const clamped = MAP.clampToPoly(p.pos.x, p.pos.z, 1.2);
+      if (clamped.moved) {
+        p.pos.x = clamped.x;
+        p.pos.z = clamped.z;
       }
       p.pos.y -= 5.4 * dt;
       const gy = this.world.support(p.pos.x, p.pos.z, p.pos.y);
@@ -1105,10 +1305,15 @@ export class Game {
       ps.ads = false;
       ps.adsAmt = approach(ps.adsAmt, 0, dt * 8);
     } else {
-      const sprinting = shift && fwd > 0 && !ps.ads && !ps.reloading && ps.switchT <= 0;
+      const wantSprint = shift && fwd > 0 && !ps.ads && !ps.reloading && ps.switchT <= 0;
+      // 冲刺自动起身
+      if (wantSprint && ps.crouch) ps.crouch = false;
+      const sprinting = wantSprint;
       ps.sprinting = sprinting;
-      const maxSpd = ps.ads ? ADS_SPEED : sprinting ? SPRINT_SPEED : WALK_SPEED;
+      let maxSpd = ps.ads ? ADS_SPEED : sprinting ? SPRINT_SPEED : WALK_SPEED;
+      if (ps.crouch) maxSpd *= ps.ads ? 0.72 : 0.52; // 蹲伏移速约 0.52×
       const jump = inp.pressed('Space');
+      if (jump && ps.crouch) ps.crouch = false; // 跳起自动起身
       const res = moveCharacter(p.pos, p.vel, wishX, wishZ, maxSpd, jump, dt, PLAYER_RADIUS, this.world, p.grounded);
       p.grounded = res.grounded;
       p.inWater = res.inWater;
@@ -1117,6 +1322,9 @@ export class Game {
       // 开镜耗时约 0.2s（5/s 上升），收镜约 0.14s：贴脸遭遇战腰射抢时间，中远距离提前开镜
       ps.adsAmt = approach(ps.adsAmt, ps.ads ? 1 : 0, dt * (ps.ads ? 5 : 7));
     }
+    // 蹲伏过渡量 + 同步到单位（影响命中盒 / 角色模型 / TPS）
+    ps.crouchAmt = approach(ps.crouchAmt, ps.crouch && !ps.chuting ? 1 : 0, dt * 8);
+    p.crouched = ps.crouch && !ps.chuting;
     p.yaw = ps.yaw + Math.PI;
 
     // 开火
@@ -1126,16 +1334,36 @@ export class Game {
       if (ps.ammo[ps.weapon] > 0) this.playerFire(wdef);
       else this.startReload();
     }
-    // G 手雷
-    if (inp.pressed('KeyG') && !ps.chuting && ps.grenades > 0 && ps.grenadeCooldown <= 0) {
-      const dir = this.getLookDir(new THREE.Vector3());
-      const origin = _v1.set(p.pos.x, p.pos.y + EYE_HEIGHT - 0.1, p.pos.z).addScaledVector(dir, 0.55);
-      const ok = this.grenades.throwGrenade(origin, dir, BLUE, true);
-      if (ok) {
-        ps.grenades--;
-        ps.grenadeCooldown = 0.95;
-        p.recoil = 0.7;
-        this.sfx.throwWhoosh();
+    // 手雷自动补给：每 18s +1（上限 3）
+    if (ps.grenades < MAX_GRENADES) {
+      ps.nadeRegen += dt;
+      if (ps.nadeRegen >= NADE_REGEN_INTERVAL) {
+        ps.nadeRegen = 0;
+        ps.grenades++;
+        this.hud.showToast('手雷补给 +1', 1.2);
+      }
+    } else ps.nadeRegen = 0;
+
+    // G 手雷（001D）：按住显示抛物线虚线 + 落点圈（红=会伤到友军/自己，绿=安全），松开投掷
+    const canHold = !ps.chuting && ps.grenades > 0 && ps.grenadeCooldown <= 0 && !ps.reloading && ps.switchT <= 0;
+    if (inp.pressed('KeyG') && canHold && !ps.nadeHold) {
+      ps.nadeHold = true;
+      ps.nadeHoldT = 0;
+      ps.ads = false;
+    }
+    if (ps.nadeHold) {
+      if (!canHold) {
+        ps.nadeHold = false;
+        this.setNadePreview(false);
+      } else {
+        ps.nadeHoldT += dt;
+        const dir = this.getLookDir(_v3);
+        this.updateNadePreview(dir, ps.nadeHoldT);
+        if (!inp.isDown('KeyG') || ps.nadeHoldT >= 2.4) {
+          this.throwPlayerGrenade(dir, ps.nadeHoldT);
+          ps.nadeHold = false;
+          this.setNadePreview(false);
+        }
       }
     }
     // Q 标点 Spot：准星指到敌方士兵 → 头顶挂亮红倒三角 6 秒
@@ -1149,12 +1377,173 @@ export class Game {
     ps.bobPhase += dt * (3.0 + hSpeed * 1.45) * (p.grounded ? 1 : 0.25);
     const adsK = ps.adsAmt;
     const spreadNow =
-      lerp(wdef.spreadHip, wdef.spreadAds, adsK) +
-      hSpeed * lerp(0.006, 0.0025, adsK) +
-      (p.grounded ? 0 : lerp(0.035, 0.02, adsK)) +
-      (ps.sprinting ? 0.012 : 0);
+      (lerp(wdef.spreadHip, wdef.spreadAds, adsK) +
+        hSpeed * lerp(0.006, 0.0025, adsK) +
+        (p.grounded ? 0 : lerp(0.035, 0.02, adsK)) +
+        (ps.sprinting ? 0.012 : 0)) *
+      (ps.crouch ? 0.62 : 1); // 蹲姿架枪更稳更准
     ps.gap = 3 + spreadNow * 330;
     p.aimPitch = clamp(ps.pitch * 0.6, -0.5, 0.5);
+  }
+
+  /** 手雷初速随按住时长从 12.6 → 18.0 m/s，抬升 5.6 → 6.8 m/s（预览与实际投掷共用同一组参数） */
+  private nadeParams(holdT: number): { speed: number; lift: number } {
+    const k = clamp01(holdT / 1.3);
+    return { speed: lerp(12.6, 18.0, k), lift: lerp(5.6, 6.8, k) };
+  }
+
+  private nadeOrigin(dir: THREE.Vector3): THREE.Vector3 {
+    const ps = this.playerState;
+    const p = this.player;
+    return new THREE.Vector3(p.pos.x, p.pos.y + EYE_HEIGHT - 0.52 * ps.crouchAmt - 0.08, p.pos.z).addScaledVector(dir, 0.5);
+  }
+
+  /** 模拟手雷抛物线，返回落点；可顺便写入预览点 */
+  private simulateNade(origin: THREE.Vector3, dir: THREE.Vector3, holdT: number, out?: THREE.Vector3[]): { land: THREE.Vector3; blocked: boolean } {
+    const { speed, lift } = this.nadeParams(holdT);
+    const pos = origin.clone();
+    const vel = new THREE.Vector3(dir.x * speed, dir.y * speed + lift, dir.z * speed);
+    const dt = 0.055;
+    let blocked = false;
+    for (let i = 0; i < 128; i++) {
+      vel.y -= 20 * dt;
+      const nx = pos.x + vel.x * dt;
+      const ny = pos.y + vel.y * dt;
+      const nz = pos.z + vel.z * dt;
+      // 撞世界（掩体/地形）：停下作为落点
+      const seg = _v2.set(nx - pos.x, ny - pos.y, nz - pos.z);
+      const len = seg.length();
+      let hitT = -1;
+      if (!MAP.inBounds(nx, nz, 0.4)) {
+        const c = MAP.clampToPoly(nx, nz, 0.8);
+        const gy = MAP.groundHeight(c.x, c.z);
+        return { land: new THREE.Vector3(c.x, gy, c.z), blocked };
+      }
+      const gy = MAP.groundHeight(nx, nz);
+      if (ny <= gy + 0.18) {
+        if (out) out.push(new THREE.Vector3(nx, gy + 0.18, nz));
+        return { land: new THREE.Vector3(nx, gy, nz), blocked };
+      }
+      if (len > 1e-4) {
+        seg.multiplyScalar(1 / len);
+        const wh = this.world.raycast(pos, seg, len);
+        if (wh) {
+          hitT = wh.t;
+          blocked = true;
+          const hx = pos.x + seg.x * hitT;
+          const hy = pos.y + seg.y * hitT;
+          const hz = pos.z + seg.z * hitT;
+          return { land: new THREE.Vector3(hx, Math.max(MAP.groundHeight(hx, hz), hy - 0.1), hz), blocked };
+        }
+      }
+      pos.set(nx, ny, nz);
+      if (out && i % 3 === 0) out.push(pos.clone());
+    }
+    return { land: new THREE.Vector3(pos.x, MAP.groundHeight(pos.x, pos.z), pos.z), blocked };
+  }
+
+  private updateNadePreview(dir: THREE.Vector3, holdT: number): void {
+    const origin = this.nadeOrigin(dir);
+    const pts: THREE.Vector3[] = [];
+    const res = this.simulateNade(origin, dir, holdT, pts);
+    this.nadePreviewOn = true;
+    this.nadeLandPos.copy(res.land);
+    this.nadeLandValid = true;
+    for (let i = 0; i < this.nadeDots.length; i++) {
+      const m = this.nadeDots[i];
+      const pt = pts[i];
+      if (pt) {
+        m.visible = true;
+        m.position.copy(pt);
+      } else m.visible = false;
+    }
+    // 落点圈颜色：会炸到己方/自己 → 红；否则绿
+    let unsafe = false;
+    const p = this.player;
+    if (Math.hypot(p.pos.x - res.land.x, p.pos.z - res.land.z) < 4.2) unsafe = true;
+    for (const u of this.units) {
+      if (!u.alive || u === p) continue;
+      const d = Math.hypot(u.pos.x - res.land.x, u.pos.z - res.land.z);
+      if (d < 4.4 + (u.team === BLUE ? 1.4 : 0)) {
+        if (u.team === BLUE) unsafe = true;
+        else if (d < 4.2) unsafe = true;
+      }
+    }
+    (this.nadeRing.material as THREE.MeshBasicMaterial).color.setHex(unsafe ? 0xff4d4d : 0x5cff8a);
+    this.nadeRing.visible = true;
+    this.nadeRing.position.set(res.land.x, res.land.y + 0.12, res.land.z);
+    const pulse = 1 + Math.sin(this.time * 9) * 0.06;
+    this.nadeRing.scale.setScalar(pulse);
+  }
+
+  private setNadePreview(on: boolean): void {
+    if (!on) this.nadePreviewOn = false;
+    for (const m of this.nadeDots) m.visible = false;
+    this.nadeRing.visible = false;
+    this.nadeLandValid = false;
+    for (const m of this.nadeWarnRings) m.visible = false;
+    this.nadeTickT = 0;
+  }
+
+  private throwPlayerGrenade(dir: THREE.Vector3, holdT: number): void {
+    const ps = this.playerState;
+    const p = this.player;
+    if (ps.grenades <= 0 || ps.grenadeCooldown > 0) return;
+    const origin = this.nadeOrigin(dir);
+    const { speed, lift } = this.nadeParams(holdT);
+    const ok = this.grenades.lob(origin, dir.x * speed, dir.y * speed + lift, dir.z * speed, BLUE, true, p.id);
+    if (ok) {
+      ps.grenades--;
+      ps.grenadeCooldown = 0.9;
+      p.recoil = 0.7;
+      this.sfx.throwWhoosh();
+    }
+  }
+
+  /** 场上所有活跃手雷（小地图 / 预警 / AI 躲雷共用） */
+  grenadeMarkers(): { x: number; z: number; team: Team; fuse: number; ownerIsPlayer: boolean }[] {
+    const out: { x: number; z: number; team: Team; fuse: number; ownerIsPlayer: boolean }[] = [];
+    for (const g of this.grenades.pool) {
+      if (!g.active) continue;
+      out.push({ x: g.pos.x, z: g.pos.z, team: g.team, fuse: g.fuse, ownerIsPlayer: g.ownerIsPlayer });
+    }
+    return out;
+  }
+
+  /** 敌方 AI 扔雷回调：按目标点解算抛物线（固定 1.65s 引信 + 适当高抛过掩体） */
+  private aiThrowGrenade(unit: Unit, tx: number, tz: number): boolean {
+    if (unit.team === RED && Math.random() < 0.0) return false;
+    const dx = tx - unit.pos.x;
+    const dz = tz - unit.pos.z;
+    const dist = Math.hypot(dx, dz);
+    if (dist < 4 || dist > 30) return false;
+    const ox = unit.pos.x + (dx / dist) * 0.45;
+    const oz = unit.pos.z + (dz / dist) * 0.45;
+    const oy = unit.pos.y + 1.55;
+    // 按飞行时间反解抛物线（飞行 0.55~1.30s，落地后留 ~0.35s 以上反应时间）
+    const fuse = 1.65;
+    const ty = MAP.groundHeight(tx, tz) + 0.25;
+    let T = clamp(dist / 13.5, 0.55, 1.28);
+    for (let i = 0; i < 3; i++) {
+      const vx = dx / T;
+      const vz = dz / T;
+      const vy = (ty - oy + 0.5 * 20 * T * T) / T;
+      // 校验最高点不会越过 32m、水平速度不太离谱
+      if (vy > 16) {
+        T = Math.min(1.3, T + 0.15);
+        continue;
+      }
+      const ok = this.grenades.lob(_v1.set(ox, oy, oz), vx, vy, vz, unit.team, false, unit.id, fuse);
+      if (!ok) return false;
+      unit.ai!.grenades = Math.max(0, (unit.ai!.grenades ?? 0) - 1);
+      unit.ai!.grenadeCooldown = randRange(14, 22);
+      unit.ai!.nadeThrowT = 0.55;
+      unit.recoil = 0.7;
+      const dCam = this.engine.camera.position.distanceTo(unit.pos);
+      if (dCam < 30) this.sfx.throwWhoosh();
+      return true;
+    }
+    return false;
   }
 
   private switchWeapon(id: WeaponId): void {
@@ -1195,17 +1584,18 @@ export class Game {
     ps.shake = Math.min(1, ps.shake + (wdef.id === 'pistol' ? 0.14 : 0.07));
     this.sfx.shoot(wdef.sfx);
 
-    const eye = _v1.set(p.pos.x, p.pos.y + EYE_HEIGHT, p.pos.z);
+    const eye = _v1.set(p.pos.x, p.pos.y + EYE_HEIGHT - 0.52 * ps.crouchAmt, p.pos.z);
     const origin = eye.clone();
     const lookDir = this.getLookDir(new THREE.Vector3());
     const hSpeed = Math.hypot(p.vel.x, p.vel.z);
-    // 腰射 vs 开镜（战地式分层）：腰射基础散布大 + 移动/腾空惩罚重；开镜收紧散布、惩罚更小，但移速慢、开镜有 0.2s 延迟
+    // 腰射 vs 开镜（战地式分层）：腰射基础散布大 + 移动/腾空惩罚重；开镜收紧散布、惩罚更小，但移速慢、开镜有 0.2s 延迟；蹲姿再收紧 38%
     const adsK = ps.adsAmt;
     const spread =
-      lerp(wdef.spreadHip, wdef.spreadAds, adsK) +
-      hSpeed * lerp(0.006, 0.0025, adsK) +
-      (p.grounded ? 0 : lerp(0.035, 0.02, adsK)) +
-      (ps.sprinting ? 0.012 : 0);
+      (lerp(wdef.spreadHip, wdef.spreadAds, adsK) +
+        hSpeed * lerp(0.006, 0.0025, adsK) +
+        (p.grounded ? 0 : lerp(0.035, 0.02, adsK)) +
+        (ps.sprinting ? 0.012 : 0)) *
+      (ps.crouch ? 0.62 : 1);
     // TPS 准星视差修复：先用屏幕中心相机射线求出 aimPoint，再从头部朝 aimPoint 发射 Hitscan
     let baseDir: THREE.Vector3;
     if (ps.view === 'tps') {
@@ -1237,7 +1627,7 @@ export class Game {
     });
 
     // 后坐力（在本次射线之后生效）：腰射 ×1.2 上跳更野，开镜 ×0.45 明显更好压；记录其中一部分作为自动回弹量
-    const rk = lerp(1.2, 0.45, adsK);
+    const rk = lerp(1.2, 0.45, adsK) * (ps.crouch ? 0.85 : 1);
     const rp = wdef.recoil * rk * randRange(0.75, 1.2);
     const ry = randRange(-1, 1) * wdef.recoil * 0.35 * rk;
     ps.pitch = clamp(ps.pitch + rp, -1.45, 1.42);
@@ -1278,7 +1668,7 @@ export class Game {
       origin = this.engine.camera.position.clone();
       maxD = SPOT_RANGE + 10;
     } else {
-      origin = new THREE.Vector3(p.pos.x, p.pos.y + EYE_HEIGHT, p.pos.z);
+      origin = new THREE.Vector3(p.pos.x, p.pos.y + EYE_HEIGHT - 0.52 * ps.crouchAmt, p.pos.z);
       maxD = SPOT_RANGE;
     }
     const wh = this.world.raycast(origin, look, maxD);
@@ -1308,12 +1698,16 @@ export class Game {
     let bestT = maxT;
     for (const u of this.units) {
       if (!u.alive || u.team === shooterTeam) continue;
-      const t1 = raySphere(origin, dir, u.pos.x, u.pos.y + 1.66, u.pos.z, 0.33);
+      // R2.1：命中盒与掩体评价共用 BODY_REF 头部/躯干高度（保留不同部位高度差）
+      const pose = u.crouched ? 'crouch' : 'stand';
+      const headY = u.pos.y + BODY_REF.head[pose];
+      const t1 = raySphere(origin, dir, u.pos.x, headY, u.pos.z, 0.33);
       if (t1 !== null && t1 < bestT) {
         bestT = t1;
         best = { unit: u, t: t1, head: true };
       }
-      const t2 = rayCylinder(origin, dir, u.pos.x, u.pos.z, 0.4, u.pos.y + 0.25, u.pos.y + 1.58);
+      const bodyTop = u.pos.y + BODY_REF.torsoTop[pose];
+      const t2 = rayCylinder(origin, dir, u.pos.x, u.pos.z, 0.4, u.pos.y + 0.25, bodyTop);
       if (t2 !== null && t2 < bestT) {
         bestT = t2;
         best = { unit: u, t: t2, head: false };
@@ -1404,6 +1798,8 @@ export class Game {
     // AI 被玩家/敌方打中后立刻警觉（把攻击者设为目标、缩短反应并转向压近）
     if (unit.ai && attacker && attacker !== unit && attacker.alive && attacker.team !== unit.team && this.state === 'playing') {
       alertAI(unit, attacker.id);
+      unit.ai.hurtBy = attacker.id;
+      unit.ai.hurtByT = 12;
     }
     if (unit.isPlayer) {
       this.playerState.shake = Math.min(1.3, this.playerState.shake + 0.28);
@@ -1446,6 +1842,7 @@ export class Game {
     victim.health = 0;
     victim.deaths++;
     victim.isChuting = false;
+    victim.crouched = false;
     victim.spotT = 0;
     victim.bubbleT = 0;
     if (attacker && attacker !== victim) attacker.kills++;
@@ -1475,6 +1872,7 @@ export class Game {
     if (victim.rig) {
       const rig = victim.rig;
       victim.rig = null;
+      rig.root.scale.set(1, 1, 1); // 布娃娃按站姿原尺寸生成
       const isExplode = opts.cause === 'explode';
       const launch = opts.launch ?? (isExplode ? EXPLODE_LAUNCH : opts.headshot ? HEADSHOT_LAUNCH : 1);
       const dir = opts.dir ? _v1.copy(opts.dir).setY(0) : _v1.set(0, 0, 0);
@@ -1512,6 +1910,8 @@ export class Game {
       this.timeScale = SLOWMO_SCALE;
       this.playerState.chuting = false;
       this.playerState.sprinting = false;
+      this.playerState.crouch = false;
+      this.playerState.crouchAmt = 0;
       this.tpsSelfHidden = false;
       this.engine.input.reset();
       this.engine.exitLock();
@@ -1522,8 +1922,8 @@ export class Game {
     this.checkEnd();
   }
 
-  private explode(pos: THREE.Vector3, team: Team, ownerIsPlayer: boolean): void {
-    const RADIUS = 9;
+  private explode(pos: THREE.Vector3, team: Team, ownerIsPlayer: boolean, ownerId = -1): void {
+    const RADIUS = 8.5;
     this.effects.spawnExplosion(pos, RADIUS);
     const camPos = this.engine.camera.position;
     const dCam = camPos.distanceTo(pos);
@@ -1531,7 +1931,7 @@ export class Game {
     if (this.state === 'playing') {
       this.playerState.shake = Math.min(1.5, this.playerState.shake + clamp01(1 - dCam / 28) * 1.15);
     }
-    const attacker = ownerIsPlayer ? this.player : null;
+    const attacker = ownerIsPlayer ? this.player : ownerId >= 0 ? this.units[ownerId] ?? null : null;
     for (const u of this.units) {
       if (!u.alive) continue;
       if (u.team === team && !u.isPlayer) continue; // 队友免伤
@@ -1541,15 +1941,16 @@ export class Game {
       const dy = u.pos.y + 1.0 - pos.y;
       const d = Math.hypot(dx, dy, dz);
       if (d > RADIUS) continue;
-      let dmg = 175 * Math.pow(clamp01(1 - d / RADIUS), 1.1);
-      // 遮挡衰减：爆点到目标胸口之间被掩体挡住 → 只剩 30%
-      const tp = _v3.set(u.pos.x, u.pos.y + 1.1, u.pos.z);
+      // 001D 伤害曲线：中心 150，3m≈95，5m≈55，7m≈20
+      let dmg = 150 * Math.pow(clamp01(1 - d / RADIUS), 0.9);
+      // 掩体衰减：爆点 → 胸口射线被挡住时，高掩体只剩 45%、低掩体 72%、其他实体（墙/建筑）30%
+      const tp = _v3.set(u.pos.x, u.pos.y + (u.crouched ? 0.75 : 1.1), u.pos.z);
       const ray = _v4.subVectors(tp, pos);
       const rl = ray.length();
       if (rl > 0.4) {
         ray.multiplyScalar(1 / rl);
         const hit = this.world.raycast(pos, ray, rl);
-        if (hit && hit.t < rl - 0.5) dmg *= 0.3;
+        if (hit && hit.t < rl - 0.5) dmg *= hit.cover === 'high' ? 0.45 : hit.cover === 'low' ? 0.72 : 0.3;
       }
       if (dmg < 4) continue;
       const dir = new THREE.Vector3(dx, 0, dz);
@@ -1558,6 +1959,21 @@ export class Game {
       const fall = clamp01(1 - d / RADIUS);
       // 爆炸击飞分级：2.5× 高空翻滚大风车
       this.damageUnit(u, dmg, attacker, { headshot: false, dir, impulse: 7.5 + 10 * fall, launch: EXPLODE_LAUNCH, cause: 'explode' });
+    }
+    // 红油桶连锁：被波及 → 桶体隐藏并二次爆炸（最多 6 连，防止极端递归）
+    if (this.chainDepth < 6) {
+      for (const ex of this.world.explosives) {
+        if (!ex.alive) continue;
+        const de = Math.hypot(ex.x - pos.x, ex.z - pos.z);
+        if (de > RADIUS + 0.8) continue;
+        ex.alive = false;
+        ex.mesh.visible = false;
+        this.chainDepth++;
+        this.effects.spawnBurst(_v1.set(ex.x, ex.y + 1.0, ex.z), 0xffb347, 10, 7, 0.16, 0.4, 12);
+        this.explode(new THREE.Vector3(ex.x, ex.y + 0.5, ex.z), team, ownerIsPlayer, ownerId);
+        this.chainDepth--;
+        break; // 一次主爆炸只引爆最近的一只桶，其余交给链式下一层
+      }
     }
   }
 
@@ -1570,6 +1986,9 @@ export class Game {
     this.time += dt;
     this.matchTime += dt;
     this.aiCtx.time = this.time;
+
+    // WOBBLE-001E：小队级任务评估（回援/守来路/南线包抄）先于个体 AI
+    updateSquads(this.aiCtx, dt);
 
     // AI
     for (const u of this.units) {
@@ -1590,11 +2009,12 @@ export class Game {
     this.grenades.update(
       dt,
       this.world,
-      (pos, team, ownerIsPlayer) => this.explode(pos, team, ownerIsPlayer),
+      (pos, team, ownerIsPlayer, ownerId) => this.explode(pos, team, ownerIsPlayer, ownerId),
       (pos) => {
         if (this.engine.camera.position.distanceTo(pos) < 26) this.sfx.bounce();
       },
     );
+    this.updateGrenadeWarnings(dt);
     // 特效与布娃娃
     this.effects.update(dt);
     this.updateCorpses(dt);
@@ -1608,6 +2028,40 @@ export class Game {
     }
     // 标点红三角 / 头顶短气泡 / 标点倒计时
     this.updateUnitOverlays(dt);
+  }
+
+  /** 敌方手雷落地前：世界红圈 + 引信滴答（离玩家越近越急；HUD 边缘预警由 hud 读取 grenadeMarkers） */
+  private updateGrenadeWarnings(dt: number): void {
+    let ri = 0;
+    let nearest = Infinity;
+    const px = this.player.pos.x;
+    const pz = this.player.pos.z;
+    let urgent = false;
+    for (const g of this.grenades.pool) {
+      if (!g.active || g.team !== RED) continue;
+      const d = Math.hypot(g.pos.x - px, g.pos.z - pz);
+      if (d < nearest) {
+        nearest = d;
+        urgent = g.fuse < 0.65;
+      }
+      if (ri < this.nadeWarnRings.length) {
+        const m = this.nadeWarnRings[ri++];
+        const k = 1 - clamp01(g.fuse / g.fuseMax);
+        m.visible = true;
+        m.position.set(g.pos.x, MAP.groundHeight(g.pos.x, g.pos.z) + 0.12, g.pos.z);
+        const pulse = 0.92 + Math.sin(this.time * (10 + k * 16)) * 0.08;
+        m.scale.setScalar(4.4 * pulse);
+        (m.material as THREE.MeshBasicMaterial).opacity = 0.35 + k * 0.5;
+      }
+    }
+    for (; ri < this.nadeWarnRings.length; ri++) this.nadeWarnRings[ri].visible = false;
+    if (nearest < 14 && this.state === 'playing' && this.player.alive) {
+      this.nadeTickT -= dt;
+      if (this.nadeTickT <= 0) {
+        this.sfx.fuseTick(urgent);
+        this.nadeTickT = nearest < 6 ? 0.11 : nearest < 9 ? 0.2 : 0.32;
+      }
+    } else this.nadeTickT = 0;
   }
 
   /** 每帧刷新：Q 标点倒计时与红倒三角、AI 沙雕短气泡（对象池） */
@@ -1659,15 +2113,85 @@ export class Game {
 
   private spawnAIUnit(u: Unit): void {
     const team = u.team;
-    const home = team === BLUE ? 0 : 4;
+    const ownHomeIdx = MAP.initialControl.findIndex((v) => (team === BLUE ? v > 0.5 : v < -0.5));
+    const home = ownHomeIdx >= 0 ? ownHomeIdx : team === BLUE ? 0 : MAP.points.length - 1;
+    // WOBBLE-002：丢失/被争夺的据点不允许刷 AI；候选点须远离敌方（>26m）、近期受击或争夺中的旗点禁用，
+    // 逐级回退到己方其他安全据点 → 基地；基地永远安全可选。
     const owned: number[] = [];
-    for (let i = 0; i < POINTS.length; i++) if (this.pointOwner[i] === team) owned.push(i);
-    let pick: number;
-    if (owned.length === 0) pick = home;
-    else if (owned.includes(home) && Math.random() < 0.45) pick = home;
-    else pick = owned[Math.floor(Math.random() * owned.length)];
-    const tp = POINTS[pick];
-    const pos = this.findSpawn(tp.x, tp.z, 4.6, tp.y, 1.6);
+    for (let i = 0; i < MAP.points.length; i++) {
+      if (this.pointOwner[i] === team && !this.contested[i]) owned.push(i);
+    }
+    const homeBase = MAP.teamHome[team];
+    const recentHit = u.lastDamageTime > 0 && (this.time - u.lastDamageTime) < 3.0;
+    const safeAt = (x: number, z: number): boolean => {
+      if (this.mapId !== 'ridge') return true;
+      for (const e of this.units) {
+        if (!e.alive || e.team === team) continue;
+        if (Math.hypot(e.pos.x - x, e.pos.z - z) < 26) return false;
+      }
+      return true;
+    };
+    const basePos = (): THREE.Vector3 => {
+      // 从基地朝战场内侧出生（换边 swap 时己方基地可能在东侧，不能写死按队伍方向偏移）
+      const off = homeBase.x < 0 ? 8 : -8;
+      return this.findSpawn(homeBase.x + off, homeBase.z, 3.2, MAP.terrainHeight(homeBase.x + off, homeBase.z), 1.2);
+    };
+    let pos: THREE.Vector3 | null = null;
+    if (this.mapId === 'ridge') {
+      if (!recentHit) {
+        const cands = owned.filter((p) => p !== home || Math.random() < 0.45);
+        const shuffled = cands.sort(() => Math.random() - 0.5);
+        for (const pick of shuffled) {
+          const tp = MAP.points[pick];
+          if (safeAt(tp.x, tp.z)) {
+            const spy = this.findSpawn(tp.x, tp.z, 4.6, MAP.terrainHeight(tp.x, tp.z), 1.6);
+            if (safeAt(spy.x, spy.z)) { pos = spy; break; }
+          }
+        }
+      }
+      if (!pos) pos = basePos();
+      // 出生分离：按已存活单位距离做环形采样，避免开局 24 人叠在基地/据点同一点
+      {
+        const evalMinD = (x: number, z: number): number => {
+          let md = Infinity;
+          for (const o of this.units) {
+            if (!o.alive || o === u) continue;
+            const d = Math.hypot(o.pos.x - x, o.pos.z - z);
+            if (d < md) md = d;
+          }
+          return md;
+        };
+        const base = pos;
+        let best = base, bestD = evalMinD(base.x, base.z);
+        if (bestD < 2.1) {
+          // 同心环 × 多角度采样：在 1.2~8m 范围挑“离最近队友最远”的合法落点
+          for (let ring = 0; ring < 11; ring++) {
+            const rad = 1.25 + ring * 0.65;
+            const off = Math.random() * Math.PI * 2;
+            for (let k = 0; k < 16; k++) {
+              const ang = off + (k / 16) * Math.PI * 2;
+              const x = base.x + Math.cos(ang) * rad, z = base.z + Math.sin(ang) * rad;
+              if (!MAP.inBounds(x, z, 1.5)) continue;
+              const gy = this.world.ground(x, z);
+              if (this.world.isBlocked(x, z, 0.55, gy) || Math.abs(gy - base.y) > 1.6) continue;
+              const md = evalMinD(x, z);
+              if (md > bestD) { bestD = md; best = new THREE.Vector3(x, gy, z); }
+            }
+            if (bestD >= 2.8) break;
+          }
+        }
+        pos = best;
+      }
+    } else if (owned.length === 0 || !owned.includes(home) && owned.length > 0 && Math.random() < 0.35) {
+      pos = this.findSpawn(homeBase.x + (team === BLUE ? 8 : -8), homeBase.z, 3.2, 0.5, 1.2);
+    } else if (owned.includes(home) && Math.random() < 0.45) {
+      const tp = MAP.points[home];
+      pos = this.findSpawn(tp.x, tp.z, 4.6, tp.y, 1.6);
+    } else {
+      const pick = owned[Math.floor(Math.random() * owned.length)];
+      const tp = MAP.points[pick];
+      pos = this.findSpawn(tp.x, tp.z, 4.6, tp.y, 1.6);
+    }
     u.pos.copy(pos);
     u.vel.set(0, 0, 0);
     u.alive = true;
@@ -1682,6 +2206,7 @@ export class Game {
     u.startle = 0;
     u.flashTimer = 0;
     u.isChuting = false;
+    u.crouched = false;
     u.bubbleText = '';
     u.bubbleT = 0;
     u.spotT = 0;
@@ -1692,14 +2217,15 @@ export class Game {
     rig.chute.visible = false;
     rig.root.position.copy(u.pos);
     rig.root.rotation.y = u.yaw;
+    rig.root.scale.set(1, 1, 1);
     rig.root.visible = true;
     u.rig = rig;
     initAI(u, this.aiCtx);
   }
 
   private updateConquest(dt: number): void {
-    for (let i = 0; i < POINTS.length; i++) {
-      const tp = POINTS[i];
+    for (let i = 0; i < MAP.points.length; i++) {
+      const tp = MAP.points[i];
       let blue = 0;
       let red = 0;
       let playerIn = false;
@@ -1709,7 +2235,7 @@ export class Game {
         const dx = u.pos.x - tp.x;
         const dz = u.pos.z - tp.z;
         if (dx * dx + dz * dz > r2) continue;
-        if (Math.abs(u.pos.y - tp.y) > 2.2) continue;
+        if (Math.abs(u.pos.y - (tp.levelY ?? tp.y)) > (tp.levelTol ?? 2.2)) continue;
         if (u.team === BLUE) {
           blue++;
           if (u.isPlayer) playerIn = true;
@@ -1750,7 +2276,7 @@ export class Game {
       this.bleedTimer -= BLEED_INTERVAL;
       let bluePts = 0;
       let redPts = 0;
-      for (let i = 0; i < POINTS.length; i++) {
+      for (let i = 0; i < MAP.points.length; i++) {
         if (this.pointOwner[i] === BLUE) bluePts++;
         else if (this.pointOwner[i] === RED) redPts++;
       }
@@ -1761,7 +2287,7 @@ export class Game {
   }
 
   private onPointCaptured(i: number, team: Team, playerInvolved: boolean): void {
-    const p = POINTS[i];
+    const p = MAP.points[i];
     if (playerInvolved) this.player.captures++;
     if (team === BLUE) {
       this.sfx.capture();
@@ -1781,6 +2307,9 @@ export class Game {
     if (!rig) return;
     rig.root.position.copy(u.pos);
     rig.root.rotation.set(0, u.yaw, 0);
+    // 蹲伏：整只玩具兵压扁压低约 36%（视觉+遮挡），起身立即恢复
+    if (u.crouched) rig.root.scale.set(1.05, 0.64, 1.05);
+    else rig.root.scale.set(1, 1, 1);
     const hSpeed = Math.hypot(u.vel.x, u.vel.z);
     u.moveAmt += (clamp(hSpeed / 5.2, 0, 1.3) - u.moveAmt) * Math.min(1, dt * 9);
     u.walkPhase += dt * (2.6 + hSpeed * 1.55);
@@ -1830,7 +2359,7 @@ export class Game {
   }
 
   private updateWorldVisuals(time: number): void {
-    for (let i = 0; i < POINTS.length; i++) {
+    for (let i = 0; i < MAP.points.length; i++) {
       this.world.setPointVisual(i, this.control[i], this.capTeam[i], this.contested[i], time);
     }
   }
@@ -1844,9 +2373,9 @@ export class Game {
     // 默认选中离阵亡点最近的我方据点
     let best = -1;
     let bd = Infinity;
-    for (let i = 0; i < POINTS.length; i++) {
+    for (let i = 0; i < MAP.points.length; i++) {
       if (!this.canDeployAt(i)) continue;
-      const d = Math.hypot(POINTS[i].x - this.player.pos.x, POINTS[i].z - this.player.pos.z);
+      const d = Math.hypot(MAP.points[i].x - this.player.pos.x, MAP.points[i].z - this.player.pos.z);
       if (d < bd) {
         bd = d;
         best = i;
@@ -1864,7 +2393,7 @@ export class Game {
     if (tb > 0 && tr > 0) return;
     const countPts = (team: Team) => {
       let n = 0;
-      for (let i = 0; i < POINTS.length; i++) if (this.pointOwner[i] === team) n++;
+      for (let i = 0; i < MAP.points.length; i++) if (this.pointOwner[i] === team) n++;
       return n;
     };
     let winner: Team;
@@ -1915,6 +2444,9 @@ export class Game {
     }
     return {
       state: this.state,
+      mapId: this.mapId,
+      mapName: MAP.name,
+      teamSize: this.teamSize,
       paused: this.paused,
       timeScale: Math.round(this.timeScale * 100) / 100,
       muted: this.sfx.muted,
@@ -1951,9 +2483,31 @@ export class Game {
         reloading: ps.reloading,
         grounded: p.grounded,
         inWater: p.inWater,
-        floor: Math.round(groundHeight(p.pos.x, p.pos.z) * 100) / 100,
+        floor: Math.round(MAP.groundHeight(p.pos.x, p.pos.z) * 100) / 100,
+        crouch: ps.crouch,
+        crouchAmt: Math.round(ps.crouchAmt * 100) / 100,
+        crouched: p.crouched,
+        eyeY: Math.round((p.pos.y + EYE_HEIGHT - 0.52 * ps.crouchAmt) * 100) / 100,
       },
       deploySelection: this.deploySelection,
+      deployLabel: this.deploySelection >= 0 ? this.deployLabel(this.deploySelection) : '',
+      deployOptions: [
+        ...MAP.points.map((p, i) => ({ i, id: p.id, label: this.deployLabel(i), allowed: this.canDeployAt(i) })),
+        { i: MAP.deployHome, id: '基地', label: this.deployLabel(MAP.deployHome), allowed: true },
+        { i: MAP.deployVanguard, id: '前锋', label: this.deployLabel(MAP.deployVanguard), allowed: true },
+      ],
+      // ---- WOBBLE-001E：小队 / 反攻提示 / 行为证据 ----
+      squads: (this.aiCtx.squads ?? []).map((s) => ({
+        id: s.id, name: s.name, team: s.team, lane: s.lane, task: s.task, target: s.targetPoint,
+        entry: s.entryNode, routeVersion: s.routeVersion, routeLen: s.route.length,
+        alive: s.memberIds.filter((id) => this.units[id]?.alive).length, members: s.memberIds.slice(),
+        x: Math.round(s.anchorX), z: Math.round(s.anchorZ), guardUntil: Math.round(s.guardUntil * 10) / 10,
+      })),
+      squadLogs: {
+        stuck: (this.aiCtx.stuckLog ?? []).slice(-40),
+        reinforce: (this.aiCtx.reinforceLog ?? []).slice(-40),
+        flank: (this.aiCtx.flankLog ?? []).slice(-40),
+      },
       camera: {
         pos: this.engine.camera.position.toArray().map((v) => Math.round(v * 10) / 10),
         fov: Math.round(this.engine.camera.fov * 10) / 10,
@@ -1978,11 +2532,73 @@ export class Game {
       cloudsVisible: this.world.debugInfo().cloudsVisible,
       aiConfig: { viewDist: AI_VIEW_DIST, vertDist: AI_VERT_DIST, separation: AI_SEPARATION_DIST },
       playerRigVisible: this.player.rig ? this.player.rig.root.visible : false,
+      // ---- WOBBLE-001C 追加 ----
+      aiCrouched: this.units.filter((u) => u.ai && u.alive && u.crouched).length,
+      aiCrouchHides: this.aiCtx.stats.crouchHides ?? 0,
+      aiCoverArrives: this.aiCtx.stats.coverArrives ?? 0,
+      aiPartialCoverArrivals: this.aiCtx.stats.partialCoverArrivals ?? 0,
+      playerRigScale: this.player.rig ? Math.round(this.player.rig.root.scale.y * 100) / 100 : 0,
+      // ---- WOBBLE-001D 追加 ----
+      nadeHolding: ps.nadeHold,
+      nadeHoldT: Math.round(ps.nadeHoldT * 100) / 100,
+      nadeLand: this.nadeLandValid ? this.nadeLandPos.toArray().map((v) => Math.round(v * 100) / 100) : null,
+      nadePreviewOn: this.nadePreviewOn,
+      nadeRegen: Math.round(ps.nadeRegen * 10) / 10,
+      grenades: this.grenadeMarkers().map((gn) => ({ x: Math.round(gn.x * 10) / 10, z: Math.round(gn.z * 10) / 10, team: gn.team, fuse: Math.round(gn.fuse * 100) / 100 })),
+      aiGrenades: this.units.filter((u) => u.ai && u.alive && u.team === RED).reduce((s, u) => s + (u.ai!.grenades ?? 0), 0),
+      aiDodging: this.units.filter((u) => u.ai && u.alive && u.ai.nadeDodgeT > 0).length,
+      explosivesAlive: this.world.explosives.filter((e) => e.alive).length,
     };
   }
 
   debugWorldInfo() {
     return this.world.debugInfo();
+  }
+
+  /** 渲染统计（draw calls / 三角形数，供 001B/001D 对比验收） */
+  debugRenderInfo() {
+    const r = this.engine.renderer.info.render;
+    return {
+      calls: r.calls,
+      triangles: r.triangles,
+      geometries: this.engine.renderer.info.memory.geometries,
+      textures: this.engine.renderer.info.memory.textures,
+      fps: this.fpsEstimate,
+    };
+  }
+
+  /** 001D 验收辅助：在玩家面前/指定方向生成一颗敌方手雷，或直接给 AI 手动扔雷 */
+  debugThrowEnemyNadeAt(x: number, z: number, fuse = 1.6): boolean {
+    const p = this.player;
+    const ox = p.pos.x + 0.4;
+    const oz = p.pos.z;
+    const oy = p.pos.y + 1.5;
+    const dx = x - ox;
+    const dz = z - oz;
+    const dist = Math.hypot(dx, dz) || 1;
+    const T = clamp(dist / 11, 0.45, 1.05);
+    const ty = MAP.groundHeight(x, z) + 0.2;
+    const vx = dx / T;
+    const vz = dz / T;
+    const vy = (ty - oy + 0.5 * 20 * T * T) / T;
+    return this.grenades.lob(new THREE.Vector3(ox, oy, oz), vx, vy, vz, RED, false, -1, fuse);
+  }
+
+  /** 001D 验收辅助：给最近的红兵直接下达一次向玩家方向扔雷（真实 AI 抛物线 + 引信 + 伤害） */
+  debugForceAIGrenade(): boolean {
+    const p = this.player;
+    let best: Unit | null = null;
+    let bd = Infinity;
+    for (const u of this.units) {
+      if (!u.alive || u.team !== RED || !u.ai || u.spawnProtect > 0) continue;
+      const d = Math.hypot(u.pos.x - p.pos.x, u.pos.z - p.pos.z);
+      if (d < bd) {
+        bd = d;
+        best = u;
+      }
+    }
+    if (!best) return false;
+    return this.aiThrowGrenade(best, p.pos.x, p.pos.z);
   }
 
   /** 单个单位实时信息（验收瞄准/标点/击杀用） */
@@ -2003,14 +2619,63 @@ export class Game {
       bubbleText: u.bubbleText,
       enemyId: u.ai ? u.ai.enemyId : -1,
       mode: u.ai ? u.ai.mode : '',
+      crouched: u.crouched,
+      coverLow: u.ai ? u.ai.coverLow : false,
       kills: u.kills,
       deaths: u.deaths,
     };
   }
 
+  /** WOBBLE-001E 验收：固定步长离线推进（不渲染、跳过 rAF），返回轨迹采样与事件日志 */
+debugRunSim(seconds: number, sampleEvery = 1, dt = 1 / 30) {
+  const wasPaused = this.paused;
+  this.paused = true;
+  if (this.state === 'menu' || this.state === 'result') { this.state = 'playing'; }
+  const samples: {
+    t: number; owners: (number | null)[]; control: number[]; tickets: number[]; contested: boolean[];
+    squads: { id: number; team: number; task: string; target: number; entry: number; rv: number; x: number; z: number }[];
+    units: [number, number, number, number, number][];
+  }[] = [];
+  const steps = Math.round(seconds / dt);
+  const recordEvery = Math.max(1, Math.round(sampleEvery / dt));
+  for (let s = 1; s <= steps; s++) {
+    this.updateSim(dt, this.time);
+    if (s % recordEvery === 0 || s === steps) {
+      samples.push({
+        t: Math.round(this.time * 10) / 10,
+        owners: this.pointOwner.map((o) => (o === null ? null : o)),
+        control: this.control.map((c) => Math.round(c * 100) / 100),
+        tickets: [Math.round(this.tickets[0]), Math.round(this.tickets[1])],
+        contested: this.contested.slice(),
+        squads: (this.aiCtx.squads ?? []).map((q) => ({
+          id: q.id, team: q.team, task: q.task, target: q.targetPoint, entry: q.entryNode, rv: q.routeVersion,
+          x: Math.round(q.anchorX), z: Math.round(q.anchorZ),
+        })),
+        units: this.units.filter((u) => !u.isPlayer).map((u) => [
+          u.id, u.team, Math.round(u.pos.x * 10) / 10, Math.round(u.pos.z * 10) / 10, u.alive ? 1 : 0,
+        ]),
+      });
+    }
+  }
+  this.paused = wasPaused;
+  const out = {
+    duration: Math.round(this.time * 10) / 10,
+    samples,
+    stats: { ...this.aiCtx.stats },
+    stuckLog: this.aiCtx.stuckLog ?? [],
+    reinforceLog: this.aiCtx.reinforceLog ?? [],
+    flankLog: this.aiCtx.flankLog ?? [],
+  };
+  // 给 6 种子对比压缩轨迹用：完整 samples 可能很大，仅返回最后快照 + 由调用方按需使用
+  return out;
+}
+
   debugTeleport(x: number, z: number, yaw?: number): void {
     const p = this.player;
-    p.pos.set(x, groundHeight(x, z), z);
+    const terrainY = MAP.groundHeight(x, z);
+    const bridgeY = MAP.bridgeSurface(x, z);
+    const standY = bridgeY !== null && bridgeY > terrainY ? bridgeY : terrainY;
+    p.pos.set(x, standY, z);
     p.vel.set(0, 0, 0);
     if (yaw !== undefined) this.playerState.yaw = yaw;
   }
@@ -2131,7 +2796,7 @@ export class Game {
 
   /** 自动化验收：在指定点触发一次玩家手雷爆炸（与真实手雷共用同一套 explode → killUnit 2.5× 击飞路径） */
   debugExplodeAt(x: number, z: number) {
-    const y = groundHeight(x, z) + 0.35;
+    const y = MAP.groundHeight(x, z) + 0.35;
     const k0 = this.player.kills;
     this.explode(new THREE.Vector3(x, y, z), BLUE, true);
     return { killed: this.player.kills - k0, lastLaunch: this.lastLaunch };

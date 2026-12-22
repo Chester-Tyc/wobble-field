@@ -1,0 +1,32 @@
+import { startStatic, launchBrowser, DIST_NEW } from './sim-001e.mjs';
+const { srv, url } = await startStatic(DIST_NEW);
+const b = await launchBrowser();
+const page = await b.newPage({ viewport: { width: 1280, height: 800 } });
+const errs = [];
+page.on('pageerror', e => errs.push(String(e)));
+page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+await page.goto(url + '/?map=ridge&size=24&nolock=1', { waitUntil: 'load' });
+await page.waitForFunction(() => !!window.__wobble, { timeout: 30000 });
+const data = await page.evaluate(() => {
+  const w = window.__wobble;
+  const g = w.game;
+  g.sfx.init = () => {}; g.sfx.ready = () => false;
+  g.startGame();
+  g.paused = true; g.state = 'playing';
+  const world = g.world;
+  const out = {};
+  out.info = g.debugWorldInfo();
+  out.navAudit = w.navAudit();
+  out.rayBridgeDown = w.ray(0, 6.6, 0, 0, -1, 0, 20);
+  out.losUp = world.blockedLOS(new (g.player.pos.constructor)(0, -1.1, 0), new (g.player.pos.constructor)(0, 6.6, 0));
+  out.losUnder = world.blockedLOS(new (g.player.pos.constructor)(0, 1.2, -10), new (g.player.pos.constructor)(0, 1.2, 10));
+  out.player = { x: g.player.pos.x, y: g.player.pos.y, z: g.player.pos.z, yaw: g.playerState.yaw };
+  out.compass = [];
+  const hs = [['spawn', g.player.pos.x, g.player.pos.z], ['town_mid',-164,30], ['pass',-105,0], ['east_road',-36,-12], ['hill_top',-93,-112], ['saddle',8,-108], ['B',-52,-82], ['C',-24,-8], ['D',45,83], ['E',150,-24], ['quarry_floor',166,12], ['rail_culvert',52,103.5], ['baseW',-226,35], ['baseE',230,-35]];
+  for (const [n,x,z] of hs) out.compass.push([n, x, z, +w.terrain(x,z).toFixed(2), w.ground(x,z).toFixed(2)]);
+  return out;
+});
+console.log(JSON.stringify({info:{...data.info, roadsInfo:undefined, pads:undefined}, navAudit:data.navAudit, navAuditN:data.navAudit.length, rayBridgeDown:data.rayBridgeDown, losUp:data.losUp, losUnder:data.losUnder, player:data.player, compass:data.compass}, null, 1));
+if (errs.length) console.log('ERRS', errs);
+await b.close(); srv.close();
+

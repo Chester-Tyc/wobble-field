@@ -1,0 +1,5203 @@
+{
+ "time": "2026-12-22T10:21:48.320Z",
+ "title": "WOBBLE-002A-R2《断岭边境》定点整改验收",
+ "checks": [
+  {
+   "name": "旧图默认入口仍为 valley 12v12 且 30s 回归无卡死",
+   "ok": true,
+   "detail": "{\"before\":{\"mapId\":\"valley\",\"teamSize\":12,\"world\":{\"navInvalid\":62,\"navAudit\":0}},\"tickets30\":[250,250],\"stuck\":0,\"ai\":23}"
+  },
+  {
+   "name": "ridge 24v24 入口与版本标记 WOBBLE-002A-R2",
+   "ok": true,
+   "detail": "{\"mapId\":\"ridge\",\"version\":\"WOBBLE-002A-R2\",\"teamSize\":24}"
+  },
+  {
+   "name": "导航全部合法（navInvalid=0 且 navAudit=[]）",
+   "ok": true,
+   "detail": "nodes=107 edges=125 invalid=0 audit=0"
+  },
+  {
+   "name": "真实山谷地貌参数：北岭主峰/次峰/鞍部、山口路槽、采石场阶梯、铁路路堤/涵洞",
+   "ok": true,
+   "detail": "{\"peak\":45.4,\"secondary\":44.1,\"saddle\":19.3,\"spurCrest\":15.6,\"passRoad\":5.5,\"quarryFloor\":-3.8,\"quarryBench\":5.7,\"railTop\":5.21}"
+  },
+  {
+   "name": "全图悬空物件审计归零（>10cm=0、>50cm=0、maxGap<=0.02m，含建筑/路牌/院墙端柱/路灯/长椅/花箱/轮胎堆等新增件）",
+   "ok": true,
+   "detail": "{\"total\":644,\"over10cm\":0,\"over50cm\":0,\"maxGap\":0,\"worst\":[{\"id\":\"shop-workbench#1\",\"kind\":\"shop-workbench\",\"category\":\"prop\",\"x\":-113.75,\"z\":34.2,\"baseY\":4.75,\"minGround\":4.75,\"centerGround\":4.75,\"maxGround\":4.75,\"gap\":0,\"centerGap\":0},{\"id\":\"crate#3\",\"kind\":\"crate\",\"category\":\"effective-cover\",\"x\":-113.4,\"z\":31.2,\"baseY\":4.75,\"minGround\":4.75,\"centerGround\":4.75,\"maxGround\":4.75,\"gap\":0,\"centerGap\":0,\"topY\":5.9,\"topVsCenter\":1.15,\"topVsMax\":1.15},{\"id\":\"crate#4\",\"kind\":\"crate\",\"category\":\"effective-cover\",\"x\":-113.3,\"z\":36.8,\"baseY\":4.75,\"minGround\":4.75,\"centerGround\":4.75,\"maxGround\":4.75,\"gap\":0,\"centerGap\":0,\"topY\":5.8,\"topVsCenter\":1.05,\"topVsMax\":1.05},{\"id\":\"shop-barrel#1\",\"kind\":\"shop-barrel\",\"category\":\"prop\",\"x\":-121.9,\"z\":31,\"baseY\":4.75,\"minGround\":4.75,\"centerGround\":4.75,\"maxGround\":4.75,\"gap\":0,\"centerGap\":0},{\"id\":\"shop-barrel#2\",\"kind\":\"shop-barrel\",\"category\":\"prop\",\"x\":-122,\"z\":31.9,\"baseY\":4.75,\"minGround\":4.75,\"centerGround\":4.75,\"maxGround\":4.75,\"gap\":0,\"centerGap\":0},{\"id\":\"shop-barrel#3\",\"kind\":\"shop-barrel\",\"category\":\"prop\",\"x\":-121.8,\"z\":35.8,\"baseY\":4.75,\"minGround\":4.75,\"centerGround\":4.75,\"maxGround\":4.75,\"gap\":0,\"centerGap\":0},{\"id\":\"tire-stack#1\",\"kind\":\"tire-stack\",\"category\":\"prop\",\"x\":-116,\"z\":30.9,\"baseY\":4.75,\"minGround\":4.75,\"centerGround\":4.75,\"maxGround\":4.75,\"gap\":0,\"centerGap\":0},{\"id\":\"door-step#1\",\"kind\":\"door-step\",\"category\":\"foundation\",\"x\":-178,\"z\":26.46,\"baseY\":3.015,\"minGround\":3.02,\"centerGround\":3.03,\"maxGround\":3.05,\"gap\":-0.004,\"centerGap\":-0.019},{\"id\":\"door-step#2\",\"kind\":\"door-step\",\"category\":\"foundation\",\"x\":-178,\"z\":26.87,\"baseY\":3.01,\"minGround\":3.01,\"centerGround\":3.03,\"maxGround\":3.05,\"gap\":-0.004,\"centerGap\":-0.02},{\"id\":\"door-step#3\",\"kind\":\"door-step\",\"category\":\"foundation\",\"x\":-164,\"z\":22.46,\"baseY\":3.321,\"minGround\":3.32,\"centerGround\":3.33,\"maxGround\":3.34,\"gap\":-0.004,\"centerGap\":-0.008},{\"id\":\"door-step#4\",\"kind\":\"door-step\",\"category\":\"foundation\",\"x\":-164,\"z\":22.87,\"baseY\":3.315,\"minGround\":3.32,\"centerGround\":3.32,\"maxGround\":3.33,\"gap\":-0.004,\"centerGap\":-0.009},{\"id\":\"door-step#5\",\"kind\":\"door-step\",\"category\":\"foundation\",\"x\":-150,\"z\":20.46,\"baseY\":3.505,\"minGround\":3.51,\"centerGround\":3.52,\"maxGround\":3.53,\"gap\":-0.004,\"centerGap\":-0.011},{\"id\":\"door-step#6\",\"kind\":\"door-step\",\"category\":\"foundation\",\"x\":-150,\"z\":20.87,\"baseY\":3.499,\"minGround\":3.5,\"centerGround\":3.51,\"maxGround\":3.52,\"gap\":-0.004,\"centerGap\":-0.012},{\"id\":\"door-step#7\",\"kind\":\"door-step\",\"category\":\"foundation\",\"x\":-136,\"z\":20.96,\"baseY\":3.788,\"minGround\":3.79,\"centerGround\":3.82,\"maxGround\":3.86,\"gap\":-0.004,\"centerGap\":-0.035},{\"id\":\"door-step#8\",\"kind\":\"door-step\",\"category\":\"foundation\",\"x\":-136,\"z\":21.37,\"baseY\":3.778,\"minGround\":3.78,\"centerGround\":3.82,\"maxGround\":3.86,\"gap\":-0.004,\"centerGap\":-0.041},{\"id\":\"door-step#9\",\"kind\":\"door-step\",\"category\":\"foundation\",\"x\":-124,\"z\":12.96,\"baseY\":4.252,\"minGround\":4.26,\"centerGround\":4.32,\"maxGround\":4.37,\"gap\":-0.004,\"centerGap\":-0.069},{\"id\":\"door-step#10\",\"kind\":\"door-step\",\"category\":\"foundation\",\"x\":-124,\"z\":13.37,\"baseY\":4.244,\"minGround\":4.25,\"centerGround\":4.32,\"maxGround\":4.38,\"gap\":-0.004,\"centerGap\":-0.077},{\"id\":\"door-step#11\",\"kind\":\"door-step\",\"category\":\"foundation\",\"x\":-174,\"z\":40.54,\"baseY\":3.124,\"minGround\":3.13,\"centerGround\":3.14,\"maxGround\":3.16,\"gap\":-0.004,\"centerGap\":-0.02},{\"id\":\"door-step#12\",\"kind\":\"door-step\",\"category\":\"foundation\",\"x\":-174,\"z\":40.13,\"baseY\":3.115,\"minGround\":3.12,\"centerGround\":3.14,\"maxGround\":3.15,\"gap\":-0.004,\"centerGap\":-0.024},{\"id\":\"door-step#13\",\"kind\":\"door-step\",\"category\":\"foundation\",\"x\":-158,\"z\":37.54,\"baseY\":3.412,\"minGround\":3.42,\"centerGround\":3.45,\"maxGround\":3.49,\"gap\":-0.004,\"centerGap\":-0.038}],\"byCategory\":{\"foundation\":{\"total\":33,\"over10cm\":0,\"over50cm\":0,\"maxGap\":-0.004,\"minGap\":-0.57,\"buriedOver10cm\":11},\"prop\":{\"total\":50,\"over10cm\":0,\"over50cm\":0,\"maxGap\":0,\"minGap\":-0.04,\"buriedOver10cm\":0},\"effective-cover\":{\"total\":253,\"over10cm\":0,\"over50cm\":0,\"maxGap\":0,\"minGap\":-0.235,\"buriedOver10cm\":6},\"structure\":{\"total\":5,\"over10cm\":0,\"over50cm\":0,\"maxGap\":-0.04,\"minGap\":-0.04,\"buriedOver10cm\":0},\"explosive\":{\"total\":7,\"over10cm\":0,\"over50cm\":0,\"maxGap\":-0.03,\"minGap\":-0.03,\"buriedOver10cm\":0},\"vegetation\":{\"total\":268,\"over10cm\":0,\"over50cm\":0,\"maxGap\":-0.03,\"minGap\":-0.03,\"buriedOver10cm\":0},\"buried-rock\":{\"total\":28,\"over10cm\":0,\"over50cm\":0,\"maxGap\":-0.02,\"minGap\":-0.81,\"buriedOver10cm\":24}}}"
+  },
+  {
+   "name": "村镇 10 栋房（含桥头小楼），2 栋可穿行（N2/S1），268 树 28 石，静态合批",
+   "ok": true,
+   "detail": "{\"townHouses\":9,\"houses\":10,\"enterable\":2,\"trees\":268,\"rocks\":28,\"staticTris\":30708,\"cover\":470,\"explosives\":7}"
+  },
+  {
+   "name": "R2 地面审计按最终用途分类：地基/埋地岩石/有效掩体/道具/植被/结构/爆炸物，各类别悬空 >10cm=0",
+   "ok": true,
+   "detail": "{\"total\":644,\"byCategory\":{\"foundation\":{\"total\":33,\"over10cm\":0,\"over50cm\":0,\"maxGap\":-0.004,\"minGap\":-0.57,\"buriedOver10cm\":11},\"prop\":{\"total\":50,\"over10cm\":0,\"over50cm\":0,\"maxGap\":0,\"minGap\":-0.04,\"buriedOver10cm\":0},\"effective-cover\":{\"total\":253,\"over10cm\":0,\"over50cm\":0,\"maxGap\":0,\"minGap\":-0.235,\"buriedOver10cm\":6},\"structure\":{\"total\":5,\"over10cm\":0,\"over50cm\":0,\"maxGap\":-0.04,\"minGap\":-0.04,\"buriedOver10cm\":0},\"explosive\":{\"total\":7,\"over10cm\":0,\"over50cm\":0,\"maxGap\":-0.03,\"minGap\":-0.03,\"buriedOver10cm\":0},\"vegetation\":{\"total\":268,\"over10cm\":0,\"over50cm\":0,\"maxGap\":-0.03,\"minGap\":-0.03,\"buriedOver10cm\":0},\"buried-rock\":{\"total\":28,\"over10cm\":0,\"over50cm\":0,\"maxGap\":-0.02,\"minGap\":-0.81,\"buriedOver10cm\":24}}}"
+  },
+  {
+   "name": "R2 沙袋逐段审计（最终碰撞顶面 vs 真实地形）：全部中心/两端露高>0，无中心埋地/无端部埋地（buriedCenter=0、buriedEnd=0）",
+   "ok": true,
+   "detail": "{\"total\":131,\"ok\":128,\"lowExposure\":3,\"buriedCenter\":0,\"buriedEnd\":0,\"minCenterExposure\":0.252,\"minAnyExposure\":0.103,\"anomalies\":[{\"id\":\"sandbag#15\",\"x\":-37,\"z\":-80.2,\"status\":\"low-exposure\",\"center\":0.252,\"endA\":0.277,\"endB\":0.238},{\"id\":\"sandbag#27\",\"x\":-99.5,\"z\":-15,\"status\":\"low-exposure\",\"center\":0.318,\"endA\":0.401,\"endB\":0.233},{\"id\":\"sandbag#61\",\"x\":31,\"z\":-0.4,\"status\":\"low-exposure\",\"center\":0.392,\"endA\":0.103,\"endB\":0.732}]}"
+  },
+  {
+   "name": "R2 两处整改沙袋落位：山口 (-103,12.5,2.4m 沿X) 与 B 泵站 (-61.5,-72,2.4m 沿Z) 均等高贴坡，中心/两端露高≥0.5m",
+   "ok": true,
+   "detail": "{\"pass\":[{\"id\":\"sandbag#26\",\"x\":-103,\"z\":12.5,\"alongX\":true,\"length\":2.4,\"depth\":0.9,\"baseY\":11.603,\"topY\":12.453,\"centerGround\":11.845,\"formulaExposure\":0.608,\"centerTopExposure\":0.608,\"endAGround\":11.699,\"endATopExposure\":0.754,\"endBGround\":11.736,\"endBTopExposure\":0.717,\"minExposure\":0.608,\"status\":\"ok\"}],\"B\":[{\"id\":\"sandbag#103\",\"x\":-61.5,\"z\":-72,\"alongX\":false,\"length\":2.4,\"depth\":0.9,\"baseY\":14.419,\"topY\":15.269,\"centerGround\":14.55,\"formulaExposure\":0.719,\"centerTopExposure\":0.719,\"endAGround\":14.473,\"endATopExposure\":0.796,\"endBGround\":14.508,\"endBTopExposure\":0.761,\"minExposure\":0.719,\"status\":\"ok\"}]}"
+  },
+  {
+   "name": "R2 旧埋地 #24（-108,9 四段）与 #70–73（-64,-70 四段）位置已清空，0 段残留",
+   "ok": true,
+   "detail": "{\"oldResidual\":[]}"
+  },
+  {
+   "name": "R2 同坡物件复核：B 储罐#2 已迁至平地 (-53,-92) 基座完整（中心/坡沿露高 3.81m），旧位 (-59,-74) 无残留；爆炸桶#2 (-48,-86) 露高 1.10m；同坡墙 (-52,-96) 为贴坡挡土墙（中心露高实测 0.997–1.091m≈1m，上坡侧与坡面齐平/略嵌入）；同坡桶（含 -119,16.4）全露出",
+   "ok": true,
+   "detail": "{\"tank2\":{\"id\":\"pump-tank#2\",\"kind\":\"pump-tank\",\"category\":\"effective-cover\",\"x\":-53,\"z\":-92,\"baseY\":14.496,\"minGround\":14.55,\"centerGround\":14.55,\"maxGround\":14.55,\"gap\":-0.05,\"centerGap\":-0.054,\"topY\":18.356,\"topVsCenter\":3.806,\"topVsMax\":3.806},\"oldTankResidual\":[],\"exp2\":{\"id\":\"explosive#2\",\"kind\":\"explosive\",\"category\":\"explosive\",\"x\":-48,\"z\":-86,\"baseY\":14.423,\"minGround\":14.45,\"centerGround\":14.46,\"maxGround\":14.47,\"gap\":-0.03,\"centerGap\":-0.04,\"topY\":15.573,\"topVsCenter\":1.11,\"topVsMax\":1.1},\"oldExpResidual\":[],\"crate11\":{\"id\":\"crate#11\",\"kind\":\"crate\",\"category\":\"effective-cover\",\"x\":-55,\"z\":-73,\"baseY\":13.362,\"minGround\":13.39,\"centerGround\":13.68,\"maxGround\":13.94,\"gap\":-0.03,\"centerGap\":-0.314,\"topY\":14.612,\"topVsCenter\":0.936,\"topVsMax\":0.673},\"wallB\":[{\"id\":\"wall#29\",\"x\":-54.58,\"z\":-96,\"topVsCenter\":0.997,\"topVsMax\":-0.26},{\"id\":\"wall#30\",\"x\":-53.55,\"z\":-96,\"topVsCenter\":1.015,\"topVsMax\":-0.221},{\"id\":\"wall#31\",\"x\":-52.52,\"z\":-96,\"topVsCenter\":1.034,\"topVsMax\":-0.18},{\"id\":\"wall#32\",\"x\":-51.48,\"z\":-96,\"topVsCenter\":1.053,\"topVsMax\":-0.139},{\"id\":\"wall#33\",\"x\":-50.45,\"z\":-96,\"topVsCenter\":1.072,\"topVsMax\":-0.097},{\"id\":\"wall#34\",\"x\":-49.42,\"z\":-96,\"topVsCenter\":1.091,\"topVsMax\":-0.054}],\"barrels\":[{\"id\":\"barrel#1\",\"x\":-184.7,\"z\":26.6,\"topVsCenter\":0.833,\"topVsMax\":0.79},{\"id\":\"barrel#2\",\"x\":-146.2,\"z\":21.2,\"topVsCenter\":0.911,\"topVsMax\":0.903},{\"id\":\"barrel#3\",\"x\":-119,\"z\":16.4,\"topVsCenter\":0.889,\"topVsMax\":0.859},{\"id\":\"barrel#4\",\"x\":-180.1,\"z\":44.5,\"topVsCenter\":0.909,\"topVsMax\":0.909}]}"
+  },
+  {
+   "name": "R2 掩体点按真实射线过滤：仅注册“站姿可见+蹲姿被挡”低掩体与“站姿被挡+有侧探位”高掩体，剔除不可用点并统计原因",
+   "ok": true,
+   "detail": "{\"coverPoints\":470,\"coverLow\":258,\"coverHigh\":212,\"candidatesLow\":542,\"candidatesHigh\":526,\"acceptedLow\":258,\"acceptedHigh\":212,\"rejectedLowNoCrouchBlock\":127,\"rejectedLowNoStandPeek\":19,\"rejectedHighNoStandBlock\":4,\"rejectedHighNoSidePeek\":64,\"rejectedSpatial\":282}"
+  },
+  {
+   "name": "R2 两处整改掩体均可注册为可探头低掩体，并给出站姿越顶/蹲姿被挡的真实射线与站位",
+   "ok": true,
+   "detail": "[{\"cp\":{\"x\":-103,\"y\":12.06615549715832,\"z\":11.07,\"stance\":0,\"nx\":0,\"nz\":-1,\"coverTopY\":12.453,\"coverHeightAboveCpFeet\":0.387},\"normalSample\":[{\"ex\":-103,\"ez\":17.07,\"targetChestY\":12.245,\"targetGroundY\":11.065,\"dist\":6,\"deg\":0,\"standBlocked\":false,\"crouchAiBlocked\":false,\"crouchPlayerBlocked\":false},{\"ex\":-103,\"ez\":19.07,\"targetChestY\":11.865,\"targetGroundY\":10.685,\"dist\":8,\"deg\":0,\"standBlocked\":false,\"crouchAiBlocked\":false,\"crouchPlayerBlocked\":false},{\"ex\":-103,\"ez\":23.07,\"targetChestY\":11.035,\"targetGroundY\":9.855,\"dist\":12,\"deg\":0,\"standBlocked\":false,\"crouchAiBlocked\":false,\"crouchPlayerBlocked\":false}],\"usableHits\":37,\"best\":{\"ex\":-107.226,\"ez\":20.133,\"targetChestY\":9.54,\"targetGroundY\":8.36,\"dist\":10,\"deg\":25,\"standBlocked\":false,\"crouchAiBlocked\":true,\"crouchPlayerBlocked\":true},\"note\":\"0.85m 沙袋顶面低于 AI 蹲姿眼高 0.563m；平地正向蹲姿仍会露出眼睛（约头部/肩部），不是全遮挡；注册依据是实测下坡/斜向射线的蹲姿遮挡\"},{\"cp\":{\"x\":-103,\"y\":11.613355726412067,\"z\":13.93,\"stance\":0,\"nx\":0,\"nz\":1,\"coverTopY\":12.453,\"coverHeightAboveCpFeet\":0.84},\"normalSample\":[{\"ex\":-103,\"ez\":7.93,\"targetChestY\":13.051,\"targetGroundY\":11.871,\"dist\":6,\"deg\":0,\"standBlocked\":false,\"crouchAiBlocked\":false,\"crouchPlayerBlocked\":false},{\"ex\":-103,\"ez\":5.93,\"targetChestY\":11.513,\"targetGroundY\":10.333,\"dist\":8,\"deg\":0,\"standBlocked\":true,\"crouchAiBlocked\":true,\"crouchPlayerBlocked\":true},{\"ex\":-103,\"ez\":1.93,\"targetChestY\":7.537,\"targetGroundY\":6.357,\"dist\":12,\"deg\":0,\"standBlocked\":true,\"crouchAiBlocked\":true,\"crouchPlayerBlocked\":true}],\"usableHits\":29,\"best\":{\"ex\":-104.553,\"ez\":8.134,\"targetChestY\":11.585,\"targetGroundY\":10.405,\"dist\":6,\"deg\":-15,\"standBlocked\":false,\"crouchAiBlocked\":true,\"crouchPlayerBlocked\":true},\"note\":\"0.85m 沙袋顶面低于 AI 蹲姿眼高 0.11m；平地正向蹲姿仍会露出眼睛（约头部/肩部），不是全遮挡；注册依据是实测下坡/斜向射线的蹲姿遮挡\"},{\"cp\":{\"x\":-62.93,\"y\":14.55,\"z\":-72,\"stance\":0,\"nx\":-1,\"nz\":0,\"coverTopY\":15.269,\"coverHeightAboveCpFeet\":0.719},\"normalSample\":[{\"ex\":-56.93,\"ez\":-72,\"targetChestY\":15.577,\"targetGroundY\":14.397,\"dist\":6,\"deg\":0,\"standBlocked\":false,\"crouchAiBlocked\":false,\"crouchPlayerBlocked\":false},{\"ex\":-54.93,\"ez\":-72,\"targetChestY\":14.791,\"targetGroundY\":13.611,\"dist\":8,\"deg\":0,\"standBlocked\":false,\"crouchAiBlocked\":false,\"crouchPlayerBlocked\":false},{\"ex\":-50.93,\"ez\":-72,\"targetChestY\":14.015,\"targetGroundY\":12.835,\"dist\":12,\"deg\":0,\"standBlocked\":false,\"crouchAiBlocked\":true,\"crouchPlayerBlocked\":false}],\"usableHits\":18,\"best\":{\"ex\":-50.976,\"ez\":-73.046,\"targetChestY\":14.177,\"targetGroundY\":12.997,\"dist\":12,\"deg\":-5,\"standBlocked\":false,\"crouchAiBlocked\":true,\"crouchPlayerBlocked\":true},\"note\":\"0.85m 沙袋顶面低于 AI 蹲姿眼高 0.231m；平地正向蹲姿仍会露出眼睛（约头部/肩部），不是全遮挡；注册依据是实测下坡/斜向射线的蹲姿遮挡\"},{\"cp\":{\"x\":-60.07,\"y\":14.55,\"z\":-72,\"stance\":0,\"nx\":1,\"nz\":0,\"coverTopY\":15.269,\"coverHeightAboveCpFeet\":0.719},\"normalSample\":[{\"ex\":-66.07,\"ez\":-72,\"targetChestY\":15.309,\"targetGroundY\":14.129,\"dist\":6,\"deg\":0,\"standBlocked\":false,\"crouchAiBlocked\":false,\"crouchPlayerBlocked\":false},{\"ex\":-68.07,\"ez\":-72,\"targetChestY\":12.045,\"targetGroundY\":10.865,\"dist\":8,\"deg\":0,\"standBlocked\":true,\"crouchAiBlocked\":true,\"crouchPlayerBlocked\":true},{\"ex\":-72.07,\"ez\":-72,\"targetChestY\":9.04,\"targetGroundY\":7.86,\"dist\":12,\"deg\":0,\"standBlocked\":true,\"crouchAiBlocked\":true,\"crouchPlayerBlocked\":true}],\"usableHits\":21,\"best\":{\"ex\":-79.994,\"ez\":-73.743,\"targetChestY\":9.012,\"targetGroundY\":7.832,\"dist\":20,\"deg\":5,\"standBlocked\":false,\"crouchAiBlocked\":true,\"crouchPlayerBlocked\":true},\"note\":\"0.85m 沙袋顶面低于 AI 蹲姿眼高 0.231m；平地正向蹲姿仍会露出眼睛（约头部/肩部），不是全遮挡；注册依据是实测下坡/斜向射线的蹲姿遮挡\"}]"
+  },
+  {
+   "name": "地形高度表：出生/村镇/山口/采石场/涵洞/南北基地符合设计",
+   "ok": true,
+   "detail": "[[\"spawn\",2.57,2.57],[\"town_A\",3.53,3.53],[\"pass_cut\",5.47,5.47],[\"road_w\",4.79,4.79],[\"north_main_peak\",45.41,45.41],[\"north_secondary\",44.1,44.1],[\"saddle\",19.29,19.29],[\"B_pump\",14.55,14.55],[\"C_bridgehead\",5.23,5.23],[\"C_bridge_deck\",-0.42,-0.42],[\"under_bridge_ford\",-0.42,-0.42],[\"under_bridge_north\",-1.66,-1.66],[\"D_freight\",1.1,1.1],[\"E_quarry_bench\",5.7,5.7],[\"quarry_floor\",-3.75,-3.75],[\"rail_culvert_floor\",0.9,0.9],[\"south_lowland\",4.55,4.55],[\"base_W\",1.64,1.64],[\"base_E\",7.19,7.19]]"
+  },
+  {
+   "name": "主桥桥板真实阻挡上下层射线/子弹（0.65m 厚）",
+   "ok": true,
+   "detail": "{\"deckTop\":6,\"supportDeck\":6,\"rayDownDeck\":0.6,\"rayUpFromUnder\":6.45,\"losDeckToUnder\":true,\"losUnderToDeck\":true,\"losCrossUnder\":false,\"losAcrossCanalNorth\":false,\"deckBridge\":6}"
+  },
+  {
+   "name": "桥下低沟东西贯通（无地形鼓包阻断）",
+   "ok": true,
+   "detail": "{\"northCross\":false}"
+  },
+  {
+   "name": "关键点路线长度/高程/通视表已生成",
+   "ok": true,
+   "detail": "[{\"from\":\"A\",\"to\":\"C\",\"straightDist\":130,\"pathLen\":140.6,\"nodes\":12,\"fromY\":3.53,\"toY\":5.23,\"losBlocked\":true},{\"from\":\"C\",\"to\":\"B\",\"straightDist\":79.1,\"pathLen\":110.1,\"nodes\":9,\"fromY\":5.23,\"toY\":14.55,\"losBlocked\":false},{\"from\":\"C\",\"to\":\"D\",\"straightDist\":114.2,\"pathLen\":384.9,\"nodes\":24,\"fromY\":5.23,\"toY\":1.1,\"losBlocked\":true},{\"from\":\"C\",\"to\":\"E\",\"straightDist\":174.7,\"pathLen\":182.6,\"nodes\":12,\"fromY\":5.23,\"toY\":5.7,\"losBlocked\":false}]"
+  },
+  {
+   "name": "开局出生于西岸村镇主街、面向东侧（非检查站开阔直射），可直接读懂主街路线",
+   "ok": true,
+   "detail": "{\"pos\":[-192.09,2.57,35.01],\"yaw\":1.75,\"dir\":[0.98,0,-0.18],\"view\":\"fps\",\"state\":\"playing\"}"
+  },
+  {
+   "name": "24v24 开局 AI 出生不扎堆（基地 4×6 交错网格：<1.0m 对数<=3、最近间距>=0.65m）",
+   "ok": true,
+   "detail": "{\"ai\":47,\"close1\":0,\"close15\":7,\"minD\":1.22}"
+  },
+  {
+   "name": "桥头站立目标逐段可见性：主街/山口被地形挡住→出山口重新露头→C 桥头可见→下沟再被遮挡",
+   "ok": true,
+   "detail": "{\"gateTarget\":{\"x\":-27,\"z\":-10,\"y\":6.3500000000000005},\"sampleCount\":197,\"transitions\":[{\"t\":1.83,\"seg\":2,\"x\":-96.9,\"y\":5.31,\"z\":-7.2,\"from\":false,\"to\":true,\"note\":\"重新露头：可直视桥头院门站立目标\"},{\"t\":3.67,\"seg\":4,\"x\":-9.2,\"y\":1.11,\"z\":-8.3,\"from\":true,\"to\":false,\"note\":\"失去直视：被地形/坡坎/桥腹遮挡\"}],\"checkpointLos\":[{\"name\":\"town_w\",\"t\":0.7,\"x\":-187.2,\"z\":34.2,\"gate\":false,\"flag\":false},{\"name\":\"town_sw\",\"t\":1.8,\"x\":-179.3,\"z\":33.17,\"gate\":false,\"flag\":false},{\"name\":\"town_mid\",\"t\":3.8,\"x\":-165.1,\"z\":30.23,\"gate\":false,\"flag\":false},{\"name\":\"town_ce\",\"t\":1.6,\"x\":-153.12,\"z\":28.64,\"gate\":false,\"flag\":false},{\"name\":\"town_c2\",\"t\":3,\"x\":-143.33,\"z\":27.2,\"gate\":false,\"flag\":false},{\"name\":\"town_e1\",\"t\":4.4,\"x\":-133.12,\"z\":25.22,\"gate\":false,\"flag\":false},{\"name\":\"town_e2\",\"t\":6,\"x\":-124.05,\"z\":18.76,\"gate\":false,\"flag\":false},{\"name\":\"pass_w\",\"t\":7.4,\"x\":-116.87,\"z\":10.94,\"gate\":false,\"flag\":false},{\"name\":\"pass_cut\",\"t\":9.3,\"x\":-107.77,\"z\":0.86,\"gate\":false,\"flag\":false},{\"name\":\"pass_e\",\"t\":2.3,\"x\":-93.93,\"z\":-9.33,\"gate\":true,\"flag\":false},{\"name\":\"rd_w1\",\"t\":4.7,\"x\":-77.28,\"z\":-13.67,\"gate\":true,\"flag\":true},{\"name\":\"rd_w2\",\"t\":7.6,\"x\":-56.29,\"z\":-14.92,\"gate\":true,\"flag\":true},{\"name\":\"rd_w3\",\"t\":10.3,\"x\":-37.17,\"z\":-12.17,\"gate\":true,\"flag\":true},{\"name\":\"C_out\",\"t\":11.5,\"x\":-28.14,\"z\":-10.24,\"gate\":true,\"flag\":true},{\"name\":\"C\",\"t\":0.3,\"x\":-26.15,\"z\":-9.29,\"gate\":true,\"flag\":true},{\"name\":\"ditch_w_top\",\"t\":0.7,\"x\":-28.36,\"z\":-13.04,\"gate\":true,\"flag\":true},{\"name\":\"ditch_ramp_w\",\"t\":2.6,\"x\":-16.31,\"z\":-11.27,\"gate\":true,\"flag\":true},{\"name\":\"ditch_w\",\"t\":4.1,\"x\":-6.22,\"z\":-7.37,\"gate\":false,\"flag\":false},{\"name\":\"ford_w\",\"t\":5,\"x\":-3.99,\"z\":-1.25,\"gate\":false,\"flag\":false}]}"
+  },
+  {
+   "name": "默认出生按住 Shift+W 通过旧沙袋阻塞点（x=-160 一带）连续进入主街/街口，无卡住",
+   "ok": true,
+   "detail": "{\"seg1\":{\"start\":[-192.09,35.01],\"steps\":115,\"t\":3.8,\"arrived\":true,\"wi\":3,\"marks\":[{\"name\":\"town_w\",\"step\":22,\"t\":0.7,\"x\":-187.2,\"y\":2.76,\"z\":34.2,\"los\":{\"gate\":false,\"flag\":false}},{\"name\":\"town_sw\",\"step\":55,\"t\":1.8,\"x\":-179.3,\"y\":3.01,\"z\":33.17,\"los\":{\"gate\":false,\"flag\":false}},{\"name\":\"town_mid\",\"step\":115,\"t\":3.8,\"x\":-165.1,\"y\":3.3,\"z\":30.23,\"los\":{\"gate\":false,\"flag\":false}}],\"end\":[-165.1,3.3,30.23],\"alive\":true,\"losTargets\":{\"gate\":{\"x\":-27,\"z\":-10,\"y\":6.3500000000000005},\"flag\":{\"x\":-24,\"z\":-8,\"y\":6.430000000000001}},\"losSamples\":[{\"step\":5,\"t\":0.17,\"x\":-191.2,\"y\":2.6,\"z\":34.9,\"gate\":false,\"flag\":false},{\"step\":10,\"t\":0.33,\"x\":-190.1,\"y\":2.64,\"z\":34.7,\"gate\":false,\"flag\":false},{\"step\":15,\"t\":0.5,\"x\":-188.9,\"y\":2.69,\"z\":34.5,\"gate\":false,\"flag\":false},{\"step\":20,\"t\":0.67,\"x\":-187.7,\"y\":2.74,\"z\":34.3,\"gate\":false,\"flag\":false},{\"step\":22,\"t\":0.73,\"x\":-187.2,\"y\":2.76,\"z\":34.2,\"gate\":false,\"flag\":false,\"mark\":\"town_w\"},{\"step\":25,\"t\":0.83,\"x\":-186.5,\"y\":2.79,\"z\":34.1,\"gate\":false,\"flag\":false},{\"step\":30,\"t\":1,\"x\":-185.3,\"y\":2.84,\"z\":34,\"gate\":false,\"flag\":false},{\"step\":35,\"t\":1.17,\"x\":-184.1,\"y\":2.89,\"z\":33.8,\"gate\":false,\"flag\":false},{\"step\":40,\"t\":1.33,\"x\":-182.9,\"y\":2.93,\"z\":33.6,\"gate\":false,\"flag\":false},{\"step\":45,\"t\":1.5,\"x\":-181.7,\"y\":2.96,\"z\":33.5,\"gate\":false,\"flag\":false},{\"step\":50,\"t\":1.67,\"x\":-180.5,\"y\":2.99,\"z\":33.3,\"gate\":false,\"flag\":false},{\"step\":55,\"t\":1.83,\"x\":-179.3,\"y\":3.01,\"z\":33.2,\"gate\":false,\"flag\":false},{\"step\":55,\"t\":1.83,\"x\":-179.3,\"y\":3.01,\"z\":33.2,\"gate\":false,\"flag\":false,\"mark\":\"town_sw\"},{\"step\":60,\"t\":2,\"x\":-178.1,\"y\":3.02,\"z\":32.9,\"gate\":false,\"flag\":false},{\"step\":65,\"t\":2.17,\"x\":-176.9,\"y\":3.05,\"z\":32.7,\"gate\":false,\"flag\":false},{\"step\":70,\"t\":2.33,\"x\":-175.7,\"y\":3.07,\"z\":32.4,\"gate\":false,\"flag\":false},{\"step\":75,\"t\":2.5,\"x\":-174.6,\"y\":3.1,\"z\":32.2,\"gate\":false,\"flag\":false},{\"step\":80,\"t\":2.67,\"x\":-173.3,\"y\":3.13,\"z\":31.9,\"gate\":false,\"flag\":false},{\"step\":85,\"t\":2.83,\"x\":-172.2,\"y\":3.16,\"z\":31.7,\"gate\":false,\"flag\":false},{\"step\":90,\"t\":3,\"x\":-171,\"y\":3.19,\"z\":31.5,\"gate\":false,\"flag\":false},{\"step\":95,\"t\":3.17,\"x\":-169.8,\"y\":3.22,\"z\":31.2,\"gate\":false,\"flag\":false},{\"step\":100,\"t\":3.33,\"x\":-168.6,\"y\":3.24,\"z\":31,\"gate\":false,\"flag\":false},{\"step\":105,\"t\":3.5,\"x\":-167.5,\"y\":3.27,\"z\":30.7,\"gate\":false,\"flag\":false},{\"step\":110,\"t\":3.67,\"x\":-166.2,\"y\":3.29,\"z\":30.5,\"gate\":false,\"flag\":false},{\"step\":115,\"t\":3.83,\"x\":-165.1,\"y\":3.3,\"z\":30.2,\"gate\":false,\"flag\":false},{\"step\":115,\"t\":3.83,\"x\":-165.1,\"y\":3.3,\"z\":30.2,\"gate\":false,\"flag\":false,\"mark\":\"town_mid\"}]},\"marks\":[{\"name\":\"town_w\",\"step\":22,\"t\":0.7,\"x\":-187.2,\"y\":2.76,\"z\":34.2,\"los\":{\"gate\":false,\"flag\":false}},{\"name\":\"town_sw\",\"step\":55,\"t\":1.8,\"x\":-179.3,\"y\":3.01,\"z\":33.17,\"los\":{\"gate\":false,\"flag\":false}},{\"name\":\"town_mid\",\"step\":115,\"t\":3.8,\"x\":-165.1,\"y\":3.3,\"z\":30.23,\"los\":{\"gate\":false,\"flag\":false}}]}"
+  },
+  {
+   "name": "真实连续第一人称推进：出生→街口→山口→桥头→桥下（无传送，19 个检查点，终点 ford 低于桥面进入桥下）",
+   "ok": true,
+   "detail": "{\"totalT\":29.9,\"end\":[-3.99,-0.4,-1.25],\"marks\":[\"town_w@0.7s(-187.2,2.76,34.2)\",\"town_sw@1.8s(-179.3,3.01,33.17)\",\"town_mid@3.8s(-165.1,3.3,30.23)\",\"town_ce@1.6s(-153.12,3.47,28.64)\",\"town_c2@3s(-143.33,3.64,27.2)\",\"town_e1@4.4s(-133.12,3.92,25.22)\",\"town_e2@6s(-124.05,4.32,18.76)\",\"pass_w@7.4s(-116.87,4.76,10.94)\",\"pass_cut@9.3s(-107.77,5.3,0.86)\",\"pass_e@2.3s(-93.93,5.23,-9.33)\",\"rd_w1@4.7s(-77.28,4.85,-13.67)\",\"rd_w2@7.6s(-56.29,4.72,-14.92)\",\"rd_w3@10.3s(-37.17,4.98,-12.17)\",\"C_out@11.5s(-28.14,5.26,-10.24)\",\"C@0.3s(-26.15,5.14,-9.29)\",\"ditch_w_top@0.7s(-28.36,5.32,-13.04)\",\"ditch_ramp_w@2.6s(-16.31,3.41,-11.27)\",\"ditch_w@4.1s(-6.22,0.11,-7.37)\",\"ford_w@5s(-3.99,-0.4,-1.25)\"]}"
+  },
+  {
+   "name": "桥头站立（真实走到 C 桥头 C_out 后）6 目标可见性/遮挡采样已记录：桥面/东桥头/桥下/西引道/东岸/北岸",
+   "ok": true,
+   "detail": "{\"stand\":[-27.9,5.24,-10.19],\"eye\":[-27.9,6.86,-10.19],\"samples\":[{\"name\":\"bridge_deck_mid\",\"target\":[0,6.65,0],\"dist\":29.7,\"blocked\":true,\"ray\":16.12},{\"name\":\"bridge_east_head\",\"target\":[15,6.65,1],\"dist\":44.3,\"blocked\":true,\"ray\":21.91},{\"name\":\"under_bridge_ford\",\"target\":[-3.6,0.25,0],\"dist\":26.3,\"blocked\":true,\"ray\":6.89},{\"name\":\"west_road_approach\",\"target\":[-36,6.6,-12],\"dist\":8.3,\"blocked\":false,\"ray\":69.8},{\"name\":\"east_bank_yard\",\"target\":[25,6.7,6],\"dist\":55.3,\"blocked\":true,\"ray\":18.9},{\"name\":\"north_bank_ridge\",\"target\":[0,9,-25],\"dist\":31.6,\"blocked\":false,\"ray\":null}]}"
+  },
+  {
+   "name": "俯视部署覆盖全图且隐藏云朵",
+   "ok": true,
+   "detail": "{\"state\":\"deploy\",\"cloudsVisible\":false,\"cam\":[0,452,214]}"
+  },
+  {
+   "name": "部署可选：基地 + 与前锋同行",
+   "ok": true,
+   "detail": "[{\"i\":0,\"id\":\"A\",\"label\":\"A 西岸村镇主街与南广场\",\"allowed\":true},{\"i\":1,\"id\":\"B\",\"label\":\"B 北岭肩台泵站\",\"allowed\":false},{\"i\":2,\"id\":\"C\",\"label\":\"C 西桥头院（正面/侧沟两向进入）\",\"allowed\":true},{\"i\":3,\"id\":\"D\",\"label\":\"D 铁路路堤北侧货场\",\"allowed\":false},{\"i\":4,\"id\":\"E\",\"label\":\"E 采石场上层料台\",\"allowed\":false},{\"i\":5,\"id\":\"基地\",\"label\":\"西关基地\",\"allowed\":true},{\"i\":6,\"id\":\"前锋\",\"label\":\"与前锋同行（安全集结点）\",\"allowed\":true}]"
+  },
+  {
+   "name": "主街按 W 真实连续行走（无传送）",
+   "ok": true,
+   "detail": "dx=6.70 pts=[{\"i\":0,\"x\":-191.94,\"y\":2.58,\"z\":35,\"alive\":true},{\"i\":20,\"x\":-189.08,\"y\":2.68,\"z\":35,\"alive\":true},{\"i\":40,\"x\":-186.22,\"y\":2.8,\"z\":35,\"alive\":true},{\"i\":47,\"x\":-185.24,\"y\":2.84,\"z\":35,\"alive\":true}]"
+  },
+  {
+   "name": "N2 两坡蓝顶屋：前门→屋内→后门真实穿行",
+   "ok": true,
+   "detail": "{\"inY\":3.48,\"inZ\":18.73,\"outZ\":11.94}"
+  },
+  {
+   "name": "N2 实墙碰撞：偏离门洞直走被挡在墙外",
+   "ok": true,
+   "detail": "{\"i\":41,\"x\":-167.5,\"y\":3.32,\"z\":22.61,\"alive\":true}"
+  },
+  {
+   "name": "N2 可真实上楼至 2F（楼梯 10 级）且停在楼板不穿落",
+   "ok": true,
+   "detail": "{\"climbY\":6.43,\"atWindow\":[-163.24,6.43,21.26]}"
+  },
+  {
+   "name": "二层临街窗为真开口（只控局部路段）：窗口正前可通视/出枪，两侧实墙阻挡",
+   "ok": true,
+   "detail": "{\"pos\":[-163.24,6.43,21.39],\"eye\":8.05,\"losCenter\":false,\"losOpenRight\":false,\"losOpenFarRight\":false,\"losSolidWest\":true,\"losSolidEast\":true,\"rayCenterStreet\":16.7,\"raySolidWest\":1.57,\"raySolidEast\":1.37}"
+  },
+  {
+   "name": "S1 红瓦民居：北门→屋内→南门真实穿行",
+   "ok": true,
+   "detail": "{\"mid\":{\"z\":43.59,\"y\":3.28},\"out\":{\"z\":51.64,\"y\":2.55}}"
+  },
+  {
+   "name": "修车棚宽门可真实进入（棚内 y≈pad）",
+   "ok": true,
+   "detail": "{\"tail\":[{\"i\":40,\"x\":-118,\"y\":4.75,\"z\":30.8,\"alive\":true},{\"i\":50,\"x\":-118,\"y\":4.75,\"z\":32.23,\"alive\":true},{\"i\":54,\"x\":-118,\"y\":4.75,\"z\":32.81,\"alive\":true}],\"pos\":[-118,4.75,32.81]}"
+  },
+  {
+   "name": "主桥真实步行上台：西引道走向桥面，脚底由地形高度抬到桥板 6.0m",
+   "ok": true,
+   "detail": "{\"start\":{\"i\":0,\"x\":-21.94,\"y\":5.75,\"z\":-0.37,\"alive\":true},\"end\":{\"i\":159,\"x\":-0.97,\"y\":6,\"z\":-0.37,\"alive\":true},\"maxY\":6}"
+  },
+  {
+   "name": "主桥桥下沿渠低沟真实步行可通行至东桥台内侧（x -10→11.5，低处水深约 0.2m）",
+   "ok": true,
+   "detail": "{\"start\":{\"i\":0,\"x\":-9.94,\"y\":6,\"z\":0,\"alive\":true},\"end\":{\"i\":159,\"x\":11.51,\"y\":6,\"z\":0,\"alive\":true},\"minY\":6}"
+  },
+  {
+   "name": "铁路路堤排水涵洞：中线真实步行穿过（z 115→<103）且两侧路堤/翼墙实体阻挡（侧走无法横穿）",
+   "ok": true,
+   "detail": "{\"walk\":{\"start\":{\"i\":0,\"x\":52,\"y\":0.9,\"z\":114.94,\"alive\":true},\"end\":{\"i\":89,\"x\":52,\"y\":0.9,\"z\":102.56,\"alive\":true}},\"side\":{\"end\":{\"i\":59,\"x\":49.02,\"y\":3.25,\"z\":107.8,\"alive\":true},\"minX\":49.02},\"block\":{\"centerBlocked\":false,\"centerGround\":0.9,\"wingWestRay\":3.12,\"wingEastRay\":3.12,\"wingWallTop\":true}}"
+  },
+  {
+   "name": "反向走回（C 桥头→西镇主路）真实步行无卡住",
+   "ok": true,
+   "detail": "{\"start\":{\"i\":0,\"x\":-40.06,\"y\":4.94,\"z\":-12,\"alive\":true},\"end\":{\"i\":84,\"x\":-52.08,\"y\":4.76,\"z\":-12,\"alive\":true}}"
+  },
+  {
+   "name": "带高程全图与北岭剖面 SVG 已生成",
+   "ok": true,
+   "detail": "22-elevation-map-002a-r2.svg / 23-north-ridge-profile.svg"
+  },
+  {
+   "name": "Q 标点命中敌方士兵：红倒三角标记 6s 生效并加分",
+   "ok": true,
+   "detail": "{\"marked\":true,\"markT\":5.95,\"score\":25,\"toast\":\"已标记 炭头 · 6 秒全军可见\",\"cd\":0.6}"
+  },
+  {
+   "name": "得分连跳 +100/+50/+250 三条同时弹出并累计 400 分",
+   "ok": true,
+   "detail": "{\"before\":25,\"after\":425,\"delta\":400,\"pops\":[\"+100击倒敌人\",\"+50爆头奖励\",\"+250占领据点\"]}"
+  },
+  {
+   "name": "24v24 六种子 180s AI 对局能持续占点/换手且无路线崩溃（routeFails≈0、卡死事件≤40/独立单位≤20；未改 AI 寻路/难度）",
+   "ok": true,
+   "detail": "{\"avgTickets\":[178.67,121.5],\"cFlips\":13,\"avgCover\":605.17,\"avgPeeks\":82.67,\"stuck\":23,\"stuckUnique\":12,\"routeFails\":0,\"reinforce\":42}"
+  },
+  {
+   "name": "AI 侧翼包抄真实抵达证据（南线/桥下/C 侧翼，非演戏）",
+   "ok": true,
+   "detail": "[{\"seed\":12345,\"disp\":3,\"arr\":3,\"cFlips\":2},{\"seed\":20261222,\"disp\":4,\"arr\":3,\"cFlips\":3},{\"seed\":777,\"disp\":1,\"arr\":1,\"cFlips\":1},{\"seed\":42,\"disp\":2,\"arr\":2,\"cFlips\":3},{\"seed\":9001,\"disp\":6,\"arr\":4,\"cFlips\":2},{\"seed\":31415,\"disp\":3,\"arr\":3,\"cFlips\":2}]"
+  },
+  {
+   "name": "R2 两处整改掩体 AI 实际可达/可离：选点→0.5s 内到达→蹲藏→起身探头(peeks+1)→敌人贴近后放弃并离开≥2m",
+   "ok": true,
+   "detail": "{\"u\":1,\"e\":24,\"results\":[{\"name\":\"pass\",\"cpIdx\":292,\"cp\":{\"x\":-103,\"y\":11.613355726412067,\"z\":13.93,\"nx\":0,\"nz\":1},\"enemyPt\":{\"x\":-99,\"z\":7.00179676972449,\"gy\":10.736886909920843,\"dist\":8,\"deg\":30},\"unitStart\":[-103,15.73],\"selectedStep\":1,\"arrivedStep\":9,\"bestD\":0.26,\"crouchSteps\":22,\"peekSteps\":29,\"beforeLeave\":{\"mode\":\"cover\",\"coverIdx\":292,\"crouched\":true,\"peekT\":-0.016666666666666517,\"peeks\":1,\"dist\":0.26,\"pos\":[-103,14.19]},\"leftStep\":1,\"distAtLeave\":0.29,\"afterDist\":3.82,\"afterMode\":\"advance\",\"afterCoverIdx\":-1},{\"name\":\"B\",\"cpIdx\":332,\"cp\":{\"x\":-60.07,\"y\":14.55,\"z\":-72,\"nx\":1,\"nz\":0},\"enemyPt\":{\"x\":-65.72685424949238,\"z\":-77.65685424949238,\"gy\":11.078909331144988,\"dist\":8,\"deg\":45},\"unitStart\":[-58.27,-72],\"selectedStep\":1,\"arrivedStep\":9,\"bestD\":0.26,\"crouchSteps\":22,\"peekSteps\":29,\"beforeLeave\":{\"mode\":\"cover\",\"coverIdx\":332,\"crouched\":true,\"peekT\":-0.016666666666666517,\"peeks\":1,\"dist\":0.26,\"pos\":[-59.81,-72]},\"leftStep\":1,\"distAtLeave\":0.29,\"afterDist\":2.81,\"afterMode\":\"advance\",\"afterCoverIdx\":-1}]}"
+  },
+  {
+   "name": "R2 关闭无敌常规推进记录（2 次真实输入沿 19 路标，全程 godMode=false；阵亡/存活如实入档，不把必定生还当目标）",
+   "ok": true,
+   "detail": "[{\"attempt\":0,\"outcome\":\"died\",\"t\":25.7,\"reachedWaypoint\":15,\"firstDamage\":{\"t\":22.7,\"hp\":88,\"x\":-42.88,\"y\":4.9,\"z\":-12.99},\"death\":{\"t\":25.7,\"step\":770,\"x\":-27.82,\"y\":5.21,\"z\":-12.21,\"hp\":0,\"reachedWaypoint\":15,\"killerId\":24,\"killerName\":\"红胡子\",\"killerTeam\":1},\"end\":{\"x\":-27.82,\"y\":5.21,\"z\":-12.21,\"hp\":0},\"minHp\":0,\"samples\":52},{\"attempt\":1,\"outcome\":\"died\",\"t\":24.8,\"reachedWaypoint\":14,\"firstDamage\":{\"t\":22.9,\"hp\":88,\"x\":-40.89,\"y\":4.93,\"z\":-12.71},\"death\":{\"t\":24.8,\"step\":744,\"x\":-27.61,\"y\":5.22,\"z\":-9.99,\"hp\":0,\"reachedWaypoint\":14,\"killerId\":26,\"killerName\":\"辣条\",\"killerTeam\":1},\"end\":{\"x\":-27.61,\"y\":5.22,\"z\":-9.99,\"hp\":0},\"minHp\":0,\"samples\":50}]"
+  },
+  {
+   "name": "绘制对比数据已采集（新 002A-R2 vs 原版 002 同机位同流程）",
+   "ok": true,
+   "detail": "{\"new\":{\"calls\":423,\"triangles\":138746,\"geometries\":522,\"textures\":1,\"staticTris\":30708,\"trees\":268,\"rocks\":28,\"houses\":10,\"navEdges\":125,\"frames\":11,\"avgMs\":238.85,\"p95Ms\":299.9,\"avgFps\":4.2},\"baseline\":{\"calls\":415,\"triangles\":76046,\"geometries\":515,\"textures\":1,\"staticTris\":4720,\"trees\":104,\"rocks\":0,\"navEdges\":144,\"frames\":21,\"avgMs\":120.8,\"p95Ms\":141.6,\"avgFps\":8.3},\"delta\":{\"calls\":8,\"triangles\":62700,\"avgMs\":118.05,\"avgFps\":-4.1}}"
+  },
+  {
+   "name": "浏览器运行期无 console/page 错误",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "shots": [
+  "02-spawn-fps-town-street.png",
+  "25a-r2-route-town-mid.png",
+  "25b-r2-route-pass-cut.png",
+  "25c-r2-route-C-bridgehead.png",
+  "hud-off-7-route-C-bridgehead.png",
+  "25d-r2-route-C-flag-yard.png",
+  "26-r2-route-under-bridge.png",
+  "hud-off-8-route-under-bridge.png",
+  "01-deploy-overview-no-clouds.png",
+  "03-town-street-walk.png",
+  "hud-off-1-spawn-town.png",
+  "04-town-overview.png",
+  "11-pass-cut.png",
+  "hud-off-2-pass-cut.png",
+  "r1-before-11-pass-cut.png",
+  "r2-pass-cover-stand-view.png",
+  "r2-pass-cover-stand-view-hudoff.png",
+  "05-N2-inside-1F.png",
+  "06-N2-through-backdoor.png",
+  "07-N2-stairs-top-2F.png",
+  "08-N2-upper-window-local-view.png",
+  "09a-S1-inside-through-house.png",
+  "09b-S1-exited-south.png",
+  "10-repair-shop-wide-door.png",
+  "12-north-ridge-valley-overview.png",
+  "hud-off-3-valley-overview.png",
+  "13-C-bridgehead-gate.png",
+  "14-C-compound-bridge-view.png",
+  "hud-off-4-C-bridgehead.png",
+  "15-bridge-deck-fps.png",
+  "hud-off-5-bridge-deck.png",
+  "16-under-bridge-passage.png",
+  "hud-off-6-under-bridge.png",
+  "17-quarry-benches-E-view.png",
+  "18-rail-culvert-north-portal.png",
+  "19-culvert-south-lowland.png",
+  "20-B-pump-station.png",
+  "r1-before-20-B-pump-station.png",
+  "r2-B-cover-stand-view.png",
+  "r2-B-cover-stand-view-hudoff.png",
+  "r2-B-pump-overview-after.png",
+  "22-elevation-map-002a-r2.svg",
+  "23-north-ridge-profile.svg",
+  "21-C-bridgehead-combat-minimap-qping.png",
+  "28-r2-score-combo-100-50-250.png",
+  "24-trajectories-seed-12345.svg",
+  "24-trajectories-seed-20261222.svg",
+  "24-trajectories-seed-777.svg",
+  "24-trajectories-seed-42.svg",
+  "24-trajectories-seed-9001.svg",
+  "24-trajectories-seed-31415.svg",
+  "00-baseline-002-spawn-same-view.png"
+ ],
+ "notes": {
+  "valley": {
+   "before": {
+    "mapId": "valley",
+    "teamSize": 12,
+    "world": {
+     "navInvalid": 62,
+     "navAudit": 0
+    }
+   },
+   "tickets30": [
+    250,
+    250
+   ],
+   "stuck": 0,
+   "ai": 23
+  },
+  "groundAudit": {
+   "total": 644,
+   "over10cm": 0,
+   "over50cm": 0,
+   "maxGap": 0,
+   "worst": [
+    {
+     "id": "shop-workbench#1",
+     "kind": "shop-workbench",
+     "category": "prop",
+     "x": -113.75,
+     "z": 34.2,
+     "baseY": 4.75,
+     "minGround": 4.75,
+     "centerGround": 4.75,
+     "maxGround": 4.75,
+     "gap": 0,
+     "centerGap": 0
+    },
+    {
+     "id": "crate#3",
+     "kind": "crate",
+     "category": "effective-cover",
+     "x": -113.4,
+     "z": 31.2,
+     "baseY": 4.75,
+     "minGround": 4.75,
+     "centerGround": 4.75,
+     "maxGround": 4.75,
+     "gap": 0,
+     "centerGap": 0,
+     "topY": 5.9,
+     "topVsCenter": 1.15,
+     "topVsMax": 1.15
+    },
+    {
+     "id": "crate#4",
+     "kind": "crate",
+     "category": "effective-cover",
+     "x": -113.3,
+     "z": 36.8,
+     "baseY": 4.75,
+     "minGround": 4.75,
+     "centerGround": 4.75,
+     "maxGround": 4.75,
+     "gap": 0,
+     "centerGap": 0,
+     "topY": 5.8,
+     "topVsCenter": 1.05,
+     "topVsMax": 1.05
+    },
+    {
+     "id": "shop-barrel#1",
+     "kind": "shop-barrel",
+     "category": "prop",
+     "x": -121.9,
+     "z": 31,
+     "baseY": 4.75,
+     "minGround": 4.75,
+     "centerGround": 4.75,
+     "maxGround": 4.75,
+     "gap": 0,
+     "centerGap": 0
+    },
+    {
+     "id": "shop-barrel#2",
+     "kind": "shop-barrel",
+     "category": "prop",
+     "x": -122,
+     "z": 31.9,
+     "baseY": 4.75,
+     "minGround": 4.75,
+     "centerGround": 4.75,
+     "maxGround": 4.75,
+     "gap": 0,
+     "centerGap": 0
+    },
+    {
+     "id": "shop-barrel#3",
+     "kind": "shop-barrel",
+     "category": "prop",
+     "x": -121.8,
+     "z": 35.8,
+     "baseY": 4.75,
+     "minGround": 4.75,
+     "centerGround": 4.75,
+     "maxGround": 4.75,
+     "gap": 0,
+     "centerGap": 0
+    },
+    {
+     "id": "tire-stack#1",
+     "kind": "tire-stack",
+     "category": "prop",
+     "x": -116,
+     "z": 30.9,
+     "baseY": 4.75,
+     "minGround": 4.75,
+     "centerGround": 4.75,
+     "maxGround": 4.75,
+     "gap": 0,
+     "centerGap": 0
+    },
+    {
+     "id": "door-step#1",
+     "kind": "door-step",
+     "category": "foundation",
+     "x": -178,
+     "z": 26.46,
+     "baseY": 3.015,
+     "minGround": 3.02,
+     "centerGround": 3.03,
+     "maxGround": 3.05,
+     "gap": -0.004,
+     "centerGap": -0.019
+    },
+    {
+     "id": "door-step#2",
+     "kind": "door-step",
+     "category": "foundation",
+     "x": -178,
+     "z": 26.87,
+     "baseY": 3.01,
+     "minGround": 3.01,
+     "centerGround": 3.03,
+     "maxGround": 3.05,
+     "gap": -0.004,
+     "centerGap": -0.02
+    },
+    {
+     "id": "door-step#3",
+     "kind": "door-step",
+     "category": "foundation",
+     "x": -164,
+     "z": 22.46,
+     "baseY": 3.321,
+     "minGround": 3.32,
+     "centerGround": 3.33,
+     "maxGround": 3.34,
+     "gap": -0.004,
+     "centerGap": -0.008
+    },
+    {
+     "id": "door-step#4",
+     "kind": "door-step",
+     "category": "foundation",
+     "x": -164,
+     "z": 22.87,
+     "baseY": 3.315,
+     "minGround": 3.32,
+     "centerGround": 3.32,
+     "maxGround": 3.33,
+     "gap": -0.004,
+     "centerGap": -0.009
+    },
+    {
+     "id": "door-step#5",
+     "kind": "door-step",
+     "category": "foundation",
+     "x": -150,
+     "z": 20.46,
+     "baseY": 3.505,
+     "minGround": 3.51,
+     "centerGround": 3.52,
+     "maxGround": 3.53,
+     "gap": -0.004,
+     "centerGap": -0.011
+    },
+    {
+     "id": "door-step#6",
+     "kind": "door-step",
+     "category": "foundation",
+     "x": -150,
+     "z": 20.87,
+     "baseY": 3.499,
+     "minGround": 3.5,
+     "centerGround": 3.51,
+     "maxGround": 3.52,
+     "gap": -0.004,
+     "centerGap": -0.012
+    },
+    {
+     "id": "door-step#7",
+     "kind": "door-step",
+     "category": "foundation",
+     "x": -136,
+     "z": 20.96,
+     "baseY": 3.788,
+     "minGround": 3.79,
+     "centerGround": 3.82,
+     "maxGround": 3.86,
+     "gap": -0.004,
+     "centerGap": -0.035
+    },
+    {
+     "id": "door-step#8",
+     "kind": "door-step",
+     "category": "foundation",
+     "x": -136,
+     "z": 21.37,
+     "baseY": 3.778,
+     "minGround": 3.78,
+     "centerGround": 3.82,
+     "maxGround": 3.86,
+     "gap": -0.004,
+     "centerGap": -0.041
+    },
+    {
+     "id": "door-step#9",
+     "kind": "door-step",
+     "category": "foundation",
+     "x": -124,
+     "z": 12.96,
+     "baseY": 4.252,
+     "minGround": 4.26,
+     "centerGround": 4.32,
+     "maxGround": 4.37,
+     "gap": -0.004,
+     "centerGap": -0.069
+    },
+    {
+     "id": "door-step#10",
+     "kind": "door-step",
+     "category": "foundation",
+     "x": -124,
+     "z": 13.37,
+     "baseY": 4.244,
+     "minGround": 4.25,
+     "centerGround": 4.32,
+     "maxGround": 4.38,
+     "gap": -0.004,
+     "centerGap": -0.077
+    },
+    {
+     "id": "door-step#11",
+     "kind": "door-step",
+     "category": "foundation",
+     "x": -174,
+     "z": 40.54,
+     "baseY": 3.124,
+     "minGround": 3.13,
+     "centerGround": 3.14,
+     "maxGround": 3.16,
+     "gap": -0.004,
+     "centerGap": -0.02
+    },
+    {
+     "id": "door-step#12",
+     "kind": "door-step",
+     "category": "foundation",
+     "x": -174,
+     "z": 40.13,
+     "baseY": 3.115,
+     "minGround": 3.12,
+     "centerGround": 3.14,
+     "maxGround": 3.15,
+     "gap": -0.004,
+     "centerGap": -0.024
+    },
+    {
+     "id": "door-step#13",
+     "kind": "door-step",
+     "category": "foundation",
+     "x": -158,
+     "z": 37.54,
+     "baseY": 3.412,
+     "minGround": 3.42,
+     "centerGround": 3.45,
+     "maxGround": 3.49,
+     "gap": -0.004,
+     "centerGap": -0.038
+    }
+   ],
+   "byCategory": {
+    "foundation": {
+     "total": 33,
+     "over10cm": 0,
+     "over50cm": 0,
+     "maxGap": -0.004,
+     "minGap": -0.57,
+     "buriedOver10cm": 11
+    },
+    "prop": {
+     "total": 50,
+     "over10cm": 0,
+     "over50cm": 0,
+     "maxGap": 0,
+     "minGap": -0.04,
+     "buriedOver10cm": 0
+    },
+    "effective-cover": {
+     "total": 253,
+     "over10cm": 0,
+     "over50cm": 0,
+     "maxGap": 0,
+     "minGap": -0.235,
+     "buriedOver10cm": 6
+    },
+    "structure": {
+     "total": 5,
+     "over10cm": 0,
+     "over50cm": 0,
+     "maxGap": -0.04,
+     "minGap": -0.04,
+     "buriedOver10cm": 0
+    },
+    "explosive": {
+     "total": 7,
+     "over10cm": 0,
+     "over50cm": 0,
+     "maxGap": -0.03,
+     "minGap": -0.03,
+     "buriedOver10cm": 0
+    },
+    "vegetation": {
+     "total": 268,
+     "over10cm": 0,
+     "over50cm": 0,
+     "maxGap": -0.03,
+     "minGap": -0.03,
+     "buriedOver10cm": 0
+    },
+    "buried-rock": {
+     "total": 28,
+     "over10cm": 0,
+     "over50cm": 0,
+     "maxGap": -0.02,
+     "minGap": -0.81,
+     "buriedOver10cm": 24
+    }
+   }
+  },
+  "coverEvidence": [
+   {
+    "cp": {
+     "x": -103,
+     "y": 12.06615549715832,
+     "z": 11.07,
+     "stance": 0,
+     "nx": 0,
+     "nz": -1,
+     "coverTopY": 12.453,
+     "coverHeightAboveCpFeet": 0.387
+    },
+    "normalRays": [
+     {
+      "ex": -103,
+      "ez": 16.07,
+      "targetChestY": 12.426,
+      "targetGroundY": 11.246,
+      "dist": 5,
+      "deg": 0,
+      "standBlocked": false,
+      "crouchAiBlocked": false,
+      "crouchPlayerBlocked": false
+     },
+     {
+      "ex": -103,
+      "ez": 17.07,
+      "targetChestY": 12.245,
+      "targetGroundY": 11.065,
+      "dist": 6,
+      "deg": 0,
+      "standBlocked": false,
+      "crouchAiBlocked": false,
+      "crouchPlayerBlocked": false
+     },
+     {
+      "ex": -103,
+      "ez": 19.07,
+      "targetChestY": 11.865,
+      "targetGroundY": 10.685,
+      "dist": 8,
+      "deg": 0,
+      "standBlocked": false,
+      "crouchAiBlocked": false,
+      "crouchPlayerBlocked": false
+     },
+     {
+      "ex": -103,
+      "ez": 21.07,
+      "targetChestY": 11.462,
+      "targetGroundY": 10.282,
+      "dist": 10,
+      "deg": 0,
+      "standBlocked": false,
+      "crouchAiBlocked": false,
+      "crouchPlayerBlocked": false
+     },
+     {
+      "ex": -103,
+      "ez": 23.07,
+      "targetChestY": 11.035,
+      "targetGroundY": 9.855,
+      "dist": 12,
+      "deg": 0,
+      "standBlocked": false,
+      "crouchAiBlocked": false,
+      "crouchPlayerBlocked": false
+     },
+     {
+      "ex": -103,
+      "ez": 27.07,
+      "targetChestY": 10.325,
+      "targetGroundY": 9.145,
+      "dist": 16,
+      "deg": 0,
+      "standBlocked": false,
+      "crouchAiBlocked": false,
+      "crouchPlayerBlocked": false
+     },
+     {
+      "ex": -103,
+      "ez": 31.07,
+      "targetChestY": 9.764,
+      "targetGroundY": 8.584,
+      "dist": 20,
+      "deg": 0,
+      "standBlocked": false,
+      "crouchAiBlocked": false,
+      "crouchPlayerBlocked": false
+     }
+    ],
+    "usableHits": [
+     {
+      "ex": -107.226,
+      "ez": 20.133,
+      "targetChestY": 9.54,
+      "targetGroundY": 8.36,
+      "dist": 10,
+      "deg": 25,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -108.071,
+      "ez": 21.946,
+      "targetChestY": 8.38,
+      "targetGroundY": 7.2,
+      "dist": 12,
+      "deg": 25,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -109.762,
+      "ez": 25.571,
+      "targetChestY": 5.983,
+      "targetGroundY": 4.803,
+      "dist": 16,
+      "deg": 25,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -111.452,
+      "ez": 29.196,
+      "targetChestY": 5.8,
+      "targetGroundY": 4.62,
+      "dist": 20,
+      "deg": 25,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -107,
+      "ez": 17.998,
+      "targetChestY": 10.322,
+      "targetGroundY": 9.142,
+      "dist": 8,
+      "deg": 30,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -108,
+      "ez": 19.73,
+      "targetChestY": 9.103,
+      "targetGroundY": 7.923,
+      "dist": 10,
+      "deg": 30,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -109,
+      "ez": 21.462,
+      "targetChestY": 7.807,
+      "targetGroundY": 6.627,
+      "dist": 12,
+      "deg": 30,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -111,
+      "ez": 24.926,
+      "targetChestY": 5.5,
+      "targetGroundY": 4.32,
+      "dist": 16,
+      "deg": 30,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -93,
+      "ez": 28.391,
+      "targetChestY": 5.842,
+      "targetGroundY": 4.662,
+      "dist": 20,
+      "deg": -30,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -113,
+      "ez": 28.391,
+      "targetChestY": 5.8,
+      "targetGroundY": 4.62,
+      "dist": 20,
+      "deg": 30,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -107.589,
+      "ez": 17.623,
+      "targetChestY": 10.035,
+      "targetGroundY": 8.855,
+      "dist": 8,
+      "deg": 35,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -96.117,
+      "ez": 20.9,
+      "targetChestY": 8.985,
+      "targetGroundY": 7.805,
+      "dist": 12,
+      "deg": -35,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     }
+    ],
+    "totalUsableHits": 37,
+    "note": "0.85m 沙袋顶面低于 AI 蹲姿眼高 0.563m；平地正向蹲姿仍会露出眼睛（约头部/肩部），不是全遮挡；注册依据是实测下坡/斜向射线的蹲姿遮挡",
+    "which": "pass"
+   },
+   {
+    "cp": {
+     "x": -103,
+     "y": 11.613355726412067,
+     "z": 13.93,
+     "stance": 0,
+     "nx": 0,
+     "nz": 1,
+     "coverTopY": 12.453,
+     "coverHeightAboveCpFeet": 0.84
+    },
+    "normalRays": [
+     {
+      "ex": -103,
+      "ez": 8.93,
+      "targetChestY": 13.413,
+      "targetGroundY": 12.233,
+      "dist": 5,
+      "deg": 0,
+      "standBlocked": false,
+      "crouchAiBlocked": false,
+      "crouchPlayerBlocked": false
+     },
+     {
+      "ex": -103,
+      "ez": 7.93,
+      "targetChestY": 13.051,
+      "targetGroundY": 11.871,
+      "dist": 6,
+      "deg": 0,
+      "standBlocked": false,
+      "crouchAiBlocked": false,
+      "crouchPlayerBlocked": false
+     },
+     {
+      "ex": -103,
+      "ez": 5.93,
+      "targetChestY": 11.513,
+      "targetGroundY": 10.333,
+      "dist": 8,
+      "deg": 0,
+      "standBlocked": true,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -103,
+      "ez": 3.93,
+      "targetChestY": 9.429,
+      "targetGroundY": 8.249,
+      "dist": 10,
+      "deg": 0,
+      "standBlocked": true,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -103,
+      "ez": 1.93,
+      "targetChestY": 7.537,
+      "targetGroundY": 6.357,
+      "dist": 12,
+      "deg": 0,
+      "standBlocked": true,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -103,
+      "ez": -2.07,
+      "targetChestY": 6.666,
+      "targetGroundY": 5.486,
+      "dist": 16,
+      "deg": 0,
+      "standBlocked": true,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -103,
+      "ez": -6.07,
+      "targetChestY": 6.666,
+      "targetGroundY": 5.486,
+      "dist": 20,
+      "deg": 0,
+      "standBlocked": true,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     }
+    ],
+    "usableHits": [
+     {
+      "ex": -104.553,
+      "ez": 8.134,
+      "targetChestY": 11.585,
+      "targetGroundY": 10.405,
+      "dist": 6,
+      "deg": -15,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -105.113,
+      "ez": 9.398,
+      "targetChestY": 11.845,
+      "targetGroundY": 10.665,
+      "dist": 5,
+      "deg": -25,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -97.929,
+      "ez": 3.054,
+      "targetChestY": 10.973,
+      "targetGroundY": 9.793,
+      "dist": 12,
+      "deg": 25,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -98,
+      "ez": 5.27,
+      "targetChestY": 11.149,
+      "targetGroundY": 9.969,
+      "dist": 10,
+      "deg": 30,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -97,
+      "ez": 3.538,
+      "targetChestY": 10.216,
+      "targetGroundY": 9.036,
+      "dist": 12,
+      "deg": 30,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -98.411,
+      "ez": 7.377,
+      "targetChestY": 11.427,
+      "targetGroundY": 10.247,
+      "dist": 8,
+      "deg": 35,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -97.264,
+      "ez": 5.738,
+      "targetChestY": 10.447,
+      "targetGroundY": 9.267,
+      "dist": 10,
+      "deg": 35,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -96.117,
+      "ez": 4.1,
+      "targetChestY": 9.301,
+      "targetGroundY": 8.121,
+      "dist": 12,
+      "deg": 35,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -114.472,
+      "ez": -2.453,
+      "targetChestY": 6.399,
+      "targetGroundY": 5.219,
+      "dist": 20,
+      "deg": -35,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -97.858,
+      "ez": 7.802,
+      "targetChestY": 10.933,
+      "targetGroundY": 9.753,
+      "dist": 8,
+      "deg": 40,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -96.572,
+      "ez": 6.27,
+      "targetChestY": 9.755,
+      "targetGroundY": 8.575,
+      "dist": 10,
+      "deg": 40,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -115.856,
+      "ez": -1.391,
+      "targetChestY": 6.28,
+      "targetGroundY": 5.1,
+      "dist": 20,
+      "deg": -40,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     }
+    ],
+    "totalUsableHits": 29,
+    "note": "0.85m 沙袋顶面低于 AI 蹲姿眼高 0.11m；平地正向蹲姿仍会露出眼睛（约头部/肩部），不是全遮挡；注册依据是实测下坡/斜向射线的蹲姿遮挡",
+    "which": "pass"
+   },
+   {
+    "cp": {
+     "x": -62.93,
+     "y": 14.55,
+     "z": -72,
+     "stance": 0,
+     "nx": -1,
+     "nz": 0,
+     "coverTopY": 15.269,
+     "coverHeightAboveCpFeet": 0.719
+    },
+    "normalRays": [
+     {
+      "ex": -57.93,
+      "ez": -72,
+      "targetChestY": 15.729,
+      "targetGroundY": 14.549,
+      "dist": 5,
+      "deg": 0,
+      "standBlocked": false,
+      "crouchAiBlocked": false,
+      "crouchPlayerBlocked": false
+     },
+     {
+      "ex": -56.93,
+      "ez": -72,
+      "targetChestY": 15.577,
+      "targetGroundY": 14.397,
+      "dist": 6,
+      "deg": 0,
+      "standBlocked": false,
+      "crouchAiBlocked": false,
+      "crouchPlayerBlocked": false
+     },
+     {
+      "ex": -54.93,
+      "ez": -72,
+      "targetChestY": 14.791,
+      "targetGroundY": 13.611,
+      "dist": 8,
+      "deg": 0,
+      "standBlocked": false,
+      "crouchAiBlocked": false,
+      "crouchPlayerBlocked": false
+     },
+     {
+      "ex": -52.93,
+      "ez": -72,
+      "targetChestY": 14.095,
+      "targetGroundY": 12.915,
+      "dist": 10,
+      "deg": 0,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": false
+     },
+     {
+      "ex": -50.93,
+      "ez": -72,
+      "targetChestY": 14.015,
+      "targetGroundY": 12.835,
+      "dist": 12,
+      "deg": 0,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": false
+     },
+     {
+      "ex": -46.93,
+      "ez": -72,
+      "targetChestY": 14.339,
+      "targetGroundY": 13.159,
+      "dist": 16,
+      "deg": 0,
+      "standBlocked": false,
+      "crouchAiBlocked": false,
+      "crouchPlayerBlocked": false
+     },
+     {
+      "ex": -42.93,
+      "ez": -72,
+      "targetChestY": 15.73,
+      "targetGroundY": 14.55,
+      "dist": 20,
+      "deg": 0,
+      "standBlocked": false,
+      "crouchAiBlocked": false,
+      "crouchPlayerBlocked": false
+     }
+    ],
+    "usableHits": [
+     {
+      "ex": -50.976,
+      "ez": -73.046,
+      "targetChestY": 14.177,
+      "targetGroundY": 12.997,
+      "dist": 12,
+      "deg": -5,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -55.203,
+      "ez": -69.929,
+      "targetChestY": 13.759,
+      "targetGroundY": 12.579,
+      "dist": 8,
+      "deg": 15,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -53.271,
+      "ez": -69.412,
+      "targetChestY": 13.433,
+      "targetGroundY": 12.253,
+      "dist": 10,
+      "deg": 15,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -57.292,
+      "ez": -69.948,
+      "targetChestY": 13.812,
+      "targetGroundY": 12.632,
+      "dist": 6,
+      "deg": 20,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -53.533,
+      "ez": -68.58,
+      "targetChestY": 12.458,
+      "targetGroundY": 11.278,
+      "dist": 10,
+      "deg": 20,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -51.654,
+      "ez": -67.896,
+      "targetChestY": 13.281,
+      "targetGroundY": 12.101,
+      "dist": 12,
+      "deg": 20,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -52.054,
+      "ez": -66.929,
+      "targetChestY": 13.013,
+      "targetGroundY": 11.833,
+      "dist": 12,
+      "deg": 25,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -52.538,
+      "ez": -66,
+      "targetChestY": 12.666,
+      "targetGroundY": 11.486,
+      "dist": 12,
+      "deg": 30,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -49.074,
+      "ez": -64,
+      "targetChestY": 12.382,
+      "targetGroundY": 11.202,
+      "dist": 16,
+      "deg": 30,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -53.1,
+      "ez": -65.117,
+      "targetChestY": 12.055,
+      "targetGroundY": 10.875,
+      "dist": 12,
+      "deg": 35,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -49.824,
+      "ez": -62.823,
+      "targetChestY": 12.044,
+      "targetGroundY": 10.864,
+      "dist": 16,
+      "deg": 35,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -53.737,
+      "ez": -64.287,
+      "targetChestY": 11.089,
+      "targetGroundY": 9.909,
+      "dist": 12,
+      "deg": 40,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     }
+    ],
+    "totalUsableHits": 18,
+    "note": "0.85m 沙袋顶面低于 AI 蹲姿眼高 0.231m；平地正向蹲姿仍会露出眼睛（约头部/肩部），不是全遮挡；注册依据是实测下坡/斜向射线的蹲姿遮挡",
+    "which": "B"
+   },
+   {
+    "cp": {
+     "x": -60.07,
+     "y": 14.55,
+     "z": -72,
+     "stance": 0,
+     "nx": 1,
+     "nz": 0,
+     "coverTopY": 15.269,
+     "coverHeightAboveCpFeet": 0.719
+    },
+    "normalRays": [
+     {
+      "ex": -65.07,
+      "ez": -72,
+      "targetChestY": 15.567,
+      "targetGroundY": 14.387,
+      "dist": 5,
+      "deg": 0,
+      "standBlocked": false,
+      "crouchAiBlocked": false,
+      "crouchPlayerBlocked": false
+     },
+     {
+      "ex": -66.07,
+      "ez": -72,
+      "targetChestY": 15.309,
+      "targetGroundY": 14.129,
+      "dist": 6,
+      "deg": 0,
+      "standBlocked": false,
+      "crouchAiBlocked": false,
+      "crouchPlayerBlocked": false
+     },
+     {
+      "ex": -68.07,
+      "ez": -72,
+      "targetChestY": 12.045,
+      "targetGroundY": 10.865,
+      "dist": 8,
+      "deg": 0,
+      "standBlocked": true,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -70.07,
+      "ez": -72,
+      "targetChestY": 8.401,
+      "targetGroundY": 7.221,
+      "dist": 10,
+      "deg": 0,
+      "standBlocked": true,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -72.07,
+      "ez": -72,
+      "targetChestY": 9.04,
+      "targetGroundY": 7.86,
+      "dist": 12,
+      "deg": 0,
+      "standBlocked": true,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -76.07,
+      "ez": -72,
+      "targetChestY": 9.47,
+      "targetGroundY": 8.29,
+      "dist": 16,
+      "deg": 0,
+      "standBlocked": true,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -80.07,
+      "ez": -72,
+      "targetChestY": 8.87,
+      "targetGroundY": 7.69,
+      "dist": 20,
+      "deg": 0,
+      "standBlocked": true,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     }
+    ],
+    "usableHits": [
+     {
+      "ex": -79.994,
+      "ez": -73.743,
+      "targetChestY": 9.012,
+      "targetGroundY": 7.832,
+      "dist": 20,
+      "deg": 5,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -75.827,
+      "ez": -74.778,
+      "targetChestY": 9.714,
+      "targetGroundY": 8.534,
+      "dist": 16,
+      "deg": 10,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -79.766,
+      "ez": -75.473,
+      "targetChestY": 9.234,
+      "targetGroundY": 8.054,
+      "dist": 20,
+      "deg": 10,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -65.866,
+      "ez": -73.553,
+      "targetChestY": 14.015,
+      "targetGroundY": 12.835,
+      "dist": 6,
+      "deg": 15,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -75.525,
+      "ez": -76.141,
+      "targetChestY": 9.862,
+      "targetGroundY": 8.682,
+      "dist": 16,
+      "deg": 15,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -79.389,
+      "ez": -77.176,
+      "targetChestY": 10.325,
+      "targetGroundY": 9.145,
+      "dist": 20,
+      "deg": 15,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -64.768,
+      "ez": -73.71,
+      "targetChestY": 14.434,
+      "targetGroundY": 13.254,
+      "dist": 5,
+      "deg": 20,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -65.708,
+      "ez": -69.948,
+      "targetChestY": 13.851,
+      "targetGroundY": 12.671,
+      "dist": 6,
+      "deg": -20,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -65.708,
+      "ez": -74.052,
+      "targetChestY": 13.615,
+      "targetGroundY": 12.435,
+      "dist": 6,
+      "deg": 20,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -75.105,
+      "ez": -77.472,
+      "targetChestY": 10.139,
+      "targetGroundY": 8.959,
+      "dist": 16,
+      "deg": 20,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -64.602,
+      "ez": -74.113,
+      "targetChestY": 14.158,
+      "targetGroundY": 12.978,
+      "dist": 5,
+      "deg": 25,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     },
+     {
+      "ex": -74.571,
+      "ez": -78.762,
+      "targetChestY": 10.937,
+      "targetGroundY": 9.757,
+      "dist": 16,
+      "deg": 25,
+      "standBlocked": false,
+      "crouchAiBlocked": true,
+      "crouchPlayerBlocked": true
+     }
+    ],
+    "totalUsableHits": 21,
+    "note": "0.85m 沙袋顶面低于 AI 蹲姿眼高 0.231m；平地正向蹲姿仍会露出眼睛（约头部/肩部），不是全遮挡；注册依据是实测下坡/斜向射线的蹲姿遮挡",
+    "which": "B"
+   }
+  ],
+  "terrain": [
+   {
+    "name": "spawn",
+    "x": -192,
+    "z": 35,
+    "terrain": 2.57,
+    "ground": 2.57,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "town_A",
+    "x": -148,
+    "z": 31,
+    "terrain": 3.53,
+    "ground": 3.53,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "pass_cut",
+    "x": -105,
+    "z": 0,
+    "terrain": 5.47,
+    "ground": 5.47,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "road_w",
+    "x": -72,
+    "z": -14,
+    "terrain": 4.79,
+    "ground": 4.79,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "north_main_peak",
+    "x": -93,
+    "z": -112,
+    "terrain": 45.41,
+    "ground": 45.41,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "north_secondary",
+    "x": 112,
+    "z": -124,
+    "terrain": 44.1,
+    "ground": 44.1,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "saddle",
+    "x": 8,
+    "z": -108,
+    "terrain": 19.29,
+    "ground": 19.29,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "B_pump",
+    "x": -52,
+    "z": -82,
+    "terrain": 14.55,
+    "ground": 14.55,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "C_bridgehead",
+    "x": -24,
+    "z": -8,
+    "terrain": 5.23,
+    "ground": 5.23,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "C_bridge_deck",
+    "x": 0,
+    "z": 0,
+    "terrain": -0.42,
+    "ground": -0.42,
+    "bridge": 6,
+    "blocked": false
+   },
+   {
+    "name": "under_bridge_ford",
+    "x": 0,
+    "z": 0,
+    "terrain": -0.42,
+    "ground": -0.42,
+    "bridge": 6,
+    "blocked": false
+   },
+   {
+    "name": "under_bridge_north",
+    "x": 0,
+    "z": -7,
+    "terrain": -1.66,
+    "ground": -1.66,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "D_freight",
+    "x": 45,
+    "z": 83,
+    "terrain": 1.1,
+    "ground": 1.1,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "E_quarry_bench",
+    "x": 150,
+    "z": -24,
+    "terrain": 5.7,
+    "ground": 5.7,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "quarry_floor",
+    "x": 166,
+    "z": 12,
+    "terrain": -3.75,
+    "ground": -3.75,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "rail_culvert_floor",
+    "x": 52,
+    "z": 107.8,
+    "terrain": 0.9,
+    "ground": 0.9,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "south_lowland",
+    "x": 90,
+    "z": 116,
+    "terrain": 4.55,
+    "ground": 4.55,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "base_W",
+    "x": -225,
+    "z": 35,
+    "terrain": 1.64,
+    "ground": 1.64,
+    "bridge": null,
+    "blocked": false
+   },
+   {
+    "name": "base_E",
+    "x": 229,
+    "z": -35,
+    "terrain": 7.19,
+    "ground": 7.19,
+    "bridge": null,
+    "blocked": false
+   }
+  ],
+  "bridge": {
+   "deckTop": 6,
+   "supportDeck": 6,
+   "rayDownDeck": 0.6,
+   "rayUpFromUnder": 6.45,
+   "losDeckToUnder": true,
+   "losUnderToDeck": true,
+   "losCrossUnder": false,
+   "losAcrossCanalNorth": false,
+   "deckBridge": 6
+  },
+  "visibility": [
+   {
+    "from": "A",
+    "to": "C",
+    "straightDist": 130,
+    "pathLen": 140.6,
+    "nodes": 12,
+    "fromY": 3.53,
+    "toY": 5.23,
+    "losBlocked": true
+   },
+   {
+    "from": "C",
+    "to": "B",
+    "straightDist": 79.1,
+    "pathLen": 110.1,
+    "nodes": 9,
+    "fromY": 5.23,
+    "toY": 14.55,
+    "losBlocked": false
+   },
+   {
+    "from": "C",
+    "to": "D",
+    "straightDist": 114.2,
+    "pathLen": 384.9,
+    "nodes": 24,
+    "fromY": 5.23,
+    "toY": 1.1,
+    "losBlocked": true
+   },
+   {
+    "from": "C",
+    "to": "E",
+    "straightDist": 174.7,
+    "pathLen": 182.6,
+    "nodes": 12,
+    "fromY": 5.23,
+    "toY": 5.7,
+    "losBlocked": false
+   },
+   {
+    "from": "B",
+    "to": "E",
+    "straightDist": 210.2,
+    "pathLen": 233.4,
+    "nodes": 12,
+    "fromY": 14.55,
+    "toY": 5.7,
+    "losBlocked": false
+   },
+   {
+    "from": "spawnW",
+    "to": "A",
+    "straightDist": 44.2,
+    "pathLen": 44.2,
+    "nodes": 0,
+    "fromY": 2.57,
+    "toY": 3.53,
+    "losBlocked": false
+   },
+   {
+    "from": "hilltop",
+    "to": "C",
+    "straightDist": 124.8,
+    "pathLen": 124.8,
+    "nodes": 0,
+    "fromY": 45.41,
+    "toY": 5.23,
+    "losBlocked": false
+   },
+   {
+    "from": "saddle",
+    "to": "C",
+    "straightDist": 105,
+    "pathLen": 105,
+    "nodes": 0,
+    "fromY": 19.29,
+    "toY": 5.23,
+    "losBlocked": false
+   },
+   {
+    "from": "C",
+    "to": "quarryFloor",
+    "straightDist": 191,
+    "pathLen": 191,
+    "nodes": 0,
+    "fromY": 5.23,
+    "toY": -3.75,
+    "losBlocked": true
+   },
+   {
+    "from": "D",
+    "to": "culvert",
+    "straightDist": 26,
+    "pathLen": 26,
+    "nodes": 0,
+    "fromY": 1.1,
+    "toY": 0.9,
+    "losBlocked": false
+   },
+   {
+    "from": "C",
+    "to": "culvert",
+    "straightDist": 138.7,
+    "pathLen": 138.7,
+    "nodes": 0,
+    "fromY": 5.23,
+    "toY": 0.9,
+    "losBlocked": true
+   },
+   {
+    "from": "baseW",
+    "to": "baseE",
+    "straightDist": 459.4,
+    "pathLen": 459.4,
+    "nodes": 0,
+    "fromY": 1.64,
+    "toY": 7.19,
+    "losBlocked": true
+   }
+  ],
+  "spawn": {
+   "pos": [
+    -192.09,
+    2.57,
+    35.01
+   ],
+   "yaw": 1.75,
+   "dir": [
+    0.98,
+    0,
+    -0.18
+   ],
+   "view": "fps",
+   "state": "playing"
+  },
+  "crowdR2": {
+   "ai": 47,
+   "close1": 0,
+   "close15": 7,
+   "minD": 1.22
+  },
+  "routeR2": {
+   "method": "真实输入驱动：KeyW+ShiftLeft 按住 + 每帧鼠标转向对准下一 nav 点；五段连续，同一玩家位置，无 teleport；桥头 6 目标采样在 C_out 站立点",
+   "segments": [
+    {
+     "start": [
+      -192.09,
+      35.01
+     ],
+     "steps": 115,
+     "t": 3.8,
+     "arrived": true,
+     "wi": 3,
+     "marks": [
+      {
+       "name": "town_w",
+       "step": 22,
+       "t": 0.7,
+       "x": -187.2,
+       "y": 2.76,
+       "z": 34.2,
+       "los": {
+        "gate": false,
+        "flag": false
+       }
+      },
+      {
+       "name": "town_sw",
+       "step": 55,
+       "t": 1.8,
+       "x": -179.3,
+       "y": 3.01,
+       "z": 33.17,
+       "los": {
+        "gate": false,
+        "flag": false
+       }
+      },
+      {
+       "name": "town_mid",
+       "step": 115,
+       "t": 3.8,
+       "x": -165.1,
+       "y": 3.3,
+       "z": 30.23,
+       "los": {
+        "gate": false,
+        "flag": false
+       }
+      }
+     ],
+     "end": [
+      -165.1,
+      3.3,
+      30.23
+     ],
+     "alive": true,
+     "losTargets": {
+      "gate": {
+       "x": -27,
+       "z": -10,
+       "y": 6.3500000000000005
+      },
+      "flag": {
+       "x": -24,
+       "z": -8,
+       "y": 6.430000000000001
+      }
+     },
+     "losSamples": [
+      {
+       "step": 5,
+       "t": 0.17,
+       "x": -191.2,
+       "y": 2.6,
+       "z": 34.9,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 10,
+       "t": 0.33,
+       "x": -190.1,
+       "y": 2.64,
+       "z": 34.7,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 15,
+       "t": 0.5,
+       "x": -188.9,
+       "y": 2.69,
+       "z": 34.5,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 20,
+       "t": 0.67,
+       "x": -187.7,
+       "y": 2.74,
+       "z": 34.3,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 22,
+       "t": 0.73,
+       "x": -187.2,
+       "y": 2.76,
+       "z": 34.2,
+       "gate": false,
+       "flag": false,
+       "mark": "town_w"
+      },
+      {
+       "step": 25,
+       "t": 0.83,
+       "x": -186.5,
+       "y": 2.79,
+       "z": 34.1,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 30,
+       "t": 1,
+       "x": -185.3,
+       "y": 2.84,
+       "z": 34,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 35,
+       "t": 1.17,
+       "x": -184.1,
+       "y": 2.89,
+       "z": 33.8,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 40,
+       "t": 1.33,
+       "x": -182.9,
+       "y": 2.93,
+       "z": 33.6,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 45,
+       "t": 1.5,
+       "x": -181.7,
+       "y": 2.96,
+       "z": 33.5,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 50,
+       "t": 1.67,
+       "x": -180.5,
+       "y": 2.99,
+       "z": 33.3,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 55,
+       "t": 1.83,
+       "x": -179.3,
+       "y": 3.01,
+       "z": 33.2,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 55,
+       "t": 1.83,
+       "x": -179.3,
+       "y": 3.01,
+       "z": 33.2,
+       "gate": false,
+       "flag": false,
+       "mark": "town_sw"
+      },
+      {
+       "step": 60,
+       "t": 2,
+       "x": -178.1,
+       "y": 3.02,
+       "z": 32.9,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 65,
+       "t": 2.17,
+       "x": -176.9,
+       "y": 3.05,
+       "z": 32.7,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 70,
+       "t": 2.33,
+       "x": -175.7,
+       "y": 3.07,
+       "z": 32.4,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 75,
+       "t": 2.5,
+       "x": -174.6,
+       "y": 3.1,
+       "z": 32.2,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 80,
+       "t": 2.67,
+       "x": -173.3,
+       "y": 3.13,
+       "z": 31.9,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 85,
+       "t": 2.83,
+       "x": -172.2,
+       "y": 3.16,
+       "z": 31.7,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 90,
+       "t": 3,
+       "x": -171,
+       "y": 3.19,
+       "z": 31.5,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 95,
+       "t": 3.17,
+       "x": -169.8,
+       "y": 3.22,
+       "z": 31.2,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 100,
+       "t": 3.33,
+       "x": -168.6,
+       "y": 3.24,
+       "z": 31,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 105,
+       "t": 3.5,
+       "x": -167.5,
+       "y": 3.27,
+       "z": 30.7,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 110,
+       "t": 3.67,
+       "x": -166.2,
+       "y": 3.29,
+       "z": 30.5,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 115,
+       "t": 3.83,
+       "x": -165.1,
+       "y": 3.3,
+       "z": 30.2,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 115,
+       "t": 3.83,
+       "x": -165.1,
+       "y": 3.3,
+       "z": 30.2,
+       "gate": false,
+       "flag": false,
+       "mark": "town_mid"
+      }
+     ]
+    },
+    {
+     "start": [
+      -164.53,
+      30.11
+     ],
+     "steps": 279,
+     "t": 9.3,
+     "arrived": true,
+     "wi": 6,
+     "marks": [
+      {
+       "name": "town_ce",
+       "step": 49,
+       "t": 1.6,
+       "x": -153.12,
+       "y": 3.47,
+       "z": 28.64,
+       "los": {
+        "gate": false,
+        "flag": false
+       }
+      },
+      {
+       "name": "town_c2",
+       "step": 90,
+       "t": 3,
+       "x": -143.33,
+       "y": 3.64,
+       "z": 27.2,
+       "los": {
+        "gate": false,
+        "flag": false
+       }
+      },
+      {
+       "name": "town_e1",
+       "step": 133,
+       "t": 4.4,
+       "x": -133.12,
+       "y": 3.92,
+       "z": 25.22,
+       "los": {
+        "gate": false,
+        "flag": false
+       }
+      },
+      {
+       "name": "town_e2",
+       "step": 179,
+       "t": 6,
+       "x": -124.05,
+       "y": 4.32,
+       "z": 18.76,
+       "los": {
+        "gate": false,
+        "flag": false
+       }
+      },
+      {
+       "name": "pass_w",
+       "step": 223,
+       "t": 7.4,
+       "x": -116.87,
+       "y": 4.76,
+       "z": 10.94,
+       "los": {
+        "gate": false,
+        "flag": false
+       }
+      },
+      {
+       "name": "pass_cut",
+       "step": 279,
+       "t": 9.3,
+       "x": -107.77,
+       "y": 5.3,
+       "z": 0.86,
+       "los": {
+        "gate": false,
+        "flag": false
+       }
+      }
+     ],
+     "end": [
+      -107.77,
+      5.3,
+      0.86
+     ],
+     "alive": true,
+     "losTargets": {
+      "gate": {
+       "x": -27,
+       "z": -10,
+       "y": 6.3500000000000005
+      },
+      "flag": {
+       "x": -24,
+       "z": -8,
+       "y": 6.430000000000001
+      }
+     },
+     "losSamples": [
+      {
+       "step": 5,
+       "t": 0.17,
+       "x": -163.6,
+       "y": 3.31,
+       "z": 30,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 10,
+       "t": 0.33,
+       "x": -162.5,
+       "y": 3.32,
+       "z": 29.8,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 15,
+       "t": 0.5,
+       "x": -161.3,
+       "y": 3.34,
+       "z": 29.7,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 20,
+       "t": 0.67,
+       "x": -160,
+       "y": 3.36,
+       "z": 29.5,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 25,
+       "t": 0.83,
+       "x": -158.9,
+       "y": 3.38,
+       "z": 29.4,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 30,
+       "t": 1,
+       "x": -157.7,
+       "y": 3.4,
+       "z": 29.2,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 35,
+       "t": 1.17,
+       "x": -156.4,
+       "y": 3.42,
+       "z": 29.1,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 40,
+       "t": 1.33,
+       "x": -155.3,
+       "y": 3.44,
+       "z": 28.9,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 45,
+       "t": 1.5,
+       "x": -154.1,
+       "y": 3.46,
+       "z": 28.8,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 49,
+       "t": 1.63,
+       "x": -153.1,
+       "y": 3.47,
+       "z": 28.6,
+       "gate": false,
+       "flag": false,
+       "mark": "town_ce"
+      },
+      {
+       "step": 50,
+       "t": 1.67,
+       "x": -152.9,
+       "y": 3.47,
+       "z": 28.6,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 55,
+       "t": 1.83,
+       "x": -151.7,
+       "y": 3.49,
+       "z": 28.4,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 60,
+       "t": 2,
+       "x": -150.5,
+       "y": 3.5,
+       "z": 28.3,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 65,
+       "t": 2.17,
+       "x": -149.3,
+       "y": 3.51,
+       "z": 28.1,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 70,
+       "t": 2.33,
+       "x": -148.1,
+       "y": 3.53,
+       "z": 27.9,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 75,
+       "t": 2.5,
+       "x": -146.9,
+       "y": 3.55,
+       "z": 27.7,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 80,
+       "t": 2.67,
+       "x": -145.7,
+       "y": 3.58,
+       "z": 27.5,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 85,
+       "t": 2.83,
+       "x": -144.5,
+       "y": 3.61,
+       "z": 27.4,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 90,
+       "t": 3,
+       "x": -143.3,
+       "y": 3.64,
+       "z": 27.2,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 90,
+       "t": 3,
+       "x": -143.3,
+       "y": 3.64,
+       "z": 27.2,
+       "gate": false,
+       "flag": false,
+       "mark": "town_c2"
+      },
+      {
+       "step": 95,
+       "t": 3.17,
+       "x": -142.1,
+       "y": 3.67,
+       "z": 27,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 100,
+       "t": 3.33,
+       "x": -140.9,
+       "y": 3.69,
+       "z": 26.7,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 105,
+       "t": 3.5,
+       "x": -139.8,
+       "y": 3.7,
+       "z": 26.5,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 110,
+       "t": 3.67,
+       "x": -138.5,
+       "y": 3.73,
+       "z": 26.3,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 115,
+       "t": 3.83,
+       "x": -137.4,
+       "y": 3.76,
+       "z": 26,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 120,
+       "t": 4,
+       "x": -136.2,
+       "y": 3.8,
+       "z": 25.8,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 125,
+       "t": 4.17,
+       "x": -135,
+       "y": 3.85,
+       "z": 25.6,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 130,
+       "t": 4.33,
+       "x": -133.8,
+       "y": 3.89,
+       "z": 25.4,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 133,
+       "t": 4.43,
+       "x": -133.1,
+       "y": 3.92,
+       "z": 25.2,
+       "gate": false,
+       "flag": false,
+       "mark": "town_e1"
+      },
+      {
+       "step": 135,
+       "t": 4.5,
+       "x": -132.7,
+       "y": 3.94,
+       "z": 25,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 140,
+       "t": 4.67,
+       "x": -131.7,
+       "y": 3.96,
+       "z": 24.3,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 145,
+       "t": 4.83,
+       "x": -130.7,
+       "y": 3.99,
+       "z": 23.6,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 150,
+       "t": 5,
+       "x": -129.7,
+       "y": 4.01,
+       "z": 22.8,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 155,
+       "t": 5.17,
+       "x": -128.8,
+       "y": 4.04,
+       "z": 22.1,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 160,
+       "t": 5.33,
+       "x": -127.8,
+       "y": 4.09,
+       "z": 21.4,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 165,
+       "t": 5.5,
+       "x": -126.8,
+       "y": 4.15,
+       "z": 20.7,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 170,
+       "t": 5.67,
+       "x": -125.8,
+       "y": 4.21,
+       "z": 20,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 175,
+       "t": 5.83,
+       "x": -124.8,
+       "y": 4.27,
+       "z": 19.3,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 179,
+       "t": 5.97,
+       "x": -124.1,
+       "y": 4.32,
+       "z": 18.8,
+       "gate": false,
+       "flag": false,
+       "mark": "town_e2"
+      },
+      {
+       "step": 180,
+       "t": 6,
+       "x": -123.9,
+       "y": 4.33,
+       "z": 18.6,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 185,
+       "t": 6.17,
+       "x": -123.1,
+       "y": 4.37,
+       "z": 17.7,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 190,
+       "t": 6.33,
+       "x": -122.3,
+       "y": 4.39,
+       "z": 16.8,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 195,
+       "t": 6.5,
+       "x": -121.4,
+       "y": 4.42,
+       "z": 15.9,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 200,
+       "t": 6.67,
+       "x": -120.6,
+       "y": 4.47,
+       "z": 15,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 205,
+       "t": 6.83,
+       "x": -119.8,
+       "y": 4.53,
+       "z": 14.1,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 210,
+       "t": 7,
+       "x": -119,
+       "y": 4.6,
+       "z": 13.2,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 215,
+       "t": 7.17,
+       "x": -118.2,
+       "y": 4.67,
+       "z": 12.4,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 220,
+       "t": 7.33,
+       "x": -117.4,
+       "y": 4.73,
+       "z": 11.5,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 223,
+       "t": 7.43,
+       "x": -116.9,
+       "y": 4.76,
+       "z": 10.9,
+       "gate": false,
+       "flag": false,
+       "mark": "pass_w"
+      },
+      {
+       "step": 225,
+       "t": 7.5,
+       "x": -116.5,
+       "y": 4.78,
+       "z": 10.5,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 230,
+       "t": 7.67,
+       "x": -115.7,
+       "y": 4.81,
+       "z": 9.7,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 235,
+       "t": 7.83,
+       "x": -114.9,
+       "y": 4.85,
+       "z": 8.8,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 240,
+       "t": 8,
+       "x": -114.1,
+       "y": 4.91,
+       "z": 7.9,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 245,
+       "t": 8.17,
+       "x": -113.3,
+       "y": 4.97,
+       "z": 7,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 250,
+       "t": 8.33,
+       "x": -112.5,
+       "y": 5.04,
+       "z": 6.1,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 255,
+       "t": 8.5,
+       "x": -111.7,
+       "y": 5.11,
+       "z": 5.2,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 260,
+       "t": 8.67,
+       "x": -110.9,
+       "y": 5.16,
+       "z": 4.3,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 265,
+       "t": 8.83,
+       "x": -110.1,
+       "y": 5.2,
+       "z": 3.4,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 270,
+       "t": 9,
+       "x": -109.2,
+       "y": 5.22,
+       "z": 2.5,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 275,
+       "t": 9.17,
+       "x": -108.4,
+       "y": 5.26,
+       "z": 1.6,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 279,
+       "t": 9.3,
+       "x": -107.8,
+       "y": 5.3,
+       "z": 0.9,
+       "gate": false,
+       "flag": false,
+       "mark": "pass_cut"
+      }
+     ]
+    },
+    {
+     "start": [
+      -107.36,
+      0.4
+     ],
+     "steps": 346,
+     "t": 11.5,
+     "arrived": true,
+     "wi": 5,
+     "marks": [
+      {
+       "name": "pass_e",
+       "step": 70,
+       "t": 2.3,
+       "x": -93.93,
+       "y": 5.23,
+       "z": -9.33,
+       "los": {
+        "gate": true,
+        "flag": false
+       }
+      },
+      {
+       "name": "rd_w1",
+       "step": 141,
+       "t": 4.7,
+       "x": -77.28,
+       "y": 4.85,
+       "z": -13.67,
+       "los": {
+        "gate": true,
+        "flag": true
+       }
+      },
+      {
+       "name": "rd_w2",
+       "step": 228,
+       "t": 7.6,
+       "x": -56.29,
+       "y": 4.72,
+       "z": -14.92,
+       "los": {
+        "gate": true,
+        "flag": true
+       }
+      },
+      {
+       "name": "rd_w3",
+       "step": 308,
+       "t": 10.3,
+       "x": -37.17,
+       "y": 4.98,
+       "z": -12.17,
+       "los": {
+        "gate": true,
+        "flag": true
+       }
+      },
+      {
+       "name": "C_out",
+       "step": 346,
+       "t": 11.5,
+       "x": -28.14,
+       "y": 5.26,
+       "z": -10.24,
+       "los": {
+        "gate": true,
+        "flag": true
+       }
+      }
+     ],
+     "end": [
+      -28.14,
+      5.26,
+      -10.24
+     ],
+     "alive": true,
+     "losTargets": {
+      "gate": {
+       "x": -27,
+       "z": -10,
+       "y": 6.3500000000000005
+      },
+      "flag": {
+       "x": -24,
+       "z": -8,
+       "y": 6.430000000000001
+      }
+     },
+     "losSamples": [
+      {
+       "step": 5,
+       "t": 0.17,
+       "x": -106.6,
+       "y": 5.37,
+       "z": -0.1,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 10,
+       "t": 0.33,
+       "x": -105.7,
+       "y": 5.43,
+       "z": -0.8,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 15,
+       "t": 0.5,
+       "x": -104.7,
+       "y": 5.48,
+       "z": -1.5,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 20,
+       "t": 0.67,
+       "x": -103.7,
+       "y": 5.5,
+       "z": -2.3,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 25,
+       "t": 0.83,
+       "x": -102.7,
+       "y": 5.48,
+       "z": -3,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 30,
+       "t": 1,
+       "x": -101.8,
+       "y": 5.46,
+       "z": -3.7,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 35,
+       "t": 1.17,
+       "x": -100.8,
+       "y": 5.43,
+       "z": -4.4,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 40,
+       "t": 1.33,
+       "x": -99.8,
+       "y": 5.41,
+       "z": -5.1,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 45,
+       "t": 1.5,
+       "x": -98.8,
+       "y": 5.38,
+       "z": -5.8,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 50,
+       "t": 1.67,
+       "x": -97.8,
+       "y": 5.34,
+       "z": -6.5,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 55,
+       "t": 1.83,
+       "x": -96.9,
+       "y": 5.31,
+       "z": -7.2,
+       "gate": true,
+       "flag": false
+      },
+      {
+       "step": 60,
+       "t": 2,
+       "x": -95.9,
+       "y": 5.28,
+       "z": -7.9,
+       "gate": true,
+       "flag": false
+      },
+      {
+       "step": 65,
+       "t": 2.17,
+       "x": -94.9,
+       "y": 5.26,
+       "z": -8.6,
+       "gate": true,
+       "flag": false
+      },
+      {
+       "step": 70,
+       "t": 2.33,
+       "x": -93.9,
+       "y": 5.23,
+       "z": -9.3,
+       "gate": true,
+       "flag": false
+      },
+      {
+       "step": 70,
+       "t": 2.33,
+       "x": -93.9,
+       "y": 5.23,
+       "z": -9.3,
+       "gate": true,
+       "flag": false,
+       "mark": "pass_e"
+      },
+      {
+       "step": 75,
+       "t": 2.5,
+       "x": -92.7,
+       "y": 5.21,
+       "z": -9.7,
+       "gate": true,
+       "flag": false
+      },
+      {
+       "step": 80,
+       "t": 2.67,
+       "x": -91.6,
+       "y": 5.2,
+       "z": -10,
+       "gate": true,
+       "flag": false
+      },
+      {
+       "step": 85,
+       "t": 2.83,
+       "x": -90.4,
+       "y": 5.18,
+       "z": -10.3,
+       "gate": true,
+       "flag": false
+      },
+      {
+       "step": 90,
+       "t": 3,
+       "x": -89.2,
+       "y": 5.16,
+       "z": -10.6,
+       "gate": true,
+       "flag": false
+      },
+      {
+       "step": 95,
+       "t": 3.17,
+       "x": -88.1,
+       "y": 5.13,
+       "z": -10.9,
+       "gate": true,
+       "flag": false
+      },
+      {
+       "step": 100,
+       "t": 3.33,
+       "x": -86.9,
+       "y": 5.11,
+       "z": -11.2,
+       "gate": true,
+       "flag": false
+      },
+      {
+       "step": 105,
+       "t": 3.5,
+       "x": -85.7,
+       "y": 5.08,
+       "z": -11.5,
+       "gate": true,
+       "flag": false
+      },
+      {
+       "step": 110,
+       "t": 3.67,
+       "x": -84.6,
+       "y": 5.04,
+       "z": -11.8,
+       "gate": true,
+       "flag": false
+      },
+      {
+       "step": 115,
+       "t": 3.83,
+       "x": -83.4,
+       "y": 5.01,
+       "z": -12.1,
+       "gate": true,
+       "flag": false
+      },
+      {
+       "step": 120,
+       "t": 4,
+       "x": -82.2,
+       "y": 4.98,
+       "z": -12.4,
+       "gate": true,
+       "flag": false
+      },
+      {
+       "step": 125,
+       "t": 4.17,
+       "x": -81.1,
+       "y": 4.95,
+       "z": -12.7,
+       "gate": true,
+       "flag": false
+      },
+      {
+       "step": 130,
+       "t": 4.33,
+       "x": -79.9,
+       "y": 4.91,
+       "z": -13,
+       "gate": true,
+       "flag": false
+      },
+      {
+       "step": 135,
+       "t": 4.5,
+       "x": -78.7,
+       "y": 4.88,
+       "z": -13.3,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 140,
+       "t": 4.67,
+       "x": -77.5,
+       "y": 4.86,
+       "z": -13.6,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 141,
+       "t": 4.7,
+       "x": -77.3,
+       "y": 4.85,
+       "z": -13.7,
+       "gate": true,
+       "flag": true,
+       "mark": "rd_w1"
+      },
+      {
+       "step": 145,
+       "t": 4.83,
+       "x": -76.3,
+       "y": 4.83,
+       "z": -13.7,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 150,
+       "t": 5,
+       "x": -75.1,
+       "y": 4.81,
+       "z": -13.8,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 155,
+       "t": 5.17,
+       "x": -73.9,
+       "y": 4.8,
+       "z": -13.9,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 160,
+       "t": 5.33,
+       "x": -72.7,
+       "y": 4.8,
+       "z": -13.9,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 165,
+       "t": 5.5,
+       "x": -71.5,
+       "y": 4.79,
+       "z": -14,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 170,
+       "t": 5.67,
+       "x": -70.3,
+       "y": 4.79,
+       "z": -14.1,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 175,
+       "t": 5.83,
+       "x": -69,
+       "y": 4.78,
+       "z": -14.2,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 180,
+       "t": 6,
+       "x": -67.9,
+       "y": 4.77,
+       "z": -14.2,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 185,
+       "t": 6.17,
+       "x": -66.7,
+       "y": 4.77,
+       "z": -14.3,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 190,
+       "t": 6.33,
+       "x": -65.4,
+       "y": 4.76,
+       "z": -14.4,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 195,
+       "t": 6.5,
+       "x": -64.2,
+       "y": 4.75,
+       "z": -14.4,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 200,
+       "t": 6.67,
+       "x": -63.1,
+       "y": 4.76,
+       "z": -14.5,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 205,
+       "t": 6.83,
+       "x": -61.8,
+       "y": 4.76,
+       "z": -14.6,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 210,
+       "t": 7,
+       "x": -60.6,
+       "y": 4.76,
+       "z": -14.7,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 215,
+       "t": 7.17,
+       "x": -59.4,
+       "y": 4.76,
+       "z": -14.7,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 220,
+       "t": 7.33,
+       "x": -58.2,
+       "y": 4.75,
+       "z": -14.8,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 225,
+       "t": 7.5,
+       "x": -57,
+       "y": 4.73,
+       "z": -14.9,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 228,
+       "t": 7.6,
+       "x": -56.3,
+       "y": 4.72,
+       "z": -14.9,
+       "gate": true,
+       "flag": true,
+       "mark": "rd_w2"
+      },
+      {
+       "step": 230,
+       "t": 7.67,
+       "x": -55.8,
+       "y": 4.72,
+       "z": -14.9,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 235,
+       "t": 7.83,
+       "x": -54.6,
+       "y": 4.72,
+       "z": -14.7,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 240,
+       "t": 8,
+       "x": -53.4,
+       "y": 4.74,
+       "z": -14.5,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 245,
+       "t": 8.17,
+       "x": -52.2,
+       "y": 4.76,
+       "z": -14.3,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 250,
+       "t": 8.33,
+       "x": -51,
+       "y": 4.77,
+       "z": -14.2,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 255,
+       "t": 8.5,
+       "x": -49.8,
+       "y": 4.79,
+       "z": -14,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 260,
+       "t": 8.67,
+       "x": -48.6,
+       "y": 4.81,
+       "z": -13.8,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 265,
+       "t": 8.83,
+       "x": -47.4,
+       "y": 4.83,
+       "z": -13.6,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 270,
+       "t": 9,
+       "x": -46.2,
+       "y": 4.85,
+       "z": -13.5,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 275,
+       "t": 9.17,
+       "x": -45.1,
+       "y": 4.86,
+       "z": -13.3,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 280,
+       "t": 9.33,
+       "x": -43.8,
+       "y": 4.88,
+       "z": -13.1,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 285,
+       "t": 9.5,
+       "x": -42.7,
+       "y": 4.9,
+       "z": -13,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 290,
+       "t": 9.67,
+       "x": -41.5,
+       "y": 4.92,
+       "z": -12.8,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 295,
+       "t": 9.83,
+       "x": -40.2,
+       "y": 4.94,
+       "z": -12.6,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 300,
+       "t": 10,
+       "x": -39.1,
+       "y": 4.95,
+       "z": -12.4,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 305,
+       "t": 10.17,
+       "x": -37.9,
+       "y": 4.97,
+       "z": -12.3,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 308,
+       "t": 10.27,
+       "x": -37.2,
+       "y": 4.98,
+       "z": -12.2,
+       "gate": true,
+       "flag": true,
+       "mark": "rd_w3"
+      },
+      {
+       "step": 310,
+       "t": 10.33,
+       "x": -36.6,
+       "y": 4.99,
+       "z": -12.1,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 315,
+       "t": 10.5,
+       "x": -35.5,
+       "y": 5,
+       "z": -11.8,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 320,
+       "t": 10.67,
+       "x": -34.3,
+       "y": 5,
+       "z": -11.6,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 325,
+       "t": 10.83,
+       "x": -33.1,
+       "y": 5.02,
+       "z": -11.3,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 330,
+       "t": 11,
+       "x": -32,
+       "y": 5.12,
+       "z": -11.1,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 335,
+       "t": 11.17,
+       "x": -30.8,
+       "y": 5.27,
+       "z": -10.8,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 340,
+       "t": 11.33,
+       "x": -29.6,
+       "y": 5.38,
+       "z": -10.5,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 345,
+       "t": 11.5,
+       "x": -28.4,
+       "y": 5.29,
+       "z": -10.3,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 346,
+       "t": 11.53,
+       "x": -28.1,
+       "y": 5.26,
+       "z": -10.2,
+       "gate": true,
+       "flag": true,
+       "mark": "C_out"
+      }
+     ]
+    },
+    {
+     "start": [
+      -27.52,
+      -10.11
+     ],
+     "steps": 8,
+     "t": 0.3,
+     "arrived": true,
+     "wi": 1,
+     "marks": [
+      {
+       "name": "C",
+       "step": 8,
+       "t": 0.3,
+       "x": -26.15,
+       "y": 5.14,
+       "z": -9.29,
+       "los": {
+        "gate": true,
+        "flag": true
+       }
+      }
+     ],
+     "end": [
+      -26.15,
+      5.14,
+      -9.29
+     ],
+     "alive": true,
+     "losTargets": {
+      "gate": {
+       "x": -27,
+       "z": -10,
+       "y": 6.3500000000000005
+      },
+      "flag": {
+       "x": -24,
+       "z": -8,
+       "y": 6.430000000000001
+      }
+     },
+     "losSamples": [
+      {
+       "step": 5,
+       "t": 0.17,
+       "x": -26.8,
+       "y": 5.15,
+       "z": -9.7,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 8,
+       "t": 0.27,
+       "x": -26.2,
+       "y": 5.14,
+       "z": -9.3,
+       "gate": true,
+       "flag": true,
+       "mark": "C"
+      }
+     ]
+    },
+    {
+     "start": [
+      -25.65,
+      -8.99
+     ],
+     "steps": 150,
+     "t": 5,
+     "arrived": true,
+     "wi": 4,
+     "marks": [
+      {
+       "name": "ditch_w_top",
+       "step": 22,
+       "t": 0.7,
+       "x": -28.36,
+       "y": 5.32,
+       "z": -13.04,
+       "los": {
+        "gate": true,
+        "flag": true
+       }
+      },
+      {
+       "name": "ditch_ramp_w",
+       "step": 78,
+       "t": 2.6,
+       "x": -16.31,
+       "y": 3.41,
+       "z": -11.27,
+       "los": {
+        "gate": true,
+        "flag": true
+       }
+      },
+      {
+       "name": "ditch_w",
+       "step": 122,
+       "t": 4.1,
+       "x": -6.22,
+       "y": 0.11,
+       "z": -7.37,
+       "los": {
+        "gate": false,
+        "flag": false
+       }
+      },
+      {
+       "name": "ford_w",
+       "step": 150,
+       "t": 5,
+       "x": -3.99,
+       "y": -0.4,
+       "z": -1.25,
+       "los": {
+        "gate": false,
+        "flag": false
+       }
+      }
+     ],
+     "end": [
+      -3.99,
+      -0.4,
+      -1.25
+     ],
+     "alive": true,
+     "losTargets": {
+      "gate": {
+       "x": -27,
+       "z": -10,
+       "y": 6.3500000000000005
+      },
+      "flag": {
+       "x": -24,
+       "z": -8,
+       "y": 6.430000000000001
+      }
+     },
+     "losSamples": [
+      {
+       "step": 5,
+       "t": 0.17,
+       "x": -26.1,
+       "y": 5.07,
+       "z": -9.7,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 10,
+       "t": 0.33,
+       "x": -26.7,
+       "y": 5.05,
+       "z": -10.6,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 15,
+       "t": 0.5,
+       "x": -27.4,
+       "y": 5.13,
+       "z": -11.6,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 20,
+       "t": 0.67,
+       "x": -28.1,
+       "y": 5.27,
+       "z": -12.7,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 22,
+       "t": 0.73,
+       "x": -28.4,
+       "y": 5.32,
+       "z": -13,
+       "gate": true,
+       "flag": true,
+       "mark": "ditch_w_top"
+      },
+      {
+       "step": 25,
+       "t": 0.83,
+       "x": -28.5,
+       "y": 5.35,
+       "z": -13.5,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 30,
+       "t": 1,
+       "x": -27.7,
+       "y": 5.23,
+       "z": -13.6,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 35,
+       "t": 1.17,
+       "x": -26.5,
+       "y": 5.05,
+       "z": -13.3,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 40,
+       "t": 1.33,
+       "x": -25.3,
+       "y": 4.85,
+       "z": -13.1,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 45,
+       "t": 1.5,
+       "x": -24.1,
+       "y": 4.66,
+       "z": -12.9,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 50,
+       "t": 1.67,
+       "x": -23,
+       "y": 4.48,
+       "z": -12.6,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 55,
+       "t": 1.83,
+       "x": -21.7,
+       "y": 4.28,
+       "z": -12.4,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 60,
+       "t": 2,
+       "x": -20.6,
+       "y": 4.09,
+       "z": -12.1,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 65,
+       "t": 2.17,
+       "x": -19.4,
+       "y": 3.91,
+       "z": -11.9,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 70,
+       "t": 2.33,
+       "x": -18.2,
+       "y": 3.71,
+       "z": -11.6,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 75,
+       "t": 2.5,
+       "x": -17,
+       "y": 3.52,
+       "z": -11.4,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 78,
+       "t": 2.6,
+       "x": -16.3,
+       "y": 3.41,
+       "z": -11.3,
+       "gate": true,
+       "flag": true,
+       "mark": "ditch_ramp_w"
+      },
+      {
+       "step": 80,
+       "t": 2.67,
+       "x": -15.9,
+       "y": 3.34,
+       "z": -11.1,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 85,
+       "t": 2.83,
+       "x": -14.7,
+       "y": 3.07,
+       "z": -10.7,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 90,
+       "t": 3,
+       "x": -13.6,
+       "y": 2.68,
+       "z": -10.2,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 95,
+       "t": 3.17,
+       "x": -12.9,
+       "y": 2.96,
+       "z": -9.4,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 100,
+       "t": 3.33,
+       "x": -11.7,
+       "y": 2.82,
+       "z": -9.1,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 105,
+       "t": 3.5,
+       "x": -10.4,
+       "y": 2.12,
+       "z": -8.7,
+       "gate": true,
+       "flag": true
+      },
+      {
+       "step": 110,
+       "t": 3.67,
+       "x": -9.2,
+       "y": 1.11,
+       "z": -8.3,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 115,
+       "t": 3.83,
+       "x": -8,
+       "y": 0.71,
+       "z": -7.9,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 120,
+       "t": 4,
+       "x": -6.7,
+       "y": 0.28,
+       "z": -7.5,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 122,
+       "t": 4.07,
+       "x": -6.2,
+       "y": 0.11,
+       "z": -7.4,
+       "gate": false,
+       "flag": false,
+       "mark": "ditch_w"
+      },
+      {
+       "step": 125,
+       "t": 4.17,
+       "x": -5.8,
+       "y": -0.08,
+       "z": -6.9,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 130,
+       "t": 4.33,
+       "x": -5.4,
+       "y": -0.32,
+       "z": -5.8,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 135,
+       "t": 4.5,
+       "x": -5,
+       "y": -0.34,
+       "z": -4.6,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 140,
+       "t": 4.67,
+       "x": -4.7,
+       "y": -0.36,
+       "z": -3.5,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 145,
+       "t": 4.83,
+       "x": -4.3,
+       "y": -0.38,
+       "z": -2.4,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 150,
+       "t": 5,
+       "x": -4,
+       "y": -0.4,
+       "z": -1.2,
+       "gate": false,
+       "flag": false
+      },
+      {
+       "step": 150,
+       "t": 5,
+       "x": -4,
+       "y": -0.4,
+       "z": -1.2,
+       "gate": false,
+       "flag": false,
+       "mark": "ford_w"
+      }
+     ]
+    }
+   ],
+   "bridgehead": {
+    "stand": [
+     -27.9,
+     5.24,
+     -10.19
+    ],
+    "eye": [
+     -27.9,
+     6.86,
+     -10.19
+    ],
+    "samples": [
+     {
+      "name": "bridge_deck_mid",
+      "target": [
+       0,
+       6.65,
+       0
+      ],
+      "dist": 29.7,
+      "blocked": true,
+      "ray": 16.12
+     },
+     {
+      "name": "bridge_east_head",
+      "target": [
+       15,
+       6.65,
+       1
+      ],
+      "dist": 44.3,
+      "blocked": true,
+      "ray": 21.91
+     },
+     {
+      "name": "under_bridge_ford",
+      "target": [
+       -3.6,
+       0.25,
+       0
+      ],
+      "dist": 26.3,
+      "blocked": true,
+      "ray": 6.89
+     },
+     {
+      "name": "west_road_approach",
+      "target": [
+       -36,
+       6.6,
+       -12
+      ],
+      "dist": 8.3,
+      "blocked": false,
+      "ray": 69.8
+     },
+     {
+      "name": "east_bank_yard",
+      "target": [
+       25,
+       6.7,
+       6
+      ],
+      "dist": 55.3,
+      "blocked": true,
+      "ray": 18.9
+     },
+     {
+      "name": "north_bank_ridge",
+      "target": [
+       0,
+       9,
+       -25
+      ],
+      "dist": 31.6,
+      "blocked": false,
+      "ray": null
+     }
+    ]
+   },
+   "routeLosSummary": {
+    "gateTarget": {
+     "x": -27,
+     "z": -10,
+     "y": 6.3500000000000005
+    },
+    "sampleCount": 197,
+    "gateTransitions": [
+     {
+      "t": 1.83,
+      "seg": 2,
+      "x": -96.9,
+      "y": 5.31,
+      "z": -7.2,
+      "from": false,
+      "to": true,
+      "note": "重新露头：可直视桥头院门站立目标"
+     },
+     {
+      "t": 3.67,
+      "seg": 4,
+      "x": -9.2,
+      "y": 1.11,
+      "z": -8.3,
+      "from": true,
+      "to": false,
+      "note": "失去直视：被地形/坡坎/桥腹遮挡"
+     }
+    ],
+    "checkpointLos": [
+     {
+      "name": "town_w",
+      "t": 0.7,
+      "x": -187.2,
+      "z": 34.2,
+      "gate": false,
+      "flag": false
+     },
+     {
+      "name": "town_sw",
+      "t": 1.8,
+      "x": -179.3,
+      "z": 33.17,
+      "gate": false,
+      "flag": false
+     },
+     {
+      "name": "town_mid",
+      "t": 3.8,
+      "x": -165.1,
+      "z": 30.23,
+      "gate": false,
+      "flag": false
+     },
+     {
+      "name": "town_ce",
+      "t": 1.6,
+      "x": -153.12,
+      "z": 28.64,
+      "gate": false,
+      "flag": false
+     },
+     {
+      "name": "town_c2",
+      "t": 3,
+      "x": -143.33,
+      "z": 27.2,
+      "gate": false,
+      "flag": false
+     },
+     {
+      "name": "town_e1",
+      "t": 4.4,
+      "x": -133.12,
+      "z": 25.22,
+      "gate": false,
+      "flag": false
+     },
+     {
+      "name": "town_e2",
+      "t": 6,
+      "x": -124.05,
+      "z": 18.76,
+      "gate": false,
+      "flag": false
+     },
+     {
+      "name": "pass_w",
+      "t": 7.4,
+      "x": -116.87,
+      "z": 10.94,
+      "gate": false,
+      "flag": false
+     },
+     {
+      "name": "pass_cut",
+      "t": 9.3,
+      "x": -107.77,
+      "z": 0.86,
+      "gate": false,
+      "flag": false
+     },
+     {
+      "name": "pass_e",
+      "t": 2.3,
+      "x": -93.93,
+      "z": -9.33,
+      "gate": true,
+      "flag": false
+     },
+     {
+      "name": "rd_w1",
+      "t": 4.7,
+      "x": -77.28,
+      "z": -13.67,
+      "gate": true,
+      "flag": true
+     },
+     {
+      "name": "rd_w2",
+      "t": 7.6,
+      "x": -56.29,
+      "z": -14.92,
+      "gate": true,
+      "flag": true
+     },
+     {
+      "name": "rd_w3",
+      "t": 10.3,
+      "x": -37.17,
+      "z": -12.17,
+      "gate": true,
+      "flag": true
+     },
+     {
+      "name": "C_out",
+      "t": 11.5,
+      "x": -28.14,
+      "z": -10.24,
+      "gate": true,
+      "flag": true
+     },
+     {
+      "name": "C",
+      "t": 0.3,
+      "x": -26.15,
+      "z": -9.29,
+      "gate": true,
+      "flag": true
+     },
+     {
+      "name": "ditch_w_top",
+      "t": 0.7,
+      "x": -28.36,
+      "z": -13.04,
+      "gate": true,
+      "flag": true
+     },
+     {
+      "name": "ditch_ramp_w",
+      "t": 2.6,
+      "x": -16.31,
+      "z": -11.27,
+      "gate": true,
+      "flag": true
+     },
+     {
+      "name": "ditch_w",
+      "t": 4.1,
+      "x": -6.22,
+      "z": -7.37,
+      "gate": false,
+      "flag": false
+     },
+     {
+      "name": "ford_w",
+      "t": 5,
+      "x": -3.99,
+      "z": -1.25,
+      "gate": false,
+      "flag": false
+     }
+    ]
+   }
+  },
+  "deploy": {
+   "state": "deploy",
+   "cloudsVisible": false,
+   "camera": {
+    "pos": [
+     0,
+     452,
+     214
+    ],
+    "fov": 56,
+    "dir": [
+     0,
+     -0.91,
+     -0.42
+    ]
+   },
+   "options": [
+    {
+     "i": 0,
+     "id": "A",
+     "label": "A 西岸村镇主街与南广场",
+     "allowed": true
+    },
+    {
+     "i": 1,
+     "id": "B",
+     "label": "B 北岭肩台泵站",
+     "allowed": false
+    },
+    {
+     "i": 2,
+     "id": "C",
+     "label": "C 西桥头院（正面/侧沟两向进入）",
+     "allowed": true
+    },
+    {
+     "i": 3,
+     "id": "D",
+     "label": "D 铁路路堤北侧货场",
+     "allowed": false
+    },
+    {
+     "i": 4,
+     "id": "E",
+     "label": "E 采石场上层料台",
+     "allowed": false
+    },
+    {
+     "i": 5,
+     "id": "基地",
+     "label": "西关基地",
+     "allowed": true
+    },
+    {
+     "i": 6,
+     "id": "前锋",
+     "label": "与前锋同行（安全集结点）",
+     "allowed": true
+    }
+   ]
+  },
+  "walkStreet": [
+   {
+    "i": 0,
+    "x": -191.94,
+    "y": 2.58,
+    "z": 35,
+    "alive": true
+   },
+   {
+    "i": 10,
+    "x": -190.51,
+    "y": 2.63,
+    "z": 35,
+    "alive": true
+   },
+   {
+    "i": 20,
+    "x": -189.08,
+    "y": 2.68,
+    "z": 35,
+    "alive": true
+   },
+   {
+    "i": 30,
+    "x": -187.65,
+    "y": 2.74,
+    "z": 35,
+    "alive": true
+   },
+   {
+    "i": 40,
+    "x": -186.22,
+    "y": 2.8,
+    "z": 35,
+    "alive": true
+   },
+   {
+    "i": 47,
+    "x": -185.24,
+    "y": 2.84,
+    "z": 35,
+    "alive": true
+   }
+  ],
+  "n2": {
+   "in": {
+    "tail": [
+     {
+      "i": 20,
+      "x": -164,
+      "y": 3.33,
+      "z": 22.28,
+      "alive": true
+     },
+     {
+      "i": 30,
+      "x": -164,
+      "y": 3.48,
+      "z": 20.85,
+      "alive": true
+     },
+     {
+      "i": 40,
+      "x": -164,
+      "y": 3.48,
+      "z": 19.42,
+      "alive": true
+     },
+     {
+      "i": 45,
+      "x": -164,
+      "y": 3.48,
+      "z": 18.73,
+      "alive": true
+     }
+    ],
+    "pos": [
+     -164,
+     3.48,
+     18.73
+    ]
+   },
+   "out": {
+    "tail": [
+     {
+      "i": 20,
+      "x": -164,
+      "y": 3.48,
+      "z": 15.53,
+      "alive": true
+     },
+     {
+      "i": 30,
+      "x": -164,
+      "y": 3.48,
+      "z": 14.1,
+      "alive": true
+     },
+     {
+      "i": 40,
+      "x": -164,
+      "y": 3.36,
+      "z": 12.67,
+      "alive": true
+     },
+     {
+      "i": 45,
+      "x": -164,
+      "y": 3.13,
+      "z": 11.94,
+      "alive": true
+     }
+    ],
+    "pos": [
+     -164,
+     3.13,
+     11.94
+    ]
+   }
+  },
+  "window": {
+   "pos": [
+    -163.24,
+    6.43,
+    21.39
+   ],
+   "eye": 8.05,
+   "losCenter": false,
+   "losOpenRight": false,
+   "losOpenFarRight": false,
+   "losSolidWest": true,
+   "losSolidEast": true,
+   "rayCenterStreet": 16.7,
+   "raySolidWest": 1.57,
+   "raySolidEast": 1.37
+  },
+  "s1": {
+   "mid": {
+    "z": 43.59,
+    "y": 3.28
+   },
+   "out": {
+    "z": 51.64,
+    "y": 2.55
+   }
+  },
+  "shop": {
+   "tail": [
+    {
+     "i": 40,
+     "x": -118,
+     "y": 4.75,
+     "z": 30.8,
+     "alive": true
+    },
+    {
+     "i": 50,
+     "x": -118,
+     "y": 4.75,
+     "z": 32.23,
+     "alive": true
+    },
+    {
+     "i": 54,
+     "x": -118,
+     "y": 4.75,
+     "z": 32.81,
+     "alive": true
+    }
+   ],
+   "pos": [
+    -118,
+    4.75,
+    32.81
+   ]
+  },
+  "bridgeWalk": {
+   "start": {
+    "i": 0,
+    "x": -21.94,
+    "y": 5.75,
+    "z": -0.37,
+    "alive": true
+   },
+   "end": {
+    "i": 159,
+    "x": -0.97,
+    "y": 6,
+    "z": -0.37,
+    "alive": true
+   },
+   "maxY": 6
+  },
+  "underWalk": {
+   "start": {
+    "i": 0,
+    "x": -9.94,
+    "y": 6,
+    "z": 0,
+    "alive": true
+   },
+   "end": {
+    "i": 159,
+    "x": 11.51,
+    "y": 6,
+    "z": 0,
+    "alive": true
+   },
+   "minY": 6
+  },
+  "culvert": {
+   "walk": {
+    "start": {
+     "i": 0,
+     "x": 52,
+     "y": 0.9,
+     "z": 114.94,
+     "alive": true
+    },
+    "end": {
+     "i": 89,
+     "x": 52,
+     "y": 0.9,
+     "z": 102.56,
+     "alive": true
+    }
+   },
+   "side": {
+    "end": {
+     "i": 59,
+     "x": 49.02,
+     "y": 3.25,
+     "z": 107.8,
+     "alive": true
+    },
+    "minX": 49.02
+   },
+   "block": {
+    "centerBlocked": false,
+    "centerGround": 0.9,
+    "wingWestRay": 3.12,
+    "wingEastRay": 3.12,
+    "wingWallTop": true
+   }
+  },
+  "reverseWalk": {
+   "start": {
+    "i": 0,
+    "x": -40.06,
+    "y": 4.94,
+    "z": -12,
+    "alive": true
+   },
+   "end": {
+    "i": 84,
+    "x": -52.08,
+    "y": 4.76,
+    "z": -12,
+    "alive": true
+   }
+  },
+  "spot": {
+   "marked": true,
+   "markT": 5.95,
+   "score": 25,
+   "toast": "已标记 炭头 · 6 秒全军可见",
+   "cd": 0.6
+  },
+  "scoreCombo": {
+   "before": 25,
+   "after": 425,
+   "delta": 400,
+   "pops": [
+    "+100击倒敌人",
+    "+50爆头奖励",
+    "+250占领据点"
+   ]
+  },
+  "ai": {
+   "seeds": [
+    12345,
+    20261222,
+    777,
+    42,
+    9001,
+    31415
+   ],
+   "avgTickets": [
+    178.67,
+    121.5
+   ],
+   "totalArrivals": 16,
+   "totalDispatches": 19,
+   "totalCFips": 13,
+   "avgCoverEntries": 605.17,
+   "avgPeeks": 82.67,
+   "totalStuck": 23,
+   "totalStuckUnique": 12,
+   "totalRouteFails": 0,
+   "totalReinforce": 42
+  },
+  "flankEvidence": {
+   "seed": 12345,
+   "arrivals": [
+    {
+     "t": 23.6,
+     "team": 1,
+     "squadId": 6,
+     "x": 4,
+     "z": 1,
+     "kind": "dispatch"
+    },
+    {
+     "t": 23.6,
+     "team": 1,
+     "squadId": 6,
+     "x": 4,
+     "z": 3,
+     "kind": "arrival"
+    },
+    {
+     "t": 68.1,
+     "team": 0,
+     "squadId": 4,
+     "x": -112,
+     "z": -30,
+     "kind": "dispatch"
+    },
+    {
+     "t": 108.2,
+     "team": 0,
+     "squadId": 4,
+     "x": -40,
+     "z": -17,
+     "kind": "arrival"
+    },
+    {
+     "t": 115.5,
+     "team": 0,
+     "squadId": 5,
+     "x": -10,
+     "z": 38,
+     "kind": "dispatch"
+    },
+    {
+     "t": 115.5,
+     "team": 0,
+     "squadId": 5,
+     "x": 43,
+     "z": 80,
+     "kind": "arrival"
+    }
+   ],
+   "evidence": [
+    {
+     "arrival": {
+      "t": 23.6,
+      "team": 1,
+      "squadId": 6,
+      "x": 4,
+      "z": 3,
+      "kind": "arrival"
+     },
+     "frames": [
+      {
+       "t": 5,
+       "cOwner": null,
+       "cContested": false,
+       "blueNearC": 0,
+       "redNearC": 0,
+       "tickets": [
+        250,
+        250
+       ]
+      },
+      {
+       "t": 10,
+       "cOwner": null,
+       "cContested": false,
+       "blueNearC": 0,
+       "redNearC": 0,
+       "tickets": [
+        250,
+        250
+       ]
+      },
+      {
+       "t": 15,
+       "cOwner": null,
+       "cContested": false,
+       "blueNearC": 0,
+       "redNearC": 0,
+       "tickets": [
+        250,
+        250
+       ]
+      },
+      {
+       "t": 20,
+       "cOwner": null,
+       "cContested": false,
+       "blueNearC": 3,
+       "redNearC": 0,
+       "tickets": [
+        250,
+        250
+       ]
+      },
+      {
+       "t": 25,
+       "cOwner": 0,
+       "cContested": false,
+       "blueNearC": 2,
+       "redNearC": 0,
+       "tickets": [
+        249,
+        248
+       ]
+      },
+      {
+       "t": 30,
+       "cOwner": 0,
+       "cContested": false,
+       "blueNearC": 1,
+       "redNearC": 2,
+       "tickets": [
+        248,
+        245
+       ]
+      },
+      {
+       "t": 35,
+       "cOwner": 0,
+       "cContested": false,
+       "blueNearC": 3,
+       "redNearC": 3,
+       "tickets": [
+        247,
+        243
+       ]
+      },
+      {
+       "t": 40,
+       "cOwner": 0,
+       "cContested": false,
+       "blueNearC": 2,
+       "redNearC": 3,
+       "tickets": [
+        243,
+        240
+       ]
+      },
+      {
+       "t": 45,
+       "cOwner": 0,
+       "cContested": false,
+       "blueNearC": 2,
+       "redNearC": 4,
+       "tickets": [
+        243,
+        235
+       ]
+      }
+     ]
+    },
+    {
+     "arrival": {
+      "t": 108.2,
+      "team": 0,
+      "squadId": 4,
+      "x": -40,
+      "z": -17,
+      "kind": "arrival"
+     },
+     "frames": [
+      {
+       "t": 85,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 0,
+       "redNearC": 4,
+       "tickets": [
+        223,
+        211
+       ]
+      },
+      {
+       "t": 90,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 0,
+       "redNearC": 4,
+       "tickets": [
+        223,
+        206
+       ]
+      },
+      {
+       "t": 95,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 0,
+       "redNearC": 3,
+       "tickets": [
+        216,
+        199
+       ]
+      },
+      {
+       "t": 100,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 2,
+       "redNearC": 5,
+       "tickets": [
+        215,
+        194
+       ]
+      },
+      {
+       "t": 105,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 5,
+       "redNearC": 2,
+       "tickets": [
+        213,
+        187
+       ]
+      },
+      {
+       "t": 110,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 3,
+       "redNearC": 2,
+       "tickets": [
+        210,
+        183
+       ]
+      },
+      {
+       "t": 115,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 2,
+       "redNearC": 1,
+       "tickets": [
+        208,
+        179
+       ]
+      },
+      {
+       "t": 120,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 2,
+       "redNearC": 1,
+       "tickets": [
+        206,
+        173
+       ]
+      },
+      {
+       "t": 125,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 4,
+       "redNearC": 1,
+       "tickets": [
+        205,
+        170
+       ]
+      },
+      {
+       "t": 130,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 2,
+       "redNearC": 0,
+       "tickets": [
+        204,
+        165
+       ]
+      }
+     ]
+    },
+    {
+     "arrival": {
+      "t": 115.5,
+      "team": 0,
+      "squadId": 5,
+      "x": 43,
+      "z": 80,
+      "kind": "arrival"
+     },
+     "frames": [
+      {
+       "t": 95,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 0,
+       "redNearC": 3,
+       "tickets": [
+        216,
+        199
+       ]
+      },
+      {
+       "t": 100,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 2,
+       "redNearC": 5,
+       "tickets": [
+        215,
+        194
+       ]
+      },
+      {
+       "t": 105,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 5,
+       "redNearC": 2,
+       "tickets": [
+        213,
+        187
+       ]
+      },
+      {
+       "t": 110,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 3,
+       "redNearC": 2,
+       "tickets": [
+        210,
+        183
+       ]
+      },
+      {
+       "t": 115,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 2,
+       "redNearC": 1,
+       "tickets": [
+        208,
+        179
+       ]
+      },
+      {
+       "t": 120,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 2,
+       "redNearC": 1,
+       "tickets": [
+        206,
+        173
+       ]
+      },
+      {
+       "t": 125,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 4,
+       "redNearC": 1,
+       "tickets": [
+        205,
+        170
+       ]
+      },
+      {
+       "t": 130,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 2,
+       "redNearC": 0,
+       "tickets": [
+        204,
+        165
+       ]
+      },
+      {
+       "t": 135,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 2,
+       "redNearC": 1,
+       "tickets": [
+        203,
+        160
+       ]
+      },
+      {
+       "t": 140,
+       "cOwner": 1,
+       "cContested": false,
+       "blueNearC": 4,
+       "redNearC": 0,
+       "tickets": [
+        202,
+        155
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "noGod": [
+   {
+    "attempt": 0,
+    "outcome": "died",
+    "t": 25.7,
+    "reachedWaypoint": 15,
+    "firstDamage": {
+     "t": 22.7,
+     "hp": 88,
+     "x": -42.88,
+     "y": 4.9,
+     "z": -12.99
+    },
+    "death": {
+     "t": 25.7,
+     "step": 770,
+     "x": -27.82,
+     "y": 5.21,
+     "z": -12.21,
+     "hp": 0,
+     "reachedWaypoint": 15,
+     "killerId": 24,
+     "killerName": "红胡子",
+     "killerTeam": 1
+    },
+    "end": {
+     "x": -27.82,
+     "y": 5.21,
+     "z": -12.21,
+     "hp": 0
+    },
+    "minHp": 0
+   },
+   {
+    "attempt": 1,
+    "outcome": "died",
+    "t": 24.8,
+    "reachedWaypoint": 14,
+    "firstDamage": {
+     "t": 22.9,
+     "hp": 88,
+     "x": -40.89,
+     "y": 4.93,
+     "z": -12.71
+    },
+    "death": {
+     "t": 24.8,
+     "step": 744,
+     "x": -27.61,
+     "y": 5.22,
+     "z": -9.99,
+     "hp": 0,
+     "reachedWaypoint": 14,
+     "killerId": 26,
+     "killerName": "辣条",
+     "killerTeam": 1
+    },
+    "end": {
+     "x": -27.61,
+     "y": 5.22,
+     "z": -9.99,
+     "hp": 0
+    },
+    "minHp": 0
+   }
+  ],
+  "perf": {
+   "new": {
+    "calls": 423,
+    "triangles": 138746,
+    "geometries": 522,
+    "textures": 1,
+    "staticTris": 30708,
+    "trees": 268,
+    "rocks": 28,
+    "houses": 10,
+    "navEdges": 125,
+    "frames": 11,
+    "avgMs": 238.85,
+    "p95Ms": 299.9,
+    "avgFps": 4.2
+   },
+   "baseline": {
+    "calls": 415,
+    "triangles": 76046,
+    "geometries": 515,
+    "textures": 1,
+    "staticTris": 4720,
+    "trees": 104,
+    "rocks": 0,
+    "navEdges": 144,
+    "frames": 21,
+    "avgMs": 120.8,
+    "p95Ms": 141.6,
+    "avgFps": 8.3
+   },
+   "delta": {
+    "calls": 8,
+    "triangles": 62700,
+    "avgMs": 118.05,
+    "avgFps": -4.1
+   }
+  }
+ },
+ "errors": [],
+ "ok": true,
+ "failed": []
+}

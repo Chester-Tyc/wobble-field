@@ -1,0 +1,1423 @@
+{
+  "generatedAt": "2026-12-22T03:13:13.381Z",
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505,
+    606
+  ],
+  "seconds": 120,
+  "summary": {
+    "old": {
+      "deathsAvg": 16,
+      "deathsTotal": 96,
+      "firstContactAvg": 45.3,
+      "entrySwitchesAvg": 607,
+      "entrySwitchesTotal": 3642,
+      "targetChangesAvg": 70.5,
+      "stuckEventsTotal": 0,
+      "routeFailsTotal": 0,
+      "flankDispatchesTotal": 0,
+      "southFlankArrivalsTotal": 0,
+      "reinforceEventsTotal": 0,
+      "guardAssignsTotal": 0,
+      "cCaptureTotal": 7,
+      "movesAvg": 1
+    },
+    "new": {
+      "deathsAvg": 40.7,
+      "deathsTotal": 244,
+      "firstContactAvg": 37,
+      "entrySwitchesAvg": 10.3,
+      "entrySwitchesTotal": 62,
+      "targetChangesAvg": 16.3,
+      "stuckEventsTotal": 2,
+      "routeFailsTotal": 0,
+      "flankDispatchesTotal": 9,
+      "southFlankArrivalsTotal": 4,
+      "reinforceEventsTotal": 5,
+      "guardAssignsTotal": 12,
+      "cCaptureTotal": 7,
+      "movesAvg": 0.9
+    }
+  },
+  "old": [
+    {
+      "seed": 101,
+      "duration": 120,
+      "ticketsEnd": [
+        242,
+        181
+      ],
+      "ownersEnd": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "captures": [
+        {
+          "t": 54.1,
+          "point": 1,
+          "team": 0
+        },
+        {
+          "t": 65.8,
+          "point": 2,
+          "team": 0
+        }
+      ],
+      "deaths": 16,
+      "deathsBlue": 8,
+      "deathsRed": 8,
+      "firstContactT": 50.6,
+      "firstShotAtPlayerT": -1,
+      "cFirstContestT": -1,
+      "cFirstCaptureT": 65.8,
+      "blueDeathNearCBeforeCap": 0,
+      "redDeathNearCBeforeCap": 2,
+      "entrySwitches": 608,
+      "targetChanges": 61,
+      "stuckEvents": 0,
+      "stuckLog": [],
+      "routeFails": 0,
+      "flankDispatches": 0,
+      "southFlankArrivals": 0,
+      "guardAssigns": 0,
+      "reinforceEvents": 0,
+      "reinforceLog": [],
+      "flankLog": [],
+      "southReach": {},
+      "maxCStall": 0,
+      "squadsFinal": null,
+      "sqTaskSeconds": {},
+      "movingRatio": 0.97,
+      "errors": []
+    },
+    {
+      "seed": 202,
+      "duration": 120,
+      "ticketsEnd": [
+        242,
+        194
+      ],
+      "ownersEnd": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "captures": [
+        {
+          "t": 45.3,
+          "point": 2,
+          "team": 0
+        },
+        {
+          "t": 77.7,
+          "point": 1,
+          "team": 0
+        },
+        {
+          "t": 108.7,
+          "point": 2,
+          "team": 1
+        }
+      ],
+      "deaths": 16,
+      "deathsBlue": 8,
+      "deathsRed": 8,
+      "firstContactT": 51.6,
+      "firstShotAtPlayerT": -1,
+      "cFirstContestT": -1,
+      "cFirstCaptureT": 45.3,
+      "blueDeathNearCBeforeCap": 0,
+      "redDeathNearCBeforeCap": 0,
+      "entrySwitches": 580,
+      "targetChanges": 66,
+      "stuckEvents": 0,
+      "stuckLog": [],
+      "routeFails": 0,
+      "flankDispatches": 0,
+      "southFlankArrivals": 0,
+      "guardAssigns": 0,
+      "reinforceEvents": 0,
+      "reinforceLog": [],
+      "flankLog": [],
+      "southReach": {},
+      "maxCStall": 0,
+      "squadsFinal": null,
+      "sqTaskSeconds": {},
+      "movingRatio": 0.98,
+      "errors": []
+    },
+    {
+      "seed": 303,
+      "duration": 120,
+      "ticketsEnd": [
+        186,
+        239
+      ],
+      "ownersEnd": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "captures": [
+        {
+          "t": 44.8,
+          "point": 2,
+          "team": 1
+        },
+        {
+          "t": 80.2,
+          "point": 1,
+          "team": 1
+        }
+      ],
+      "deaths": 17,
+      "deathsBlue": 6,
+      "deathsRed": 11,
+      "firstContactT": 45.8,
+      "firstShotAtPlayerT": -1,
+      "cFirstContestT": 45.7,
+      "cFirstCaptureT": 44.8,
+      "blueDeathNearCBeforeCap": 0,
+      "redDeathNearCBeforeCap": 0,
+      "entrySwitches": 600,
+      "targetChanges": 78,
+      "stuckEvents": 0,
+      "stuckLog": [],
+      "routeFails": 0,
+      "flankDispatches": 0,
+      "southFlankArrivals": 0,
+      "guardAssigns": 0,
+      "reinforceEvents": 0,
+      "reinforceLog": [],
+      "flankLog": [],
+      "southReach": {},
+      "maxCStall": 1,
+      "squadsFinal": null,
+      "sqTaskSeconds": {},
+      "movingRatio": 0.99,
+      "errors": []
+    },
+    {
+      "seed": 404,
+      "duration": 120,
+      "ticketsEnd": [
+        227,
+        243
+      ],
+      "ownersEnd": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "captures": [
+        {
+          "t": 36,
+          "point": 2,
+          "team": 1
+        },
+        {
+          "t": 46.6,
+          "point": 1,
+          "team": 0
+        },
+        {
+          "t": 110.2,
+          "point": 1,
+          "team": 1
+        }
+      ],
+      "deaths": 14,
+      "deathsBlue": 7,
+      "deathsRed": 7,
+      "firstContactT": 38.8,
+      "firstShotAtPlayerT": -1,
+      "cFirstContestT": 83.4,
+      "cFirstCaptureT": 36,
+      "blueDeathNearCBeforeCap": 0,
+      "redDeathNearCBeforeCap": 0,
+      "entrySwitches": 605,
+      "targetChanges": 86,
+      "stuckEvents": 0,
+      "stuckLog": [],
+      "routeFails": 0,
+      "flankDispatches": 0,
+      "southFlankArrivals": 0,
+      "guardAssigns": 0,
+      "reinforceEvents": 0,
+      "reinforceLog": [],
+      "flankLog": [],
+      "southReach": {},
+      "maxCStall": 0,
+      "squadsFinal": null,
+      "sqTaskSeconds": {},
+      "movingRatio": 0.98,
+      "errors": []
+    },
+    {
+      "seed": 505,
+      "duration": 120,
+      "ticketsEnd": [
+        240,
+        170
+      ],
+      "ownersEnd": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "captures": [
+        {
+          "t": 45.8,
+          "point": 2,
+          "team": 0
+        },
+        {
+          "t": 51.7,
+          "point": 1,
+          "team": 0
+        }
+      ],
+      "deaths": 17,
+      "deathsBlue": 10,
+      "deathsRed": 7,
+      "firstContactT": 42.8,
+      "firstShotAtPlayerT": -1,
+      "cFirstContestT": 43.9,
+      "cFirstCaptureT": 45.8,
+      "blueDeathNearCBeforeCap": 1,
+      "redDeathNearCBeforeCap": 2,
+      "entrySwitches": 630,
+      "targetChanges": 60,
+      "stuckEvents": 0,
+      "stuckLog": [],
+      "routeFails": 0,
+      "flankDispatches": 0,
+      "southFlankArrivals": 0,
+      "guardAssigns": 0,
+      "reinforceEvents": 0,
+      "reinforceLog": [],
+      "flankLog": [],
+      "southReach": {},
+      "maxCStall": 0,
+      "squadsFinal": null,
+      "sqTaskSeconds": {},
+      "movingRatio": 0.98,
+      "errors": []
+    },
+    {
+      "seed": 606,
+      "duration": 120,
+      "ticketsEnd": [
+        216,
+        236
+      ],
+      "ownersEnd": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "captures": [
+        {
+          "t": 49.6,
+          "point": 1,
+          "team": 0
+        },
+        {
+          "t": 60.6,
+          "point": 2,
+          "team": 1
+        },
+        {
+          "t": 94.6,
+          "point": 1,
+          "team": 1
+        }
+      ],
+      "deaths": 16,
+      "deathsBlue": 8,
+      "deathsRed": 8,
+      "firstContactT": 41.9,
+      "firstShotAtPlayerT": -1,
+      "cFirstContestT": 39.8,
+      "cFirstCaptureT": 60.6,
+      "blueDeathNearCBeforeCap": 3,
+      "redDeathNearCBeforeCap": 1,
+      "entrySwitches": 619,
+      "targetChanges": 72,
+      "stuckEvents": 0,
+      "stuckLog": [],
+      "routeFails": 0,
+      "flankDispatches": 0,
+      "southFlankArrivals": 0,
+      "guardAssigns": 0,
+      "reinforceEvents": 0,
+      "reinforceLog": [],
+      "flankLog": [],
+      "southReach": {},
+      "maxCStall": 2,
+      "squadsFinal": null,
+      "sqTaskSeconds": {},
+      "movingRatio": 0.99,
+      "errors": []
+    }
+  ],
+  "new": [
+    {
+      "seed": 101,
+      "duration": 120,
+      "ticketsEnd": [
+        210,
+        227
+      ],
+      "ownersEnd": [
+        0,
+        null,
+        1,
+        1
+      ],
+      "captures": [
+        {
+          "t": 87.1,
+          "point": 2,
+          "team": 1
+        }
+      ],
+      "deaths": 46,
+      "deathsBlue": 23,
+      "deathsRed": 23,
+      "firstContactT": 36.9,
+      "firstShotAtPlayerT": -1,
+      "cFirstContestT": 78.2,
+      "cFirstCaptureT": 87.1,
+      "blueDeathNearCBeforeCap": 11,
+      "redDeathNearCBeforeCap": 7,
+      "entrySwitches": 12,
+      "targetChanges": 8,
+      "stuckEvents": 0,
+      "stuckLog": [],
+      "routeFails": 0,
+      "flankDispatches": 2,
+      "southFlankArrivals": 0,
+      "guardAssigns": 1,
+      "reinforceEvents": 0,
+      "reinforceLog": [
+        {
+          "t": 87.1,
+          "team": 1,
+          "pointIdx": 2,
+          "squadId": 3,
+          "count": 2,
+          "kind": "guard"
+        }
+      ],
+      "flankLog": [
+        {
+          "t": 82.6,
+          "team": 0,
+          "squadId": 0,
+          "x": -75,
+          "z": -1,
+          "kind": "dispatch"
+        },
+        {
+          "t": 82.6,
+          "team": 1,
+          "squadId": 3,
+          "x": 26,
+          "z": 1,
+          "kind": "dispatch"
+        }
+      ],
+      "southReach": {
+        "0": 52.5,
+        "1": 76.5
+      },
+      "maxCStall": 0,
+      "squadsFinal": [
+        {
+          "id": 0,
+          "team": 0,
+          "lane": 1,
+          "task": "flank",
+          "target": 2,
+          "entry": 118,
+          "rv": 2,
+          "x": -75,
+          "z": -1,
+          "alive": 3
+        },
+        {
+          "id": 1,
+          "team": 0,
+          "lane": 0,
+          "task": "advance",
+          "target": 1,
+          "entry": 43,
+          "rv": 1,
+          "x": -192,
+          "z": -4,
+          "alive": 4
+        },
+        {
+          "id": 2,
+          "team": 0,
+          "lane": 2,
+          "task": "advance",
+          "target": 2,
+          "entry": 118,
+          "rv": 1,
+          "x": -192,
+          "z": -4,
+          "alive": 2
+        },
+        {
+          "id": 3,
+          "team": 1,
+          "lane": 1,
+          "task": "advance",
+          "target": 0,
+          "entry": 15,
+          "rv": 4,
+          "x": -2,
+          "z": 13,
+          "alive": 3
+        },
+        {
+          "id": 4,
+          "team": 1,
+          "lane": 0,
+          "task": "advance",
+          "target": 1,
+          "entry": 44,
+          "rv": 1,
+          "x": 192,
+          "z": 6,
+          "alive": 4
+        },
+        {
+          "id": 5,
+          "team": 1,
+          "lane": 2,
+          "task": "advance",
+          "target": 1,
+          "entry": 46,
+          "rv": 2,
+          "x": 19,
+          "z": 30,
+          "alive": 4
+        }
+      ],
+      "sqTaskSeconds": {
+        "advance": 1326.133333333442,
+        "flank": 83.80000000000037,
+        "guard": 30.06666666666658
+      },
+      "movingRatio": 0.97,
+      "errors": []
+    },
+    {
+      "seed": 202,
+      "duration": 120,
+      "ticketsEnd": [
+        227,
+        207
+      ],
+      "ownersEnd": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "captures": [
+        {
+          "t": 68.1,
+          "point": 1,
+          "team": 0
+        },
+        {
+          "t": 98.9,
+          "point": 2,
+          "team": 1
+        }
+      ],
+      "deaths": 51,
+      "deathsBlue": 23,
+      "deathsRed": 28,
+      "firstContactT": 36.7,
+      "firstShotAtPlayerT": -1,
+      "cFirstContestT": -1,
+      "cFirstCaptureT": 98.9,
+      "blueDeathNearCBeforeCap": 12,
+      "redDeathNearCBeforeCap": 10,
+      "entrySwitches": 8,
+      "targetChanges": 12,
+      "stuckEvents": 0,
+      "stuckLog": [],
+      "routeFails": 0,
+      "flankDispatches": 1,
+      "southFlankArrivals": 0,
+      "guardAssigns": 2,
+      "reinforceEvents": 0,
+      "reinforceLog": [
+        {
+          "t": 68.2,
+          "team": 0,
+          "pointIdx": 1,
+          "squadId": 1,
+          "count": 2,
+          "kind": "guard"
+        },
+        {
+          "t": 98.9,
+          "team": 1,
+          "pointIdx": 2,
+          "squadId": 3,
+          "count": 2,
+          "kind": "guard"
+        }
+      ],
+      "flankLog": [
+        {
+          "t": 93.2,
+          "team": 0,
+          "squadId": 1,
+          "x": -24,
+          "z": -67,
+          "kind": "dispatch"
+        }
+      ],
+      "southReach": {
+        "0": 48.5,
+        "1": 80.5
+      },
+      "maxCStall": 0,
+      "squadsFinal": [
+        {
+          "id": 0,
+          "team": 0,
+          "lane": 1,
+          "task": "advance",
+          "target": 2,
+          "entry": 15,
+          "rv": 1,
+          "x": -150,
+          "z": -28,
+          "alive": 3
+        },
+        {
+          "id": 1,
+          "team": 0,
+          "lane": 0,
+          "task": "flank",
+          "target": 2,
+          "entry": 118,
+          "rv": 4,
+          "x": -24,
+          "z": -67,
+          "alive": 4
+        },
+        {
+          "id": 2,
+          "team": 0,
+          "lane": 2,
+          "task": "advance",
+          "target": 2,
+          "entry": 118,
+          "rv": 1,
+          "x": -192,
+          "z": -4,
+          "alive": 3
+        },
+        {
+          "id": 3,
+          "team": 1,
+          "lane": 1,
+          "task": "advance",
+          "target": 1,
+          "entry": 41,
+          "rv": 3,
+          "x": 89,
+          "z": 8,
+          "alive": 4
+        },
+        {
+          "id": 4,
+          "team": 1,
+          "lane": 0,
+          "task": "advance",
+          "target": 1,
+          "entry": 44,
+          "rv": 1,
+          "x": 192,
+          "z": 6,
+          "alive": 3
+        },
+        {
+          "id": 5,
+          "team": 1,
+          "lane": 2,
+          "task": "advance",
+          "target": 1,
+          "entry": 46,
+          "rv": 2,
+          "x": 4,
+          "z": 7,
+          "alive": 3
+        }
+      ],
+      "sqTaskSeconds": {
+        "advance": 1326.266666666775,
+        "guard": 60.13333333333464,
+        "flank": 53.60000000000098
+      },
+      "movingRatio": 0.93,
+      "errors": []
+    },
+    {
+      "seed": 303,
+      "duration": 120,
+      "ticketsEnd": [
+        229,
+        199
+      ],
+      "ownersEnd": [
+        0,
+        null,
+        0,
+        1
+      ],
+      "captures": [
+        {
+          "t": 52.3,
+          "point": 2,
+          "team": 0
+        }
+      ],
+      "deaths": 38,
+      "deathsBlue": 21,
+      "deathsRed": 17,
+      "firstContactT": 38.7,
+      "firstShotAtPlayerT": -1,
+      "cFirstContestT": 112.2,
+      "cFirstCaptureT": 52.3,
+      "blueDeathNearCBeforeCap": 4,
+      "redDeathNearCBeforeCap": 6,
+      "entrySwitches": 9,
+      "targetChanges": 15,
+      "stuckEvents": 1,
+      "stuckLog": [
+        {
+          "t": 85.3,
+          "x": -2,
+          "z": -3,
+          "reason": "stuck@-3,-6",
+          "team": 0
+        }
+      ],
+      "routeFails": 0,
+      "flankDispatches": 1,
+      "southFlankArrivals": 1,
+      "guardAssigns": 2,
+      "reinforceEvents": 2,
+      "reinforceLog": [
+        {
+          "t": 52.4,
+          "team": 0,
+          "pointIdx": 2,
+          "squadId": 0,
+          "count": 2,
+          "kind": "guard"
+        },
+        {
+          "t": 112.2,
+          "team": 0,
+          "pointIdx": 2,
+          "squadId": 0,
+          "count": 4,
+          "kind": "reinforce"
+        },
+        {
+          "t": 114,
+          "team": 0,
+          "pointIdx": 2,
+          "squadId": 0,
+          "count": 2,
+          "kind": "guard"
+        },
+        {
+          "t": 116.9,
+          "team": 0,
+          "pointIdx": 2,
+          "squadId": 1,
+          "count": 4,
+          "kind": "reinforce"
+        }
+      ],
+      "flankLog": [
+        {
+          "t": 52.4,
+          "team": 1,
+          "squadId": 3,
+          "x": -13,
+          "z": -70,
+          "kind": "dispatch"
+        },
+        {
+          "t": 81.3,
+          "team": 1,
+          "squadId": 3,
+          "x": 1,
+          "z": 35,
+          "kind": "arrival"
+        }
+      ],
+      "southReach": {
+        "1": 42.5
+      },
+      "maxCStall": 0,
+      "squadsFinal": [
+        {
+          "id": 0,
+          "team": 0,
+          "lane": 1,
+          "task": "guard",
+          "target": 2,
+          "entry": 17,
+          "rv": 5,
+          "x": -24,
+          "z": -4,
+          "alive": 2
+        },
+        {
+          "id": 1,
+          "team": 0,
+          "lane": 0,
+          "task": "reinforce",
+          "target": 2,
+          "entry": 29,
+          "rv": 2,
+          "x": -63,
+          "z": -72,
+          "alive": 4
+        },
+        {
+          "id": 2,
+          "team": 0,
+          "lane": 2,
+          "task": "advance",
+          "target": 1,
+          "entry": 48,
+          "rv": 2,
+          "x": -88,
+          "z": 2,
+          "alive": 2
+        },
+        {
+          "id": 3,
+          "team": 1,
+          "lane": 1,
+          "task": "flank",
+          "target": 2,
+          "entry": 118,
+          "rv": 2,
+          "x": -13,
+          "z": -70,
+          "alive": 4
+        },
+        {
+          "id": 4,
+          "team": 1,
+          "lane": 0,
+          "task": "advance",
+          "target": 1,
+          "entry": 44,
+          "rv": 1,
+          "x": 192,
+          "z": 6,
+          "alive": 3
+        },
+        {
+          "id": 5,
+          "team": 1,
+          "lane": 2,
+          "task": "advance",
+          "target": 2,
+          "entry": 120,
+          "rv": 1,
+          "x": 192,
+          "z": 6,
+          "alive": 3
+        }
+      ],
+      "sqTaskSeconds": {
+        "advance": 1252.8000000001753,
+        "guard": 42.133333333333745,
+        "flank": 135.33333333333078,
+        "reinforce": 9.733333333333318
+      },
+      "movingRatio": 0.95,
+      "errors": []
+    },
+    {
+      "seed": 404,
+      "duration": 120,
+      "ticketsEnd": [
+        202,
+        236
+      ],
+      "ownersEnd": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "captures": [
+        {
+          "t": 67.5,
+          "point": 2,
+          "team": 1
+        },
+        {
+          "t": 116.4,
+          "point": 1,
+          "team": 1
+        }
+      ],
+      "deaths": 33,
+      "deathsBlue": 19,
+      "deathsRed": 14,
+      "firstContactT": 37,
+      "firstShotAtPlayerT": -1,
+      "cFirstContestT": -1,
+      "cFirstCaptureT": 67.5,
+      "blueDeathNearCBeforeCap": 7,
+      "redDeathNearCBeforeCap": 3,
+      "entrySwitches": 8,
+      "targetChanges": 12,
+      "stuckEvents": 0,
+      "stuckLog": [],
+      "routeFails": 0,
+      "flankDispatches": 1,
+      "southFlankArrivals": 1,
+      "guardAssigns": 2,
+      "reinforceEvents": 0,
+      "reinforceLog": [
+        {
+          "t": 67.5,
+          "team": 1,
+          "pointIdx": 2,
+          "squadId": 3,
+          "count": 2,
+          "kind": "guard"
+        },
+        {
+          "t": 116.5,
+          "team": 1,
+          "pointIdx": 1,
+          "squadId": 3,
+          "count": 2,
+          "kind": "guard"
+        }
+      ],
+      "flankLog": [
+        {
+          "t": 67.5,
+          "team": 0,
+          "squadId": 0,
+          "x": -46,
+          "z": 3,
+          "kind": "dispatch"
+        },
+        {
+          "t": 85.4,
+          "team": 0,
+          "squadId": 0,
+          "x": -2,
+          "z": 35,
+          "kind": "arrival"
+        }
+      ],
+      "southReach": {
+        "0": 85.5,
+        "1": 42
+      },
+      "maxCStall": 0,
+      "squadsFinal": [
+        {
+          "id": 0,
+          "team": 0,
+          "lane": 1,
+          "task": "flank",
+          "target": 2,
+          "entry": 118,
+          "rv": 2,
+          "x": -46,
+          "z": 3,
+          "alive": 4
+        },
+        {
+          "id": 1,
+          "team": 0,
+          "lane": 0,
+          "task": "advance",
+          "target": 1,
+          "entry": 43,
+          "rv": 1,
+          "x": -192,
+          "z": -4,
+          "alive": 4
+        },
+        {
+          "id": 2,
+          "team": 0,
+          "lane": 2,
+          "task": "advance",
+          "target": 2,
+          "entry": 118,
+          "rv": 1,
+          "x": -192,
+          "z": -4,
+          "alive": 2
+        },
+        {
+          "id": 3,
+          "team": 1,
+          "lane": 1,
+          "task": "guard",
+          "target": 1,
+          "entry": 41,
+          "rv": 4,
+          "x": -9,
+          "z": -61,
+          "alive": 2
+        },
+        {
+          "id": 4,
+          "team": 1,
+          "lane": 0,
+          "task": "advance",
+          "target": 0,
+          "entry": 47,
+          "rv": 2,
+          "x": -5,
+          "z": -93,
+          "alive": 4
+        },
+        {
+          "id": 5,
+          "team": 1,
+          "lane": 2,
+          "task": "advance",
+          "target": 1,
+          "entry": 46,
+          "rv": 2,
+          "x": 29,
+          "z": 6,
+          "alive": 4
+        }
+      ],
+      "sqTaskSeconds": {
+        "advance": 1297.8000000001343,
+        "flank": 104.99999999999916,
+        "guard": 37.200000000000166
+      },
+      "movingRatio": 0.92,
+      "errors": []
+    },
+    {
+      "seed": 505,
+      "duration": 120,
+      "ticketsEnd": [
+        218,
+        212
+      ],
+      "ownersEnd": [
+        0,
+        null,
+        1,
+        1
+      ],
+      "captures": [
+        {
+          "t": 58.4,
+          "point": 2,
+          "team": 0
+        },
+        {
+          "t": 106.1,
+          "point": 2,
+          "team": 1
+        }
+      ],
+      "deaths": 39,
+      "deathsBlue": 25,
+      "deathsRed": 14,
+      "firstContactT": 36.1,
+      "firstShotAtPlayerT": -1,
+      "cFirstContestT": 100.2,
+      "cFirstCaptureT": 58.4,
+      "blueDeathNearCBeforeCap": 6,
+      "redDeathNearCBeforeCap": 6,
+      "entrySwitches": 17,
+      "targetChanges": 39,
+      "stuckEvents": 0,
+      "stuckLog": [],
+      "routeFails": 0,
+      "flankDispatches": 3,
+      "southFlankArrivals": 1,
+      "guardAssigns": 3,
+      "reinforceEvents": 2,
+      "reinforceLog": [
+        {
+          "t": 58.4,
+          "team": 0,
+          "pointIdx": 2,
+          "squadId": 0,
+          "count": 2,
+          "kind": "guard"
+        },
+        {
+          "t": 100.2,
+          "team": 0,
+          "pointIdx": 2,
+          "squadId": 0,
+          "count": 3,
+          "kind": "reinforce"
+        },
+        {
+          "t": 101.2,
+          "team": 0,
+          "pointIdx": 2,
+          "squadId": 0,
+          "count": 2,
+          "kind": "guard"
+        },
+        {
+          "t": 102,
+          "team": 0,
+          "pointIdx": 2,
+          "squadId": 2,
+          "count": 3,
+          "kind": "reinforce"
+        },
+        {
+          "t": 106.1,
+          "team": 1,
+          "pointIdx": 2,
+          "squadId": 3,
+          "count": 2,
+          "kind": "guard"
+        }
+      ],
+      "flankLog": [
+        {
+          "t": 58.4,
+          "team": 1,
+          "squadId": 3,
+          "x": 92,
+          "z": 19,
+          "kind": "dispatch"
+        },
+        {
+          "t": 76.3,
+          "team": 1,
+          "squadId": 3,
+          "x": -1,
+          "z": 35,
+          "kind": "arrival"
+        },
+        {
+          "t": 103.3,
+          "team": 0,
+          "squadId": 1,
+          "x": -105,
+          "z": -9,
+          "kind": "dispatch"
+        },
+        {
+          "t": 106.1,
+          "team": 1,
+          "squadId": 4,
+          "x": 27,
+          "z": -50,
+          "kind": "dispatch"
+        }
+      ],
+      "southReach": {
+        "1": 41.5
+      },
+      "maxCStall": 0,
+      "squadsFinal": [
+        {
+          "id": 0,
+          "team": 0,
+          "lane": 1,
+          "task": "advance",
+          "target": 1,
+          "entry": 40,
+          "rv": 6,
+          "x": -97,
+          "z": 1,
+          "alive": 4
+        },
+        {
+          "id": 1,
+          "team": 0,
+          "lane": 0,
+          "task": "advance",
+          "target": 1,
+          "entry": 123,
+          "rv": 3,
+          "x": -105,
+          "z": -9,
+          "alive": 4
+        },
+        {
+          "id": 2,
+          "team": 0,
+          "lane": 2,
+          "task": "advance",
+          "target": 1,
+          "entry": 45,
+          "rv": 4,
+          "x": -44,
+          "z": -72,
+          "alive": 3
+        },
+        {
+          "id": 3,
+          "team": 1,
+          "lane": 1,
+          "task": "guard",
+          "target": 2,
+          "entry": 120,
+          "rv": 3,
+          "x": 24,
+          "z": 8,
+          "alive": 4
+        },
+        {
+          "id": 4,
+          "team": 1,
+          "lane": 0,
+          "task": "advance",
+          "target": 1,
+          "entry": 123,
+          "rv": 3,
+          "x": 27,
+          "z": -50,
+          "alive": 4
+        },
+        {
+          "id": 5,
+          "team": 1,
+          "lane": 2,
+          "task": "advance",
+          "target": 1,
+          "entry": 46,
+          "rv": 2,
+          "x": 27,
+          "z": 15,
+          "alive": 4
+        }
+      ],
+      "sqTaskSeconds": {
+        "advance": 1251.13333333351,
+        "guard": 88.00000000000013,
+        "flank": 95.93333333333301,
+        "reinforce": 4.933333333333335
+      },
+      "movingRatio": 0.94,
+      "errors": []
+    },
+    {
+      "seed": 606,
+      "duration": 120,
+      "ticketsEnd": [
+        216,
+        232
+      ],
+      "ownersEnd": [
+        0,
+        null,
+        1,
+        1
+      ],
+      "captures": [
+        {
+          "t": 91,
+          "point": 2,
+          "team": 1
+        }
+      ],
+      "deaths": 37,
+      "deathsBlue": 19,
+      "deathsRed": 18,
+      "firstContactT": 36.8,
+      "firstShotAtPlayerT": -1,
+      "cFirstContestT": 115.4,
+      "cFirstCaptureT": 91,
+      "blueDeathNearCBeforeCap": 7,
+      "redDeathNearCBeforeCap": 8,
+      "entrySwitches": 8,
+      "targetChanges": 12,
+      "stuckEvents": 1,
+      "stuckLog": [
+        {
+          "t": 106.1,
+          "x": 121,
+          "z": 2,
+          "reason": "stuck@120,2",
+          "team": 1
+        }
+      ],
+      "routeFails": 0,
+      "flankDispatches": 1,
+      "southFlankArrivals": 1,
+      "guardAssigns": 2,
+      "reinforceEvents": 1,
+      "reinforceLog": [
+        {
+          "t": 91,
+          "team": 1,
+          "pointIdx": 2,
+          "squadId": 3,
+          "count": 2,
+          "kind": "guard"
+        },
+        {
+          "t": 115.5,
+          "team": 1,
+          "pointIdx": 2,
+          "squadId": 4,
+          "count": 2,
+          "kind": "reinforce"
+        },
+        {
+          "t": 119.1,
+          "team": 1,
+          "pointIdx": 2,
+          "squadId": 4,
+          "count": 2,
+          "kind": "guard"
+        }
+      ],
+      "flankLog": [
+        {
+          "t": 91,
+          "team": 0,
+          "squadId": 0,
+          "x": -74,
+          "z": 22,
+          "kind": "dispatch"
+        },
+        {
+          "t": 118.6,
+          "team": 0,
+          "squadId": 0,
+          "x": 1,
+          "z": 35,
+          "kind": "arrival"
+        }
+      ],
+      "southReach": {
+        "0": 93,
+        "1": 46.5
+      },
+      "maxCStall": 0,
+      "squadsFinal": [
+        {
+          "id": 0,
+          "team": 0,
+          "lane": 1,
+          "task": "flank",
+          "target": 2,
+          "entry": 118,
+          "rv": 2,
+          "x": -74,
+          "z": 22,
+          "alive": 4
+        },
+        {
+          "id": 1,
+          "team": 0,
+          "lane": 0,
+          "task": "advance",
+          "target": 1,
+          "entry": 43,
+          "rv": 1,
+          "x": -192,
+          "z": -4,
+          "alive": 4
+        },
+        {
+          "id": 2,
+          "team": 0,
+          "lane": 2,
+          "task": "advance",
+          "target": 2,
+          "entry": 118,
+          "rv": 1,
+          "x": -192,
+          "z": -4,
+          "alive": 3
+        },
+        {
+          "id": 3,
+          "team": 1,
+          "lane": 1,
+          "task": "advance",
+          "target": 0,
+          "entry": 15,
+          "rv": 3,
+          "x": -2,
+          "z": 1,
+          "alive": 4
+        },
+        {
+          "id": 4,
+          "team": 1,
+          "lane": 0,
+          "task": "guard",
+          "target": 2,
+          "entry": 30,
+          "rv": 3,
+          "x": 66,
+          "z": 9,
+          "alive": 4
+        },
+        {
+          "id": 5,
+          "team": 1,
+          "lane": 2,
+          "task": "advance",
+          "target": 1,
+          "entry": 49,
+          "rv": 2,
+          "x": 48,
+          "z": 13,
+          "alive": 4
+        }
+      ],
+      "sqTaskSeconds": {
+        "advance": 1342.8000000000934,
+        "flank": 58.0000000000012,
+        "guard": 31.866666666666575,
+        "reinforce": 7.333333333333327
+      },
+      "movingRatio": 0.95,
+      "errors": []
+    }
+  ]
+}

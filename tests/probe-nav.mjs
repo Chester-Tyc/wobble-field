@@ -1,0 +1,10 @@
+import { launchBrowser, startStatic, DIST_NEW } from './sim-001e.mjs';
+const { srv, url } = await startStatic(DIST_NEW);
+const browser = await launchBrowser();
+const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+await page.goto(url + '/?map=ridge&size=24', { waitUntil: 'load' });
+await page.waitForTimeout(700);
+const r = await page.evaluate(() => ({ audit: window.__wobble.navAudit(), world: window.__wobble.world() }));
+console.log('blocked edges:', JSON.stringify(r.audit));
+console.log('world nav:', r.world.navNodes, r.world.navEdges, 'invalid', r.world.navEdgesInvalid, JSON.stringify(r.world.navInvalid));
+await browser.close(); srv.close();

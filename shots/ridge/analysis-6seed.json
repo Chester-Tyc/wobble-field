@@ -1,0 +1,2905 @@
+{
+ "seeds": [
+  101,
+  202,
+  303,
+  404,
+  505,
+  606
+ ],
+ "seconds": 180,
+ "errors": [],
+ "runs": [
+  {
+   "seed": 101,
+   "seconds": 180,
+   "firstRealFire": 22,
+   "firstPlayerThreat": -1,
+   "shotsReal": 4981,
+   "deaths": 174,
+   "spawnDeaths": 1,
+   "spawnDeathList": [
+    {
+     "t": 169.8,
+     "id": 34,
+     "team": 1,
+     "life": 2
+    }
+   ],
+   "flagChanges": [
+    {
+     "t": 56.8,
+     "point": "B",
+     "owner": 0
+    },
+    {
+     "t": 73.4,
+     "point": "D",
+     "owner": 1
+    },
+    {
+     "t": 102.8,
+     "point": "C",
+     "owner": 0
+    }
+   ],
+   "flagChangeCount": 3,
+   "ownersEnd": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "ticketsEnd": [
+    167,
+    112
+   ],
+   "aliveEnd": [
+    20,
+    22
+   ],
+   "firstArrive": {
+    "blue": {
+     "C": 34.8,
+     "B": 51.6
+    },
+    "red": {
+     "C": 23.4,
+     "D": 56.9
+    }
+   },
+   "dualRegionBins": 9,
+   "dualRegionFirstBin": 50,
+   "dual90": 2,
+   "stuckEvents": 64,
+   "guardSeen": 1,
+   "reinforceLogs": 7,
+   "flankObserved": 2,
+   "regionAvgAlive": {
+    "A": 3.2,
+    "B": 3.5,
+    "C": 11.8,
+    "D": 7.8,
+    "E": 3.8,
+    "N": 0,
+    "S": 0.9,
+    "M": 10.4
+   },
+   "tail": [
+    {
+     "t": 10,
+     "owners": [
+      0,
+      null,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      250,
+      250
+     ],
+     "blueAlive": 24,
+     "redAlive": 24
+    },
+    {
+     "t": 20,
+     "owners": [
+      0,
+      null,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      250,
+      250
+     ],
+     "blueAlive": 24,
+     "redAlive": 24
+    },
+    {
+     "t": 30,
+     "owners": [
+      0,
+      null,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      250,
+      247
+     ],
+     "blueAlive": 24,
+     "redAlive": 21
+    },
+    {
+     "t": 40,
+     "owners": [
+      0,
+      null,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      248,
+      246
+     ],
+     "blueAlive": 24,
+     "redAlive": 23
+    },
+    {
+     "t": 50,
+     "owners": [
+      0,
+      null,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      241,
+      237
+     ],
+     "blueAlive": 21,
+     "redAlive": 15
+    },
+    {
+     "t": 60,
+     "owners": [
+      0,
+      0,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      238,
+      232
+     ],
+     "blueAlive": 22,
+     "redAlive": 22
+    },
+    {
+     "t": 70,
+     "owners": [
+      0,
+      0,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      234,
+      223
+     ],
+     "blueAlive": 22,
+     "redAlive": 23
+    },
+    {
+     "t": 80,
+     "owners": [
+      0,
+      0,
+      null,
+      1,
+      1
+     ],
+     "tickets": [
+      228,
+      218
+     ],
+     "blueAlive": 18,
+     "redAlive": 21
+    },
+    {
+     "t": 90,
+     "owners": [
+      0,
+      0,
+      null,
+      1,
+      1
+     ],
+     "tickets": [
+      224,
+      214
+     ],
+     "blueAlive": 24,
+     "redAlive": 24
+    },
+    {
+     "t": 100,
+     "owners": [
+      0,
+      0,
+      null,
+      1,
+      1
+     ],
+     "tickets": [
+      214,
+      206
+     ],
+     "blueAlive": 20,
+     "redAlive": 22
+    },
+    {
+     "t": 110,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      210,
+      201
+     ],
+     "blueAlive": 22,
+     "redAlive": 23
+    },
+    {
+     "t": 120,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      202,
+      188
+     ],
+     "blueAlive": 17,
+     "redAlive": 18
+    },
+    {
+     "t": 130,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      193,
+      176
+     ],
+     "blueAlive": 17,
+     "redAlive": 18
+    },
+    {
+     "t": 140,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      191,
+      163
+     ],
+     "blueAlive": 22,
+     "redAlive": 21
+    },
+    {
+     "t": 150,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      183,
+      152
+     ],
+     "blueAlive": 19,
+     "redAlive": 21
+    },
+    {
+     "t": 160,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      180,
+      137
+     ],
+     "blueAlive": 23,
+     "redAlive": 20
+    },
+    {
+     "t": 170,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      171,
+      120
+     ],
+     "blueAlive": 20,
+     "redAlive": 17
+    },
+    {
+     "t": 180,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      167,
+      112
+     ],
+     "blueAlive": 20,
+     "redAlive": 22
+    }
+   ],
+   "aiStats": {
+    "coverEntries": 427,
+    "peeks": 65,
+    "coverFails": 33,
+    "crouchHides": 360,
+    "entrySwitches": 14,
+    "stuckEvents": 0,
+    "routeFails": 0,
+    "flankDispatches": 2,
+    "reinforceEvents": 1,
+    "guardAssigns": 6,
+    "southFlankArrivals": 1,
+    "routeKeeps": 0
+   },
+   "squadsEnd": [
+    {
+     "n": "蓝桥头先锋组",
+     "task": "advance",
+     "target": 3,
+     "x": -41,
+     "z": -27,
+     "alive": 4
+    },
+    {
+     "n": "蓝桥东支援组",
+     "task": "advance",
+     "target": 3,
+     "x": -16,
+     "z": -28,
+     "alive": 3
+    },
+    {
+     "n": "蓝北坡组",
+     "task": "advance",
+     "target": 4,
+     "x": -42,
+     "z": -79,
+     "alive": 2
+    },
+    {
+     "n": "蓝南渠组",
+     "task": "advance",
+     "target": 3,
+     "x": -226,
+     "z": 35,
+     "alive": 4
+    },
+    {
+     "n": "蓝机动增援组",
+     "task": "advance",
+     "target": 3,
+     "x": -20,
+     "z": -29,
+     "alive": 3
+    },
+    {
+     "n": "蓝守路接应组",
+     "task": "advance",
+     "target": 4,
+     "x": -38,
+     "z": -60,
+     "alive": 3
+    },
+    {
+     "n": "红桥头先锋组",
+     "task": "flank",
+     "target": 2,
+     "x": 15,
+     "z": 49,
+     "alive": 3
+    },
+    {
+     "n": "红桥东支援组",
+     "task": "advance",
+     "target": 2,
+     "x": 230,
+     "z": -35,
+     "alive": 4
+    },
+    {
+     "n": "红北坡组",
+     "task": "advance",
+     "target": 1,
+     "x": 230,
+     "z": -35,
+     "alive": 4
+    },
+    {
+     "n": "红南渠组",
+     "task": "advance",
+     "target": 1,
+     "x": 109,
+     "z": 39,
+     "alive": 4
+    },
+    {
+     "n": "红机动增援组",
+     "task": "advance",
+     "target": 2,
+     "x": 230,
+     "z": -35,
+     "alive": 4
+    },
+    {
+     "n": "红守路接应组",
+     "task": "advance",
+     "target": 2,
+     "x": 50,
+     "z": 79,
+     "alive": 3
+    }
+   ]
+  },
+  {
+   "seed": 202,
+   "seconds": 180,
+   "firstRealFire": 22,
+   "firstPlayerThreat": 122,
+   "shotsReal": 6367,
+   "deaths": 155,
+   "spawnDeaths": 1,
+   "spawnDeathList": [
+    {
+     "t": 126.4,
+     "id": 37,
+     "team": 1,
+     "life": 2.6
+    }
+   ],
+   "flagChanges": [
+    {
+     "t": 48.4,
+     "point": "C",
+     "owner": 1
+    },
+    {
+     "t": 58.7,
+     "point": "B",
+     "owner": 0
+    },
+    {
+     "t": 71.8,
+     "point": "D",
+     "owner": 1
+    },
+    {
+     "t": 100.4,
+     "point": "C",
+     "owner": 0
+    },
+    {
+     "t": 131.4,
+     "point": "A",
+     "owner": 1
+    },
+    {
+     "t": 140,
+     "point": "E",
+     "owner": 0
+    }
+   ],
+   "flagChangeCount": 6,
+   "ownersEnd": [
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   "ticketsEnd": [
+    144,
+    141
+   ],
+   "aliveEnd": [
+    16,
+    22
+   ],
+   "firstArrive": {
+    "blue": {
+     "C": 31,
+     "B": 50.6
+    },
+    "red": {
+     "C": 23.4,
+     "D": 55.7
+    }
+   },
+   "dualRegionBins": 12,
+   "dualRegionFirstBin": 50,
+   "dual90": 3,
+   "stuckEvents": 66,
+   "guardSeen": 1,
+   "reinforceLogs": 11,
+   "flankObserved": 3,
+   "regionAvgAlive": {
+    "A": 4.6,
+    "B": 2.5,
+    "C": 11.2,
+    "D": 7.6,
+    "E": 4.1,
+    "N": 0,
+    "S": 0.9,
+    "M": 11
+   },
+   "tail": [
+    {
+     "t": 10,
+     "owners": [
+      0,
+      null,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      250,
+      250
+     ],
+     "blueAlive": 24,
+     "redAlive": 24
+    },
+    {
+     "t": 20,
+     "owners": [
+      0,
+      null,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      250,
+      250
+     ],
+     "blueAlive": 24,
+     "redAlive": 24
+    },
+    {
+     "t": 30,
+     "owners": [
+      0,
+      null,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      250,
+      249
+     ],
+     "blueAlive": 24,
+     "redAlive": 23
+    },
+    {
+     "t": 40,
+     "owners": [
+      0,
+      null,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      247,
+      246
+     ],
+     "blueAlive": 24,
+     "redAlive": 24
+    },
+    {
+     "t": 50,
+     "owners": [
+      0,
+      null,
+      1,
+      null,
+      1
+     ],
+     "tickets": [
+      238,
+      242
+     ],
+     "blueAlive": 23,
+     "redAlive": 23
+    },
+    {
+     "t": 60,
+     "owners": [
+      0,
+      0,
+      1,
+      null,
+      1
+     ],
+     "tickets": [
+      233,
+      239
+     ],
+     "blueAlive": 24,
+     "redAlive": 22
+    },
+    {
+     "t": 70,
+     "owners": [
+      0,
+      0,
+      1,
+      null,
+      1
+     ],
+     "tickets": [
+      225,
+      233
+     ],
+     "blueAlive": 20,
+     "redAlive": 22
+    },
+    {
+     "t": 80,
+     "owners": [
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     "tickets": [
+      217,
+      227
+     ],
+     "blueAlive": 23,
+     "redAlive": 21
+    },
+    {
+     "t": 90,
+     "owners": [
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     "tickets": [
+      211,
+      224
+     ],
+     "blueAlive": 23,
+     "redAlive": 22
+    },
+    {
+     "t": 100,
+     "owners": [
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     "tickets": [
+      202,
+      219
+     ],
+     "blueAlive": 22,
+     "redAlive": 21
+    },
+    {
+     "t": 110,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      201,
+      211
+     ],
+     "blueAlive": 23,
+     "redAlive": 21
+    },
+    {
+     "t": 120,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      196,
+      200
+     ],
+     "blueAlive": 21,
+     "redAlive": 23
+    },
+    {
+     "t": 130,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      188,
+      188
+     ],
+     "blueAlive": 21,
+     "redAlive": 22
+    },
+    {
+     "t": 140,
+     "owners": [
+      1,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      176,
+      184
+     ],
+     "blueAlive": 19,
+     "redAlive": 23
+    },
+    {
+     "t": 150,
+     "owners": [
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     "tickets": [
+      170,
+      173
+     ],
+     "blueAlive": 18,
+     "redAlive": 20
+    },
+    {
+     "t": 160,
+     "owners": [
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     "tickets": [
+      165,
+      163
+     ],
+     "blueAlive": 21,
+     "redAlive": 19
+    },
+    {
+     "t": 170,
+     "owners": [
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     "tickets": [
+      155,
+      152
+     ],
+     "blueAlive": 18,
+     "redAlive": 22
+    },
+    {
+     "t": 180,
+     "owners": [
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     "tickets": [
+      144,
+      141
+     ],
+     "blueAlive": 16,
+     "redAlive": 22
+    }
+   ],
+   "aiStats": {
+    "coverEntries": 404,
+    "peeks": 34,
+    "coverFails": 40,
+    "crouchHides": 309,
+    "entrySwitches": 23,
+    "stuckEvents": 0,
+    "routeFails": 0,
+    "flankDispatches": 2,
+    "reinforceEvents": 3,
+    "guardAssigns": 8,
+    "southFlankArrivals": 1,
+    "routeKeeps": 0
+   },
+   "squadsEnd": [
+    {
+     "n": "蓝桥头先锋组",
+     "task": "advance",
+     "target": 3,
+     "x": 3,
+     "z": -4,
+     "alive": 4
+    },
+    {
+     "n": "蓝桥东支援组",
+     "task": "advance",
+     "target": 3,
+     "x": -21,
+     "z": -3,
+     "alive": 2
+    },
+    {
+     "n": "蓝北坡组",
+     "task": "advance",
+     "target": 3,
+     "x": 152,
+     "z": -23,
+     "alive": 1
+    },
+    {
+     "n": "蓝南渠组",
+     "task": "reinforce",
+     "target": 0,
+     "x": -27,
+     "z": 5,
+     "alive": 2
+    },
+    {
+     "n": "蓝机动增援组",
+     "task": "advance",
+     "target": 3,
+     "x": -15,
+     "z": -19,
+     "alive": 3
+    },
+    {
+     "n": "蓝守路接应组",
+     "task": "advance",
+     "target": 3,
+     "x": 38,
+     "z": 3,
+     "alive": 3
+    },
+    {
+     "n": "红桥头先锋组",
+     "task": "reinforce",
+     "target": 4,
+     "x": 56,
+     "z": 44,
+     "alive": 2
+    },
+    {
+     "n": "红桥东支援组",
+     "task": "advance",
+     "target": 1,
+     "x": 11,
+     "z": 2,
+     "alive": 4
+    },
+    {
+     "n": "红北坡组",
+     "task": "reinforce",
+     "target": 2,
+     "x": 24,
+     "z": 39,
+     "alive": 4
+    },
+    {
+     "n": "红南渠组",
+     "task": "advance",
+     "target": 1,
+     "x": 47,
+     "z": 57,
+     "alive": 4
+    },
+    {
+     "n": "红机动增援组",
+     "task": "advance",
+     "target": 2,
+     "x": -139,
+     "z": 28,
+     "alive": 4
+    },
+    {
+     "n": "红守路接应组",
+     "task": "flank",
+     "target": 2,
+     "x": -84,
+     "z": 40,
+     "alive": 4
+    }
+   ]
+  },
+  {
+   "seed": 303,
+   "seconds": 180,
+   "firstRealFire": 22,
+   "firstPlayerThreat": -1,
+   "shotsReal": 4802,
+   "deaths": 173,
+   "spawnDeaths": 0,
+   "spawnDeathList": [],
+   "flagChanges": [
+    {
+     "t": 57.6,
+     "point": "B",
+     "owner": 0
+    },
+    {
+     "t": 76.2,
+     "point": "C",
+     "owner": 1
+    },
+    {
+     "t": 77.2,
+     "point": "D",
+     "owner": 1
+    },
+    {
+     "t": 112.9,
+     "point": "C",
+     "owner": 0
+    }
+   ],
+   "flagChangeCount": 4,
+   "ownersEnd": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "ticketsEnd": [
+    153,
+    112
+   ],
+   "aliveEnd": [
+    20,
+    19
+   ],
+   "firstArrive": {
+    "blue": {
+     "C": 26.9,
+     "B": 51.4
+    },
+    "red": {
+     "C": 23.7,
+     "D": 56.6
+    }
+   },
+   "dualRegionBins": 10,
+   "dualRegionFirstBin": 50,
+   "dual90": 3,
+   "stuckEvents": 87,
+   "guardSeen": 1,
+   "reinforceLogs": 9,
+   "flankObserved": 2,
+   "regionAvgAlive": {
+    "A": 3.5,
+    "B": 3,
+    "C": 10.9,
+    "D": 7.8,
+    "E": 4.2,
+    "N": 0,
+    "S": 1,
+    "M": 10.9
+   },
+   "tail": [
+    {
+     "t": 10,
+     "owners": [
+      0,
+      null,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      250,
+      250
+     ],
+     "blueAlive": 24,
+     "redAlive": 24
+    },
+    {
+     "t": 20,
+     "owners": [
+      0,
+      null,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      250,
+      250
+     ],
+     "blueAlive": 24,
+     "redAlive": 24
+    },
+    {
+     "t": 30,
+     "owners": [
+      0,
+      null,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      250,
+      248
+     ],
+     "blueAlive": 24,
+     "redAlive": 22
+    },
+    {
+     "t": 40,
+     "owners": [
+      0,
+      null,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      247,
+      246
+     ],
+     "blueAlive": 23,
+     "redAlive": 23
+    },
+    {
+     "t": 50,
+     "owners": [
+      0,
+      null,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      240,
+      236
+     ],
+     "blueAlive": 22,
+     "redAlive": 22
+    },
+    {
+     "t": 60,
+     "owners": [
+      0,
+      0,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      239,
+      232
+     ],
+     "blueAlive": 23,
+     "redAlive": 22
+    },
+    {
+     "t": 70,
+     "owners": [
+      0,
+      0,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      235,
+      220
+     ],
+     "blueAlive": 20,
+     "redAlive": 20
+    },
+    {
+     "t": 80,
+     "owners": [
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     "tickets": [
+      226,
+      211
+     ],
+     "blueAlive": 17,
+     "redAlive": 18
+    },
+    {
+     "t": 90,
+     "owners": [
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     "tickets": [
+      216,
+      208
+     ],
+     "blueAlive": 21,
+     "redAlive": 21
+    },
+    {
+     "t": 100,
+     "owners": [
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     "tickets": [
+      206,
+      202
+     ],
+     "blueAlive": 22,
+     "redAlive": 19
+    },
+    {
+     "t": 110,
+     "owners": [
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     "tickets": [
+      195,
+      196
+     ],
+     "blueAlive": 18,
+     "redAlive": 20
+    },
+    {
+     "t": 120,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      192,
+      185
+     ],
+     "blueAlive": 22,
+     "redAlive": 19
+    },
+    {
+     "t": 130,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      187,
+      172
+     ],
+     "blueAlive": 21,
+     "redAlive": 17
+    },
+    {
+     "t": 140,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      182,
+      158
+     ],
+     "blueAlive": 20,
+     "redAlive": 19
+    },
+    {
+     "t": 150,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      175,
+      148
+     ],
+     "blueAlive": 23,
+     "redAlive": 22
+    },
+    {
+     "t": 160,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      167,
+      137
+     ],
+     "blueAlive": 18,
+     "redAlive": 21
+    },
+    {
+     "t": 170,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      160,
+      124
+     ],
+     "blueAlive": 20,
+     "redAlive": 21
+    },
+    {
+     "t": 180,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      153,
+      112
+     ],
+     "blueAlive": 20,
+     "redAlive": 19
+    }
+   ],
+   "aiStats": {
+    "coverEntries": 289,
+    "peeks": 40,
+    "coverFails": 26,
+    "crouchHides": 235,
+    "entrySwitches": 19,
+    "stuckEvents": 0,
+    "routeFails": 0,
+    "flankDispatches": 2,
+    "reinforceEvents": 2,
+    "guardAssigns": 7,
+    "southFlankArrivals": 0,
+    "routeKeeps": 0
+   },
+   "squadsEnd": [
+    {
+     "n": "蓝桥头先锋组",
+     "task": "advance",
+     "target": 4,
+     "x": -13,
+     "z": -18,
+     "alive": 3
+    },
+    {
+     "n": "蓝桥东支援组",
+     "task": "advance",
+     "target": 3,
+     "x": -6,
+     "z": -14,
+     "alive": 4
+    },
+    {
+     "n": "蓝北坡组",
+     "task": "advance",
+     "target": 4,
+     "x": -43,
+     "z": -80,
+     "alive": 4
+    },
+    {
+     "n": "蓝南渠组",
+     "task": "advance",
+     "target": 3,
+     "x": -226,
+     "z": 35,
+     "alive": 3
+    },
+    {
+     "n": "蓝机动增援组",
+     "task": "advance",
+     "target": 3,
+     "x": -21,
+     "z": -19,
+     "alive": 4
+    },
+    {
+     "n": "蓝守路接应组",
+     "task": "advance",
+     "target": 3,
+     "x": -37,
+     "z": 23,
+     "alive": 1
+    },
+    {
+     "n": "红桥头先锋组",
+     "task": "advance",
+     "target": 0,
+     "x": 69,
+     "z": 47,
+     "alive": 3
+    },
+    {
+     "n": "红桥东支援组",
+     "task": "reinforce",
+     "target": 2,
+     "x": 18,
+     "z": 37,
+     "alive": 4
+    },
+    {
+     "n": "红北坡组",
+     "task": "advance",
+     "target": 1,
+     "x": 230,
+     "z": -35,
+     "alive": 4
+    },
+    {
+     "n": "红南渠组",
+     "task": "advance",
+     "target": 0,
+     "x": 91,
+     "z": 53,
+     "alive": 2
+    },
+    {
+     "n": "红机动增援组",
+     "task": "advance",
+     "target": 1,
+     "x": 19,
+     "z": 39,
+     "alive": 2
+    },
+    {
+     "n": "红守路接应组",
+     "task": "advance",
+     "target": 1,
+     "x": 160,
+     "z": -3,
+     "alive": 4
+    }
+   ]
+  },
+  {
+   "seed": 404,
+   "seconds": 180,
+   "firstRealFire": 23,
+   "firstPlayerThreat": 149.2,
+   "shotsReal": 6067,
+   "deaths": 152,
+   "spawnDeaths": 0,
+   "spawnDeathList": [],
+   "flagChanges": [
+    {
+     "t": 32.7,
+     "point": "C",
+     "owner": 1
+    },
+    {
+     "t": 58.8,
+     "point": "B",
+     "owner": 0
+    },
+    {
+     "t": 70.7,
+     "point": "D",
+     "owner": 1
+    },
+    {
+     "t": 86.9,
+     "point": "C",
+     "owner": 0
+    },
+    {
+     "t": 140.9,
+     "point": "E",
+     "owner": 0
+    },
+    {
+     "t": 157.9,
+     "point": "A",
+     "owner": 1
+    }
+   ],
+   "flagChangeCount": 6,
+   "ownersEnd": [
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   "ticketsEnd": [
+    142,
+    122
+   ],
+   "aliveEnd": [
+    20,
+    20
+   ],
+   "firstArrive": {
+    "blue": {
+     "C": 47.1,
+     "B": 54.1
+    },
+    "red": {
+     "C": 23.9,
+     "D": 56.6
+    }
+   },
+   "dualRegionBins": 9,
+   "dualRegionFirstBin": 40,
+   "dual90": 1,
+   "stuckEvents": 65,
+   "guardSeen": 1,
+   "reinforceLogs": 13,
+   "flankObserved": 3,
+   "regionAvgAlive": {
+    "A": 4.4,
+    "B": 2.8,
+    "C": 9.8,
+    "D": 8.9,
+    "E": 3.6,
+    "N": 0,
+    "S": 1.3,
+    "M": 11.2
+   },
+   "tail": [
+    {
+     "t": 10,
+     "owners": [
+      0,
+      null,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      250,
+      250
+     ],
+     "blueAlive": 24,
+     "redAlive": 24
+    },
+    {
+     "t": 20,
+     "owners": [
+      0,
+      null,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      250,
+      250
+     ],
+     "blueAlive": 24,
+     "redAlive": 24
+    },
+    {
+     "t": 30,
+     "owners": [
+      0,
+      null,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      246,
+      249
+     ],
+     "blueAlive": 20,
+     "redAlive": 23
+    },
+    {
+     "t": 40,
+     "owners": [
+      0,
+      null,
+      1,
+      null,
+      1
+     ],
+     "tickets": [
+      241,
+      249
+     ],
+     "blueAlive": 23,
+     "redAlive": 24
+    },
+    {
+     "t": 50,
+     "owners": [
+      0,
+      null,
+      1,
+      null,
+      1
+     ],
+     "tickets": [
+      228,
+      243
+     ],
+     "blueAlive": 21,
+     "redAlive": 24
+    },
+    {
+     "t": 60,
+     "owners": [
+      0,
+      0,
+      1,
+      null,
+      1
+     ],
+     "tickets": [
+      221,
+      242
+     ],
+     "blueAlive": 23,
+     "redAlive": 23
+    },
+    {
+     "t": 70,
+     "owners": [
+      0,
+      0,
+      1,
+      null,
+      1
+     ],
+     "tickets": [
+      219,
+      241
+     ],
+     "blueAlive": 23,
+     "redAlive": 24
+    },
+    {
+     "t": 80,
+     "owners": [
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     "tickets": [
+      210,
+      238
+     ],
+     "blueAlive": 20,
+     "redAlive": 22
+    },
+    {
+     "t": 90,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      206,
+      233
+     ],
+     "blueAlive": 23,
+     "redAlive": 21
+    },
+    {
+     "t": 100,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      201,
+      219
+     ],
+     "blueAlive": 21,
+     "redAlive": 15
+    },
+    {
+     "t": 110,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      194,
+      206
+     ],
+     "blueAlive": 19,
+     "redAlive": 19
+    },
+    {
+     "t": 120,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      188,
+      195
+     ],
+     "blueAlive": 22,
+     "redAlive": 22
+    },
+    {
+     "t": 130,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      179,
+      182
+     ],
+     "blueAlive": 19,
+     "redAlive": 18
+    },
+    {
+     "t": 140,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      170,
+      173
+     ],
+     "blueAlive": 19,
+     "redAlive": 21
+    },
+    {
+     "t": 150,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "tickets": [
+      165,
+      154
+     ],
+     "blueAlive": 22,
+     "redAlive": 21
+    },
+    {
+     "t": 160,
+     "owners": [
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     "tickets": [
+      159,
+      139
+     ],
+     "blueAlive": 19,
+     "redAlive": 21
+    },
+    {
+     "t": 170,
+     "owners": [
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     "tickets": [
+      151,
+      131
+     ],
+     "blueAlive": 19,
+     "redAlive": 21
+    },
+    {
+     "t": 180,
+     "owners": [
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     "tickets": [
+      142,
+      122
+     ],
+     "blueAlive": 20,
+     "redAlive": 20
+    }
+   ],
+   "aiStats": {
+    "coverEntries": 313,
+    "peeks": 24,
+    "coverFails": 39,
+    "crouchHides": 206,
+    "entrySwitches": 26,
+    "stuckEvents": 0,
+    "routeFails": 0,
+    "flankDispatches": 2,
+    "reinforceEvents": 4,
+    "guardAssigns": 9,
+    "southFlankArrivals": 2,
+    "routeKeeps": 0
+   },
+   "squadsEnd": [
+    {
+     "n": "蓝桥头先锋组",
+     "task": "advance",
+     "target": 3,
+     "x": 0,
+     "z": 0,
+     "alive": 3
+    },
+    {
+     "n": "蓝桥东支援组",
+     "task": "reinforce",
+     "target": 0,
+     "x": -31,
+     "z": -21,
+     "alive": 3
+    },
+    {
+     "n": "蓝北坡组",
+     "task": "advance",
+     "target": 3,
+     "x": 71,
+     "z": -32,
+     "alive": 4
+    },
+    {
+     "n": "蓝南渠组",
+     "task": "advance",
+     "target": 3,
+     "x": -226,
+     "z": 35,
+     "alive": 3
+    },
+    {
+     "n": "蓝机动增援组",
+     "task": "advance",
+     "target": 3,
+     "x": -23,
+     "z": -7,
+     "alive": 3
+    },
+    {
+     "n": "蓝守路接应组",
+     "task": "advance",
+     "target": 3,
+     "x": 17,
+     "z": -11,
+     "alive": 3
+    },
+    {
+     "n": "红桥头先锋组",
+     "task": "reinforce",
+     "target": 2,
+     "x": 59,
+     "z": 8,
+     "alive": 4
+    },
+    {
+     "n": "红桥东支援组",
+     "task": "advance",
+     "target": 1,
+     "x": 44,
+     "z": 79,
+     "alive": 4
+    },
+    {
+     "n": "红北坡组",
+     "task": "reinforce",
+     "target": 4,
+     "x": 33,
+     "z": 41,
+     "alive": 3
+    },
+    {
+     "n": "红南渠组",
+     "task": "advance",
+     "target": 1,
+     "x": -138,
+     "z": 25,
+     "alive": 4
+    },
+    {
+     "n": "红机动增援组",
+     "task": "advance",
+     "target": 1,
+     "x": 32,
+     "z": 82,
+     "alive": 3
+    },
+    {
+     "n": "红守路接应组",
+     "task": "flank",
+     "target": 2,
+     "x": -56,
+     "z": 45,
+     "alive": 2
+    }
+   ]
+  },
+  {
+   "seed": 505,
+   "seconds": 180,
+   "firstRealFire": 22,
+   "firstPlayerThreat": -1,
+   "shotsReal": 5494,
+   "deaths": 166,
+   "spawnDeaths": 0,
+   "spawnDeathList": [],
+   "flagChanges": [
+    {
+     "t": 32.8,
+     "point": "C",
+     "owner": 1
+    },
+    {
+     "t": 55.1,
+     "point": "C",
+     "owner": 0
+    },
+    {
+     "t": 58.7,
+     "point": "B",
+     "owner": 0
+    },
+    {
+     "t": 70.2,
+     "point": "D",
+     "owner": 1
+    }
+   ],
+   "flagChangeCount": 4,
+   "ownersEnd": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "ticketsEnd": [
+    158,
+    96
+   ],
+   "aliveEnd": [
+    19,
+    19
+   ],
+   "firstArrive": {
+    "blue": {
+     "C": 36.6,
+     "B": 54.1
+    },
+    "red": {
+     "C": 23.5,
+     "D": 56.2
+    }
+   },
+   "dualRegionBins": 11,
+   "dualRegionFirstBin": 40,
+   "dual90": 3,
+   "stuckEvents": 66,
+   "guardSeen": 1,
+   "reinforceLogs": 11,
+   "flankObserved": 2,
+   "regionAvgAlive": {
+    "A": 3.4,
+    "B": 3.1,
+    "C": 10.7,
+    "D": 10.1,
+    "E": 3,
+    "N": 0,
+    "S": 0.8,
+    "M": 10.6
+   },
+   "tail": [
+    {
+     "t": 10,
+     "owners": [
+      0,
+      null,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      250,
+      250
+     ],
+     "blueAlive": 24,
+     "redAlive": 24
+    },
+    {
+     "t": 20,
+     "owners": [
+      0,
+      null,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      250,
+      250
+     ],
+     "blueAlive": 24,
+     "redAlive": 24
+    },
+    {
+     "t": 30,
+     "owners": [
+      0,
+      null,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      248,
+      248
+     ],
+     "blueAlive": 22,
+     "redAlive": 22
+    },
+    {
+     "t": 40,
+     "owners": [
+      0,
+      null,
+      1,
+      null,
+      1
+     ],
+     "tickets": [
+      243,
+      246
+     ],
+     "blueAlive": 23,
+     "redAlive": 22
+    },
+    {
+     "t": 50,
+     "owners": [
+      0,
+      null,
+      1,
+      null,
+      1
+     ],
+     "tickets": [
+      231,
+      241
+     ],
+     "blueAlive": 17,
+     "redAlive": 20
+    },
+    {
+     "t": 60,
+     "owners": [
+      0,
+      0,
+      0,
+      null,
+      1
+     ],
+     "tickets": [
+      228,
+      237
+     ],
+     "blueAlive": 24,
+     "redAlive": 24
+    },
+    {
+     "t": 70,
+     "owners": [
+      0,
+      0,
+      0,
+      null,
+      1
+     ],
+     "tickets": [
+      226,
+      223
+     ],
+     "blueAlive": 23,
+     "redAlive": 23
+    },
+    {
+     "t": 80,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      217,
+      214
+     ],
+     "blueAlive": 15,
+     "redAlive": 21
+    },
+    {
+     "t": 90,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      211,
+      204
+     ],
+     "blueAlive": 22,
+     "redAlive": 20
+    },
+    {
+     "t": 100,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      206,
+      195
+     ],
+     "blueAlive": 19,
+     "redAlive": 22
+    },
+    {
+     "t": 110,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      201,
+      182
+     ],
+     "blueAlive": 20,
+     "redAlive": 17
+    },
+    {
+     "t": 120,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      195,
+      166
+     ],
+     "blueAlive": 22,
+     "redAlive": 20
+    },
+    {
+     "t": 130,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      190,
+      156
+     ],
+     "blueAlive": 20,
+     "redAlive": 20
+    },
+    {
+     "t": 140,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      182,
+      145
+     ],
+     "blueAlive": 19,
+     "redAlive": 21
+    },
+    {
+     "t": 150,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      176,
+      133
+     ],
+     "blueAlive": 20,
+     "redAlive": 18
+    },
+    {
+     "t": 160,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      169,
+      121
+     ],
+     "blueAlive": 23,
+     "redAlive": 23
+    },
+    {
+     "t": 170,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      163,
+      109
+     ],
+     "blueAlive": 20,
+     "redAlive": 18
+    },
+    {
+     "t": 180,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      158,
+      96
+     ],
+     "blueAlive": 19,
+     "redAlive": 19
+    }
+   ],
+   "aiStats": {
+    "coverEntries": 380,
+    "peeks": 42,
+    "coverFails": 38,
+    "crouchHides": 271,
+    "entrySwitches": 21,
+    "stuckEvents": 0,
+    "routeFails": 0,
+    "flankDispatches": 2,
+    "reinforceEvents": 4,
+    "guardAssigns": 7,
+    "southFlankArrivals": 0,
+    "routeKeeps": 0
+   },
+   "squadsEnd": [
+    {
+     "n": "蓝桥头先锋组",
+     "task": "advance",
+     "target": 3,
+     "x": -24,
+     "z": 13,
+     "alive": 2
+    },
+    {
+     "n": "蓝桥东支援组",
+     "task": "advance",
+     "target": 3,
+     "x": -71,
+     "z": -66,
+     "alive": 3
+    },
+    {
+     "n": "蓝北坡组",
+     "task": "guard",
+     "target": 2,
+     "x": -14,
+     "z": -21,
+     "alive": 2
+    },
+    {
+     "n": "蓝南渠组",
+     "task": "advance",
+     "target": 3,
+     "x": -226,
+     "z": 35,
+     "alive": 4
+    },
+    {
+     "n": "蓝机动增援组",
+     "task": "advance",
+     "target": 3,
+     "x": -84,
+     "z": 11,
+     "alive": 4
+    },
+    {
+     "n": "蓝守路接应组",
+     "task": "advance",
+     "target": 4,
+     "x": -49,
+     "z": -74,
+     "alive": 3
+    },
+    {
+     "n": "红桥头先锋组",
+     "task": "advance",
+     "target": 1,
+     "x": 155,
+     "z": -16,
+     "alive": 4
+    },
+    {
+     "n": "红桥东支援组",
+     "task": "advance",
+     "target": 0,
+     "x": 39,
+     "z": 82,
+     "alive": 3
+    },
+    {
+     "n": "红北坡组",
+     "task": "reinforce",
+     "target": 2,
+     "x": 28,
+     "z": -6,
+     "alive": 4
+    },
+    {
+     "n": "红南渠组",
+     "task": "advance",
+     "target": 2,
+     "x": 44,
+     "z": 94,
+     "alive": 2
+    },
+    {
+     "n": "红机动增援组",
+     "task": "reinforce",
+     "target": 2,
+     "x": 12,
+     "z": 50,
+     "alive": 3
+    },
+    {
+     "n": "红守路接应组",
+     "task": "flank",
+     "target": 2,
+     "x": 46,
+     "z": 84,
+     "alive": 3
+    }
+   ]
+  },
+  {
+   "seed": 606,
+   "seconds": 180,
+   "firstRealFire": 23,
+   "firstPlayerThreat": -1,
+   "shotsReal": 4660,
+   "deaths": 172,
+   "spawnDeaths": 0,
+   "spawnDeathList": [],
+   "flagChanges": [
+    {
+     "t": 58.3,
+     "point": "B",
+     "owner": 0
+    },
+    {
+     "t": 61.6,
+     "point": "C",
+     "owner": 1
+    },
+    {
+     "t": 71.3,
+     "point": "D",
+     "owner": 1
+    },
+    {
+     "t": 93.4,
+     "point": "C",
+     "owner": 0
+    }
+   ],
+   "flagChangeCount": 4,
+   "ownersEnd": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "ticketsEnd": [
+    162,
+    110
+   ],
+   "aliveEnd": [
+    19,
+    20
+   ],
+   "firstArrive": {
+    "blue": {
+     "C": 42.3,
+     "B": 53.3
+    },
+    "red": {
+     "C": 24.7,
+     "D": 56.4
+    }
+   },
+   "dualRegionBins": 9,
+   "dualRegionFirstBin": 50,
+   "dual90": 3,
+   "stuckEvents": 85,
+   "guardSeen": 1,
+   "reinforceLogs": 10,
+   "flankObserved": 1,
+   "regionAvgAlive": {
+    "A": 3.2,
+    "B": 3.3,
+    "C": 11,
+    "D": 8.1,
+    "E": 4,
+    "N": 0,
+    "S": 1.3,
+    "M": 10.6
+   },
+   "tail": [
+    {
+     "t": 10,
+     "owners": [
+      0,
+      null,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      250,
+      250
+     ],
+     "blueAlive": 24,
+     "redAlive": 24
+    },
+    {
+     "t": 20,
+     "owners": [
+      0,
+      null,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      250,
+      250
+     ],
+     "blueAlive": 24,
+     "redAlive": 24
+    },
+    {
+     "t": 30,
+     "owners": [
+      0,
+      null,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      249,
+      249
+     ],
+     "blueAlive": 23,
+     "redAlive": 23
+    },
+    {
+     "t": 40,
+     "owners": [
+      0,
+      null,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      246,
+      248
+     ],
+     "blueAlive": 24,
+     "redAlive": 24
+    },
+    {
+     "t": 50,
+     "owners": [
+      0,
+      null,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      240,
+      237
+     ],
+     "blueAlive": 24,
+     "redAlive": 24
+    },
+    {
+     "t": 60,
+     "owners": [
+      0,
+      0,
+      null,
+      null,
+      1
+     ],
+     "tickets": [
+      238,
+      233
+     ],
+     "blueAlive": 23,
+     "redAlive": 21
+    },
+    {
+     "t": 70,
+     "owners": [
+      0,
+      0,
+      1,
+      null,
+      1
+     ],
+     "tickets": [
+      235,
+      228
+     ],
+     "blueAlive": 24,
+     "redAlive": 22
+    },
+    {
+     "t": 80,
+     "owners": [
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     "tickets": [
+      227,
+      225
+     ],
+     "blueAlive": 21,
+     "redAlive": 22
+    },
+    {
+     "t": 90,
+     "owners": [
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     "tickets": [
+      219,
+      221
+     ],
+     "blueAlive": 24,
+     "redAlive": 23
+    },
+    {
+     "t": 100,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      209,
+      212
+     ],
+     "blueAlive": 17,
+     "redAlive": 19
+    },
+    {
+     "t": 110,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      204,
+      199
+     ],
+     "blueAlive": 20,
+     "redAlive": 19
+    },
+    {
+     "t": 120,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      198,
+      187
+     ],
+     "blueAlive": 19,
+     "redAlive": 19
+    },
+    {
+     "t": 130,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      192,
+      173
+     ],
+     "blueAlive": 21,
+     "redAlive": 20
+    },
+    {
+     "t": 140,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      184,
+      162
+     ],
+     "blueAlive": 19,
+     "redAlive": 19
+    },
+    {
+     "t": 150,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      181,
+      149
+     ],
+     "blueAlive": 22,
+     "redAlive": 18
+    },
+    {
+     "t": 160,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      173,
+      134
+     ],
+     "blueAlive": 20,
+     "redAlive": 19
+    },
+    {
+     "t": 170,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      170,
+      121
+     ],
+     "blueAlive": 22,
+     "redAlive": 20
+    },
+    {
+     "t": 180,
+     "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "tickets": [
+      162,
+      110
+     ],
+     "blueAlive": 19,
+     "redAlive": 20
+    }
+   ],
+   "aiStats": {
+    "coverEntries": 267,
+    "peeks": 43,
+    "coverFails": 17,
+    "crouchHides": 213,
+    "entrySwitches": 21,
+    "stuckEvents": 0,
+    "routeFails": 0,
+    "flankDispatches": 1,
+    "reinforceEvents": 3,
+    "guardAssigns": 7,
+    "southFlankArrivals": 0,
+    "routeKeeps": 0
+   },
+   "squadsEnd": [
+    {
+     "n": "蓝桥头先锋组",
+     "task": "advance",
+     "target": 4,
+     "x": -20,
+     "z": -35,
+     "alive": 4
+    },
+    {
+     "n": "蓝桥东支援组",
+     "task": "advance",
+     "target": 3,
+     "x": -24,
+     "z": -23,
+     "alive": 2
+    },
+    {
+     "n": "蓝北坡组",
+     "task": "advance",
+     "target": 4,
+     "x": -45,
+     "z": -7,
+     "alive": 3
+    },
+    {
+     "n": "蓝南渠组",
+     "task": "advance",
+     "target": 3,
+     "x": -226,
+     "z": 35,
+     "alive": 4
+    },
+    {
+     "n": "蓝机动增援组",
+     "task": "advance",
+     "target": 3,
+     "x": -6,
+     "z": -7,
+     "alive": 2
+    },
+    {
+     "n": "蓝守路接应组",
+     "task": "advance",
+     "target": 3,
+     "x": -47,
+     "z": -14,
+     "alive": 3
+    },
+    {
+     "n": "红桥头先锋组",
+     "task": "advance",
+     "target": 1,
+     "x": 89,
+     "z": -12,
+     "alive": 3
+    },
+    {
+     "n": "红桥东支援组",
+     "task": "advance",
+     "target": 0,
+     "x": 83,
+     "z": 51,
+     "alive": 4
+    },
+    {
+     "n": "红北坡组",
+     "task": "advance",
+     "target": 1,
+     "x": 230,
+     "z": -35,
+     "alive": 3
+    },
+    {
+     "n": "红南渠组",
+     "task": "advance",
+     "target": 1,
+     "x": 216,
+     "z": -20,
+     "alive": 4
+    },
+    {
+     "n": "红机动增援组",
+     "task": "reinforce",
+     "target": 2,
+     "x": 75,
+     "z": 1,
+     "alive": 2
+    },
+    {
+     "n": "红守路接应组",
+     "task": "advance",
+     "target": 0,
+     "x": 52,
+     "z": 82,
+     "alive": 4
+    }
+   ]
+  }
+ ]
+}

@@ -60,7 +60,7 @@
         </div>
         <div id="mute-tag" class="hidden">已静音（按 M 恢复）</div>
         <div id="hint-bar">
-          WASD 移动 · Shift 冲刺 · 空格 跳跃 · 左键开火 · 右键举镜 · <b>V 切换视角</b> · 1/2 武器 · R 换弹 · G 手雷 · <b>Q 标点</b> · Tab 战绩 · M 静音 · Esc 暂停
+          WASD 移动 · Shift 冲刺 · 空格 跳跃 · <b>C 蹲伏</b> · 左键开火 · 右键举镜 · <b>V 切换视角</b> · 1/2 武器 · R 换弹 · <b>按住 G 瞄准手雷 / 松开投掷</b> · <b>Q 标点</b> · Tab 战绩 · M 静音 · Esc 暂停
         </div>
       </div>
 
@@ -78,7 +78,10 @@
         </div>
         <div id="deploy-markers"></div>
         <div id="deploy-bottom">
-          <div id="deploy-points"></div>
+          <div id="deploy-points">
+            <button id="btn-deploy-home" class="deploy-pt">西关基地</button>
+            <button id="btn-deploy-vanguard" class="deploy-pt">与前锋同行</button>
+          </div>
           <button id="btn-deploy" class="btn primary" disabled>空降部署</button>
         </div>
       </div>
@@ -88,24 +91,26 @@
         <div class="card start-card">
           <div class="kicker">WOBBLE FIELD · M1 核心战斗与抢旗闭环</div>
           <h1>摇摇战地</h1>
-          <p class="tagline">低模玩具兵 <b>12 v 12</b> 征服模式：抢下 <b>A～E</b> 五座据点，把对方 <b>250 票</b>打到归零。</p>
+          <p class="tagline" id="map-desc">低模玩具兵征服模式——抢下据点，把对方 <b>250 票</b>打到归零。</p>
           <div class="controls-grid">
             <div><kbd>W A S D</kbd> 移动</div>
             <div><kbd>Shift</kbd> 冲刺</div>
             <div><kbd>空格</kbd> 跳跃</div>
+            <div><kbd>C</kbd> 蹲伏（降身位 · 更稳更准）</div>
             <div><kbd>鼠标</kbd> 瞄准</div>
             <div><kbd>左键</kbd> 开火</div>
             <div><kbd>右键</kbd> 举镜瞄准</div>
             <div><kbd>V</kbd> FPS / TPS 一键切换</div>
             <div><kbd>1</kbd> 步枪 / <kbd>2</kbd> 手枪</div>
             <div><kbd>R</kbd> 换弹</div>
-            <div><kbd>G</kbd> 抛物线手雷</div>
+            <div><kbd>G</kbd> 按住瞄准手雷落点 · 松开投掷</div>
             <div><kbd>Q</kbd> 战场标点（红倒三角 6s）</div>
             <div><kbd>Tab</kbd> 战绩板</div>
             <div><kbd>M</kbd> 静音 / <kbd>Esc</kbd> 暂停</div>
           </div>
           <button id="btn-start" class="btn primary big">开始游戏</button>
           <div class="footnote">点击「开始游戏」后锁定鼠标指针；按 Esc 解锁并暂停。</div>
+          <div class="footnote" id="map-links" style="margin-top:8px;line-height:1.9">切换战场（本地入口，刷新加载）：<a href="?map=valley&size=12" style="color:#8fd3ff">旧图 · 玩具边境 v3（12v12）</a> ｜ <a href="?map=ridge&size=24" style="color:#ffd24a">断岭边境 · 24v24（山谷实景）</a> ｜ <a href="?map=ridge&size=12" style="color:#8fd3ff">断岭边境 · 12v12 对照</a></div>
         </div>
       </div>
 
@@ -153,6 +158,7 @@
       </div>
 
       <div id="vignette"></div>
+      <div id="nade-warn"></div>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>

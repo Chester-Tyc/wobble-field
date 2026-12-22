@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { Rig } from './soldier';
 import { resetRigPose, setRigOpacity } from './soldier';
-import type { World } from './world';
+import type { WorldLike } from './types';
 import { randRange } from './math';
 
 const _euler = new THREE.Euler();
@@ -96,7 +96,7 @@ export function spawnRagdoll(
 export function updateRagdoll(
   r: Ragdoll,
   dt: number,
-  world: World,
+  world: WorldLike,
   onHelmetBounce: (pos: THREE.Vector3, first: boolean) => void,
 ): boolean {
   r.timer += dt;

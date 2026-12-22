@@ -608,6 +608,30 @@ body {
   transition: opacity 0.12s linear;
 }
 
+/* 敌方手雷边缘预警：屏幕四周橙红呼吸边 + 顶部细闪 */
+#nade-warn {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0;
+  background: radial-gradient(ellipse at center, rgba(255, 90, 30, 0) 46%, rgba(255, 70, 20, 0.42) 100%),
+    linear-gradient(180deg, rgba(255, 80, 20, 0.28), rgba(255, 80, 20, 0) 12%, rgba(255, 80, 20, 0) 88%, rgba(255, 80, 20, 0.28));
+  transition: opacity 0.16s linear;
+}
+#nade-warn.show {
+  opacity: 1;
+  animation: nadePulse 0.42s ease-in-out infinite alternate;
+}
+@keyframes nadePulse {
+  from {
+    filter: brightness(0.8);
+  }
+  to {
+    filter: brightness(1.35);
+  }
+}
+
 /* ===================== 覆盖层通用 ===================== */
 
 .overlay {

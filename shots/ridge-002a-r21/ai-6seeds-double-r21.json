@@ -1,0 +1,901 @@
+{
+ "seeds": [
+  12345,
+  20261222,
+  777,
+  42,
+  9001,
+  31415
+ ],
+ "rockSeedBeforeMapCreation": 20261222,
+ "passA": [
+  {
+   "seed": 12345,
+   "duration": 180,
+   "tickets": [
+    146,
+    136
+   ],
+   "owners": [
+    1,
+    1,
+    1,
+    0,
+    1
+   ],
+   "cFlips": 2,
+   "stats": {
+    "coverEntries": 543,
+    "peeks": 50,
+    "coverFails": 62,
+    "crouchHides": 79,
+    "coverArrives": 171,
+    "partialCoverArrivals": 48,
+    "entrySwitches": 24,
+    "stuckEvents": 1,
+    "routeFails": 0,
+    "flankDispatches": 3,
+    "reinforceEvents": 3,
+    "guardAssigns": 8,
+    "southFlankArrivals": 3,
+    "routeKeeps": 0
+   },
+   "stuckN": 1,
+   "stuckUnique": 1,
+   "stuckFirst": [
+    {
+     "t": 179.2,
+     "x": -167,
+     "z": 21,
+     "reason": "stuck@-2,-3",
+     "team": 1,
+     "id": 37,
+     "dur": 3,
+     "mode": "advance",
+     "role": "front",
+     "sq": 9,
+     "target": 3,
+     "wpX": -163.5,
+     "wpZ": 19.8
+    }
+   ],
+   "routeFails": 0,
+   "rockSignature": "28:dca03108",
+   "rocks": 28,
+   "trees": 268,
+   "coverPoints": 554,
+   "coverLowSafe": 9,
+   "coverLowPartial": 333
+  },
+  {
+   "seed": 20261222,
+   "duration": 180,
+   "tickets": [
+    176,
+    45
+   ],
+   "owners": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cFlips": 3,
+   "stats": {
+    "coverEntries": 415,
+    "peeks": 59,
+    "coverFails": 44,
+    "crouchHides": 46,
+    "coverArrives": 112,
+    "partialCoverArrivals": 52,
+    "entrySwitches": 33,
+    "stuckEvents": 4,
+    "routeFails": 0,
+    "flankDispatches": 2,
+    "reinforceEvents": 8,
+    "guardAssigns": 9,
+    "southFlankArrivals": 2,
+    "routeKeeps": 0
+   },
+   "stuckN": 4,
+   "stuckUnique": 3,
+   "stuckFirst": [
+    {
+     "t": 30,
+     "x": -167,
+     "z": 21,
+     "reason": "stuck@-160,21",
+     "team": 0,
+     "id": 22,
+     "dur": 3,
+     "mode": "advance",
+     "role": "rear",
+     "sq": 5,
+     "target": 1,
+     "wpX": -170,
+     "wpZ": 22
+    },
+    {
+     "t": 33,
+     "x": -166,
+     "z": 21,
+     "reason": "stuck@-166,21",
+     "team": 0,
+     "id": 22,
+     "dur": 3,
+     "mode": "advance",
+     "role": "rear",
+     "sq": 5,
+     "target": 1,
+     "wpX": -163.2,
+     "wpZ": 20.2
+    },
+    {
+     "t": 167.5,
+     "x": 17,
+     "z": 51,
+     "reason": "stuck@-215,38",
+     "team": 0,
+     "id": 18,
+     "dur": 3,
+     "mode": "advance",
+     "role": "rear",
+     "sq": 4,
+     "target": 4,
+     "wpX": 18.1,
+     "wpZ": 53.7
+    },
+    {
+     "t": 176.4,
+     "x": -137,
+     "z": 38,
+     "reason": "stuck@-137,38",
+     "team": 0,
+     "id": 2,
+     "dur": 3,
+     "mode": "advance",
+     "role": "guard",
+     "sq": 0,
+     "target": 4,
+     "wpX": -134.1,
+     "wpZ": 40.1
+    }
+   ],
+   "routeFails": 0,
+   "rockSignature": "28:dca03108",
+   "rocks": 28,
+   "trees": 268,
+   "coverPoints": 554,
+   "coverLowSafe": 9,
+   "coverLowPartial": 333
+  },
+  {
+   "seed": 777,
+   "duration": 180,
+   "tickets": [
+    140,
+    154
+   ],
+   "owners": [
+    0,
+    1,
+    1,
+    0,
+    1
+   ],
+   "cFlips": 1,
+   "stats": {
+    "coverEntries": 590,
+    "peeks": 44,
+    "coverFails": 59,
+    "crouchHides": 72,
+    "coverArrives": 154,
+    "partialCoverArrivals": 39,
+    "entrySwitches": 15,
+    "stuckEvents": 1,
+    "routeFails": 0,
+    "flankDispatches": 2,
+    "reinforceEvents": 3,
+    "guardAssigns": 6,
+    "southFlankArrivals": 2,
+    "routeKeeps": 0
+   },
+   "stuckN": 1,
+   "stuckUnique": 1,
+   "stuckFirst": [
+    {
+     "t": 177.5,
+     "x": -167,
+     "z": 21,
+     "reason": "stuck@-34,-18",
+     "team": 1,
+     "id": 37,
+     "dur": 3,
+     "mode": "advance",
+     "role": "front",
+     "sq": 9,
+     "target": 3,
+     "wpX": -163.5,
+     "wpZ": 19.8
+    }
+   ],
+   "routeFails": 0,
+   "rockSignature": "28:dca03108",
+   "rocks": 28,
+   "trees": 268,
+   "coverPoints": 554,
+   "coverLowSafe": 9,
+   "coverLowPartial": 333
+  },
+  {
+   "seed": 42,
+   "duration": 180,
+   "tickets": [
+    191,
+    99
+   ],
+   "owners": [
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "cFlips": 3,
+   "stats": {
+    "coverEntries": 433,
+    "peeks": 83,
+    "coverFails": 68,
+    "crouchHides": 54,
+    "coverArrives": 133,
+    "partialCoverArrivals": 59,
+    "entrySwitches": 31,
+    "stuckEvents": 1,
+    "routeFails": 0,
+    "flankDispatches": 3,
+    "reinforceEvents": 6,
+    "guardAssigns": 11,
+    "southFlankArrivals": 2,
+    "routeKeeps": 0
+   },
+   "stuckN": 1,
+   "stuckUnique": 1,
+   "stuckFirst": [
+    {
+     "t": 83.6,
+     "x": -171,
+     "z": 48,
+     "reason": "stuck@-152,29",
+     "team": 0,
+     "id": 4,
+     "dur": 3,
+     "mode": "advance",
+     "role": "guard",
+     "sq": 1,
+     "target": 3,
+     "wpX": -167.7,
+     "wpZ": 49.4
+    }
+   ],
+   "routeFails": 0,
+   "rockSignature": "28:dca03108",
+   "rocks": 28,
+   "trees": 268,
+   "coverPoints": 554,
+   "coverLowSafe": 9,
+   "coverLowPartial": 333
+  },
+  {
+   "seed": 9001,
+   "duration": 180,
+   "tickets": [
+    186,
+    54
+   ],
+   "owners": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cFlips": 3,
+   "stats": {
+    "coverEntries": 388,
+    "peeks": 112,
+    "coverFails": 71,
+    "crouchHides": 48,
+    "coverArrives": 132,
+    "partialCoverArrivals": 67,
+    "entrySwitches": 28,
+    "stuckEvents": 3,
+    "routeFails": 0,
+    "flankDispatches": 2,
+    "reinforceEvents": 6,
+    "guardAssigns": 9,
+    "southFlankArrivals": 2,
+    "routeKeeps": 0
+   },
+   "stuckN": 3,
+   "stuckUnique": 2,
+   "stuckFirst": [
+    {
+     "t": 76.5,
+     "x": -63,
+     "z": -85,
+     "reason": "stuck@-63,-85",
+     "team": 0,
+     "id": 11,
+     "dur": 3,
+     "mode": "capture",
+     "role": "rear",
+     "sq": 2,
+     "target": 1,
+     "wpX": -59.8,
+     "wpZ": -82.8
+    },
+    {
+     "t": 141,
+     "x": -12,
+     "z": -104,
+     "reason": "stuck@-12,-104",
+     "team": 0,
+     "id": 4,
+     "dur": 3,
+     "mode": "advance",
+     "role": "front",
+     "sq": 1,
+     "target": 4,
+     "wpX": -15.2,
+     "wpZ": -105.7
+    },
+    {
+     "t": 145.5,
+     "x": -12,
+     "z": -105,
+     "reason": "stuck@-12,-105",
+     "team": 0,
+     "id": 4,
+     "dur": 3,
+     "mode": "advance",
+     "role": "front",
+     "sq": 1,
+     "target": 4,
+     "wpX": -15.4,
+     "wpZ": -106.6
+    }
+   ],
+   "routeFails": 0,
+   "rockSignature": "28:dca03108",
+   "rocks": 28,
+   "trees": 268,
+   "coverPoints": 554,
+   "coverLowSafe": 9,
+   "coverLowPartial": 333
+  },
+  {
+   "seed": 31415,
+   "duration": 180,
+   "tickets": [
+    164,
+    122
+   ],
+   "owners": [
+    0,
+    1,
+    1,
+    0,
+    1
+   ],
+   "cFlips": 2,
+   "stats": {
+    "coverEntries": 554,
+    "peeks": 97,
+    "coverFails": 85,
+    "crouchHides": 67,
+    "coverArrives": 177,
+    "partialCoverArrivals": 70,
+    "entrySwitches": 23,
+    "stuckEvents": 2,
+    "routeFails": 0,
+    "flankDispatches": 4,
+    "reinforceEvents": 3,
+    "guardAssigns": 8,
+    "southFlankArrivals": 4,
+    "routeKeeps": 0
+   },
+   "stuckN": 2,
+   "stuckUnique": 2,
+   "stuckFirst": [
+    {
+     "t": 113.5,
+     "x": -137,
+     "z": 38,
+     "reason": "stuck@-215,38",
+     "team": 0,
+     "id": 18,
+     "dur": 3,
+     "mode": "advance",
+     "role": "rear",
+     "sq": 4,
+     "target": 2,
+     "wpX": -133.6,
+     "wpZ": 40.2
+    },
+    {
+     "t": 115.2,
+     "x": -144,
+     "z": 36,
+     "reason": "stuck@-126,14",
+     "team": 0,
+     "id": 4,
+     "dur": 3,
+     "mode": "advance",
+     "role": "front",
+     "sq": 1,
+     "target": 2,
+     "wpX": -145.6,
+     "wpZ": 32.8
+    }
+   ],
+   "routeFails": 0,
+   "rockSignature": "28:dca03108",
+   "rocks": 28,
+   "trees": 268,
+   "coverPoints": 554,
+   "coverLowSafe": 9,
+   "coverLowPartial": 333
+  }
+ ],
+ "passB": [
+  {
+   "seed": 12345,
+   "duration": 180,
+   "tickets": [
+    146,
+    136
+   ],
+   "owners": [
+    1,
+    1,
+    1,
+    0,
+    1
+   ],
+   "cFlips": 2,
+   "stats": {
+    "coverEntries": 543,
+    "peeks": 50,
+    "coverFails": 62,
+    "crouchHides": 79,
+    "coverArrives": 171,
+    "partialCoverArrivals": 48,
+    "entrySwitches": 24,
+    "stuckEvents": 1,
+    "routeFails": 0,
+    "flankDispatches": 3,
+    "reinforceEvents": 3,
+    "guardAssigns": 8,
+    "southFlankArrivals": 3,
+    "routeKeeps": 0
+   },
+   "stuckN": 1,
+   "stuckUnique": 1,
+   "stuckFirst": [
+    {
+     "t": 179.2,
+     "x": -167,
+     "z": 21,
+     "reason": "stuck@-2,-3",
+     "team": 1,
+     "id": 37,
+     "dur": 3,
+     "mode": "advance",
+     "role": "front",
+     "sq": 9,
+     "target": 3,
+     "wpX": -163.5,
+     "wpZ": 19.8
+    }
+   ],
+   "routeFails": 0,
+   "rockSignature": "28:dca03108",
+   "rocks": 28,
+   "trees": 268,
+   "coverPoints": 554,
+   "coverLowSafe": 9,
+   "coverLowPartial": 333
+  },
+  {
+   "seed": 20261222,
+   "duration": 180,
+   "tickets": [
+    176,
+    45
+   ],
+   "owners": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cFlips": 3,
+   "stats": {
+    "coverEntries": 415,
+    "peeks": 59,
+    "coverFails": 44,
+    "crouchHides": 46,
+    "coverArrives": 112,
+    "partialCoverArrivals": 52,
+    "entrySwitches": 33,
+    "stuckEvents": 4,
+    "routeFails": 0,
+    "flankDispatches": 2,
+    "reinforceEvents": 8,
+    "guardAssigns": 9,
+    "southFlankArrivals": 2,
+    "routeKeeps": 0
+   },
+   "stuckN": 4,
+   "stuckUnique": 3,
+   "stuckFirst": [
+    {
+     "t": 30,
+     "x": -167,
+     "z": 21,
+     "reason": "stuck@-160,21",
+     "team": 0,
+     "id": 22,
+     "dur": 3,
+     "mode": "advance",
+     "role": "rear",
+     "sq": 5,
+     "target": 1,
+     "wpX": -170,
+     "wpZ": 22
+    },
+    {
+     "t": 33,
+     "x": -166,
+     "z": 21,
+     "reason": "stuck@-166,21",
+     "team": 0,
+     "id": 22,
+     "dur": 3,
+     "mode": "advance",
+     "role": "rear",
+     "sq": 5,
+     "target": 1,
+     "wpX": -163.2,
+     "wpZ": 20.2
+    },
+    {
+     "t": 167.5,
+     "x": 17,
+     "z": 51,
+     "reason": "stuck@-215,38",
+     "team": 0,
+     "id": 18,
+     "dur": 3,
+     "mode": "advance",
+     "role": "rear",
+     "sq": 4,
+     "target": 4,
+     "wpX": 18.1,
+     "wpZ": 53.7
+    },
+    {
+     "t": 176.4,
+     "x": -137,
+     "z": 38,
+     "reason": "stuck@-137,38",
+     "team": 0,
+     "id": 2,
+     "dur": 3,
+     "mode": "advance",
+     "role": "guard",
+     "sq": 0,
+     "target": 4,
+     "wpX": -134.1,
+     "wpZ": 40.1
+    }
+   ],
+   "routeFails": 0,
+   "rockSignature": "28:dca03108",
+   "rocks": 28,
+   "trees": 268,
+   "coverPoints": 554,
+   "coverLowSafe": 9,
+   "coverLowPartial": 333
+  },
+  {
+   "seed": 777,
+   "duration": 180,
+   "tickets": [
+    140,
+    154
+   ],
+   "owners": [
+    0,
+    1,
+    1,
+    0,
+    1
+   ],
+   "cFlips": 1,
+   "stats": {
+    "coverEntries": 590,
+    "peeks": 44,
+    "coverFails": 59,
+    "crouchHides": 72,
+    "coverArrives": 154,
+    "partialCoverArrivals": 39,
+    "entrySwitches": 15,
+    "stuckEvents": 1,
+    "routeFails": 0,
+    "flankDispatches": 2,
+    "reinforceEvents": 3,
+    "guardAssigns": 6,
+    "southFlankArrivals": 2,
+    "routeKeeps": 0
+   },
+   "stuckN": 1,
+   "stuckUnique": 1,
+   "stuckFirst": [
+    {
+     "t": 177.5,
+     "x": -167,
+     "z": 21,
+     "reason": "stuck@-34,-18",
+     "team": 1,
+     "id": 37,
+     "dur": 3,
+     "mode": "advance",
+     "role": "front",
+     "sq": 9,
+     "target": 3,
+     "wpX": -163.5,
+     "wpZ": 19.8
+    }
+   ],
+   "routeFails": 0,
+   "rockSignature": "28:dca03108",
+   "rocks": 28,
+   "trees": 268,
+   "coverPoints": 554,
+   "coverLowSafe": 9,
+   "coverLowPartial": 333
+  },
+  {
+   "seed": 42,
+   "duration": 180,
+   "tickets": [
+    191,
+    99
+   ],
+   "owners": [
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "cFlips": 3,
+   "stats": {
+    "coverEntries": 433,
+    "peeks": 83,
+    "coverFails": 68,
+    "crouchHides": 54,
+    "coverArrives": 133,
+    "partialCoverArrivals": 59,
+    "entrySwitches": 31,
+    "stuckEvents": 1,
+    "routeFails": 0,
+    "flankDispatches": 3,
+    "reinforceEvents": 6,
+    "guardAssigns": 11,
+    "southFlankArrivals": 2,
+    "routeKeeps": 0
+   },
+   "stuckN": 1,
+   "stuckUnique": 1,
+   "stuckFirst": [
+    {
+     "t": 83.6,
+     "x": -171,
+     "z": 48,
+     "reason": "stuck@-152,29",
+     "team": 0,
+     "id": 4,
+     "dur": 3,
+     "mode": "advance",
+     "role": "guard",
+     "sq": 1,
+     "target": 3,
+     "wpX": -167.7,
+     "wpZ": 49.4
+    }
+   ],
+   "routeFails": 0,
+   "rockSignature": "28:dca03108",
+   "rocks": 28,
+   "trees": 268,
+   "coverPoints": 554,
+   "coverLowSafe": 9,
+   "coverLowPartial": 333
+  },
+  {
+   "seed": 9001,
+   "duration": 180,
+   "tickets": [
+    186,
+    54
+   ],
+   "owners": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "cFlips": 3,
+   "stats": {
+    "coverEntries": 388,
+    "peeks": 112,
+    "coverFails": 71,
+    "crouchHides": 48,
+    "coverArrives": 132,
+    "partialCoverArrivals": 67,
+    "entrySwitches": 28,
+    "stuckEvents": 3,
+    "routeFails": 0,
+    "flankDispatches": 2,
+    "reinforceEvents": 6,
+    "guardAssigns": 9,
+    "southFlankArrivals": 2,
+    "routeKeeps": 0
+   },
+   "stuckN": 3,
+   "stuckUnique": 2,
+   "stuckFirst": [
+    {
+     "t": 76.5,
+     "x": -63,
+     "z": -85,
+     "reason": "stuck@-63,-85",
+     "team": 0,
+     "id": 11,
+     "dur": 3,
+     "mode": "capture",
+     "role": "rear",
+     "sq": 2,
+     "target": 1,
+     "wpX": -59.8,
+     "wpZ": -82.8
+    },
+    {
+     "t": 141,
+     "x": -12,
+     "z": -104,
+     "reason": "stuck@-12,-104",
+     "team": 0,
+     "id": 4,
+     "dur": 3,
+     "mode": "advance",
+     "role": "front",
+     "sq": 1,
+     "target": 4,
+     "wpX": -15.2,
+     "wpZ": -105.7
+    },
+    {
+     "t": 145.5,
+     "x": -12,
+     "z": -105,
+     "reason": "stuck@-12,-105",
+     "team": 0,
+     "id": 4,
+     "dur": 3,
+     "mode": "advance",
+     "role": "front",
+     "sq": 1,
+     "target": 4,
+     "wpX": -15.4,
+     "wpZ": -106.6
+    }
+   ],
+   "routeFails": 0,
+   "rockSignature": "28:dca03108",
+   "rocks": 28,
+   "trees": 268,
+   "coverPoints": 554,
+   "coverLowSafe": 9,
+   "coverLowPartial": 333
+  },
+  {
+   "seed": 31415,
+   "duration": 180,
+   "tickets": [
+    164,
+    122
+   ],
+   "owners": [
+    0,
+    1,
+    1,
+    0,
+    1
+   ],
+   "cFlips": 2,
+   "stats": {
+    "coverEntries": 554,
+    "peeks": 97,
+    "coverFails": 85,
+    "crouchHides": 67,
+    "coverArrives": 177,
+    "partialCoverArrivals": 70,
+    "entrySwitches": 23,
+    "stuckEvents": 2,
+    "routeFails": 0,
+    "flankDispatches": 4,
+    "reinforceEvents": 3,
+    "guardAssigns": 8,
+    "southFlankArrivals": 4,
+    "routeKeeps": 0
+   },
+   "stuckN": 2,
+   "stuckUnique": 2,
+   "stuckFirst": [
+    {
+     "t": 113.5,
+     "x": -137,
+     "z": 38,
+     "reason": "stuck@-215,38",
+     "team": 0,
+     "id": 18,
+     "dur": 3,
+     "mode": "advance",
+     "role": "rear",
+     "sq": 4,
+     "target": 2,
+     "wpX": -133.6,
+     "wpZ": 40.2
+    },
+    {
+     "t": 115.2,
+     "x": -144,
+     "z": 36,
+     "reason": "stuck@-126,14",
+     "team": 0,
+     "id": 4,
+     "dur": 3,
+     "mode": "advance",
+     "role": "front",
+     "sq": 1,
+     "target": 2,
+     "wpX": -145.6,
+     "wpZ": 32.8
+    }
+   ],
+   "routeFails": 0,
+   "rockSignature": "28:dca03108",
+   "rocks": 28,
+   "trees": 268,
+   "coverPoints": 554,
+   "coverLowSafe": 9,
+   "coverLowPartial": 333
+  }
+ ],
+ "comparable": true,
+ "rockSignatures": [
+  "28:dca03108"
+ ],
+ "totalStuckA": 12,
+ "totalStuckB": 12,
+ "totalStuckUniqueA": 10,
+ "totalStuckUniqueB": 10,
+ "totalRouteFailsA": 0,
+ "totalRouteFailsB": 0
+}

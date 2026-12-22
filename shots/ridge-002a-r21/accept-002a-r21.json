@@ -1,0 +1,852 @@
+{
+ "time": "2026-12-22T11:15:38.573Z",
+ "title": "WOBBLE-002A-R2.1《掩体评价纠偏》验收",
+ "checks": [
+  {
+   "name": "ridge 24v24 入口与版本标记 WOBBLE-002A-R2.1",
+   "ok": true,
+   "detail": "{\"mapId\":\"ridge\",\"teamSize\":24,\"map\":\"ridge\",\"version\":\"WOBBLE-002A-R2.1\"}"
+  },
+  {
+   "name": "共享身体参照保留不同高度：感知 1.55/1.05、枪口 1.58/1.12、头部 1.66/1.12、胸口 1.18/0.80（未被压成同一个数）",
+   "ok": true,
+   "detail": "{\"senseEye\":{\"stand\":1.55,\"crouch\":1.05},\"muzzle\":{\"stand\":1.58,\"crouch\":1.12},\"head\":{\"stand\":1.66,\"crouch\":1.12},\"torsoTop\":{\"stand\":1.58,\"crouch\":1.05},\"chest\":{\"stand\":1.18,\"crouch\":0.8},\"playerEye\":{\"stand\":1.62,\"crouch\":1.1}}"
+  },
+  {
+   "name": "R2.1 生成分类：低掩体拆为安全蹲藏/部分遮挡次选，头部暴露或无法站起反击的剔除；高掩体保持 212 点",
+   "ok": true,
+   "detail": "{\"coverPoints\":554,\"low\":342,\"high\":212,\"lowSafe\":9,\"lowPartial\":333,\"staticProt\":{\"crouch-safe\":9,\"partial-body\":333,\"high-safe\":212,\"missing\":0},\"audit\":{\"candidatesLow\":542,\"candidatesHigh\":526,\"acceptedLow\":342,\"acceptedHigh\":212,\"acceptedLowSafe\":9,\"acceptedLowPartial\":333,\"rejectedLowNoCounter\":19,\"rejectedLowExposed\":33,\"rejectedLowNoCrouchBlock\":33,\"rejectedLowNoStandPeek\":19,\"rejectedHighNoStandBlock\":4,\"rejectedHighNoSidePeek\":65,\"rejectedSpatial\":281,\"refs\":{\"senseEye\":{\"stand\":1.55,\"crouch\":1.05},\"muzzle\":{\"stand\":1.58,\"crouch\":1.12},\"head\":{\"stand\":1.66,\"crouch\":1.12},\"torsoTop\":{\"stand\":1.58,\"crouch\":1.05},\"chest\":{\"stand\":1.18,\"crouch\":0.8},\"playerEye\":{\"stand\":1.62,\"crouch\":1.1}},\"note\":\"R2.1 统一身体参照：敌方枪口(stand 1.58/crouch 1.12) → 蹲姿头心1.12/躯干顶1.05/胸口0.80；站起反击由本方站姿枪口1.58 → 对手实际胸口；全部按真实姿态、落脚点与地形。\"}}"
+  },
+  {
+   "name": "场景/掩体几何未改：沙袋审计仍 131 段、0 中心/0 端部埋地、最小中心露高≥0.2m，全图无悬空回归",
+   "ok": true,
+   "detail": "{\"sandbag\":{\"total\":131,\"ok\":128,\"lowExposure\":3,\"buriedCenter\":0,\"buriedEnd\":0,\"minCenterExposure\":0.252,\"minAnyExposure\":0.103},\"ground\":{\"total\":644,\"over10cm\":0,\"over50cm\":0}}"
+  },
+  {
+   "name": "导航仍全部合法（navEdgesInvalid=0）",
+   "ok": true,
+   "detail": "nodes=107 edges=125 invalid=0"
+  },
+  {
+   "name": "固定山口 (-103,13.93) 对 (-99,7.002)：按真实参照（敌站姿枪口 1.58 → 蹲姿头心 1.12 未被挡、胸口 0.80 被挡，站起可反击）判定 partial-body，不报安全蹲藏",
+   "ok": true,
+   "detail": "{\"name\":\"pass\",\"cpIdx\":340,\"protection\":\"partial-body\",\"oldHeights\":[false,false,false,false,false],\"stand\":{\"headBlocked\":false,\"torsoTopBlocked\":false,\"playerEyeBlocked\":false,\"chestBlocked\":true,\"canCounterStandChest\":true,\"canCounterStandHead\":true,\"lowVerdict\":\"partial-body\"},\"crouch\":{\"headBlocked\":false,\"chestBlocked\":true,\"canCounterStandChest\":true,\"canCounterStandHead\":true,\"lowVerdict\":\"partial-body\"}}"
+  },
+  {
+   "name": "固定 B (-60.07,-72) 对原例 (-65.726854,-77.656854)：敌站姿枪线 1.58→蹲姿头心 1.12 被挡、胸口被挡、站起可反击 → crouch-safe（旧 1.58 参照亦被挡）",
+   "ok": true,
+   "detail": "{\"name\":\"B\",\"cpIdx\":396,\"protection\":\"partial-body\",\"oldHeights\":[true,true,true,true,false],\"stand\":{\"headBlocked\":true,\"torsoTopBlocked\":true,\"playerEyeBlocked\":true,\"chestBlocked\":true,\"canCounterStandChest\":true,\"canCounterStandHead\":true,\"lowVerdict\":\"crouch-safe\"},\"crouch\":{\"headBlocked\":true,\"chestBlocked\":true,\"canCounterStandChest\":false,\"canCounterStandHead\":true,\"lowVerdict\":\"crouch-safe\"}}"
+  },
+  {
+   "name": "山口到达后复核（实际落脚位置同角度）：头未挡 + 胸被挡 + 站起可反击，显式降级 partial-body，stats 不计安全蹲藏（crouchHides 0 / partialCoverArrivals 1）",
+   "ok": true,
+   "detail": "{\"selected\":340,\"arrivedStep\":11,\"bestD\":0.26,\"beforeLeave\":{\"mode\":\"cover\",\"coverIdx\":340,\"crouched\":false,\"peekT\":-0.016666666666666517,\"peeks\":1,\"dist\":0.26,\"pos\":[-103,14.19],\"coverChecked\":true,\"coverHeadSafe\":false,\"coverBodyCovered\":true,\"coverCounterStand\":true,\"coverVerdict\":\"partial-body\"},\"actual\":{\"pos\":[-103,11.522295219813337,14.47430704537376],\"enemyPose\":\"stand\",\"headBlocked\":false,\"torsoTopBlocked\":false,\"playerEyeBlocked\":false,\"chestBlocked\":true,\"bodyCovered\":true,\"standHeadBlocked\":false,\"standChestBlocked\":false,\"canCounterStandChest\":true,\"canCounterStandHead\":true,\"lowVerdict\":\"partial-body\"},\"delta\":{\"coverArrives\":1,\"crouchHides\":0,\"partialCoverArrivals\":1,\"coverEntries\":1},\"placement\":{\"kind\":\"explicit-downgrade\",\"verdict\":\"partial-body\",\"headSafe\":false,\"bodyCovered\":true,\"staticProtection\":\"partial-body\"}}"
+  },
+  {
+   "name": "B 到达后复核（实际落脚位置同角度）：首次偏位落脚暴露→放弃/重选，最终头/胸均被挡 + 站起可反击 → crouch-safe，stats 计安全蹲藏（crouchHides 1）",
+   "ok": true,
+   "detail": "{\"selected\":396,\"arrivedStep\":49,\"bestD\":0.05,\"beforeLeave\":{\"mode\":\"cover\",\"coverIdx\":396,\"crouched\":false,\"peekT\":-0.016666666666666517,\"peeks\":1,\"dist\":0.06,\"pos\":[-60.09,-72.05],\"coverChecked\":true,\"coverHeadSafe\":true,\"coverBodyCovered\":true,\"coverCounterStand\":true,\"coverVerdict\":\"crouch-safe\"},\"actual\":{\"pos\":[-60.25318704614117,14.55,-72.41687022982603],\"enemyPose\":\"stand\",\"headBlocked\":true,\"torsoTopBlocked\":true,\"playerEyeBlocked\":true,\"chestBlocked\":true,\"bodyCovered\":true,\"standHeadBlocked\":false,\"standChestBlocked\":false,\"canCounterStandChest\":true,\"canCounterStandHead\":true,\"lowVerdict\":\"crouch-safe\"},\"delta\":{\"coverArrives\":2,\"crouchHides\":1,\"partialCoverArrivals\":1,\"coverEntries\":2},\"placement\":{\"kind\":\"stayed-safe\"},\"arrivalLogs\":[{\"pos\":[-59.52569295462625,14.55,-72],\"headBlocked\":false,\"chestBlocked\":false,\"verdict\":\"exposed\",\"t\":2.93},{\"pos\":[-60.25318704614117,14.55,-72.41687022982603],\"headBlocked\":true,\"chestBlocked\":true,\"verdict\":\"crouch-safe\",\"t\":4.2}]}"
+  },
+  {
+   "name": "近距离隔离试验保留：两处均选点→到达→蹲/探头→peeks+1→敌人贴近(<6m)放弃并撤离≥2m（pass 为部分遮挡次选，B 为安全蹲藏）",
+   "ok": true,
+   "detail": "[{\"name\":\"pass\",\"selected\":340,\"arrived\":11,\"crouchSteps\":9,\"peekSteps\":29,\"peeks\":1,\"leftStep\":1,\"beforeDist\":0.26,\"afterDist\":3.82,\"placement\":\"explicit-downgrade\"},{\"name\":\"B\",\"selected\":396,\"arrived\":49,\"crouchSteps\":9,\"peekSteps\":32,\"peeks\":1,\"leftStep\":1,\"beforeDist\":0.06,\"afterDist\":2.7,\"placement\":\"stayed-safe\"}]"
+  },
+  {
+   "name": "普通 24v24 对局自然选掩体：记录到 firstArrival 复核（含实际落脚、敌人姿态、头胸遮挡、站起反击），且头部暴露矮挡不被报为 crouch-safe",
+   "ok": true,
+   "detail": "{\"arrivalsN\":55,\"byVerdict\":{\"stand-safe\":8,\"exposed\":11,\"crouch-safe\":29,\"partial-body\":7},\"sample\":{\"t\":35.57,\"unitId\":27,\"cpIdx\":3,\"stance\":0,\"pos\":[-9.305549481785793,6,-2.680388152283933],\"enemy\":[-32.135123914946185,-10.95777007443872,false],\"headBlocked\":true,\"torsoTopBlocked\":true,\"chestBlocked\":true,\"canCounter\":true,\"headSafe\":true,\"verdict\":\"crouch-safe\",\"static\":\"partial-body\"}}"
+  },
+  {
+   "name": "六种子在地图创建前固定岩石随机源（addInitScript seed=20261222），重跑两遍地图/岩石/对局指标逐项一致",
+   "ok": true,
+   "detail": "{\"rockSeed\":20261222,\"rockSignatures\":[\"28:dca03108\"],\"comparable\":true,\"passA\":[{\"seed\":12345,\"stuck\":1,\"stuckUnique\":1,\"tickets\":[146,136],\"cFlips\":2,\"coverArrives\":171,\"partial\":48,\"crouchHides\":79,\"rock\":\"28:dca03108\"},{\"seed\":20261222,\"stuck\":4,\"stuckUnique\":3,\"tickets\":[176,45],\"cFlips\":3,\"coverArrives\":112,\"partial\":52,\"crouchHides\":46,\"rock\":\"28:dca03108\"},{\"seed\":777,\"stuck\":1,\"stuckUnique\":1,\"tickets\":[140,154],\"cFlips\":1,\"coverArrives\":154,\"partial\":39,\"crouchHides\":72,\"rock\":\"28:dca03108\"},{\"seed\":42,\"stuck\":1,\"stuckUnique\":1,\"tickets\":[191,99],\"cFlips\":3,\"coverArrives\":133,\"partial\":59,\"crouchHides\":54,\"rock\":\"28:dca03108\"},{\"seed\":9001,\"stuck\":3,\"stuckUnique\":2,\"tickets\":[186,54],\"cFlips\":3,\"coverArrives\":132,\"partial\":67,\"crouchHides\":48,\"rock\":\"28:dca03108\"},{\"seed\":31415,\"stuck\":2,\"stuckUnique\":2,\"tickets\":[164,122],\"cFlips\":2,\"coverArrives\":177,\"partial\":70,\"crouchHides\":67,\"rock\":\"28:dca03108\"}],\"passB\":[{\"seed\":12345,\"stuck\":1,\"stuckUnique\":1,\"tickets\":[146,136],\"cFlips\":2,\"coverArrives\":171,\"partial\":48,\"crouchHides\":79,\"rock\":\"28:dca03108\"},{\"seed\":20261222,\"stuck\":4,\"stuckUnique\":3,\"tickets\":[176,45],\"cFlips\":3,\"coverArrives\":112,\"partial\":52,\"crouchHides\":46,\"rock\":\"28:dca03108\"},{\"seed\":777,\"stuck\":1,\"stuckUnique\":1,\"tickets\":[140,154],\"cFlips\":1,\"coverArrives\":154,\"partial\":39,\"crouchHides\":72,\"rock\":\"28:dca03108\"},{\"seed\":42,\"stuck\":1,\"stuckUnique\":1,\"tickets\":[191,99],\"cFlips\":3,\"coverArrives\":133,\"partial\":59,\"crouchHides\":54,\"rock\":\"28:dca03108\"},{\"seed\":9001,\"stuck\":3,\"stuckUnique\":2,\"tickets\":[186,54],\"cFlips\":3,\"coverArrives\":132,\"partial\":67,\"crouchHides\":48,\"rock\":\"28:dca03108\"},{\"seed\":31415,\"stuck\":2,\"stuckUnique\":2,\"tickets\":[164,122],\"cFlips\":2,\"coverArrives\":177,\"partial\":70,\"crouchHides\":67,\"rock\":\"28:dca03108\"}]}"
+  },
+  {
+   "name": "六种子 180s 对局脱困沿用原 ≤30 次警戒线（不提高阈值；超标照实报）：A=12 / B=12",
+   "ok": true,
+   "detail": "{\"totalStuckA\":12,\"totalStuckB\":12,\"totalStuckUniqueA\":10,\"totalStuckUniqueB\":10,\"totalRouteFailsA\":0,\"totalRouteFailsB\":0,\"bySeedA\":[{\"seed\":12345,\"stuck\":1,\"unique\":1},{\"seed\":20261222,\"stuck\":4,\"unique\":3},{\"seed\":777,\"stuck\":1,\"unique\":1},{\"seed\":42,\"stuck\":1,\"unique\":1},{\"seed\":9001,\"stuck\":3,\"unique\":2},{\"seed\":31415,\"stuck\":2,\"unique\":2}],\"bySeedB\":[{\"seed\":12345,\"stuck\":1,\"unique\":1},{\"seed\":20261222,\"stuck\":4,\"unique\":3},{\"seed\":777,\"stuck\":1,\"unique\":1},{\"seed\":42,\"stuck\":1,\"unique\":1},{\"seed\":9001,\"stuck\":3,\"unique\":2},{\"seed\":31415,\"stuck\":2,\"unique\":2}]}"
+  },
+  {
+   "name": "浏览器运行期无 console/page 错误",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "notes": {
+  "world": {
+   "mapId": "ridge",
+   "teamSize": 24,
+   "version": "WOBBLE-002A-R2.1",
+   "map": "ridge",
+   "coverPoints": 554,
+   "coverLow": 342,
+   "coverHigh": 212,
+   "coverLowSafe": 9,
+   "coverLowPartial": 333,
+   "coverAudit": {
+    "candidatesLow": 542,
+    "candidatesHigh": 526,
+    "acceptedLow": 342,
+    "acceptedHigh": 212,
+    "acceptedLowSafe": 9,
+    "acceptedLowPartial": 333,
+    "rejectedLowNoCounter": 19,
+    "rejectedLowExposed": 33,
+    "rejectedLowNoCrouchBlock": 33,
+    "rejectedLowNoStandPeek": 19,
+    "rejectedHighNoStandBlock": 4,
+    "rejectedHighNoSidePeek": 65,
+    "rejectedSpatial": 281,
+    "refs": {
+     "senseEye": {
+      "stand": 1.55,
+      "crouch": 1.05
+     },
+     "muzzle": {
+      "stand": 1.58,
+      "crouch": 1.12
+     },
+     "head": {
+      "stand": 1.66,
+      "crouch": 1.12
+     },
+     "torsoTop": {
+      "stand": 1.58,
+      "crouch": 1.05
+     },
+     "chest": {
+      "stand": 1.18,
+      "crouch": 0.8
+     },
+     "playerEye": {
+      "stand": 1.62,
+      "crouch": 1.1
+     }
+    },
+    "note": "R2.1 统一身体参照：敌方枪口(stand 1.58/crouch 1.12) → 蹲姿头心1.12/躯干顶1.05/胸口0.80；站起反击由本方站姿枪口1.58 → 对手实际胸口；全部按真实姿态、落脚点与地形。"
+   },
+   "coverRefs": {
+    "senseEye": {
+     "stand": 1.55,
+     "crouch": 1.05
+    },
+    "muzzle": {
+     "stand": 1.58,
+     "crouch": 1.12
+    },
+    "head": {
+     "stand": 1.66,
+     "crouch": 1.12
+    },
+    "torsoTop": {
+     "stand": 1.58,
+     "crouch": 1.05
+    },
+    "chest": {
+     "stand": 1.18,
+     "crouch": 0.8
+    },
+    "playerEye": {
+     "stand": 1.62,
+     "crouch": 1.1
+    }
+   },
+   "staticProt": {
+    "crouch-safe": 9,
+    "partial-body": 333,
+    "high-safe": 212,
+    "missing": 0
+   },
+   "rocks": 28,
+   "rockSignature": "28:dca03108",
+   "trees": 268,
+   "sandbagSummary": {
+    "total": 131,
+    "ok": 128,
+    "lowExposure": 3,
+    "buriedCenter": 0,
+    "buriedEnd": 0,
+    "minCenterExposure": 0.252,
+    "minAnyExposure": 0.103
+   },
+   "sandbagAuditCount": 131,
+   "groundAuditSummary": {
+    "total": 644,
+    "over10cm": 0,
+    "over50cm": 0
+   },
+   "navEdgesInvalid": 0,
+   "navEdges": 125,
+   "navNodes": 107
+  },
+  "fixed": [
+   {
+    "name": "pass",
+    "cpIdx": 340,
+    "protection": "partial-body",
+    "oldHeights": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "stand": {
+     "headBlocked": false,
+     "torsoTopBlocked": false,
+     "playerEyeBlocked": false,
+     "chestBlocked": true,
+     "canCounterStandChest": true,
+     "canCounterStandHead": true,
+     "lowVerdict": "partial-body"
+    },
+    "crouch": {
+     "headBlocked": false,
+     "chestBlocked": true,
+     "canCounterStandChest": true,
+     "canCounterStandHead": true,
+     "lowVerdict": "partial-body"
+    }
+   },
+   {
+    "name": "B",
+    "cpIdx": 396,
+    "protection": "partial-body",
+    "oldHeights": [
+     true,
+     true,
+     true,
+     true,
+     false
+    ],
+    "stand": {
+     "headBlocked": true,
+     "torsoTopBlocked": true,
+     "playerEyeBlocked": true,
+     "chestBlocked": true,
+     "canCounterStandChest": true,
+     "canCounterStandHead": true,
+     "lowVerdict": "crouch-safe"
+    },
+    "crouch": {
+     "headBlocked": true,
+     "chestBlocked": true,
+     "canCounterStandChest": false,
+     "canCounterStandHead": true,
+     "lowVerdict": "crouch-safe"
+    }
+   }
+  ],
+  "isolation": [
+   {
+    "name": "pass",
+    "cpIdx": 340,
+    "cp": {
+     "x": -103,
+     "y": 11.613355726412067,
+     "z": 13.93,
+     "nx": 0,
+     "nz": 1,
+     "protection": "partial-body"
+    },
+    "enemyPt": {
+     "x": -99,
+     "z": 7.002,
+     "gy": 10.736875974093191
+    },
+    "selectedStep": 1,
+    "selectedIdxAtArrival": 340,
+    "selectedCp": {
+     "x": -103,
+     "z": 13.93,
+     "stance": 0,
+     "protection": "partial-body"
+    },
+    "improvedPosition": false,
+    "arrivedStep": 11,
+    "bestD": 0.26,
+    "crouchSteps": 9,
+    "peekSteps": 29,
+    "statsDelta": {
+     "coverArrives": 1,
+     "crouchHides": 0,
+     "partialCoverArrivals": 1,
+     "coverEntries": 1
+    },
+    "arriveLog": {
+     "t": 0.37,
+     "unitId": 1,
+     "team": 0,
+     "cpIdx": 340,
+     "cpX": -103,
+     "cpY": 11.613355726412067,
+     "cpZ": 13.93,
+     "stance": 0,
+     "x": -103,
+     "y": 11.522295219813337,
+     "z": 14.47430704537376,
+     "enemyX": -99,
+     "enemyZ": 7.002,
+     "enemyFootY": 10.736875974093191,
+     "enemyCrouched": false,
+     "dist": 8.475575058976371,
+     "headBlocked": false,
+     "torsoTopBlocked": false,
+     "playerEyeBlocked": false,
+     "chestBlocked": true,
+     "bodyCovered": true,
+     "standHeadBlocked": false,
+     "standChestBlocked": false,
+     "canCounterStandChest": true,
+     "canCounterStandHead": true,
+     "headSafe": false,
+     "verdict": "partial-body",
+     "staticProtection": "partial-body",
+     "firstArrival": true
+    },
+    "arrivalLogs": [
+     {
+      "t": 0.37,
+      "unitId": 1,
+      "team": 0,
+      "cpIdx": 340,
+      "cpX": -103,
+      "cpY": 11.613355726412067,
+      "cpZ": 13.93,
+      "stance": 0,
+      "x": -103,
+      "y": 11.522295219813337,
+      "z": 14.47430704537376,
+      "enemyX": -99,
+      "enemyZ": 7.002,
+      "enemyFootY": 10.736875974093191,
+      "enemyCrouched": false,
+      "dist": 8.475575058976371,
+      "headBlocked": false,
+      "torsoTopBlocked": false,
+      "playerEyeBlocked": false,
+      "chestBlocked": true,
+      "bodyCovered": true,
+      "standHeadBlocked": false,
+      "standChestBlocked": false,
+      "canCounterStandChest": true,
+      "canCounterStandHead": true,
+      "headSafe": false,
+      "verdict": "partial-body",
+      "staticProtection": "partial-body",
+      "firstArrival": true
+     }
+    ],
+    "actualEvalAtArrival": {
+     "pos": [
+      -103,
+      11.522295219813337,
+      14.47430704537376
+     ],
+     "enemyPose": "stand",
+     "headBlocked": false,
+     "torsoTopBlocked": false,
+     "playerEyeBlocked": false,
+     "chestBlocked": true,
+     "bodyCovered": true,
+     "standHeadBlocked": false,
+     "standChestBlocked": false,
+     "canCounterStandChest": true,
+     "canCounterStandHead": true,
+     "lowVerdict": "partial-body"
+    },
+    "beforeLeave": {
+     "mode": "cover",
+     "coverIdx": 340,
+     "crouched": false,
+     "peekT": -0.016666666666666517,
+     "peeks": 1,
+     "dist": 0.26,
+     "pos": [
+      -103,
+      14.19
+     ],
+     "coverChecked": true,
+     "coverHeadSafe": false,
+     "coverBodyCovered": true,
+     "coverCounterStand": true,
+     "coverVerdict": "partial-body"
+    },
+    "leftStep": 1,
+    "distAtLeave": 0.29,
+    "afterDist": 3.82,
+    "afterMode": "advance",
+    "afterCoverIdx": -1,
+    "placement": {
+     "kind": "explicit-downgrade",
+     "verdict": "partial-body",
+     "headSafe": false,
+     "bodyCovered": true,
+     "staticProtection": "partial-body"
+    }
+   },
+   {
+    "name": "B",
+    "cpIdx": 396,
+    "cp": {
+     "x": -60.07,
+     "y": 14.55,
+     "z": -72,
+     "nx": 1,
+     "nz": 0,
+     "protection": "partial-body"
+    },
+    "enemyPt": {
+     "x": -65.72685424949238,
+     "z": -77.65685424949238,
+     "gy": 11.078909331144988
+    },
+    "selectedStep": 1,
+    "selectedIdxAtArrival": 396,
+    "selectedCp": {
+     "x": -60.07,
+     "z": -72,
+     "stance": 0,
+     "protection": "partial-body"
+    },
+    "improvedPosition": false,
+    "arrivedStep": 49,
+    "bestD": 0.05,
+    "crouchSteps": 9,
+    "peekSteps": 32,
+    "statsDelta": {
+     "coverArrives": 2,
+     "crouchHides": 1,
+     "partialCoverArrivals": 1,
+     "coverEntries": 2
+    },
+    "arriveLog": {
+     "t": 4.2,
+     "unitId": 1,
+     "team": 0,
+     "cpIdx": 396,
+     "cpX": -60.07,
+     "cpY": 14.55,
+     "cpZ": -72,
+     "stance": 0,
+     "x": -60.25318704614117,
+     "y": 14.55,
+     "z": -72.41687022982603,
+     "enemyX": -65.72685424949238,
+     "enemyZ": -77.65685424949238,
+     "enemyFootY": 11.078909331144988,
+     "enemyCrouched": false,
+     "dist": 7.577497289963312,
+     "headBlocked": true,
+     "torsoTopBlocked": true,
+     "playerEyeBlocked": true,
+     "chestBlocked": true,
+     "bodyCovered": true,
+     "standHeadBlocked": false,
+     "standChestBlocked": false,
+     "canCounterStandChest": true,
+     "canCounterStandHead": true,
+     "headSafe": true,
+     "verdict": "crouch-safe",
+     "staticProtection": "partial-body",
+     "firstArrival": true
+    },
+    "arrivalLogs": [
+     {
+      "t": 2.93,
+      "unitId": 1,
+      "team": 0,
+      "cpIdx": 396,
+      "cpX": -60.07,
+      "cpY": 14.55,
+      "cpZ": -72,
+      "stance": 0,
+      "x": -59.52569295462625,
+      "y": 14.55,
+      "z": -72,
+      "enemyX": -65.72685424949238,
+      "enemyZ": -77.65685424949238,
+      "enemyFootY": 11.078909331144988,
+      "enemyCrouched": false,
+      "dist": 8.393712015845297,
+      "headBlocked": false,
+      "torsoTopBlocked": false,
+      "playerEyeBlocked": false,
+      "chestBlocked": false,
+      "bodyCovered": false,
+      "standHeadBlocked": false,
+      "standChestBlocked": false,
+      "canCounterStandChest": true,
+      "canCounterStandHead": true,
+      "headSafe": false,
+      "verdict": "exposed",
+      "staticProtection": "partial-body",
+      "firstArrival": true
+     },
+     {
+      "t": 4.2,
+      "unitId": 1,
+      "team": 0,
+      "cpIdx": 396,
+      "cpX": -60.07,
+      "cpY": 14.55,
+      "cpZ": -72,
+      "stance": 0,
+      "x": -60.25318704614117,
+      "y": 14.55,
+      "z": -72.41687022982603,
+      "enemyX": -65.72685424949238,
+      "enemyZ": -77.65685424949238,
+      "enemyFootY": 11.078909331144988,
+      "enemyCrouched": false,
+      "dist": 7.577497289963312,
+      "headBlocked": true,
+      "torsoTopBlocked": true,
+      "playerEyeBlocked": true,
+      "chestBlocked": true,
+      "bodyCovered": true,
+      "standHeadBlocked": false,
+      "standChestBlocked": false,
+      "canCounterStandChest": true,
+      "canCounterStandHead": true,
+      "headSafe": true,
+      "verdict": "crouch-safe",
+      "staticProtection": "partial-body",
+      "firstArrival": true
+     }
+    ],
+    "actualEvalAtArrival": {
+     "pos": [
+      -60.25318704614117,
+      14.55,
+      -72.41687022982603
+     ],
+     "enemyPose": "stand",
+     "headBlocked": true,
+     "torsoTopBlocked": true,
+     "playerEyeBlocked": true,
+     "chestBlocked": true,
+     "bodyCovered": true,
+     "standHeadBlocked": false,
+     "standChestBlocked": false,
+     "canCounterStandChest": true,
+     "canCounterStandHead": true,
+     "lowVerdict": "crouch-safe"
+    },
+    "beforeLeave": {
+     "mode": "cover",
+     "coverIdx": 396,
+     "crouched": false,
+     "peekT": -0.016666666666666517,
+     "peeks": 1,
+     "dist": 0.06,
+     "pos": [
+      -60.09,
+      -72.05
+     ],
+     "coverChecked": true,
+     "coverHeadSafe": true,
+     "coverBodyCovered": true,
+     "coverCounterStand": true,
+     "coverVerdict": "crouch-safe"
+    },
+    "leftStep": 1,
+    "distAtLeave": 0,
+    "afterDist": 2.7,
+    "afterMode": "advance",
+    "afterCoverIdx": -1,
+    "placement": {
+     "kind": "stayed-safe"
+    }
+   }
+  ],
+  "natural": {
+   "logN": 64,
+   "arrivalsN": 55,
+   "byVerdict": {
+    "stand-safe": 8,
+    "exposed": 11,
+    "crouch-safe": 29,
+    "partial-body": 7
+   },
+   "sample": {
+    "t": 35.57,
+    "unitId": 27,
+    "team": 1,
+    "cpIdx": 3,
+    "cpX": -9.6,
+    "cpY": 6,
+    "cpZ": -3.1199999999999997,
+    "stance": 0,
+    "x": -9.305549481785793,
+    "y": 6,
+    "z": -2.680388152283933,
+    "enemyX": -32.135123914946185,
+    "enemyZ": -10.95777007443872,
+    "enemyFootY": 5.100416555743833,
+    "enemyCrouched": false,
+    "dist": 24.283832487571342,
+    "headBlocked": true,
+    "torsoTopBlocked": true,
+    "playerEyeBlocked": true,
+    "chestBlocked": true,
+    "bodyCovered": true,
+    "standHeadBlocked": false,
+    "standChestBlocked": false,
+    "canCounterStandChest": true,
+    "canCounterStandHead": true,
+    "headSafe": true,
+    "verdict": "crouch-safe",
+    "staticProtection": "partial-body",
+    "firstArrival": true
+   }
+  },
+  "six": {
+   "seeds": [
+    12345,
+    20261222,
+    777,
+    42,
+    9001,
+    31415
+   ],
+   "rockSeed": 20261222,
+   "comparable": true,
+   "rockSignatures": [
+    "28:dca03108"
+   ],
+   "totalStuckA": 12,
+   "totalStuckB": 12,
+   "totalStuckUniqueA": 10,
+   "totalStuckUniqueB": 10,
+   "avgTicketsA": [
+    [
+     146,
+     136
+    ],
+    [
+     176,
+     45
+    ],
+    [
+     140,
+     154
+    ],
+    [
+     191,
+     99
+    ],
+    [
+     186,
+     54
+    ],
+    [
+     164,
+     122
+    ]
+   ],
+   "avgTicketsB": [
+    [
+     146,
+     136
+    ],
+    [
+     176,
+     45
+    ],
+    [
+     140,
+     154
+    ],
+    [
+     191,
+     99
+    ],
+    [
+     186,
+     54
+    ],
+    [
+     164,
+     122
+    ]
+   ],
+   "bySeedA": [
+    {
+     "seed": 12345,
+     "stuck": 1,
+     "stuckUnique": 1,
+     "tickets": [
+      146,
+      136
+     ],
+     "cFlips": 2,
+     "coverArrives": 171,
+     "partial": 48,
+     "crouchHides": 79,
+     "rock": "28:dca03108"
+    },
+    {
+     "seed": 20261222,
+     "stuck": 4,
+     "stuckUnique": 3,
+     "tickets": [
+      176,
+      45
+     ],
+     "cFlips": 3,
+     "coverArrives": 112,
+     "partial": 52,
+     "crouchHides": 46,
+     "rock": "28:dca03108"
+    },
+    {
+     "seed": 777,
+     "stuck": 1,
+     "stuckUnique": 1,
+     "tickets": [
+      140,
+      154
+     ],
+     "cFlips": 1,
+     "coverArrives": 154,
+     "partial": 39,
+     "crouchHides": 72,
+     "rock": "28:dca03108"
+    },
+    {
+     "seed": 42,
+     "stuck": 1,
+     "stuckUnique": 1,
+     "tickets": [
+      191,
+      99
+     ],
+     "cFlips": 3,
+     "coverArrives": 133,
+     "partial": 59,
+     "crouchHides": 54,
+     "rock": "28:dca03108"
+    },
+    {
+     "seed": 9001,
+     "stuck": 3,
+     "stuckUnique": 2,
+     "tickets": [
+      186,
+      54
+     ],
+     "cFlips": 3,
+     "coverArrives": 132,
+     "partial": 67,
+     "crouchHides": 48,
+     "rock": "28:dca03108"
+    },
+    {
+     "seed": 31415,
+     "stuck": 2,
+     "stuckUnique": 2,
+     "tickets": [
+      164,
+      122
+     ],
+     "cFlips": 2,
+     "coverArrives": 177,
+     "partial": 70,
+     "crouchHides": 67,
+     "rock": "28:dca03108"
+    }
+   ],
+   "bySeedB": [
+    {
+     "seed": 12345,
+     "stuck": 1,
+     "stuckUnique": 1,
+     "tickets": [
+      146,
+      136
+     ],
+     "cFlips": 2,
+     "coverArrives": 171,
+     "partial": 48,
+     "crouchHides": 79,
+     "rock": "28:dca03108"
+    },
+    {
+     "seed": 20261222,
+     "stuck": 4,
+     "stuckUnique": 3,
+     "tickets": [
+      176,
+      45
+     ],
+     "cFlips": 3,
+     "coverArrives": 112,
+     "partial": 52,
+     "crouchHides": 46,
+     "rock": "28:dca03108"
+    },
+    {
+     "seed": 777,
+     "stuck": 1,
+     "stuckUnique": 1,
+     "tickets": [
+      140,
+      154
+     ],
+     "cFlips": 1,
+     "coverArrives": 154,
+     "partial": 39,
+     "crouchHides": 72,
+     "rock": "28:dca03108"
+    },
+    {
+     "seed": 42,
+     "stuck": 1,
+     "stuckUnique": 1,
+     "tickets": [
+      191,
+      99
+     ],
+     "cFlips": 3,
+     "coverArrives": 133,
+     "partial": 59,
+     "crouchHides": 54,
+     "rock": "28:dca03108"
+    },
+    {
+     "seed": 9001,
+     "stuck": 3,
+     "stuckUnique": 2,
+     "tickets": [
+      186,
+      54
+     ],
+     "cFlips": 3,
+     "coverArrives": 132,
+     "partial": 67,
+     "crouchHides": 48,
+     "rock": "28:dca03108"
+    },
+    {
+     "seed": 31415,
+     "stuck": 2,
+     "stuckUnique": 2,
+     "tickets": [
+      164,
+      122
+     ],
+     "cFlips": 2,
+     "coverArrives": 177,
+     "partial": 70,
+     "crouchHides": 67,
+     "rock": "28:dca03108"
+    }
+   ]
+  }
+ },
+ "errors": [],
+ "ok": true,
+ "failed": []
+}
