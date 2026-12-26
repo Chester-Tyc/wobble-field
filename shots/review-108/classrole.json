@@ -1,0 +1,306 @@
+{
+  "summary": {
+    "n": 6,
+    "inRingPctAvg": {
+      "assault": 25.6,
+      "medic": 22.8,
+      "support": 20.9,
+      "scout": 20.2
+    },
+    "aiRevivesAvg": 2.8,
+    "beaconsAvg": 2,
+    "boxesAvg": 5,
+    "blueWinsSwap0": 2,
+    "blueWinsSwap1": 0,
+    "routeFail": 3.5
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "swap": 0,
+      "owners": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "tickets": [
+        217,
+        185
+      ],
+      "inRingPct": {
+        "assault": 27.8,
+        "medic": 20.8,
+        "support": 24.1,
+        "scout": 19.2,
+        "engineer": 24.1
+      },
+      "unitSamples": {
+        "assault": 940,
+        "medic": 1090,
+        "support": 983,
+        "scout": 1013,
+        "engineer": 257
+      },
+      "over3Pct": 13,
+      "roles": {
+        "medic:rear": 7,
+        "support:rear": 7,
+        "engineer:front": 2,
+        "assault:front": 6,
+        "scout:rear": 7,
+        "assault:guard": 1
+      },
+      "aiRevives": 4,
+      "playerRevives": 0,
+      "beacons": 2,
+      "ammoBoxes": 4,
+      "spotActive": 6,
+      "attackTimeouts": 23,
+      "wipes": 1,
+      "routeFail": 0,
+      "stuck": 2
+    },
+    {
+      "seed": 42,
+      "swap": 1,
+      "owners": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "tickets": [
+        189,
+        218
+      ],
+      "inRingPct": {
+        "assault": 25,
+        "medic": 25.1,
+        "support": 23.6,
+        "scout": 19.9,
+        "engineer": 27.6
+      },
+      "unitSamples": {
+        "assault": 951,
+        "medic": 1087,
+        "support": 1140,
+        "scout": 888,
+        "engineer": 225
+      },
+      "over3Pct": 6.3,
+      "roles": {
+        "medic:guard": 1,
+        "support:guard": 1,
+        "scout:rear": 6,
+        "assault:front": 5,
+        "medic:rear": 6,
+        "support:rear": 7,
+        "engineer:front": 2,
+        "assault:guard": 1
+      },
+      "aiRevives": 1,
+      "playerRevives": 0,
+      "beacons": 1,
+      "ammoBoxes": 5,
+      "spotActive": 4,
+      "attackTimeouts": 20,
+      "wipes": 1,
+      "routeFail": 1,
+      "stuck": 1
+    },
+    {
+      "seed": 777,
+      "swap": 0,
+      "owners": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "tickets": [
+        199,
+        216
+      ],
+      "inRingPct": {
+        "assault": 27.1,
+        "medic": 18.8,
+        "support": 17.2,
+        "scout": 25.7,
+        "engineer": 23.6
+      },
+      "unitSamples": {
+        "assault": 951,
+        "medic": 1108,
+        "support": 872,
+        "scout": 1136,
+        "engineer": 246
+      },
+      "over3Pct": 21.7,
+      "roles": {
+        "medic:rear": 7,
+        "scout:rear": 7,
+        "assault:guard": 1,
+        "support:rear": 5,
+        "assault:front": 6,
+        "engineer:front": 1
+      },
+      "aiRevives": 2,
+      "playerRevives": 0,
+      "beacons": 3,
+      "ammoBoxes": 5,
+      "spotActive": 7,
+      "attackTimeouts": 28,
+      "wipes": 0,
+      "routeFail": 5,
+      "stuck": 8
+    },
+    {
+      "seed": 777,
+      "swap": 1,
+      "owners": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "tickets": [
+        174,
+        223
+      ],
+      "inRingPct": {
+        "assault": 29.1,
+        "medic": 19.9,
+        "support": 18.5,
+        "scout": 18.4,
+        "engineer": 21.5
+      },
+      "unitSamples": {
+        "assault": 950,
+        "medic": 1111,
+        "support": 979,
+        "scout": 1006,
+        "engineer": 242
+      },
+      "over3Pct": 23.7,
+      "roles": {
+        "medic:rear": 7,
+        "engineer:front": 2,
+        "scout:rear": 6,
+        "support:rear": 5,
+        "assault:front": 6,
+        "medic:guard": 1
+      },
+      "aiRevives": 3,
+      "playerRevives": 0,
+      "beacons": 3,
+      "ammoBoxes": 6,
+      "spotActive": 5,
+      "attackTimeouts": 26,
+      "wipes": 0,
+      "routeFail": 5,
+      "stuck": 4
+    },
+    {
+      "seed": 160,
+      "swap": 0,
+      "owners": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "tickets": [
+        219,
+        171
+      ],
+      "inRingPct": {
+        "assault": 23.6,
+        "medic": 30.3,
+        "support": 21.1,
+        "scout": 21.2,
+        "engineer": 31.6
+      },
+      "unitSamples": {
+        "assault": 843,
+        "medic": 1104,
+        "support": 1001,
+        "scout": 1113,
+        "engineer": 244
+      },
+      "over3Pct": 16.7,
+      "roles": {
+        "medic:rear": 3,
+        "support:rear": 7,
+        "scout:rear": 8,
+        "assault:front": 4,
+        "engineer:front": 1,
+        "medic:guard": 3,
+        "assault:guard": 2,
+        "engineer:guard": 1
+      },
+      "aiRevives": 3,
+      "playerRevives": 0,
+      "beacons": 2,
+      "ammoBoxes": 6,
+      "spotActive": 0,
+      "attackTimeouts": 24,
+      "wipes": 0,
+      "routeFail": 2,
+      "stuck": 5
+    },
+    {
+      "seed": 160,
+      "swap": 1,
+      "owners": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "tickets": [
+        187,
+        219
+      ],
+      "inRingPct": {
+        "assault": 20.9,
+        "medic": 21.6,
+        "support": 20.9,
+        "scout": 16.6,
+        "engineer": 13.4
+      },
+      "unitSamples": {
+        "assault": 913,
+        "medic": 1087,
+        "support": 993,
+        "scout": 1000,
+        "engineer": 246
+      },
+      "over3Pct": 10,
+      "roles": {
+        "medic:rear": 7,
+        "engineer:guard": 1,
+        "scout:rear": 7,
+        "assault:front": 6,
+        "support:rear": 7,
+        "engineer:front": 1
+      },
+      "aiRevives": 4,
+      "playerRevives": 0,
+      "beacons": 1,
+      "ammoBoxes": 4,
+      "spotActive": 7,
+      "attackTimeouts": 25,
+      "wipes": 2,
+      "routeFail": 8,
+      "stuck": 2
+    }
+  ],
+  "errors": []
+}

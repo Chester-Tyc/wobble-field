@@ -76,39 +76,39 @@
       1
     ],
     "tickets": [
-      215,
-      173
+      223,
+      194
     ],
-    "over3Pct": 16,
-    "timeouts": 25,
-    "wipes": 2,
+    "over3Pct": 2,
+    "timeouts": 23,
+    "wipes": 0,
     "routeFail": 0,
-    "stuck": 1
+    "stuck": 3
   },
   "ridgeComeback": {
     "owners": [
       0,
-      0,
+      1,
       0,
       1,
       1
     ],
     "tickets": [
-      204,
-      192
+      164,
+      212
     ],
-    "redReach2T": 84.2,
-    "redRecover3T": 102.2,
-    "timeouts": 19,
-    "wipes": 1,
-    "routeFail": 0
+    "redReach2T": 27.1,
+    "redRecover3T": 53.1,
+    "timeouts": 32,
+    "wipes": 0,
+    "routeFail": 2
   },
   "valley": {
     "points": 5,
     "owners": [
       0,
       0,
-      1,
+      null,
       1,
       1
     ],

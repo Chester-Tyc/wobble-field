@@ -35,7 +35,7 @@ interface LobbyMapInfo {
 
 const lobbyMaps: Record<LobbyMapId, LobbyMapInfo> = {
   ridge: {
-    build: 'WOBBLE-107 · AI 战略 · 南环路',
+    build: 'WOBBLE-108 · 兵种岗位 · AI 战略',
     eyebrow: '正式战场 · 断岭边境',
     title: '断岭边境',
     description: '五据点全中立开局：C 海关路口居中，B 泵站 · D 货场南北牵制，A 西镇 / E 采石场外环两端。',

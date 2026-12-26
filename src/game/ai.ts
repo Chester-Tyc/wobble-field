@@ -400,6 +400,12 @@ export function squadSlotOfUnit(unitId: number, teamSize = 12): { team: Team; sq
   return { team, squadIdx: Math.floor(local / 4), slot: local % 4 };
 }
 
+/** WOBBLE-108：兵种岗位——突击/工程=前排尖兵（先进圈、贴脸）；医疗/支援/侦察=后排（圈外掩护：拉人优先 / 架枪放弹 / 侦察标记与信标） */
+function classRole(unit: Unit): 'front' | 'rear' {
+  const cls = unit.cls ?? 'assault';
+  return cls === 'assault' || cls === 'engineer' ? 'front' : 'rear';
+}
+
 function aliveMembers(squad: Squad, ctx: AIContext): Unit[] {
   const out: Unit[] = [];
   for (const id of squad.memberIds) {
@@ -983,9 +989,9 @@ function setSquadTask(squad: Squad, ctx: AIContext, task: SquadTask, point: numb
     return true;
   }
   const ms = aliveMembers(squad, ctx);
-  ms.forEach((m, i) => {
+  ms.forEach((m) => {
     if (!m.ai) return;
-    m.ai.role = i < 2 ? 'front' : 'rear';
+    m.ai.role = classRole(m); // WOBBLE-108：按兵种分岗位
   });
   return assignSquadRoute(squad, ctx, laneOverride);
 }
@@ -1166,7 +1172,7 @@ export function setupSquads(ctx: AIContext): void {
         if (!u || !u.ai) return;
         u.ai.squadId = squad.id;
         u.ai.slot = slot;
-        u.ai.role = slot < 2 ? 'front' : 'rear';
+        u.ai.role = classRole(u); // WOBBLE-108
         u.ai.targetPoint = squad.targetPoint;
       });
       // WOBBLE-008：开局即按小队掷战术（常规路网 / 越野侧翼 / 越脊 / 穿林）
@@ -2282,7 +2288,7 @@ export function initAI(unit: Unit, ctx: AIContext): void {
   const sq = ctx.squads?.find((s) => s.id === ai.squadId);
   if (sq) {
     ai.slot = Math.max(0, sq.memberIds.indexOf(unit.id));
-    ai.role = sq.task === 'guard' ? (ai.slot < 2 ? 'guard' : 'rear') : ai.slot < 2 ? 'front' : 'rear';
+    ai.role = sq.task === 'guard' ? (ai.slot < 2 ? 'guard' : 'rear') : classRole(unit); // WOBBLE-108
     ai.targetPoint = sq.targetPoint;
     ai.entryNode = sq.entryNode;
     ai.routeVersion = sq.routeVersion;
@@ -2609,6 +2615,8 @@ export function updateAI(unit: Unit, ctx: AIContext, dt: number): void {
     ai.visible = false;
   }
   const hasVisible = !!(enemy && enemy.alive && ai.visible);
+  // WOBBLE-108：侦察兵目视标记——只要能看见敌人就持续给全队/小地图上标记（以前只有命中才标记）
+  if (unit.cls === 'scout' && hasVisible && enemy && enemy.alive && (enemy.spotT ?? 0) < 1.4) enemy.spotT = 3.0;
   /** WOBBLE-004 当前威胁点：真实可见敌人 > 近失弹/枪声方向 > 最近真实目击点（过期即失效，绝不透视） */
   let threat: ThreatPos | null = null;
   if (hasVisible && enemy) {
@@ -2776,7 +2784,11 @@ export function updateAI(unit: Unit, ctx: AIContext, dt: number): void {
     const rushing = !!squad && squad.supportRushUntil > ctx.time;
     const waitingStart = !!(squad && ctx.time < squad.startDelay && !rushing && Math.hypot(unit.pos.x - squad.anchorX, unit.pos.z - squad.anchorZ) < 16);
     const guarding = ai.role === 'guard' && squad?.task === 'guard';
-    const rearOverwatch = ai.role === 'rear' && !!squad && squad.task !== 'guard' && distP < CAPTURE_RADIUS + 4.2 && !rushing && !holding && !onBridgeNow;
+    // WOBBLE-108：后排（医疗/支援/侦察）只在己方前排已到圈边时留在圈外掩护；前排全灭/未到则顶上占点，避免没人进圈
+    const frontNearPoint = squadAliveForPush.some((m) => m !== unit && m.ai && m.ai.role === 'front' && Math.hypot(m.pos.x - tp2.x, m.pos.z - tp2.z) < CAPTURE_RADIUS + 3);
+    // WOBBLE-108：后排按兵种分不同停步距离——医疗贴着圈边(4.2m)准备拉人，支援圈外(6.5m)架枪放弹，侦察最靠外(9m)观察标记
+    const owGap = unit.cls === 'scout' ? 9 : unit.cls === 'support' ? 6.5 : 4.2;
+    const rearOverwatch = ai.role === 'rear' && !!squad && squad.task !== 'guard' && frontNearPoint && distP < CAPTURE_RADIUS + owGap && !rushing && !holding && !onBridgeNow;
     if (rallyHolding) {
       const dr = Math.hypot(unit.pos.x - ai.rallyX, unit.pos.z - ai.rallyZ);
       if (dr > 3.2) { goalX = ai.rallyX; goalZ = ai.rallyZ; wantMove = true; speed = AI_WALK_SPEED; }

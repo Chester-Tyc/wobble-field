@@ -1,0 +1,123 @@
+{
+  "data": {
+    "policy": {
+      "quota": true,
+      "maxPerTarget": 2,
+      "crowdW": 9,
+      "attackTimeout": 30,
+      "wipeRedistribute": true,
+      "weakSide": 1.2,
+      "avoidHotHub": 0
+    },
+    "presets": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "2raw",
+      "Q",
+      "T",
+      "W",
+      "S",
+      "R"
+    ],
+    "navAudit": 0,
+    "red": {
+      "A": {
+        "len": 289,
+        "minC": 8
+      },
+      "B": {
+        "len": 193,
+        "minC": 53
+      },
+      "C": {
+        "len": 209,
+        "minC": 0
+      },
+      "D": {
+        "len": 173,
+        "minC": 74
+      },
+      "E": {
+        "len": 53,
+        "minC": 117
+      }
+    },
+    "blue": {
+      "A": {
+        "len": 74,
+        "minC": 103
+      },
+      "B": {
+        "len": 167,
+        "minC": 56
+      },
+      "C": {
+        "len": 178,
+        "minC": 0
+      },
+      "D": {
+        "len": 199,
+        "minC": 66
+      },
+      "E": {
+        "len": 309,
+        "minC": 8
+      }
+    }
+  },
+  "ridgeNatural": {
+    "owners": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "tickets": [
+      223,
+      194
+    ],
+    "over3Pct": 2,
+    "timeouts": 23,
+    "wipes": 0,
+    "routeFail": 0,
+    "stuck": 3
+  },
+  "ridgeComeback": {
+    "owners": [
+      0,
+      1,
+      0,
+      1,
+      1
+    ],
+    "tickets": [
+      164,
+      212
+    ],
+    "redReach2T": 27.1,
+    "redRecover3T": 53.1,
+    "timeouts": 32,
+    "wipes": 0,
+    "routeFail": 2
+  },
+  "valley": {
+    "points": 5,
+    "owners": [
+      0,
+      0,
+      null,
+      1,
+      1
+    ],
+    "tickets": [
+      244,
+      242
+    ],
+    "routeFail": 0,
+    "errorsState": "playing"
+  },
+  "errors": []
+}
