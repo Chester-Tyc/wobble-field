@@ -1,0 +1,1073 @@
+{
+  "runs": [
+    {
+      "seed": 42,
+      "swap": 0,
+      "points": [
+        {
+          "id": "A",
+          "x": -109,
+          "z": 12
+        },
+        {
+          "id": "B",
+          "x": -22,
+          "z": -65
+        },
+        {
+          "id": "C",
+          "x": -7,
+          "z": -5
+        },
+        {
+          "id": "D",
+          "x": 21,
+          "z": 70
+        },
+        {
+          "id": "E",
+          "x": 110,
+          "z": -12
+        }
+      ],
+      "simLen": 122.3,
+      "finalOwners": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "tickets": [
+        173,
+        227
+      ],
+      "redSquadTargetSharePct": {
+        "0": 280,
+        "1": 90,
+        "2": 45,
+        "3": 65,
+        "4": 0
+      },
+      "redTaskSharePct": {
+        "advance": 418,
+        "guard": 60,
+        "reinforce": 2
+      },
+      "redSquadsPerTargetHist": {
+        "0x1+1x1+2x1+3x1": 45,
+        "0x1+1x2+3x1": 4,
+        "0x2+1x2": 11,
+        "0x2+1x1+3x1": 15,
+        "0x3+3x1": 1,
+        "0x4": 44
+      },
+      "nearPct": {
+        "red": {
+          "A": 2.9,
+          "B": 13,
+          "C": 29.6,
+          "D": 18.1,
+          "E": 20.8,
+          "other": 15.6
+        },
+        "blue": {
+          "A": 66.9,
+          "B": 2.7,
+          "C": 1.9,
+          "D": 0.7,
+          "E": 0.4,
+          "other": 27.4
+        }
+      },
+      "deaths": {
+        "red": {
+          "A": 5,
+          "B": 5,
+          "C": 11,
+          "D": 0,
+          "E": 1,
+          "other": 2
+        },
+        "blue": {
+          "A": 5,
+          "B": 4,
+          "C": 10,
+          "D": 1,
+          "E": 2,
+          "other": 8
+        }
+      },
+      "targetTimeline": [
+        {
+          "t": 10.3,
+          "owners": [
+            0,
+            null,
+            null,
+            null,
+            1
+          ],
+          "redSquads": [
+            "advance->C",
+            "advance->B",
+            "advance->D",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 20.3,
+          "owners": [
+            0,
+            null,
+            null,
+            null,
+            1
+          ],
+          "redSquads": [
+            "advance->C",
+            "advance->B",
+            "advance->D",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 30.3,
+          "owners": [
+            0,
+            null,
+            1,
+            null,
+            1
+          ],
+          "redSquads": [
+            "advance->C",
+            "advance->B",
+            "advance->D",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 40.3,
+          "owners": [
+            0,
+            null,
+            1,
+            1,
+            1
+          ],
+          "redSquads": [
+            "guard->C",
+            "advance->B",
+            "guard->D",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 50.3,
+          "owners": [
+            0,
+            null,
+            1,
+            1,
+            1
+          ],
+          "redSquads": [
+            "advance->B",
+            "advance->B",
+            "guard->D",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 60.3,
+          "owners": [
+            0,
+            null,
+            1,
+            1,
+            1
+          ],
+          "redSquads": [
+            "advance->B",
+            "advance->B",
+            "advance->A",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 70.3,
+          "owners": [
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "redSquads": [
+            "guard->B",
+            "advance->A",
+            "guard->D",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 80.3,
+          "owners": [
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "redSquads": [
+            "advance->A",
+            "advance->A",
+            "advance->A",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 90.3,
+          "owners": [
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "redSquads": [
+            "advance->A",
+            "advance->A",
+            "advance->A",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 100.3,
+          "owners": [
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "redSquads": [
+            "advance->A",
+            "advance->A",
+            "advance->A",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 110.3,
+          "owners": [
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "redSquads": [
+            "advance->A",
+            "advance->A",
+            "advance->A",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 120.3,
+          "owners": [
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "redSquads": [
+            "advance->A",
+            "advance->A",
+            "advance->A",
+            "advance->A"
+          ]
+        }
+      ],
+      "redAliveSeries": [
+        {
+          "t": 10.3,
+          "alive": 14,
+          "nearC": 2
+        },
+        {
+          "t": 20.3,
+          "alive": 15,
+          "nearC": 2
+        },
+        {
+          "t": 30.3,
+          "alive": 15,
+          "nearC": 2
+        },
+        {
+          "t": 40.3,
+          "alive": 16,
+          "nearC": 3
+        },
+        {
+          "t": 50.3,
+          "alive": 15,
+          "nearC": 6
+        },
+        {
+          "t": 60.3,
+          "alive": 13,
+          "nearC": 6
+        },
+        {
+          "t": 70.3,
+          "alive": 15,
+          "nearC": 5
+        },
+        {
+          "t": 80.3,
+          "alive": 13,
+          "nearC": 4
+        },
+        {
+          "t": 90.3,
+          "alive": 15,
+          "nearC": 4
+        },
+        {
+          "t": 100.3,
+          "alive": 13,
+          "nearC": 5
+        },
+        {
+          "t": 110.3,
+          "alive": 15,
+          "nearC": 6
+        },
+        {
+          "t": 120.3,
+          "alive": 14,
+          "nearC": 7
+        }
+      ],
+      "routeFail": 0,
+      "stuck": 2
+    },
+    {
+      "seed": 777,
+      "swap": 0,
+      "points": [
+        {
+          "id": "A",
+          "x": -109,
+          "z": 12
+        },
+        {
+          "id": "B",
+          "x": -22,
+          "z": -65
+        },
+        {
+          "id": "C",
+          "x": -7,
+          "z": -5
+        },
+        {
+          "id": "D",
+          "x": 21,
+          "z": 70
+        },
+        {
+          "id": "E",
+          "x": 110,
+          "z": -12
+        }
+      ],
+      "simLen": 122.3,
+      "finalOwners": [
+        0,
+        1,
+        null,
+        0,
+        1
+      ],
+      "tickets": [
+        217,
+        230
+      ],
+      "redSquadTargetSharePct": {
+        "0": 120,
+        "1": 107,
+        "2": 133,
+        "3": 120,
+        "4": 0
+      },
+      "redTaskSharePct": {
+        "advance": 465,
+        "guard": 15
+      },
+      "redSquadsPerTargetHist": {
+        "0x1+1x1+2x1+3x1": 107,
+        "0x1+2x2+3x1": 13
+      },
+      "nearPct": {
+        "red": {
+          "A": 0.7,
+          "B": 13,
+          "C": 39.9,
+          "D": 1.5,
+          "E": 24.9,
+          "other": 19.9
+        },
+        "blue": {
+          "A": 27.1,
+          "B": 7.1,
+          "C": 8.8,
+          "D": 18.6,
+          "E": 1.1,
+          "other": 37.3
+        }
+      },
+      "deaths": {
+        "red": {
+          "A": 2,
+          "B": 2,
+          "C": 18,
+          "D": 0,
+          "E": 0,
+          "other": 6
+        },
+        "blue": {
+          "A": 2,
+          "B": 5,
+          "C": 17,
+          "D": 2,
+          "E": 3,
+          "other": 8
+        }
+      },
+      "targetTimeline": [
+        {
+          "t": 10.3,
+          "owners": [
+            0,
+            null,
+            null,
+            null,
+            1
+          ],
+          "redSquads": [
+            "advance->C",
+            "advance->B",
+            "advance->D",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 20.3,
+          "owners": [
+            0,
+            null,
+            null,
+            null,
+            1
+          ],
+          "redSquads": [
+            "advance->C",
+            "advance->B",
+            "advance->D",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 30.3,
+          "owners": [
+            0,
+            null,
+            null,
+            null,
+            1
+          ],
+          "redSquads": [
+            "advance->C",
+            "advance->B",
+            "advance->D",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 40.3,
+          "owners": [
+            0,
+            null,
+            null,
+            null,
+            1
+          ],
+          "redSquads": [
+            "advance->C",
+            "advance->B",
+            "advance->D",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 50.3,
+          "owners": [
+            0,
+            null,
+            null,
+            0,
+            1
+          ],
+          "redSquads": [
+            "advance->C",
+            "advance->B",
+            "advance->D",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 60.3,
+          "owners": [
+            0,
+            null,
+            null,
+            0,
+            1
+          ],
+          "redSquads": [
+            "advance->C",
+            "advance->B",
+            "advance->D",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 70.3,
+          "owners": [
+            0,
+            null,
+            null,
+            0,
+            1
+          ],
+          "redSquads": [
+            "advance->C",
+            "advance->B",
+            "advance->D",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 80.3,
+          "owners": [
+            0,
+            null,
+            null,
+            0,
+            1
+          ],
+          "redSquads": [
+            "advance->C",
+            "advance->B",
+            "advance->D",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 90.3,
+          "owners": [
+            0,
+            null,
+            null,
+            0,
+            1
+          ],
+          "redSquads": [
+            "advance->C",
+            "advance->B",
+            "advance->D",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 100.3,
+          "owners": [
+            0,
+            1,
+            null,
+            0,
+            1
+          ],
+          "redSquads": [
+            "advance->C",
+            "guard->B",
+            "advance->D",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 110.3,
+          "owners": [
+            0,
+            1,
+            null,
+            0,
+            1
+          ],
+          "redSquads": [
+            "advance->C",
+            "advance->C",
+            "advance->D",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 120.3,
+          "owners": [
+            0,
+            1,
+            null,
+            0,
+            1
+          ],
+          "redSquads": [
+            "advance->C",
+            "advance->C",
+            "advance->D",
+            "advance->A"
+          ]
+        }
+      ],
+      "redAliveSeries": [
+        {
+          "t": 10.3,
+          "alive": 15,
+          "nearC": 3
+        },
+        {
+          "t": 20.3,
+          "alive": 14,
+          "nearC": 2
+        },
+        {
+          "t": 30.3,
+          "alive": 16,
+          "nearC": 2
+        },
+        {
+          "t": 40.3,
+          "alive": 16,
+          "nearC": 8
+        },
+        {
+          "t": 50.3,
+          "alive": 12,
+          "nearC": 8
+        },
+        {
+          "t": 60.3,
+          "alive": 14,
+          "nearC": 7
+        },
+        {
+          "t": 70.3,
+          "alive": 15,
+          "nearC": 7
+        },
+        {
+          "t": 80.3,
+          "alive": 15,
+          "nearC": 10
+        },
+        {
+          "t": 90.3,
+          "alive": 15,
+          "nearC": 8
+        },
+        {
+          "t": 100.3,
+          "alive": 13,
+          "nearC": 6
+        },
+        {
+          "t": 110.3,
+          "alive": 16,
+          "nearC": 7
+        },
+        {
+          "t": 120.3,
+          "alive": 15,
+          "nearC": 6
+        }
+      ],
+      "routeFail": 0,
+      "stuck": 0
+    },
+    {
+      "seed": 160,
+      "swap": 0,
+      "points": [
+        {
+          "id": "A",
+          "x": -109,
+          "z": 12
+        },
+        {
+          "id": "B",
+          "x": -22,
+          "z": -65
+        },
+        {
+          "id": "C",
+          "x": -7,
+          "z": -5
+        },
+        {
+          "id": "D",
+          "x": 21,
+          "z": 70
+        },
+        {
+          "id": "E",
+          "x": 110,
+          "z": -12
+        }
+      ],
+      "simLen": 122.1,
+      "finalOwners": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "tickets": [
+        208,
+        217
+      ],
+      "redSquadTargetSharePct": {
+        "0": 121,
+        "1": 141,
+        "2": 141,
+        "3": 77,
+        "4": 0
+      },
+      "redTaskSharePct": {
+        "advance": 326,
+        "guard": 61,
+        "reinforce": 93
+      },
+      "redSquadsPerTargetHist": {
+        "0x1+1x1+2x1+3x1": 45,
+        "0x1+1x2+3x1": 19,
+        "0x2+1x2": 14,
+        "0x1+1x2+2x1": 2,
+        "1x2+2x1+3x1": 7,
+        "1x1+2x2+3x1": 6,
+        "0x1+1x1+2x2": 6,
+        "0x1+2x3": 21
+      },
+      "nearPct": {
+        "red": {
+          "A": 1.6,
+          "B": 21.8,
+          "C": 12.7,
+          "D": 12.8,
+          "E": 30.9,
+          "other": 20.2
+        },
+        "blue": {
+          "A": 34.1,
+          "B": 6,
+          "C": 28.4,
+          "D": 12,
+          "E": 2.1,
+          "other": 17.5
+        }
+      },
+      "deaths": {
+        "red": {
+          "A": 2,
+          "B": 3,
+          "C": 12,
+          "D": 3,
+          "E": 1,
+          "other": 2
+        },
+        "blue": {
+          "A": 1,
+          "B": 4,
+          "C": 12,
+          "D": 3,
+          "E": 3,
+          "other": 4
+        }
+      },
+      "targetTimeline": [
+        {
+          "t": 10.1,
+          "owners": [
+            0,
+            null,
+            null,
+            null,
+            1
+          ],
+          "redSquads": [
+            "advance->C",
+            "advance->B",
+            "advance->D",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 20.1,
+          "owners": [
+            0,
+            null,
+            null,
+            null,
+            1
+          ],
+          "redSquads": [
+            "advance->C",
+            "advance->B",
+            "advance->D",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 30.1,
+          "owners": [
+            0,
+            null,
+            1,
+            null,
+            1
+          ],
+          "redSquads": [
+            "guard->C",
+            "advance->B",
+            "advance->D",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 40.1,
+          "owners": [
+            0,
+            null,
+            1,
+            null,
+            1
+          ],
+          "redSquads": [
+            "advance->B",
+            "advance->B",
+            "advance->D",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 50.1,
+          "owners": [
+            0,
+            null,
+            1,
+            1,
+            1
+          ],
+          "redSquads": [
+            "advance->B",
+            "advance->B",
+            "guard->D",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 60.1,
+          "owners": [
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "redSquads": [
+            "advance->B",
+            "advance->B",
+            "advance->A",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 70.1,
+          "owners": [
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "redSquads": [
+            "advance->B",
+            "advance->B",
+            "advance->A",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 80.1,
+          "owners": [
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "redSquads": [
+            "advance->B",
+            "reinforce->C",
+            "reinforce->D",
+            "guard->C"
+          ]
+        },
+        {
+          "t": 90.1,
+          "owners": [
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "redSquads": [
+            "guard->B",
+            "reinforce->C",
+            "reinforce->D",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 100.1,
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "redSquads": [
+            "guard->B",
+            "reinforce->C",
+            "reinforce->C",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 110.1,
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "redSquads": [
+            "advance->C",
+            "reinforce->C",
+            "reinforce->C",
+            "advance->A"
+          ]
+        },
+        {
+          "t": 120.1,
+          "owners": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "redSquads": [
+            "advance->C",
+            "reinforce->C",
+            "reinforce->C",
+            "advance->A"
+          ]
+        }
+      ],
+      "redAliveSeries": [
+        {
+          "t": 10.1,
+          "alive": 14,
+          "nearC": 2
+        },
+        {
+          "t": 20.1,
+          "alive": 16,
+          "nearC": 2
+        },
+        {
+          "t": 30.1,
+          "alive": 15,
+          "nearC": 2
+        },
+        {
+          "t": 40.1,
+          "alive": 16,
+          "nearC": 2
+        },
+        {
+          "t": 50.1,
+          "alive": 15,
+          "nearC": 1
+        },
+        {
+          "t": 60.1,
+          "alive": 16,
+          "nearC": 3
+        },
+        {
+          "t": 70.1,
+          "alive": 14,
+          "nearC": 2
+        },
+        {
+          "t": 80.1,
+          "alive": 16,
+          "nearC": 1
+        },
+        {
+          "t": 90.1,
+          "alive": 16,
+          "nearC": 2
+        },
+        {
+          "t": 100.1,
+          "alive": 13,
+          "nearC": 3
+        },
+        {
+          "t": 110.1,
+          "alive": 13,
+          "nearC": 1
+        },
+        {
+          "t": 120.1,
+          "alive": 14,
+          "nearC": 9
+        }
+      ],
+      "routeFail": 0,
+      "stuck": 1
+    }
+  ],
+  "errors": []
+}
