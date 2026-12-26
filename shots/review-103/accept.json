@@ -1,0 +1,3697 @@
+{
+  "generatedAt": "2026-12-26T13:26:20.305Z",
+  "jobs": [
+    {
+      "size": 16,
+      "seed": 42,
+      "swap": 0,
+      "squads": [
+        {
+          "id": 0,
+          "team": 0,
+          "target": 2,
+          "spawn": [
+            -150,
+            13
+          ]
+        },
+        {
+          "id": 1,
+          "team": 0,
+          "target": 1,
+          "spawn": [
+            -154,
+            16
+          ]
+        },
+        {
+          "id": 2,
+          "team": 0,
+          "target": 3,
+          "spawn": [
+            -154,
+            18
+          ]
+        },
+        {
+          "id": 3,
+          "team": 0,
+          "target": 4,
+          "spawn": [
+            39,
+            4
+          ]
+        },
+        {
+          "id": 4,
+          "team": 1,
+          "target": 2,
+          "spawn": [
+            153,
+            -22
+          ]
+        },
+        {
+          "id": 5,
+          "team": 1,
+          "target": 1,
+          "spawn": [
+            155,
+            -20
+          ]
+        },
+        {
+          "id": 6,
+          "team": 1,
+          "target": 3,
+          "spawn": [
+            154,
+            -18
+          ]
+        },
+        {
+          "id": 7,
+          "team": 1,
+          "target": 0,
+          "spawn": [
+            -39,
+            -4
+          ]
+        }
+      ],
+      "deaths": 92,
+      "bucket": {
+        "A": 2,
+        "B": 3,
+        "C": 38,
+        "D": 9,
+        "E": 11,
+        "field": 29
+      },
+      "changes": 6,
+      "changeList": [
+        {
+          "t": 15,
+          "pt": "E",
+          "to": "R"
+        },
+        {
+          "t": 24,
+          "pt": "A",
+          "to": "B"
+        },
+        {
+          "t": 27,
+          "pt": "C",
+          "to": "B"
+        },
+        {
+          "t": 36,
+          "pt": "D",
+          "to": "R"
+        },
+        {
+          "t": 45,
+          "pt": "B",
+          "to": "B"
+        },
+        {
+          "t": 130,
+          "pt": "E",
+          "to": "B"
+        }
+      ],
+      "routeFails": 1,
+      "stuckEvents": 3,
+      "stuckSamples": 0,
+      "finalOwner": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "finalTickets": [
+        210,
+        143
+      ],
+      "state": "playing",
+      "sampleCount": 180,
+      "last20Units": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "logSum": {
+        "stuck": [
+          {
+            "t": 84.6,
+            "x": -92,
+            "z": 17,
+            "reason": "stuck@-91,18",
+            "team": 0,
+            "id": 15,
+            "dur": 3,
+            "mode": "advance",
+            "role": "rear",
+            "sq": 3,
+            "target": 4,
+            "wpX": -92.5,
+            "wpZ": 13.9
+          },
+          {
+            "t": 110.5,
+            "x": 20,
+            "z": -10,
+            "reason": "stuck@20,-10",
+            "team": 1,
+            "id": 28,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 7,
+            "target": 0,
+            "wpX": 20.1,
+            "wpZ": -13.1
+          },
+          {
+            "t": 179.2,
+            "x": -44,
+            "z": -36,
+            "reason": "stuck@-129,22",
+            "team": 0,
+            "id": 8,
+            "dur": 3,
+            "mode": "advance",
+            "role": "guard",
+            "sq": 2,
+            "target": 3,
+            "wpX": -45.6,
+            "wpZ": -38.4
+          }
+        ]
+      }
+    },
+    {
+      "size": 16,
+      "seed": 42,
+      "swap": 1,
+      "squads": [
+        {
+          "id": 0,
+          "team": 0,
+          "target": 2,
+          "spawn": [
+            151,
+            -23
+          ]
+        },
+        {
+          "id": 1,
+          "team": 0,
+          "target": 1,
+          "spawn": [
+            152,
+            -22
+          ]
+        },
+        {
+          "id": 2,
+          "team": 0,
+          "target": 3,
+          "spawn": [
+            154,
+            -19
+          ]
+        },
+        {
+          "id": 3,
+          "team": 0,
+          "target": 0,
+          "spawn": [
+            -41,
+            -4
+          ]
+        },
+        {
+          "id": 4,
+          "team": 1,
+          "target": 2,
+          "spawn": [
+            -155,
+            14
+          ]
+        },
+        {
+          "id": 5,
+          "team": 1,
+          "target": 1,
+          "spawn": [
+            -154,
+            17
+          ]
+        },
+        {
+          "id": 6,
+          "team": 1,
+          "target": 3,
+          "spawn": [
+            -154,
+            18
+          ]
+        },
+        {
+          "id": 7,
+          "team": 1,
+          "target": 4,
+          "spawn": [
+            42,
+            5
+          ]
+        }
+      ],
+      "deaths": 73,
+      "bucket": {
+        "A": 4,
+        "B": 12,
+        "C": 37,
+        "D": 2,
+        "E": 4,
+        "field": 14
+      },
+      "changes": 8,
+      "changeList": [
+        {
+          "t": 27,
+          "pt": "C",
+          "to": "R"
+        },
+        {
+          "t": 31,
+          "pt": "E",
+          "to": "B"
+        },
+        {
+          "t": 40,
+          "pt": "B",
+          "to": "R"
+        },
+        {
+          "t": 45,
+          "pt": "D",
+          "to": "R"
+        },
+        {
+          "t": 75,
+          "pt": "A",
+          "to": "R"
+        },
+        {
+          "t": 81,
+          "pt": "B",
+          "to": "B"
+        },
+        {
+          "t": 126,
+          "pt": "D",
+          "to": "B"
+        },
+        {
+          "t": 168,
+          "pt": "B",
+          "to": "R"
+        }
+      ],
+      "routeFails": 1,
+      "stuckEvents": 0,
+      "stuckSamples": 0,
+      "finalOwner": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "finalTickets": [
+        186,
+        200
+      ],
+      "state": "playing",
+      "sampleCount": 180,
+      "last20Units": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "logSum": {
+        "stuck": []
+      }
+    },
+    {
+      "size": 16,
+      "seed": 777,
+      "swap": 0,
+      "squads": [
+        {
+          "id": 0,
+          "team": 0,
+          "target": 2,
+          "spawn": [
+            -151,
+            13
+          ]
+        },
+        {
+          "id": 1,
+          "team": 0,
+          "target": 1,
+          "spawn": [
+            -154,
+            16
+          ]
+        },
+        {
+          "id": 2,
+          "team": 0,
+          "target": 3,
+          "spawn": [
+            -155,
+            18
+          ]
+        },
+        {
+          "id": 3,
+          "team": 0,
+          "target": 4,
+          "spawn": [
+            42,
+            3
+          ]
+        },
+        {
+          "id": 4,
+          "team": 1,
+          "target": 2,
+          "spawn": [
+            153,
+            -22
+          ]
+        },
+        {
+          "id": 5,
+          "team": 1,
+          "target": 1,
+          "spawn": [
+            152,
+            -20
+          ]
+        },
+        {
+          "id": 6,
+          "team": 1,
+          "target": 3,
+          "spawn": [
+            155,
+            -19
+          ]
+        },
+        {
+          "id": 7,
+          "team": 1,
+          "target": 0,
+          "spawn": [
+            -42,
+            -6
+          ]
+        }
+      ],
+      "deaths": 79,
+      "bucket": {
+        "A": 4,
+        "B": 8,
+        "C": 27,
+        "D": 2,
+        "E": 4,
+        "field": 34
+      },
+      "changes": 7,
+      "changeList": [
+        {
+          "t": 15,
+          "pt": "E",
+          "to": "R"
+        },
+        {
+          "t": 23,
+          "pt": "C",
+          "to": "R"
+        },
+        {
+          "t": 44,
+          "pt": "A",
+          "to": "B"
+        },
+        {
+          "t": 55,
+          "pt": "D",
+          "to": "B"
+        },
+        {
+          "t": 90,
+          "pt": "B",
+          "to": "R"
+        },
+        {
+          "t": 165,
+          "pt": "D",
+          "to": "R"
+        },
+        {
+          "t": 165,
+          "pt": "E",
+          "to": "B"
+        }
+      ],
+      "routeFails": 2,
+      "stuckEvents": 1,
+      "stuckSamples": 0,
+      "finalOwner": [
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "finalTickets": [
+        180,
+        216
+      ],
+      "state": "playing",
+      "sampleCount": 180,
+      "last20Units": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "logSum": {
+        "stuck": [
+          {
+            "t": 96,
+            "x": 15,
+            "z": 72,
+            "reason": "stuck@15,73",
+            "team": 0,
+            "id": 11,
+            "dur": 3,
+            "mode": "advance",
+            "role": "rear",
+            "sq": 2,
+            "target": 2,
+            "wpX": 18,
+            "wpZ": 74.2
+          }
+        ]
+      }
+    },
+    {
+      "size": 16,
+      "seed": 777,
+      "swap": 1,
+      "squads": [
+        {
+          "id": 0,
+          "team": 0,
+          "target": 2,
+          "spawn": [
+            150,
+            -21
+          ]
+        },
+        {
+          "id": 1,
+          "team": 0,
+          "target": 1,
+          "spawn": [
+            152,
+            -21
+          ]
+        },
+        {
+          "id": 2,
+          "team": 0,
+          "target": 3,
+          "spawn": [
+            155,
+            -19
+          ]
+        },
+        {
+          "id": 3,
+          "team": 0,
+          "target": 0,
+          "spawn": [
+            -41,
+            -6
+          ]
+        },
+        {
+          "id": 4,
+          "team": 1,
+          "target": 2,
+          "spawn": [
+            -154,
+            15
+          ]
+        },
+        {
+          "id": 5,
+          "team": 1,
+          "target": 1,
+          "spawn": [
+            -153,
+            16
+          ]
+        },
+        {
+          "id": 6,
+          "team": 1,
+          "target": 3,
+          "spawn": [
+            -154,
+            18
+          ]
+        },
+        {
+          "id": 7,
+          "team": 1,
+          "target": 4,
+          "spawn": [
+            40,
+            3
+          ]
+        }
+      ],
+      "deaths": 103,
+      "bucket": {
+        "A": 1,
+        "B": 6,
+        "C": 54,
+        "D": 2,
+        "E": 0,
+        "field": 40
+      },
+      "changes": 7,
+      "changeList": [
+        {
+          "t": 12,
+          "pt": "E",
+          "to": "B"
+        },
+        {
+          "t": 31,
+          "pt": "A",
+          "to": "R"
+        },
+        {
+          "t": 40,
+          "pt": "B",
+          "to": "R"
+        },
+        {
+          "t": 43,
+          "pt": "D",
+          "to": "R"
+        },
+        {
+          "t": 78,
+          "pt": "C",
+          "to": "R"
+        },
+        {
+          "t": 153,
+          "pt": "B",
+          "to": "B"
+        },
+        {
+          "t": 153,
+          "pt": "D",
+          "to": "B"
+        }
+      ],
+      "routeFails": 2,
+      "stuckEvents": 3,
+      "stuckSamples": 0,
+      "finalOwner": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "finalTickets": [
+        140,
+        195
+      ],
+      "state": "playing",
+      "sampleCount": 180,
+      "last20Units": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "logSum": {
+        "stuck": [
+          {
+            "t": 118,
+            "x": -117,
+            "z": 12,
+            "reason": "stuck@-27,-68",
+            "team": 1,
+            "id": 21,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 5,
+            "target": 4,
+            "wpX": -117,
+            "wpZ": 15.5
+          },
+          {
+            "t": 131.5,
+            "x": -44,
+            "z": -35,
+            "reason": "stuck@-44,-35",
+            "team": 1,
+            "id": 24,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 6,
+            "target": 4,
+            "wpX": -45.4,
+            "wpZ": -38.2
+          },
+          {
+            "t": 134.5,
+            "x": -44,
+            "z": -35,
+            "reason": "stuck@-44,-35",
+            "team": 1,
+            "id": 24,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 6,
+            "target": 4,
+            "wpX": -41.7,
+            "wpZ": -32.6
+          }
+        ]
+      }
+    },
+    {
+      "size": 16,
+      "seed": 160,
+      "swap": 0,
+      "squads": [
+        {
+          "id": 0,
+          "team": 0,
+          "target": 2,
+          "spawn": [
+            -151,
+            13
+          ]
+        },
+        {
+          "id": 1,
+          "team": 0,
+          "target": 1,
+          "spawn": [
+            -154,
+            15
+          ]
+        },
+        {
+          "id": 2,
+          "team": 0,
+          "target": 3,
+          "spawn": [
+            -153,
+            18
+          ]
+        },
+        {
+          "id": 3,
+          "team": 0,
+          "target": 4,
+          "spawn": [
+            40,
+            5
+          ]
+        },
+        {
+          "id": 4,
+          "team": 1,
+          "target": 2,
+          "spawn": [
+            153,
+            -22
+          ]
+        },
+        {
+          "id": 5,
+          "team": 1,
+          "target": 1,
+          "spawn": [
+            154,
+            -21
+          ]
+        },
+        {
+          "id": 6,
+          "team": 1,
+          "target": 3,
+          "spawn": [
+            154,
+            -19
+          ]
+        },
+        {
+          "id": 7,
+          "team": 1,
+          "target": 0,
+          "spawn": [
+            -42,
+            -5
+          ]
+        }
+      ],
+      "deaths": 93,
+      "bucket": {
+        "A": 2,
+        "B": 12,
+        "C": 54,
+        "D": 4,
+        "E": 4,
+        "field": 17
+      },
+      "changes": 7,
+      "changeList": [
+        {
+          "t": 26,
+          "pt": "E",
+          "to": "R"
+        },
+        {
+          "t": 31,
+          "pt": "A",
+          "to": "B"
+        },
+        {
+          "t": 46,
+          "pt": "D",
+          "to": "R"
+        },
+        {
+          "t": 65,
+          "pt": "B",
+          "to": "B"
+        },
+        {
+          "t": 110,
+          "pt": "C",
+          "to": "B"
+        },
+        {
+          "t": 120,
+          "pt": "D",
+          "to": "B"
+        },
+        {
+          "t": 147,
+          "pt": "B",
+          "to": "R"
+        }
+      ],
+      "routeFails": 0,
+      "stuckEvents": 4,
+      "stuckSamples": 0,
+      "finalOwner": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "finalTickets": [
+        211,
+        166
+      ],
+      "state": "playing",
+      "sampleCount": 180,
+      "last20Units": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "logSum": {
+        "stuck": [
+          {
+            "t": 9,
+            "x": 138,
+            "z": -6,
+            "reason": "stuck@139,-6",
+            "team": 1,
+            "id": 27,
+            "dur": 3,
+            "mode": "advance",
+            "role": "rear",
+            "sq": 6,
+            "target": 3,
+            "wpX": 136.1,
+            "wpZ": -8.7
+          },
+          {
+            "t": 10.5,
+            "x": 124,
+            "z": -19,
+            "reason": "stuck@123,-19",
+            "team": 1,
+            "id": 17,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 4,
+            "target": 2,
+            "wpX": 127.1,
+            "wpZ": -18.2
+          },
+          {
+            "t": 64.5,
+            "x": 9,
+            "z": 76,
+            "reason": "stuck@9,76",
+            "team": 1,
+            "id": 25,
+            "dur": 3,
+            "mode": "cover",
+            "role": "guard",
+            "sq": 6,
+            "target": 1,
+            "wpX": 12.3,
+            "wpZ": 75.6
+          },
+          {
+            "t": 155,
+            "x": 9,
+            "z": 76,
+            "reason": "stuck@92,-1",
+            "team": 0,
+            "id": 13,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 3,
+            "target": 1,
+            "wpX": 12.4,
+            "wpZ": 75.6
+          }
+        ]
+      }
+    },
+    {
+      "size": 16,
+      "seed": 160,
+      "swap": 1,
+      "squads": [
+        {
+          "id": 0,
+          "team": 0,
+          "target": 2,
+          "spawn": [
+            152,
+            -24
+          ]
+        },
+        {
+          "id": 1,
+          "team": 0,
+          "target": 1,
+          "spawn": [
+            152,
+            -22
+          ]
+        },
+        {
+          "id": 2,
+          "team": 0,
+          "target": 3,
+          "spawn": [
+            154,
+            -19
+          ]
+        },
+        {
+          "id": 3,
+          "team": 0,
+          "target": 0,
+          "spawn": [
+            -41,
+            -4
+          ]
+        },
+        {
+          "id": 4,
+          "team": 1,
+          "target": 2,
+          "spawn": [
+            -155,
+            14
+          ]
+        },
+        {
+          "id": 5,
+          "team": 1,
+          "target": 1,
+          "spawn": [
+            -153,
+            16
+          ]
+        },
+        {
+          "id": 6,
+          "team": 1,
+          "target": 3,
+          "spawn": [
+            -154,
+            18
+          ]
+        },
+        {
+          "id": 7,
+          "team": 1,
+          "target": 4,
+          "spawn": [
+            39,
+            3
+          ]
+        }
+      ],
+      "deaths": 99,
+      "bucket": {
+        "A": 3,
+        "B": 16,
+        "C": 55,
+        "D": 4,
+        "E": 2,
+        "field": 19
+      },
+      "changes": 6,
+      "changeList": [
+        {
+          "t": 35,
+          "pt": "E",
+          "to": "B"
+        },
+        {
+          "t": 37,
+          "pt": "D",
+          "to": "B"
+        },
+        {
+          "t": 42,
+          "pt": "B",
+          "to": "R"
+        },
+        {
+          "t": 64,
+          "pt": "A",
+          "to": "R"
+        },
+        {
+          "t": 96,
+          "pt": "D",
+          "to": "R"
+        },
+        {
+          "t": 103,
+          "pt": "C",
+          "to": "R"
+        }
+      ],
+      "routeFails": 0,
+      "stuckEvents": 2,
+      "stuckSamples": 0,
+      "finalOwner": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "finalTickets": [
+        142,
+        212
+      ],
+      "state": "playing",
+      "sampleCount": 180,
+      "last20Units": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "logSum": {
+        "stuck": [
+          {
+            "t": 144.3,
+            "x": -27,
+            "z": -72,
+            "reason": "stuck@-91,-4",
+            "team": 1,
+            "id": 30,
+            "dur": 3,
+            "mode": "advance",
+            "role": "rear",
+            "sq": 7,
+            "target": 4,
+            "wpX": -28.7,
+            "wpZ": -74.9
+          },
+          {
+            "t": 159.6,
+            "x": 16,
+            "z": 73,
+            "reason": "stuck@15,73",
+            "team": 1,
+            "id": 23,
+            "dur": 3,
+            "mode": "advance",
+            "role": "rear",
+            "sq": 5,
+            "target": 4,
+            "wpX": 18.8,
+            "wpZ": 74.3
+          }
+        ]
+      }
+    },
+    {
+      "size": 16,
+      "seed": 161,
+      "swap": 0,
+      "squads": [
+        {
+          "id": 0,
+          "team": 0,
+          "target": 2,
+          "spawn": [
+            -151,
+            13
+          ]
+        },
+        {
+          "id": 1,
+          "team": 0,
+          "target": 1,
+          "spawn": [
+            -154,
+            15
+          ]
+        },
+        {
+          "id": 2,
+          "team": 0,
+          "target": 3,
+          "spawn": [
+            -154,
+            18
+          ]
+        },
+        {
+          "id": 3,
+          "team": 0,
+          "target": 4,
+          "spawn": [
+            42,
+            5
+          ]
+        },
+        {
+          "id": 4,
+          "team": 1,
+          "target": 2,
+          "spawn": [
+            153,
+            -23
+          ]
+        },
+        {
+          "id": 5,
+          "team": 1,
+          "target": 1,
+          "spawn": [
+            153,
+            -21
+          ]
+        },
+        {
+          "id": 6,
+          "team": 1,
+          "target": 3,
+          "spawn": [
+            154,
+            -19
+          ]
+        },
+        {
+          "id": 7,
+          "team": 1,
+          "target": 0,
+          "spawn": [
+            -40,
+            -6
+          ]
+        }
+      ],
+      "deaths": 93,
+      "bucket": {
+        "A": 3,
+        "B": 8,
+        "C": 37,
+        "D": 16,
+        "E": 5,
+        "field": 24
+      },
+      "changes": 6,
+      "changeList": [
+        {
+          "t": 10,
+          "pt": "A",
+          "to": "B"
+        },
+        {
+          "t": 31,
+          "pt": "E",
+          "to": "R"
+        },
+        {
+          "t": 44,
+          "pt": "B",
+          "to": "B"
+        },
+        {
+          "t": 51,
+          "pt": "D",
+          "to": "B"
+        },
+        {
+          "t": 53,
+          "pt": "C",
+          "to": "B"
+        },
+        {
+          "t": 148,
+          "pt": "C",
+          "to": "R"
+        }
+      ],
+      "routeFails": 5,
+      "stuckEvents": 7,
+      "stuckSamples": 0,
+      "finalOwner": [
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "finalTickets": [
+        208,
+        133
+      ],
+      "state": "playing",
+      "sampleCount": 180,
+      "last20Units": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "logSum": {
+        "stuck": [
+          {
+            "t": 7.5,
+            "x": 138,
+            "z": -43,
+            "reason": "stuck@138,-43",
+            "team": 1,
+            "id": 23,
+            "dur": 3,
+            "mode": "advance",
+            "role": "rear",
+            "sq": 5,
+            "target": 1,
+            "wpX": 135.5,
+            "wpZ": -40.7
+          },
+          {
+            "t": 75.7,
+            "x": 16,
+            "z": 73,
+            "reason": "stuck@8,73",
+            "team": 0,
+            "id": 10,
+            "dur": 3,
+            "mode": "advance",
+            "role": "rear",
+            "sq": 2,
+            "target": 4,
+            "wpX": 17.8,
+            "wpZ": 76
+          },
+          {
+            "t": 114.9,
+            "x": 16,
+            "z": 63,
+            "reason": "stuck@15,63",
+            "team": 0,
+            "id": 7,
+            "dur": 3,
+            "mode": "advance",
+            "role": "rear",
+            "sq": 1,
+            "target": 4,
+            "wpX": 14,
+            "wpZ": 10
+          },
+          {
+            "t": 133.5,
+            "x": 9,
+            "z": 77,
+            "reason": "stuck@24,80",
+            "team": 0,
+            "id": 9,
+            "dur": 3,
+            "mode": "advance",
+            "role": "guard",
+            "sq": 2,
+            "target": 4,
+            "wpX": 12.5,
+            "wpZ": 76.4
+          },
+          {
+            "t": 135.9,
+            "x": 15,
+            "z": 73,
+            "reason": "stuck@15,73",
+            "team": 0,
+            "id": 13,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 3,
+            "target": 4,
+            "wpX": 18.4,
+            "wpZ": 71.8
+          },
+          {
+            "t": 152.2,
+            "x": 10,
+            "z": 76,
+            "reason": "stuck@15,71",
+            "team": 0,
+            "id": 5,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 1,
+            "target": 2,
+            "wpX": 12.8,
+            "wpZ": 78
+          }
+        ]
+      }
+    },
+    {
+      "size": 16,
+      "seed": 161,
+      "swap": 1,
+      "squads": [
+        {
+          "id": 0,
+          "team": 0,
+          "target": 2,
+          "spawn": [
+            151,
+            -23
+          ]
+        },
+        {
+          "id": 1,
+          "team": 0,
+          "target": 1,
+          "spawn": [
+            152,
+            -22
+          ]
+        },
+        {
+          "id": 2,
+          "team": 0,
+          "target": 3,
+          "spawn": [
+            154,
+            -19
+          ]
+        },
+        {
+          "id": 3,
+          "team": 0,
+          "target": 0,
+          "spawn": [
+            -39,
+            -4
+          ]
+        },
+        {
+          "id": 4,
+          "team": 1,
+          "target": 2,
+          "spawn": [
+            -155,
+            14
+          ]
+        },
+        {
+          "id": 5,
+          "team": 1,
+          "target": 1,
+          "spawn": [
+            -154,
+            16
+          ]
+        },
+        {
+          "id": 6,
+          "team": 1,
+          "target": 3,
+          "spawn": [
+            -154,
+            18
+          ]
+        },
+        {
+          "id": 7,
+          "team": 1,
+          "target": 4,
+          "spawn": [
+            40,
+            4
+          ]
+        }
+      ],
+      "deaths": 117,
+      "bucket": {
+        "A": 5,
+        "B": 4,
+        "C": 72,
+        "D": 5,
+        "E": 4,
+        "field": 27
+      },
+      "changes": 6,
+      "changeList": [
+        {
+          "t": 11,
+          "pt": "A",
+          "to": "R"
+        },
+        {
+          "t": 32,
+          "pt": "C",
+          "to": "R"
+        },
+        {
+          "t": 32,
+          "pt": "E",
+          "to": "B"
+        },
+        {
+          "t": 38,
+          "pt": "B",
+          "to": "R"
+        },
+        {
+          "t": 38,
+          "pt": "D",
+          "to": "B"
+        },
+        {
+          "t": 71,
+          "pt": "D",
+          "to": "R"
+        }
+      ],
+      "routeFails": 2,
+      "stuckEvents": 2,
+      "stuckSamples": 0,
+      "finalOwner": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "finalTickets": [
+        109,
+        207
+      ],
+      "state": "playing",
+      "sampleCount": 180,
+      "last20Units": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "logSum": {
+        "stuck": [
+          {
+            "t": 35.2,
+            "x": -76,
+            "z": 27,
+            "reason": "stuck@-76,27",
+            "team": 1,
+            "id": 25,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 6,
+            "target": 3,
+            "wpX": -78.1,
+            "wpZ": 24
+          },
+          {
+            "t": 66,
+            "x": 9,
+            "z": 76,
+            "reason": "stuck@24,78",
+            "team": 0,
+            "id": 10,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 2,
+            "target": 3,
+            "wpX": 12.7,
+            "wpZ": 75.8
+          }
+        ]
+      }
+    },
+    {
+      "size": 16,
+      "seed": 240,
+      "swap": 0,
+      "squads": [
+        {
+          "id": 0,
+          "team": 0,
+          "target": 2,
+          "spawn": [
+            -151,
+            14
+          ]
+        },
+        {
+          "id": 1,
+          "team": 0,
+          "target": 1,
+          "spawn": [
+            -154,
+            15
+          ]
+        },
+        {
+          "id": 2,
+          "team": 0,
+          "target": 3,
+          "spawn": [
+            -154,
+            18
+          ]
+        },
+        {
+          "id": 3,
+          "team": 0,
+          "target": 4,
+          "spawn": [
+            40,
+            6
+          ]
+        },
+        {
+          "id": 4,
+          "team": 1,
+          "target": 2,
+          "spawn": [
+            153,
+            -23
+          ]
+        },
+        {
+          "id": 5,
+          "team": 1,
+          "target": 1,
+          "spawn": [
+            154,
+            -21
+          ]
+        },
+        {
+          "id": 6,
+          "team": 1,
+          "target": 3,
+          "spawn": [
+            154,
+            -19
+          ]
+        },
+        {
+          "id": 7,
+          "team": 1,
+          "target": 0,
+          "spawn": [
+            -41,
+            -5
+          ]
+        }
+      ],
+      "deaths": 89,
+      "bucket": {
+        "A": 4,
+        "B": 7,
+        "C": 44,
+        "D": 1,
+        "E": 1,
+        "field": 32
+      },
+      "changes": 5,
+      "changeList": [
+        {
+          "t": 10,
+          "pt": "A",
+          "to": "B"
+        },
+        {
+          "t": 13,
+          "pt": "E",
+          "to": "R"
+        },
+        {
+          "t": 41,
+          "pt": "B",
+          "to": "B"
+        },
+        {
+          "t": 67,
+          "pt": "D",
+          "to": "B"
+        },
+        {
+          "t": 72,
+          "pt": "C",
+          "to": "R"
+        }
+      ],
+      "routeFails": 0,
+      "stuckEvents": 0,
+      "stuckSamples": 0,
+      "finalOwner": [
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "finalTickets": [
+        204,
+        177
+      ],
+      "state": "playing",
+      "sampleCount": 180,
+      "last20Units": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "logSum": {
+        "stuck": []
+      }
+    },
+    {
+      "size": 16,
+      "seed": 240,
+      "swap": 1,
+      "squads": [
+        {
+          "id": 0,
+          "team": 0,
+          "target": 2,
+          "spawn": [
+            150,
+            -23
+          ]
+        },
+        {
+          "id": 1,
+          "team": 0,
+          "target": 1,
+          "spawn": [
+            152,
+            -22
+          ]
+        },
+        {
+          "id": 2,
+          "team": 0,
+          "target": 3,
+          "spawn": [
+            154,
+            -19
+          ]
+        },
+        {
+          "id": 3,
+          "team": 0,
+          "target": 0,
+          "spawn": [
+            -41,
+            -3
+          ]
+        },
+        {
+          "id": 4,
+          "team": 1,
+          "target": 2,
+          "spawn": [
+            -155,
+            14
+          ]
+        },
+        {
+          "id": 5,
+          "team": 1,
+          "target": 1,
+          "spawn": [
+            -154,
+            16
+          ]
+        },
+        {
+          "id": 6,
+          "team": 1,
+          "target": 3,
+          "spawn": [
+            -154,
+            18
+          ]
+        },
+        {
+          "id": 7,
+          "team": 1,
+          "target": 4,
+          "spawn": [
+            40,
+            3
+          ]
+        }
+      ],
+      "deaths": 75,
+      "bucket": {
+        "A": 4,
+        "B": 7,
+        "C": 30,
+        "D": 7,
+        "E": 2,
+        "field": 25
+      },
+      "changes": 9,
+      "changeList": [
+        {
+          "t": 27,
+          "pt": "A",
+          "to": "R"
+        },
+        {
+          "t": 42,
+          "pt": "E",
+          "to": "B"
+        },
+        {
+          "t": 47,
+          "pt": "D",
+          "to": "B"
+        },
+        {
+          "t": 54,
+          "pt": "C",
+          "to": "B"
+        },
+        {
+          "t": 62,
+          "pt": "B",
+          "to": "R"
+        },
+        {
+          "t": 98,
+          "pt": "C",
+          "to": "R"
+        },
+        {
+          "t": 107,
+          "pt": "B",
+          "to": "B"
+        },
+        {
+          "t": 163,
+          "pt": "C",
+          "to": "B"
+        },
+        {
+          "t": 177,
+          "pt": "D",
+          "to": "R"
+        }
+      ],
+      "routeFails": 4,
+      "stuckEvents": 3,
+      "stuckSamples": 0,
+      "finalOwner": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "finalTickets": [
+        218,
+        163
+      ],
+      "state": "playing",
+      "sampleCount": 180,
+      "last20Units": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "logSum": {
+        "stuck": [
+          {
+            "t": 63,
+            "x": 16,
+            "z": 63,
+            "reason": "stuck@11,60",
+            "team": 0,
+            "id": 8,
+            "dur": 3,
+            "mode": "advance",
+            "role": "guard",
+            "sq": 2,
+            "target": 0,
+            "wpX": 12.6,
+            "wpZ": 64
+          },
+          {
+            "t": 153.8,
+            "x": -116,
+            "z": 13,
+            "reason": "stuck@-56,21",
+            "team": 1,
+            "id": 31,
+            "dur": 3,
+            "mode": "advance",
+            "role": "rear",
+            "sq": 7,
+            "target": 4,
+            "wpX": -116,
+            "wpZ": 9.2
+          },
+          {
+            "t": 164.2,
+            "x": 16,
+            "z": 73,
+            "reason": "stuck@16,73",
+            "team": 1,
+            "id": 25,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 6,
+            "target": 2,
+            "wpX": 17.4,
+            "wpZ": 76.3
+          }
+        ]
+      }
+    },
+    {
+      "size": 16,
+      "seed": 241,
+      "swap": 0,
+      "squads": [
+        {
+          "id": 0,
+          "team": 0,
+          "target": 2,
+          "spawn": [
+            -151,
+            13
+          ]
+        },
+        {
+          "id": 1,
+          "team": 0,
+          "target": 1,
+          "spawn": [
+            -154,
+            15
+          ]
+        },
+        {
+          "id": 2,
+          "team": 0,
+          "target": 3,
+          "spawn": [
+            -153,
+            18
+          ]
+        },
+        {
+          "id": 3,
+          "team": 0,
+          "target": 4,
+          "spawn": [
+            39,
+            5
+          ]
+        },
+        {
+          "id": 4,
+          "team": 1,
+          "target": 2,
+          "spawn": [
+            153,
+            -23
+          ]
+        },
+        {
+          "id": 5,
+          "team": 1,
+          "target": 1,
+          "spawn": [
+            154,
+            -21
+          ]
+        },
+        {
+          "id": 6,
+          "team": 1,
+          "target": 3,
+          "spawn": [
+            154,
+            -19
+          ]
+        },
+        {
+          "id": 7,
+          "team": 1,
+          "target": 0,
+          "spawn": [
+            -39,
+            -4
+          ]
+        }
+      ],
+      "deaths": 77,
+      "bucket": {
+        "A": 6,
+        "B": 11,
+        "C": 35,
+        "D": 2,
+        "E": 9,
+        "field": 14
+      },
+      "changes": 7,
+      "changeList": [
+        {
+          "t": 36,
+          "pt": "B",
+          "to": "B"
+        },
+        {
+          "t": 39,
+          "pt": "E",
+          "to": "R"
+        },
+        {
+          "t": 40,
+          "pt": "D",
+          "to": "R"
+        },
+        {
+          "t": 46,
+          "pt": "A",
+          "to": "B"
+        },
+        {
+          "t": 54,
+          "pt": "C",
+          "to": "B"
+        },
+        {
+          "t": 95,
+          "pt": "D",
+          "to": "B"
+        },
+        {
+          "t": 126,
+          "pt": "B",
+          "to": "R"
+        }
+      ],
+      "routeFails": 2,
+      "stuckEvents": 6,
+      "stuckSamples": 0,
+      "finalOwner": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "finalTickets": [
+        211,
+        162
+      ],
+      "state": "playing",
+      "sampleCount": 180,
+      "last20Units": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "logSum": {
+        "stuck": [
+          {
+            "t": 52.5,
+            "x": -121,
+            "z": 13,
+            "reason": "stuck@-128,22",
+            "team": 0,
+            "id": 11,
+            "dur": 3,
+            "mode": "advance",
+            "role": "rear",
+            "sq": 2,
+            "target": 3,
+            "wpX": -109,
+            "wpZ": 31
+          },
+          {
+            "t": 109.3,
+            "x": 15,
+            "z": 62,
+            "reason": "stuck@8,72",
+            "team": 0,
+            "id": 8,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 2,
+            "target": 4,
+            "wpX": 12.4,
+            "wpZ": 63.8
+          },
+          {
+            "t": 124.5,
+            "x": 15,
+            "z": 73,
+            "reason": "stuck@9,76",
+            "team": 0,
+            "id": 11,
+            "dur": 3,
+            "mode": "advance",
+            "role": "rear",
+            "sq": 2,
+            "target": 4,
+            "wpX": 12.4,
+            "wpZ": 71.7
+          },
+          {
+            "t": 139.5,
+            "x": 16,
+            "z": 73,
+            "reason": "stuck@16,73",
+            "team": 0,
+            "id": 11,
+            "dur": 3,
+            "mode": "advance",
+            "role": "rear",
+            "sq": 2,
+            "target": 4,
+            "wpX": 17.3,
+            "wpZ": 75.9
+          },
+          {
+            "t": 146.9,
+            "x": 15,
+            "z": 73,
+            "reason": "stuck@15,74",
+            "team": 0,
+            "id": 5,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 1,
+            "target": 2,
+            "wpX": 18.2,
+            "wpZ": 74.3
+          },
+          {
+            "t": 158.9,
+            "x": 11,
+            "z": 63,
+            "reason": "stuck@11,63",
+            "team": 0,
+            "id": 5,
+            "dur": 3,
+            "mode": "advance",
+            "role": "guard",
+            "sq": 1,
+            "target": 2,
+            "wpX": 12.8,
+            "wpZ": 59.9
+          }
+        ]
+      }
+    },
+    {
+      "size": 16,
+      "seed": 241,
+      "swap": 1,
+      "squads": [
+        {
+          "id": 0,
+          "team": 0,
+          "target": 2,
+          "spawn": [
+            150,
+            -22
+          ]
+        },
+        {
+          "id": 1,
+          "team": 0,
+          "target": 1,
+          "spawn": [
+            152,
+            -21
+          ]
+        },
+        {
+          "id": 2,
+          "team": 0,
+          "target": 3,
+          "spawn": [
+            155,
+            -19
+          ]
+        },
+        {
+          "id": 3,
+          "team": 0,
+          "target": 0,
+          "spawn": [
+            -42,
+            -3
+          ]
+        },
+        {
+          "id": 4,
+          "team": 1,
+          "target": 2,
+          "spawn": [
+            -155,
+            15
+          ]
+        },
+        {
+          "id": 5,
+          "team": 1,
+          "target": 1,
+          "spawn": [
+            -152,
+            15
+          ]
+        },
+        {
+          "id": 6,
+          "team": 1,
+          "target": 3,
+          "spawn": [
+            -153,
+            18
+          ]
+        },
+        {
+          "id": 7,
+          "team": 1,
+          "target": 4,
+          "spawn": [
+            41,
+            4
+          ]
+        }
+      ],
+      "deaths": 103,
+      "bucket": {
+        "A": 4,
+        "B": 9,
+        "C": 69,
+        "D": 3,
+        "E": 1,
+        "field": 17
+      },
+      "changes": 9,
+      "changeList": [
+        {
+          "t": 11,
+          "pt": "E",
+          "to": "B"
+        },
+        {
+          "t": 30,
+          "pt": "A",
+          "to": "R"
+        },
+        {
+          "t": 43,
+          "pt": "B",
+          "to": "B"
+        },
+        {
+          "t": 43,
+          "pt": "D",
+          "to": "R"
+        },
+        {
+          "t": 79,
+          "pt": "C",
+          "to": "B"
+        },
+        {
+          "t": 131,
+          "pt": "C",
+          "to": "R"
+        },
+        {
+          "t": 136,
+          "pt": "B",
+          "to": "R"
+        },
+        {
+          "t": 149,
+          "pt": "D",
+          "to": "B"
+        },
+        {
+          "t": 180,
+          "pt": "E",
+          "to": "R"
+        }
+      ],
+      "routeFails": 13,
+      "stuckEvents": 4,
+      "stuckSamples": 0,
+      "finalOwner": [
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "finalTickets": [
+        182,
+        193
+      ],
+      "state": "playing",
+      "sampleCount": 180,
+      "last20Units": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "logSum": {
+        "stuck": [
+          {
+            "t": 72,
+            "x": 11,
+            "z": 62,
+            "reason": "stuck@7,73",
+            "team": 1,
+            "id": 27,
+            "dur": 3,
+            "mode": "advance",
+            "role": "rear",
+            "sq": 6,
+            "target": 2,
+            "wpX": 12.3,
+            "wpZ": 65.2
+          },
+          {
+            "t": 97.4,
+            "x": -44,
+            "z": -35,
+            "reason": "stuck@-119,15",
+            "team": 1,
+            "id": 28,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 7,
+            "target": 4,
+            "wpX": -41.7,
+            "wpZ": -32.5
+          },
+          {
+            "t": 111,
+            "x": 10,
+            "z": 63,
+            "reason": "stuck@11,63",
+            "team": 1,
+            "id": 27,
+            "dur": 3,
+            "mode": "advance",
+            "role": "rear",
+            "sq": 6,
+            "target": 2,
+            "wpX": 5,
+            "wpZ": 31
+          },
+          {
+            "t": 114,
+            "x": 10,
+            "z": 63,
+            "reason": "stuck@11,63",
+            "team": 1,
+            "id": 27,
+            "dur": 3,
+            "mode": "advance",
+            "role": "rear",
+            "sq": 6,
+            "target": 2,
+            "wpX": -2.8,
+            "wpZ": 10.9
+          }
+        ]
+      }
+    },
+    {
+      "size": 24,
+      "seed": 42,
+      "swap": 0,
+      "squads": [
+        {
+          "id": 0,
+          "team": 0,
+          "target": 2,
+          "spawn": [
+            -151,
+            13
+          ]
+        },
+        {
+          "id": 1,
+          "team": 0,
+          "target": 1,
+          "spawn": [
+            -154,
+            15
+          ]
+        },
+        {
+          "id": 2,
+          "team": 0,
+          "target": 3,
+          "spawn": [
+            -154,
+            18
+          ]
+        },
+        {
+          "id": 3,
+          "team": 0,
+          "target": 4,
+          "spawn": [
+            40,
+            4
+          ]
+        },
+        {
+          "id": 4,
+          "team": 0,
+          "target": 1,
+          "spawn": [
+            -154,
+            22
+          ]
+        },
+        {
+          "id": 5,
+          "team": 0,
+          "target": 3,
+          "spawn": [
+            -154,
+            24
+          ]
+        },
+        {
+          "id": 6,
+          "team": 1,
+          "target": 2,
+          "spawn": [
+            153,
+            -23
+          ]
+        },
+        {
+          "id": 7,
+          "team": 1,
+          "target": 1,
+          "spawn": [
+            154,
+            -21
+          ]
+        },
+        {
+          "id": 8,
+          "team": 1,
+          "target": 3,
+          "spawn": [
+            154,
+            -19
+          ]
+        },
+        {
+          "id": 9,
+          "team": 1,
+          "target": 0,
+          "spawn": [
+            -42,
+            -5
+          ]
+        },
+        {
+          "id": 10,
+          "team": 1,
+          "target": 1,
+          "spawn": [
+            154,
+            -15
+          ]
+        },
+        {
+          "id": 11,
+          "team": 1,
+          "target": 3,
+          "spawn": [
+            154,
+            -13
+          ]
+        }
+      ],
+      "deaths": 133,
+      "bucket": {
+        "A": 10,
+        "B": 8,
+        "C": 11,
+        "D": 11,
+        "E": 1,
+        "field": 92
+      },
+      "changes": 6,
+      "changeList": [
+        {
+          "t": 10,
+          "pt": "A",
+          "to": "B"
+        },
+        {
+          "t": 12,
+          "pt": "E",
+          "to": "R"
+        },
+        {
+          "t": 36,
+          "pt": "D",
+          "to": "R"
+        },
+        {
+          "t": 47,
+          "pt": "B",
+          "to": "R"
+        },
+        {
+          "t": 86,
+          "pt": "D",
+          "to": "B"
+        },
+        {
+          "t": 123,
+          "pt": "C",
+          "to": "R"
+        }
+      ],
+      "routeFails": 0,
+      "stuckEvents": 9,
+      "stuckSamples": 0,
+      "finalOwner": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "finalTickets": [
+        148,
+        206
+      ],
+      "state": "playing",
+      "sampleCount": 180,
+      "last20Units": [
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47
+      ],
+      "logSum": {
+        "stuck": [
+          {
+            "t": 40.5,
+            "x": 24,
+            "z": 78,
+            "reason": "stuck@24,78",
+            "team": 1,
+            "id": 44,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 11,
+            "target": 2,
+            "wpX": 20.8,
+            "wpZ": 77.8
+          },
+          {
+            "t": 100.5,
+            "x": 0,
+            "z": -12,
+            "reason": "stuck@-2,-7",
+            "team": 1,
+            "id": 25,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 6,
+            "target": 2,
+            "wpX": 0.5,
+            "wpZ": -15.2
+          },
+          {
+            "t": 105,
+            "x": 0,
+            "z": -12,
+            "reason": "stuck@0,-12",
+            "team": 1,
+            "id": 25,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 6,
+            "target": 2,
+            "wpX": 0.3,
+            "wpZ": -8.3
+          },
+          {
+            "t": 108,
+            "x": 0,
+            "z": -12,
+            "reason": "stuck@0,-12",
+            "team": 1,
+            "id": 25,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 6,
+            "target": 2,
+            "wpX": 0.1,
+            "wpZ": -8.4
+          },
+          {
+            "t": 111,
+            "x": 0,
+            "z": -12,
+            "reason": "stuck@0,-12",
+            "team": 1,
+            "id": 25,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 6,
+            "target": 2,
+            "wpX": 0.2,
+            "wpZ": -15.2
+          },
+          {
+            "t": 112.5,
+            "x": 24,
+            "z": 77,
+            "reason": "stuck@-128,25",
+            "team": 0,
+            "id": 11,
+            "dur": 3,
+            "mode": "advance",
+            "role": "rear",
+            "sq": 2,
+            "target": 2,
+            "wpX": 21.1,
+            "wpZ": 78.8
+          }
+        ]
+      }
+    },
+    {
+      "size": 24,
+      "seed": 42,
+      "swap": 1,
+      "squads": [
+        {
+          "id": 0,
+          "team": 0,
+          "target": 2,
+          "spawn": [
+            151,
+            -23
+          ]
+        },
+        {
+          "id": 1,
+          "team": 0,
+          "target": 1,
+          "spawn": [
+            152,
+            -22
+          ]
+        },
+        {
+          "id": 2,
+          "team": 0,
+          "target": 3,
+          "spawn": [
+            154,
+            -19
+          ]
+        },
+        {
+          "id": 3,
+          "team": 0,
+          "target": 0,
+          "spawn": [
+            -42,
+            -5
+          ]
+        },
+        {
+          "id": 4,
+          "team": 0,
+          "target": 1,
+          "spawn": [
+            153,
+            -15
+          ]
+        },
+        {
+          "id": 5,
+          "team": 0,
+          "target": 3,
+          "spawn": [
+            154,
+            -13
+          ]
+        },
+        {
+          "id": 6,
+          "team": 1,
+          "target": 2,
+          "spawn": [
+            -155,
+            14
+          ]
+        },
+        {
+          "id": 7,
+          "team": 1,
+          "target": 1,
+          "spawn": [
+            -153,
+            16
+          ]
+        },
+        {
+          "id": 8,
+          "team": 1,
+          "target": 3,
+          "spawn": [
+            -154,
+            18
+          ]
+        },
+        {
+          "id": 9,
+          "team": 1,
+          "target": 4,
+          "spawn": [
+            39,
+            4
+          ]
+        },
+        {
+          "id": 10,
+          "team": 1,
+          "target": 1,
+          "spawn": [
+            -154,
+            22
+          ]
+        },
+        {
+          "id": 11,
+          "team": 1,
+          "target": 3,
+          "spawn": [
+            -154,
+            24
+          ]
+        }
+      ],
+      "deaths": 129,
+      "bucket": {
+        "A": 4,
+        "B": 21,
+        "C": 73,
+        "D": 6,
+        "E": 1,
+        "field": 24
+      },
+      "changes": 7,
+      "changeList": [
+        {
+          "t": 10,
+          "pt": "E",
+          "to": "B"
+        },
+        {
+          "t": 11,
+          "pt": "A",
+          "to": "R"
+        },
+        {
+          "t": 35,
+          "pt": "D",
+          "to": "B"
+        },
+        {
+          "t": 36,
+          "pt": "B",
+          "to": "R"
+        },
+        {
+          "t": 65,
+          "pt": "D",
+          "to": "R"
+        },
+        {
+          "t": 83,
+          "pt": "C",
+          "to": "R"
+        },
+        {
+          "t": 118,
+          "pt": "B",
+          "to": "B"
+        }
+      ],
+      "routeFails": 1,
+      "stuckEvents": 5,
+      "stuckSamples": 0,
+      "finalOwner": [
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "finalTickets": [
+        140,
+        190
+      ],
+      "state": "playing",
+      "sampleCount": 180,
+      "last20Units": [
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47
+      ],
+      "logSum": {
+        "stuck": [
+          {
+            "t": 39,
+            "x": 26,
+            "z": -12,
+            "reason": "stuck@26,-12",
+            "team": 0,
+            "id": 1,
+            "dur": 3,
+            "mode": "cover",
+            "role": "front",
+            "sq": 0,
+            "target": 2,
+            "wpX": 29.7,
+            "wpZ": -12.4
+          },
+          {
+            "t": 99.1,
+            "x": -116,
+            "z": 13,
+            "reason": "stuck@-6,53",
+            "team": 1,
+            "id": 45,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 11,
+            "target": 4,
+            "wpX": -117.1,
+            "wpZ": 16.1
+          },
+          {
+            "t": 139.7,
+            "x": -117,
+            "z": 13,
+            "reason": "stuck@-117,13",
+            "team": 1,
+            "id": 29,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 7,
+            "target": 1,
+            "wpX": -117.7,
+            "wpZ": 16.4
+          },
+          {
+            "t": 139.7,
+            "x": 9,
+            "z": 76,
+            "reason": "stuck@12,37",
+            "team": 1,
+            "id": 39,
+            "dur": 3,
+            "mode": "advance",
+            "role": "rear",
+            "sq": 9,
+            "target": 4,
+            "wpX": 5.4,
+            "wpZ": 76.3
+          },
+          {
+            "t": 143.8,
+            "x": 11,
+            "z": 64,
+            "reason": "stuck@-56,61",
+            "team": 1,
+            "id": 47,
+            "dur": 3,
+            "mode": "advance",
+            "role": "rear",
+            "sq": 11,
+            "target": 4,
+            "wpX": 7.7,
+            "wpZ": 62.2
+          }
+        ]
+      }
+    },
+    {
+      "size": 24,
+      "seed": 777,
+      "swap": 0,
+      "squads": [
+        {
+          "id": 0,
+          "team": 0,
+          "target": 2,
+          "spawn": [
+            -151,
+            13
+          ]
+        },
+        {
+          "id": 1,
+          "team": 0,
+          "target": 1,
+          "spawn": [
+            -154,
+            15
+          ]
+        },
+        {
+          "id": 2,
+          "team": 0,
+          "target": 3,
+          "spawn": [
+            -154,
+            18
+          ]
+        },
+        {
+          "id": 3,
+          "team": 0,
+          "target": 4,
+          "spawn": [
+            40,
+            3
+          ]
+        },
+        {
+          "id": 4,
+          "team": 0,
+          "target": 1,
+          "spawn": [
+            -154,
+            22
+          ]
+        },
+        {
+          "id": 5,
+          "team": 0,
+          "target": 3,
+          "spawn": [
+            -154,
+            24
+          ]
+        },
+        {
+          "id": 6,
+          "team": 1,
+          "target": 2,
+          "spawn": [
+            153,
+            -23
+          ]
+        },
+        {
+          "id": 7,
+          "team": 1,
+          "target": 1,
+          "spawn": [
+            154,
+            -21
+          ]
+        },
+        {
+          "id": 8,
+          "team": 1,
+          "target": 3,
+          "spawn": [
+            154,
+            -19
+          ]
+        },
+        {
+          "id": 9,
+          "team": 1,
+          "target": 0,
+          "spawn": [
+            -39,
+            -5
+          ]
+        },
+        {
+          "id": 10,
+          "team": 1,
+          "target": 1,
+          "spawn": [
+            154,
+            -15
+          ]
+        },
+        {
+          "id": 11,
+          "team": 1,
+          "target": 3,
+          "spawn": [
+            154,
+            -13
+          ]
+        }
+      ],
+      "deaths": 114,
+      "bucket": {
+        "A": 15,
+        "B": 10,
+        "C": 24,
+        "D": 6,
+        "E": 4,
+        "field": 55
+      },
+      "changes": 8,
+      "changeList": [
+        {
+          "t": 9,
+          "pt": "E",
+          "to": "R"
+        },
+        {
+          "t": 13,
+          "pt": "A",
+          "to": "B"
+        },
+        {
+          "t": 29,
+          "pt": "C",
+          "to": "B"
+        },
+        {
+          "t": 40,
+          "pt": "B",
+          "to": "B"
+        },
+        {
+          "t": 45,
+          "pt": "D",
+          "to": "B"
+        },
+        {
+          "t": 71,
+          "pt": "C",
+          "to": "R"
+        },
+        {
+          "t": 93,
+          "pt": "B",
+          "to": "R"
+        },
+        {
+          "t": 172,
+          "pt": "E",
+          "to": "B"
+        }
+      ],
+      "routeFails": 2,
+      "stuckEvents": 9,
+      "stuckSamples": 0,
+      "finalOwner": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "finalTickets": [
+        163,
+        173
+      ],
+      "state": "playing",
+      "sampleCount": 180,
+      "last20Units": [
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47
+      ],
+      "logSum": {
+        "stuck": [
+          {
+            "t": 63.6,
+            "x": 15,
+            "z": 73,
+            "reason": "stuck@15,73",
+            "team": 0,
+            "id": 4,
+            "dur": 3,
+            "mode": "advance",
+            "role": "guard",
+            "sq": 1,
+            "target": 4,
+            "wpX": 18.5,
+            "wpZ": 71.9
+          },
+          {
+            "t": 66,
+            "x": 24,
+            "z": 78,
+            "reason": "stuck@36,77",
+            "team": 0,
+            "id": 21,
+            "dur": 3,
+            "mode": "cover",
+            "role": "front",
+            "sq": 5,
+            "target": 4,
+            "wpX": 21.1,
+            "wpZ": 79.1
+          },
+          {
+            "t": 102.4,
+            "x": 15,
+            "z": 70,
+            "reason": "stuck@16,70",
+            "team": 0,
+            "id": 21,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 5,
+            "target": 4,
+            "wpX": 15.3,
+            "wpZ": 73.2
+          },
+          {
+            "t": 111,
+            "x": 11,
+            "z": 62,
+            "reason": "stuck@-129,22",
+            "team": 0,
+            "id": 9,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 2,
+            "target": 4,
+            "wpX": 7.5,
+            "wpZ": 63.8
+          },
+          {
+            "t": 124.4,
+            "x": 15,
+            "z": 73,
+            "reason": "stuck@44,6",
+            "team": 0,
+            "id": 15,
+            "dur": 3,
+            "mode": "advance",
+            "role": "rear",
+            "sq": 3,
+            "target": 4,
+            "wpX": 18.4,
+            "wpZ": 71.6
+          },
+          {
+            "t": 156,
+            "x": -20,
+            "z": -13,
+            "reason": "stuck@-6,-16",
+            "team": 1,
+            "id": 25,
+            "dur": 3,
+            "mode": "advance",
+            "role": "guard",
+            "sq": 6,
+            "target": 3,
+            "wpX": -20.5,
+            "wpZ": -10
+          }
+        ]
+      }
+    },
+    {
+      "size": 24,
+      "seed": 777,
+      "swap": 1,
+      "squads": [
+        {
+          "id": 0,
+          "team": 0,
+          "target": 2,
+          "spawn": [
+            151,
+            -24
+          ]
+        },
+        {
+          "id": 1,
+          "team": 0,
+          "target": 1,
+          "spawn": [
+            152,
+            -22
+          ]
+        },
+        {
+          "id": 2,
+          "team": 0,
+          "target": 3,
+          "spawn": [
+            154,
+            -19
+          ]
+        },
+        {
+          "id": 3,
+          "team": 0,
+          "target": 0,
+          "spawn": [
+            -39,
+            -6
+          ]
+        },
+        {
+          "id": 4,
+          "team": 0,
+          "target": 1,
+          "spawn": [
+            154,
+            -15
+          ]
+        },
+        {
+          "id": 5,
+          "team": 0,
+          "target": 3,
+          "spawn": [
+            153,
+            -13
+          ]
+        },
+        {
+          "id": 6,
+          "team": 1,
+          "target": 2,
+          "spawn": [
+            -155,
+            14
+          ]
+        },
+        {
+          "id": 7,
+          "team": 1,
+          "target": 1,
+          "spawn": [
+            -153,
+            16
+          ]
+        },
+        {
+          "id": 8,
+          "team": 1,
+          "target": 3,
+          "spawn": [
+            -154,
+            18
+          ]
+        },
+        {
+          "id": 9,
+          "team": 1,
+          "target": 4,
+          "spawn": [
+            41,
+            4
+          ]
+        },
+        {
+          "id": 10,
+          "team": 1,
+          "target": 1,
+          "spawn": [
+            -154,
+            22
+          ]
+        },
+        {
+          "id": 11,
+          "team": 1,
+          "target": 3,
+          "spawn": [
+            -154,
+            24
+          ]
+        }
+      ],
+      "deaths": 139,
+      "bucket": {
+        "A": 6,
+        "B": 19,
+        "C": 85,
+        "D": 7,
+        "E": 2,
+        "field": 20
+      },
+      "changes": 6,
+      "changeList": [
+        {
+          "t": 12,
+          "pt": "E",
+          "to": "B"
+        },
+        {
+          "t": 26,
+          "pt": "A",
+          "to": "R"
+        },
+        {
+          "t": 43,
+          "pt": "B",
+          "to": "R"
+        },
+        {
+          "t": 45,
+          "pt": "D",
+          "to": "B"
+        },
+        {
+          "t": 88,
+          "pt": "D",
+          "to": "R"
+        },
+        {
+          "t": 112,
+          "pt": "B",
+          "to": "B"
+        }
+      ],
+      "routeFails": 6,
+      "stuckEvents": 7,
+      "stuckSamples": 0,
+      "finalOwner": [
+        1,
+        0,
+        null,
+        1,
+        0
+      ],
+      "finalTickets": [
+        179,
+        187
+      ],
+      "state": "playing",
+      "sampleCount": 180,
+      "last20Units": [
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47,
+        47
+      ],
+      "logSum": {
+        "stuck": [
+          {
+            "t": 36,
+            "x": 10,
+            "z": 60,
+            "reason": "stuck@10,60",
+            "team": 0,
+            "id": 21,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 5,
+            "target": 3,
+            "wpX": 8.3,
+            "wpZ": 62.9
+          },
+          {
+            "t": 96.8,
+            "x": -117,
+            "z": 13,
+            "reason": "stuck@-48,16",
+            "team": 1,
+            "id": 37,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 9,
+            "target": 4,
+            "wpX": -25,
+            "wpZ": 13
+          },
+          {
+            "t": 105.5,
+            "x": 11,
+            "z": 63,
+            "reason": "stuck@-117,13",
+            "team": 1,
+            "id": 45,
+            "dur": 3,
+            "mode": "advance",
+            "role": "front",
+            "sq": 11,
+            "target": 2,
+            "wpX": 8.3,
+            "wpZ": 66.1
+          },
+          {
+            "t": 120.5,
+            "x": 15,
+            "z": 73,
+            "reason": "stuck@-93,4",
+            "team": 1,
+            "id": 39,
+            "dur": 3,
+            "mode": "advance",
+            "role": "rear",
+            "sq": 9,
+            "target": 4,
+            "wpX": 18.4,
+            "wpZ": 71.7
+          },
+          {
+            "t": 120.9,
+            "x": 16,
+            "z": 64,
+            "reason": "stuck@18,63",
+            "team": 1,
+            "id": 32,
+            "dur": 3,
+            "mode": "advance",
+            "role": "guard",
+            "sq": 8,
+            "target": 2,
+            "wpX": 18.8,
+            "wpZ": 62.2
+          },
+          {
+            "t": 123,
+            "x": 15,
+            "z": 74,
+            "reason": "stuck@-128,22",
+            "team": 1,
+            "id": 34,
+            "dur": 3,
+            "mode": "advance",
+            "role": "rear",
+            "sq": 8,
+            "target": 2,
+            "wpX": 18.1,
+            "wpZ": 72.5
+          }
+        ]
+      }
+    }
+  ],
+  "errors": []
+}

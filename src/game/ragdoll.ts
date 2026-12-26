@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import type { Rig } from './soldier';
-import { resetRigPose, setRigOpacity } from './soldier';
+import { resetRigPose, setRigLod, setRigOpacity } from './soldier';
 import type { WorldLike } from './types';
-import { randRange } from './math';
+import { visualRandom, visualRange } from './visualRng';
 
 const _euler = new THREE.Euler();
 const _quat = new THREE.Quaternion();
@@ -42,6 +42,7 @@ export function spawnRagdoll(
   ownerId: number,
 ): Ragdoll {
   rig.root.visible = true;
+  setRigLod(rig, false); // WOBBLE-007：阵亡布娃娃必须还原完整部件，不能停留在远景剪影
   rig.chute.visible = false;
   rig.root.position.copy(pos);
   rig.root.quaternion.setFromEuler(_euler.set(0, yaw, 0));
@@ -52,20 +53,20 @@ export function spawnRagdoll(
   // 头盔先飞出去（世界坐标独立物理）
   scene.attach(rig.helmet);
   const helmetVel = new THREE.Vector3(
-    vel.x * 0.55 + randRange(-2.2, 2.2),
-    Math.abs(vel.y) * 0.35 + randRange(4.6, 6.6),
-    vel.z * 0.55 + randRange(-2.2, 2.2),
+    vel.x * 0.55 + visualRange(-2.2, 2.2),
+    Math.abs(vel.y) * 0.35 + visualRange(4.6, 6.6),
+    vel.z * 0.55 + visualRange(-2.2, 2.2),
   );
   // 面朝方向给一点向前上方初速，看起来像被掀飞
   helmetVel.x += Math.sin(yaw) * 1.6;
   helmetVel.z += Math.cos(yaw) * 1.6;
-  const helmetAngVel = new THREE.Vector3(randRange(-9, 9), randRange(-7, 7), randRange(-9, 9));
+  const helmetAngVel = new THREE.Vector3(visualRange(-9, 9), visualRange(-7, 7), visualRange(-9, 9));
 
-  // 瞪大眼
-  for (const e of rig.eyes) e.scale.setScalar(0.105 * 1.55);
+  // 瞪大眼（合并网格：保持固定眼距，仅瞳孔前移）
+  for (const e of rig.eyes) e.scale.setScalar(1);
   for (const p of rig.pupils) {
-    p.scale.setScalar(0.05 * 1.5);
-    p.position.z = 0.355;
+    p.scale.setScalar(1);
+    p.position.z = 0.033;
   }
   rig.flash.visible = false;
   setRigOpacity(rig, 1);
@@ -87,7 +88,7 @@ export function spawnRagdoll(
     settleFrom: new THREE.Quaternion(),
     settleTo: new THREE.Quaternion(),
     flailTime: 0,
-    lieYaw: yaw + randRange(-0.5, 0.5),
+    lieYaw: yaw + visualRange(-0.5, 0.5),
     ownerId,
   };
 }
@@ -198,7 +199,7 @@ export function updateRagdoll(
         r.helmetAngVel.set(0, 0, 0);
         r.helmetRest = true;
         // 平躺
-        h.rotation.set(randRange(-0.2, 0.2), h.rotation.y, randRange(-0.25, 0.25) + (Math.random() < 0.5 ? 0 : Math.PI));
+        h.rotation.set(visualRange(-0.2, 0.2), h.rotation.y, visualRange(-0.25, 0.25) + (visualRandom() < 0.5 ? 0 : Math.PI));
       }
     }
   }

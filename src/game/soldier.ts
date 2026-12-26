@@ -8,6 +8,7 @@ import {
   type Team,
 } from './config';
 import { clamp } from './math';
+import { visualRandom } from './visualRng';
 
 export type WeaponKind = 'rifle' | 'pistol';
 
@@ -36,6 +37,10 @@ export interface Rig {
   basicMats: THREE.MeshBasicMaterial[];
   flashMats: THREE.MeshBasicMaterial[];
   chute: THREE.Group;
+  /** WOBBLE-007 远景 LOD：>50m 时用 1 个合并剪影网格代替 10+ 个部件网格 */
+  lodFar: THREE.Mesh;
+  /** 伞绳：上端固定在伞衣内缘，下端收拢到人物双手/肩部挂点，随人物摆动实时重连（不再向下发散） */
+  chuteLines: { mesh: THREE.Mesh; top: THREE.Vector3; anchor: THREE.Vector3 }[];
   seed: number;
 }
 
@@ -144,6 +149,7 @@ function vcMaterial(mats?: THREE.MeshLambertMaterial[]): THREE.MeshLambertMateri
 function buildRifle(
   mats: THREE.MeshLambertMaterial[],
   flashMats: THREE.MeshBasicMaterial[],
+  cast = true,
 ): { group: THREE.Group; muzzle: THREE.Object3D; flash: THREE.Mesh; scope: THREE.Mesh; sightBlock: THREE.Mesh } {
   const group = new THREE.Group();
   // 机匣 / 枪管 / 护木 / 枪托 / 弹匣 / 握把 / 机械准星（整体约放大 1.25 倍）
@@ -160,20 +166,20 @@ function buildRifle(
     { geo: BOX, color: GUN_DARKER, sx: 0.016, sy: 0.052, sz: 0.04, x: 0.032, y: 0.104, z: -0.045 },
   ]);
   const body = new THREE.Mesh(geo, vcMaterial(mats));
-  body.castShadow = true;
+  body.castShadow = cast;
   group.add(body);
   // 玩具镜筒 + 照门座：独立网格，开镜（ADS）时隐藏，专供腰射外观
   const scope = new THREE.Mesh(
     mergeParts([{ geo: CYL, color: GUN_DARK, sx: 0.055, sy: 0.2, sz: 0.055, y: 0.17, z: 0.06, rx: Math.PI / 2 }]),
     vcMaterial(mats),
   );
-  scope.castShadow = true;
+  scope.castShadow = cast;
   group.add(scope);
   const sightBlock = new THREE.Mesh(
     mergeParts([{ geo: BOX, color: GUN_DARKER, sx: 0.055, sy: 0.08, sz: 0.2, y: 0.12, z: 0.05 }]),
     vcMaterial(mats),
   );
-  sightBlock.castShadow = true;
+  sightBlock.castShadow = cast;
   group.add(sightBlock);
   const muzzle = new THREE.Object3D();
   muzzle.position.set(0, 0.02, 0.96);
@@ -190,6 +196,7 @@ function buildRifle(
 function buildPistol(
   mats: THREE.MeshLambertMaterial[],
   flashMats: THREE.MeshBasicMaterial[],
+  cast = true,
 ): { group: THREE.Group; muzzle: THREE.Object3D; flash: THREE.Mesh } {
   const group = new THREE.Group();
   const geo = mergeParts([
@@ -202,7 +209,7 @@ function buildPistol(
     { geo: BOX, color: GUN_DARKER, sx: 0.014, sy: 0.024, sz: 0.03, x: 0.03, y: 0.103, z: -0.06 },
   ]);
   const body = new THREE.Mesh(geo, vcMaterial(mats));
-  body.castShadow = true;
+  body.castShadow = cast;
   group.add(body);
   const muzzle = new THREE.Object3D();
   muzzle.position.set(0, 0.03, 0.48);
@@ -222,7 +229,7 @@ function buildPistol(
  * ========================================================================== */
 
 /** 拼装低模玩具兵：大豆豆眼 + 晃动头盔 + 放大 1.25 倍的玩具枪（各刚体已合并网格） */
-export function buildRig(team: Team, kind: WeaponKind = 'rifle', seed = Math.random() * 10): Rig {
+export function buildRig(team: Team, kind: WeaponKind = 'rifle', seed = visualRandom() * 10): Rig {
   const mats: THREE.MeshLambertMaterial[] = [];
   const basicMats: THREE.MeshBasicMaterial[] = [];
   const flashMats: THREE.MeshBasicMaterial[] = [];
@@ -242,14 +249,6 @@ export function buildRig(team: Team, kind: WeaponKind = 'rifle', seed = Math.ran
   const wobble = new THREE.Group();
   root.add(wobble);
 
-  const mesh = (geo: THREE.BufferGeometry, mat: THREE.Material, sx: number, sy: number, sz: number, x: number, y: number, z: number, parent: THREE.Object3D) => {
-    const m = new THREE.Mesh(geo, mat);
-    m.scale.set(sx, sy, sz);
-    m.position.set(x, y, z);
-    m.castShadow = true;
-    parent.add(m);
-    return m;
-  };
   const merged = (parts: MergePart[], parent: THREE.Object3D, cast = true): THREE.Mesh => {
     const m = new THREE.Mesh(mergeParts(parts), vcMaterial(mats));
     m.castShadow = cast;
@@ -309,14 +308,27 @@ export function buildRig(team: Team, kind: WeaponKind = 'rifle', seed = Math.ran
   );
   const eyes: THREE.Mesh[] = [];
   const pupils: THREE.Mesh[] = [];
-  for (const sx of [-1, 1]) {
-    const eye = mesh(SPHERE, eyeMat, 0.105, 0.105, 0.105, sx * 0.105, 0.16, 0.235, head);
-    eye.castShadow = false;
-    eyes.push(eye);
-    const pupil = mesh(SPHERE_LO, pupilMat, 0.05, 0.05, 0.05, sx * 0.105, 0.16, 0.322, head);
-    pupil.castShadow = false;
-    pupils.push(pupil);
-  }
+  // 性能：左右眼合并为 1 个网格、左右瞳孔合并为 1 个网格（每名士兵少 2 个 draw call，表情/位置保持一致）
+  const eyePair = new THREE.Mesh(
+    mergeParts([
+      { geo: SPHERE, color: 0xffffff, sx: 0.105, sy: 0.105, sz: 0.105, x: -0.105, y: 0.16, z: 0.235 },
+      { geo: SPHERE, color: 0xffffff, sx: 0.105, sy: 0.105, sz: 0.105, x: 0.105, y: 0.16, z: 0.235 },
+    ]),
+    eyeMat,
+  );
+  eyePair.castShadow = false;
+  head.add(eyePair);
+  eyes.push(eyePair);
+  const pupilPair = new THREE.Mesh(
+    mergeParts([
+      { geo: SPHERE_LO, color: 0x000000, sx: 0.05, sy: 0.05, sz: 0.05, x: -0.105, y: 0.16, z: 0.322 },
+      { geo: SPHERE_LO, color: 0x000000, sx: 0.05, sy: 0.05, sz: 0.05, x: 0.105, y: 0.16, z: 0.322 },
+    ]),
+    pupilMat,
+  );
+  pupilPair.castShadow = false;
+  head.add(pupilPair);
+  pupils.push(pupilPair);
 
   // ---- 头盔（会晃）：盔顶 + 盔檐 + 护目镜 + 镜片合并为 1 个网格 ----
   const helmet = new THREE.Group();
@@ -343,6 +355,7 @@ export function buildRig(team: Team, kind: WeaponKind = 'rifle', seed = Math.ran
       { geo: SPHERE_LO, color: skin, sx: 0.1, sy: 0.1, sz: 0.1, y: -0.64 },
     ],
     armL,
+    false,
   );
   const armR = new THREE.Group();
   armR.position.set(0.43, 0.54, 0);
@@ -353,6 +366,7 @@ export function buildRig(team: Team, kind: WeaponKind = 'rifle', seed = Math.ran
       { geo: SPHERE_LO, color: skin, sx: 0.1, sy: 0.1, sz: 0.1, y: -0.64 },
     ],
     armR,
+    false,
   );
 
   // 武器挂在右手，预旋转抵消手臂抬起角
@@ -360,8 +374,11 @@ export function buildRig(team: Team, kind: WeaponKind = 'rifle', seed = Math.ran
   weaponRoot.position.set(0, -0.64, 0.08);
   weaponRoot.rotation.x = 1.25;
   armR.add(weaponRoot);
-  const rifle = buildRifle(mats, flashMats);
-  const pistol = buildPistol(mats, flashMats);
+  const rifle = buildRifle(mats, flashMats, false);
+  const pistol = buildPistol(mats, flashMats, false);
+  // 性能：第三人称士兵不显示仅用于第一人称 ADS 的镜筒/照门座（每名士兵少 2 个可见网格）
+  rifle.scope.visible = false;
+  rifle.sightBlock.visible = false;
   rifle.group.position.set(0, -0.04, 0.08);
   pistol.group.position.set(0, -0.04, 0.12);
   weaponRoot.add(rifle.group);
@@ -384,21 +401,47 @@ export function buildRig(team: Team, kind: WeaponKind = 'rifle', seed = Math.ran
   domeIn.scale.y = 0.6;
   domeIn.position.y = 5.12;
   chute.add(domeIn);
-  const stringMat = new THREE.MeshBasicMaterial({ color: 0x3a3f47 });
-  for (const s of [-1, 1]) {
-    const st1 = new THREE.Mesh(CYL, stringMat);
-    st1.scale.set(0.022, 4.1, 0.022);
-    st1.position.set(s * 1.05, 3.25, 0);
-    st1.rotation.z = s * 0.52;
-    chute.add(st1);
-    const st2 = new THREE.Mesh(CYL, stringMat);
-    st2.scale.set(0.022, 4.1, 0.022);
-    st2.position.set(0, 3.25, s * 1.05);
-    st2.rotation.x = -s * 0.52;
-    chute.add(st2);
+  // WOBBLE-004A 细节修复：伞绳必须从伞衣内缘向人物收拢，而不是从上到下向外散开。
+  // 每根绳做成独立细圆柱，上端固定在伞衣内缘（±2.36m 圆周），下端收拢到人物双肩/腋下挂点；
+  // 人物在空中摆动时由 updateParachuteLines 实时重连两端，避免整把伞像“倒伞”一样四散。
+  const stringMat = new THREE.MeshBasicMaterial({ color: 0x30343b });
+  const chuteLines: Rig['chuteLines'] = [];
+  const LINE_RADIUS = 0.019;
+  for (let i = 0; i < 8; i++) {
+    const ang = (i * Math.PI * 2) / 8 + Math.PI / 8;
+    const top = new THREE.Vector3(Math.cos(ang) * 2.36, 5.36 + (i % 2) * 0.03, Math.sin(ang) * 2.36);
+    const side = top.x >= 0 ? 1 : -1;
+    const anchor = new THREE.Vector3(side * 0.37, 1.58, 0.02);
+    const mesh = new THREE.Mesh(CYL, stringMat);
+    mesh.scale.set(LINE_RADIUS, 1, LINE_RADIUS);
+    mesh.frustumCulled = false;
+    chute.add(mesh);
+    chuteLines.push({ mesh, top, anchor });
   }
   chute.visible = false;
   root.add(chute);
+
+  // WOBBLE-007：远景剪影 LOD（脚底为原点，站姿）。>50m 时整套部件折叠成这 1 个网格，draw call 从 ~11 降到 1。
+  const farParts: MergePart[] = [
+    { geo: LEG_GEO, color: uniformDark, x: -0.17, y: 0.46 },
+    { geo: LEG_GEO, color: uniformDark, x: 0.17, y: 0.46 },
+    { geo: BOX, color: BOOT_COLOR, sx: 0.26, sy: 0.17, sz: 0.42, x: -0.17, y: 0.08, z: 0.07 },
+    { geo: BOX, color: BOOT_COLOR, sx: 0.26, sy: 0.17, sz: 0.42, x: 0.17, y: 0.08, z: 0.07 },
+    { geo: BOX, color: uniform, sx: 0.64, sy: 0.64, sz: 0.44, y: 1.16 },
+    { geo: BOX, color: uniformDark, sx: 0.67, sy: 0.1, sz: 0.47, y: 0.86 },
+    { geo: BOX, color: accent, sx: 0.15, sy: 0.13, sz: 0.34, x: -0.4, y: 1.41 },
+    { geo: BOX, color: accent, sx: 0.15, sy: 0.13, sz: 0.34, x: 0.4, y: 1.41 },
+    { geo: SPHERE_LO, color: skin, sx: 0.29, sy: 0.29, sz: 0.29, y: 1.62 },
+    { geo: DOME_GEO, color: helmetColor, y: 1.77 },
+    { geo: BRIM_GEO, color: helmetColor, y: 1.7, sz: 1.04 },
+    { geo: ARM_GEO, color: uniform, x: -0.43, y: 1.1 },
+    { geo: ARM_GEO, color: uniform, x: 0.43, y: 1.1 },
+    { geo: BOX, color: GUN_DARKER, sx: 0.12, sy: 0.14, sz: 0.78, x: 0.24, y: 1.26, z: 0.34 },
+  ];
+  const lodFar = new THREE.Mesh(mergeParts(farParts), vcMaterial(mats));
+  lodFar.castShadow = false;
+  lodFar.visible = false;
+  wobble.add(lodFar);
 
   const rig: Rig = {
     team,
@@ -425,11 +468,47 @@ export function buildRig(team: Team, kind: WeaponKind = 'rifle', seed = Math.ran
     basicMats,
     flashMats,
     chute,
+    chuteLines,
+    lodFar,
     seed,
   };
   setRigKind(rig, kind);
   resetRigPose(rig);
+  updateParachuteLines(rig);
   return rig;
+}
+
+const _chuteUp = new THREE.Vector3(0, 1, 0);
+const _chuteDir = new THREE.Vector3();
+const _chuteAnchor = new THREE.Vector3();
+const _chuteMid = new THREE.Vector3();
+const _chuteQ = new THREE.Quaternion();
+const _chuteE = new THREE.Euler();
+
+/** 实时把每根伞绳从固定伞衣内缘连到随人物摆动的双肩挂点（chute 挂在 root 下，不随 wobble 刚性旋转）。 */
+export function updateParachuteLines(rig: Rig): void {
+  _chuteE.set(rig.wobble.rotation.x, 0, rig.wobble.rotation.z);
+  _chuteQ.setFromEuler(_chuteE);
+  for (const l of rig.chuteLines) {
+    _chuteAnchor.copy(l.anchor).applyQuaternion(_chuteQ);
+    _chuteAnchor.y += rig.wobble.position.y;
+    _chuteDir.subVectors(_chuteAnchor, l.top);
+    const len = _chuteDir.length() || 0.001;
+    _chuteMid.addVectors(l.top, _chuteAnchor).multiplyScalar(0.5);
+    l.mesh.position.copy(_chuteMid);
+    l.mesh.quaternion.setFromUnitVectors(_chuteUp, _chuteDir.multiplyScalar(1 / len));
+    l.mesh.scale.set(0.019, len, 0.019);
+  }
+}
+
+/** WOBBLE-007：士兵距离 LOD 开关。far=true 只画 1 个合并剪影；false 还原全套部件。 */
+export function setRigLod(rig: Rig, far: boolean): void {
+  if (rig.lodFar.visible === far && rig.torso.visible === !far) return;
+  rig.lodFar.visible = far;
+  rig.torso.visible = !far;
+  rig.legL.visible = !far;
+  rig.legR.visible = !far;
+  rig.weaponRoot.visible = !far;
 }
 
 export interface Viewmodel {
@@ -508,11 +587,9 @@ export function resetRigPose(rig: Rig): void {
   rig.armR.rotation.set(-1.25, 0, -0.2);
   rig.legL.rotation.set(0, 0, 0);
   rig.legR.rotation.set(0, 0, 0);
-  for (const e of rig.eyes) e.scale.setScalar(0.105);
-  for (const p of rig.pupils) {
-    p.scale.setScalar(0.05);
-    p.position.z = 0.322;
-  }
+  // 合并后的豆豆眼/瞳孔基础变换为 1（几何已烘焙相对位置）
+  for (const e of rig.eyes) { e.scale.setScalar(1); e.position.set(0, 0, 0); e.visible = true; }
+  for (const p of rig.pupils) { p.scale.setScalar(1); p.position.set(0, 0, 0); p.visible = true; }
   rig.chute.visible = false;
   rig.flash.visible = false;
   setRigOpacity(rig, 1);
@@ -560,11 +637,10 @@ export function animateRigAlive(rig: Rig, a: AliveAnim): void {
   rig.helmet.rotation.x = -a.recoil * 0.22 + Math.sin(a.phase * 2 + id) * 0.05 * m;
   rig.helmet.position.y = 0.29 + Math.abs(Math.sin(a.phase * 1.0 + 0.4)) * 0.024 * m;
 
-  // 豆豆眼：受击/爆炸瞬间瞪大
-  const es = 1 + a.startle * 0.55;
-  for (const e of rig.eyes) e.scale.setScalar(0.105 * es);
+  // 豆豆眼：受击/爆炸瞬间瞳孔前移（合并网格不缩放眼距，避免双眼向外弹开）
+  for (const e of rig.eyes) e.scale.setScalar(1);
   for (const p of rig.pupils) {
-    p.scale.setScalar(0.05 * (1 + a.startle * 0.4));
-    p.position.z = 0.322 + a.startle * 0.035;
+    p.scale.setScalar(1);
+    p.position.z = a.startle * 0.035;
   }
 }

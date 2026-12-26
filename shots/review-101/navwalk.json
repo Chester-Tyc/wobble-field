@@ -1,0 +1,582 @@
+{
+  "generatedAt": "2026-12-26T12:55:35.838Z",
+  "scan": {
+    "nodeCount": 86,
+    "edgeCount": 106,
+    "blockedEdges": [
+      {
+        "a": "W_gate_n",
+        "b": "W_n1",
+        "len": 22,
+        "hits": 2,
+        "tall": 0,
+        "samples": [
+          [
+            -142.4,
+            3.5
+          ],
+          [
+            -142.3,
+            3.3
+          ]
+        ]
+      },
+      {
+        "a": "Orchard_s",
+        "b": "A_s",
+        "len": 46.7,
+        "hits": 5,
+        "tall": 0,
+        "samples": [
+          [
+            -81.7,
+            25.1
+          ],
+          [
+            -82,
+            25.1
+          ],
+          [
+            -82.2,
+            25.2
+          ],
+          [
+            -82.4,
+            25.2
+          ]
+        ]
+      },
+      {
+        "a": "B_s",
+        "b": "B",
+        "len": 19.8,
+        "hits": 8,
+        "tall": 0,
+        "samples": [
+          [
+            -28.9,
+            -59
+          ],
+          [
+            -28.7,
+            -59.1
+          ],
+          [
+            -28.6,
+            -59.3
+          ],
+          [
+            -28.4,
+            -59.5
+          ]
+        ]
+      },
+      {
+        "a": "Fold_w",
+        "b": "Rock_shoulder",
+        "len": 12.5,
+        "hits": 2,
+        "tall": 0,
+        "samples": [
+          [
+            -41.7,
+            -23.3
+          ],
+          [
+            -41.6,
+            -23.1
+          ]
+        ]
+      },
+      {
+        "a": "Rock_shoulder",
+        "b": "C_nw",
+        "len": 19.6,
+        "hits": 2,
+        "tall": 0,
+        "samples": [
+          [
+            -39.8,
+            -21.7
+          ],
+          [
+            -39.6,
+            -21.6
+          ]
+        ]
+      },
+      {
+        "a": "C_bridge_w",
+        "b": "C_mid",
+        "len": 21.1,
+        "hits": 48,
+        "tall": 23,
+        "samples": [
+          [
+            -17.3,
+            -11.6
+          ],
+          [
+            -17.1,
+            -11.5
+          ],
+          [
+            -16.8,
+            -11.5
+          ],
+          [
+            -16.6,
+            -11.5
+          ]
+        ]
+      },
+      {
+        "a": "C_mid",
+        "b": "C_bridge_e",
+        "len": 23.1,
+        "hits": 19,
+        "tall": 15,
+        "samples": [
+          [
+            6.7,
+            -9.3
+          ],
+          [
+            6.9,
+            -9.3
+          ],
+          [
+            7.2,
+            -9.3
+          ],
+          [
+            7.4,
+            -9.3
+          ]
+        ]
+      },
+      {
+        "a": "Low_ford_w",
+        "b": "C_yard_w",
+        "len": 18.8,
+        "hits": 5,
+        "tall": 5,
+        "samples": [
+          [
+            -10.5,
+            0
+          ],
+          [
+            -10.7,
+            -0.1
+          ],
+          [
+            -10.9,
+            -0.2
+          ],
+          [
+            -11.2,
+            -0.3
+          ]
+        ]
+      },
+      {
+        "a": "D",
+        "b": "D_shed_w",
+        "len": 13.2,
+        "hits": 6,
+        "tall": 6,
+        "samples": [
+          [
+            17.3,
+            69.4
+          ],
+          [
+            17.1,
+            69.4
+          ],
+          [
+            16.8,
+            69.4
+          ],
+          [
+            16.6,
+            69.3
+          ]
+        ]
+      },
+      {
+        "a": "D",
+        "b": "D_e",
+        "len": 26.8,
+        "hits": 5,
+        "tall": 0,
+        "samples": [
+          [
+            34.6,
+            63.2
+          ],
+          [
+            34.8,
+            63.1
+          ],
+          [
+            35,
+            63
+          ],
+          [
+            35.2,
+            62.9
+          ]
+        ]
+      },
+      {
+        "a": "E_s",
+        "b": "E_e",
+        "len": 30.5,
+        "hits": 6,
+        "tall": 0,
+        "samples": [
+          [
+            113.4,
+            1.4
+          ],
+          [
+            113.6,
+            1.3
+          ],
+          [
+            113.8,
+            1.2
+          ],
+          [
+            114,
+            1.1
+          ]
+        ]
+      }
+    ]
+  },
+  "walks": [
+    {
+      "edge": "W_gate_n–W_n1",
+      "staticHits": 2,
+      "tall": 0,
+      "fwd": {
+        "from": "W_gate_n",
+        "to": "W_n1",
+        "len": 22,
+        "reached": true,
+        "minDist": 0.98,
+        "best": [
+          -133.7,
+          -7.3
+        ],
+        "secs": 6.4
+      },
+      "rev": {
+        "from": "W_n1",
+        "to": "W_gate_n",
+        "len": 22,
+        "reached": true,
+        "minDist": 0.98,
+        "best": [
+          -133.7,
+          -7.3
+        ],
+        "secs": 6
+      }
+    },
+    {
+      "edge": "Orchard_s–A_s",
+      "staticHits": 5,
+      "tall": 0,
+      "fwd": {
+        "from": "Orchard_s",
+        "to": "A_s",
+        "len": 46.7,
+        "reached": false,
+        "minDist": 32.25,
+        "best": [
+          -78.2,
+          24.5
+        ],
+        "secs": 16.1
+      },
+      "rev": {
+        "from": "A_s",
+        "to": "Orchard_s",
+        "len": 46.7,
+        "reached": false,
+        "minDist": 29.36,
+        "best": [
+          -81.1,
+          25
+        ],
+        "secs": 16.2
+      }
+    },
+    {
+      "edge": "B_s–B",
+      "staticHits": 8,
+      "tall": 0,
+      "fwd": {
+        "from": "B_s",
+        "to": "B",
+        "len": 19.8,
+        "reached": false,
+        "minDist": 9.96,
+        "best": [
+          -29.5,
+          -58.5
+        ],
+        "secs": 9.8
+      },
+      "rev": {
+        "from": "B",
+        "to": "B_s",
+        "len": 19.8,
+        "reached": false,
+        "minDist": 9.96,
+        "best": [
+          -29.5,
+          -58.5
+        ],
+        "secs": 9.9
+      }
+    },
+    {
+      "edge": "Fold_w–Rock_shoulder",
+      "staticHits": 2,
+      "tall": 0,
+      "fwd": {
+        "from": "Fold_w",
+        "to": "Rock_shoulder",
+        "len": 12.5,
+        "reached": false,
+        "minDist": 5.16,
+        "best": [
+          -43.5,
+          -26.5
+        ],
+        "secs": 8.1
+      },
+      "rev": {
+        "from": "Rock_shoulder",
+        "to": "Fold_w",
+        "len": 12.5,
+        "reached": false,
+        "minDist": 6.76,
+        "best": [
+          -44.2,
+          -27.9
+        ],
+        "secs": 8.1
+      }
+    },
+    {
+      "edge": "Rock_shoulder–C_nw",
+      "staticHits": 2,
+      "tall": 0,
+      "fwd": {
+        "from": "Rock_shoulder",
+        "to": "C_nw",
+        "len": 19.6,
+        "reached": false,
+        "minDist": 14.13,
+        "best": [
+          -36.1,
+          -17.8
+        ],
+        "secs": 9.7
+      },
+      "rev": {
+        "from": "C_nw",
+        "to": "Rock_shoulder",
+        "len": 19.6,
+        "reached": false,
+        "minDist": 13.49,
+        "best": [
+          -35.5,
+          -17.6
+        ],
+        "secs": 9.7
+      }
+    },
+    {
+      "edge": "C_bridge_w–C_mid",
+      "staticHits": 48,
+      "tall": 23,
+      "fwd": {
+        "from": "C_bridge_w",
+        "to": "C_mid",
+        "len": 21.1,
+        "reached": false,
+        "minDist": 15.32,
+        "best": [
+          -16.3,
+          -11.5
+        ],
+        "secs": 10.2
+      },
+      "rev": {
+        "from": "C_mid",
+        "to": "C_bridge_w",
+        "len": 21.1,
+        "reached": false,
+        "minDist": 15.98,
+        "best": [
+          -16.9,
+          -11.5
+        ],
+        "secs": 10.1
+      }
+    },
+    {
+      "edge": "C_mid–C_bridge_e",
+      "staticHits": 19,
+      "tall": 15,
+      "fwd": {
+        "from": "C_mid",
+        "to": "C_bridge_e",
+        "len": 23.1,
+        "reached": false,
+        "minDist": 18.87,
+        "best": [
+          3.2,
+          -9.6
+        ],
+        "secs": 10.6
+      },
+      "rev": {
+        "from": "C_bridge_e",
+        "to": "C_mid",
+        "len": 23.1,
+        "reached": false,
+        "minDist": 18.04,
+        "best": [
+          4,
+          -9.6
+        ],
+        "secs": 10.6
+      }
+    },
+    {
+      "edge": "Low_ford_w–C_yard_w",
+      "staticHits": 5,
+      "tall": 5,
+      "fwd": {
+        "from": "Low_ford_w",
+        "to": "C_yard_w",
+        "len": 18.8,
+        "reached": false,
+        "minDist": 10.77,
+        "best": [
+          -9.3,
+          0.6
+        ],
+        "secs": 9.5
+      },
+      "rev": {
+        "from": "C_yard_w",
+        "to": "Low_ford_w",
+        "len": 18.8,
+        "reached": false,
+        "minDist": 13.01,
+        "best": [
+          -7.2,
+          1.5
+        ],
+        "secs": 9.5
+      }
+    },
+    {
+      "edge": "D–D_shed_w",
+      "staticHits": 6,
+      "tall": 6,
+      "fwd": {
+        "from": "D",
+        "to": "D_shed_w",
+        "len": 13.2,
+        "reached": false,
+        "minDist": 7.96,
+        "best": [
+          15.9,
+          68.5
+        ],
+        "secs": 8.2
+      },
+      "rev": {
+        "from": "D_shed_w",
+        "to": "D",
+        "len": 13.2,
+        "reached": false,
+        "minDist": 8.61,
+        "best": [
+          16.6,
+          68.6
+        ],
+        "secs": 8.2
+      }
+    },
+    {
+      "edge": "D–D_e",
+      "staticHits": 5,
+      "tall": 0,
+      "fwd": {
+        "from": "D",
+        "to": "D_e",
+        "len": 26.8,
+        "reached": false,
+        "minDist": 14.69,
+        "best": [
+          31.9,
+          64.6
+        ],
+        "secs": 11.4
+      },
+      "rev": {
+        "from": "D_e",
+        "to": "D",
+        "len": 26.8,
+        "reached": false,
+        "minDist": 14.4,
+        "best": [
+          32.1,
+          64.4
+        ],
+        "secs": 11.5
+      }
+    },
+    {
+      "edge": "E_s–E_e",
+      "staticHits": 6,
+      "tall": 0,
+      "fwd": {
+        "from": "E_s",
+        "to": "E_e",
+        "len": 30.5,
+        "reached": false,
+        "minDist": 18.19,
+        "best": [
+          115.8,
+          -1.6
+        ],
+        "secs": 12.3
+      },
+      "rev": {
+        "from": "E_e",
+        "to": "E_s",
+        "len": 30.5,
+        "reached": false,
+        "minDist": 21.65,
+        "best": [
+          113,
+          0.5
+        ],
+        "secs": 12.3
+      }
+    }
+  ],
+  "errors": []
+}

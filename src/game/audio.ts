@@ -1,4 +1,5 @@
 import { clamp } from './math';
+import { visualRandom } from './visualRng';
 
 /**
  * 纯 Web Audio 合成音效（零外部音频素材）：
@@ -29,7 +30,7 @@ export class Sfx {
     const len = Math.floor(ctx.sampleRate * 1.2);
     const buf = ctx.createBuffer(1, len, ctx.sampleRate);
     const data = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    for (let i = 0; i < len; i++) data[i] = visualRandom() * 2 - 1;
     this.noiseBuf = buf;
   }
 
@@ -84,7 +85,7 @@ export class Sfx {
     const src = ctx.createBufferSource();
     src.buffer = this.noiseBuf!;
     src.loop = true;
-    src.playbackRate.value = 0.8 + Math.random() * 0.4;
+    src.playbackRate.value = 0.8 + visualRandom() * 0.4;
     const f = ctx.createBiquadFilter();
     f.type = filterType;
     f.frequency.setValueAtTime(freq, t);
@@ -97,7 +98,7 @@ export class Sfx {
     src.connect(f);
     f.connect(g);
     g.connect(this.panNode(pan));
-    src.start(t, Math.random() * 0.8);
+    src.start(t, visualRandom() * 0.8);
     src.stop(t + dur + 0.04);
   }
 
@@ -137,19 +138,19 @@ export class Sfx {
       if (att < 0.06) return;
       const t = this.t0();
       this.noiseBurst(t, 0.075, 0.32 * att, 'bandpass', 1150, 0.8, 480, pan);
-      this.tone(t, 'square', 130 + Math.random() * 30, 52, 0.055, 0.16 * att, pan);
+      this.tone(t, 'square', 130 + visualRandom() * 30, 52, 0.055, 0.16 * att, pan);
       return;
     }
     if (!this.ready('gun', 18)) return;
     const t = this.t0();
     if (kind === 'rifle') {
-      this.noiseBurst(t, 0.085, 0.42, 'bandpass', 1900 + Math.random() * 300, 0.7, 650);
+      this.noiseBurst(t, 0.085, 0.42, 'bandpass', 1900 + visualRandom() * 300, 0.7, 650);
       this.noiseBurst(t, 0.028, 0.26, 'highpass', 3400, 0.6);
-      this.tone(t, 'square', 165 + Math.random() * 25, 56, 0.07, 0.24);
+      this.tone(t, 'square', 165 + visualRandom() * 25, 56, 0.07, 0.24);
     } else {
-      this.noiseBurst(t, 0.1, 0.46, 'bandpass', 2500 + Math.random() * 300, 0.8, 800);
+      this.noiseBurst(t, 0.1, 0.46, 'bandpass', 2500 + visualRandom() * 300, 0.8, 800);
       this.noiseBurst(t, 0.03, 0.3, 'highpass', 4000, 0.6);
-      this.tone(t, 'square', 230 + Math.random() * 20, 70, 0.065, 0.28);
+      this.tone(t, 'square', 230 + visualRandom() * 20, 70, 0.065, 0.28);
     }
   }
 
@@ -252,6 +253,15 @@ export class Sfx {
     this.noiseBurst(t, 0.2, 0.26, 'bandpass', 750, 1.4, 2300);
   }
 
+  /** WOBBLE-017：RPG 发射——低频“嗵”+ 喷气噪声 */
+  rocketLaunch(): void {
+    if (!this.ready('rocket', 70)) return;
+    const t = this.t0();
+    this.tone(t, 'sawtooth', 150, 46, 0.16, 0.32);
+    this.noiseBurst(t, 0.22, 0.4, 'bandpass', 520, 0.7, 1900);
+    this.noiseBurst(t, 0.05, 0.2, 'highpass', 2600, 0.7);
+  }
+
   /** 敌方手雷引信滴答（越接近爆炸越急） */
   fuseTick(urgent = false): void {
     if (!this.ready('fuse', urgent ? 60 : 110)) return;
@@ -284,6 +294,42 @@ export class Sfx {
     if (!this.ready('ui', 40)) return;
     const t = this.t0();
     this.tone(t, 'triangle', 720, 920, 0.07, 0.2);
+  }
+
+  /** WOBBLE-015：载具引擎低鸣（玩家驾驶时持续；speedK 0..1 越高音调越高；下车/阵亡传 false 淡出） */
+  private engOsc: OscillatorNode | null = null;
+  private engGain: GainNode | null = null;
+  engine(active: boolean, speedK = 0): void {
+    const ctx = this.ctx;
+    const master = this.master;
+    if (!ctx || !master) return;
+    if (active) {
+      if (ctx.state === 'suspended') return;
+      if (!this.engOsc) {
+        const osc = ctx.createOscillator();
+        osc.type = 'sawtooth';
+        osc.frequency.value = 46;
+        const filt = ctx.createBiquadFilter();
+        filt.type = 'lowpass';
+        filt.frequency.value = 260;
+        const g = ctx.createGain();
+        g.gain.value = 0;
+        osc.connect(filt);
+        filt.connect(g);
+        g.connect(master);
+        osc.start();
+        this.engOsc = osc;
+        this.engGain = g;
+      }
+      const k = clamp(speedK, 0, 1);
+      const osc = this.engOsc;
+      const gain = this.engGain;
+      if (!osc || !gain) return;
+      osc.frequency.setTargetAtTime(44 + k * 66, ctx.currentTime, 0.09);
+      gain.gain.setTargetAtTime(0.035 + 0.05 * k, ctx.currentTime, 0.12);
+    } else if (this.engGain) {
+      this.engGain.gain.setTargetAtTime(0, ctx.currentTime, 0.1);
+    }
   }
 
   sting(win: boolean): void {

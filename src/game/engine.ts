@@ -94,33 +94,47 @@ export class Engine {
   private lockFailCount = 0;
   private lockTimer = 0;
   private wasLocked = false;
+  /** WOBBLE-005B：画质/性能——默认 DPR 上限 1.5、1024 阴影、30Hz 阴影更新、低帧时自适应降分辨率；?lowfx=1 关闭阴影/抗锯齿 */
+  private lowFx: boolean;
+  private dprCap: number;
+  private qualityScale = 1;
+  private adaptive: boolean;
+  private emaDt = 1 / 60;
+  private qualityTimer = 0;
+  /** 暂停时跳过渲染（DOM 暂停遮罩保留上一帧），避免暂停界面空转 GPU */
+  skipRender = false;
   /** 指针锁被用户按 Esc 解除时的回调（用于暂停） */
   onUnlock: (() => void) | null = null;
 
   constructor(public canvas: HTMLCanvasElement) {
-    this.noLock = new URLSearchParams(location.search).has('nolock');
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    const qp = new URLSearchParams(location.search);
+    this.noLock = qp.has('nolock');
+    this.lowFx = qp.has('lowfx');
+    this.adaptive = qp.get('adaptive') !== '0';
+    this.dprCap = this.lowFx ? 1 : 1.5;
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: !this.lowFx, powerPreference: 'high-performance' });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.dprCap));
+    this.renderer.shadowMap.enabled = !this.lowFx;
+    this.renderer.shadowMap.autoUpdate = false;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.06;
+    this.renderer.toneMappingExposure = 1.04;
 
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(0x9ac6e8);
-    this.scene.fog = new THREE.Fog(0xcadff0, 140, 430);
+    this.scene.background = new THREE.Color(0xb9d2e4);
+    this.scene.fog = new THREE.Fog(0xd8e0e2, 160, 480);
 
     this.camera = new THREE.PerspectiveCamera(BASE_FOV, 16 / 9, 0.08, 1400);
     this.camera.rotation.order = 'YXZ';
     this.scene.add(this.camera);
 
-    this.hemi = new THREE.HemisphereLight(0xf6ecd8, 0x627345, 1.25);
+    this.hemi = new THREE.HemisphereLight(0xe2edf4, 0x69715c, 1.18);
     this.scene.add(this.hemi);
 
-    this.sun = new THREE.DirectionalLight(0xffdfb0, 2.55);
-    this.sun.castShadow = true;
-    this.sun.shadow.mapSize.set(2048, 2048);
+    this.sun = new THREE.DirectionalLight(0xffd6a6, 2.58);
+    this.sun.castShadow = !this.lowFx;
+    this.sun.shadow.mapSize.set(1024, 1024);
     const sc = this.sun.shadow.camera;
     sc.near = 1;
     sc.far = 170;
@@ -165,11 +179,21 @@ export class Engine {
     return this.pointerLocked || this.fallbackAim || this.noLock;
   }
 
+  private targetPixelRatio(): number {
+    return Math.min(window.devicePixelRatio || 1, this.dprCap) * this.qualityScale;
+  }
+
+  private applyPixelRatio(): void {
+    this.renderer.setPixelRatio(this.targetPixelRatio());
+    this.renderer.setSize(window.innerWidth, Math.max(1, window.innerHeight), false);
+  }
+
   resize(): void {
     const w = window.innerWidth;
     const h = window.innerHeight;
     this.camera.aspect = w / Math.max(1, h);
     this.camera.updateProjectionMatrix();
+    this.renderer.setPixelRatio(this.targetPixelRatio());
     this.renderer.setSize(w, h, false);
     this.canvas.style.width = '100vw';
     this.canvas.style.height = '100vh';
@@ -207,18 +231,43 @@ export class Engine {
   }
 
   updateShadow(focus: THREE.Vector3): void {
-    this.sun.position.set(focus.x + 38, focus.y + 62, focus.z + 30);
+    // W003：降低太阳高度并偏西，形成斜向受光、檐下/桥腹冷影；阴影相机仍跟随玩家。
+    this.sun.position.set(focus.x + 46, focus.y + 52, focus.z + 38);
     this.sun.target.position.set(focus.x, focus.y, focus.z);
     this.sun.target.updateMatrixWorld();
   }
 
   start(onFrame: (realDt: number, time: number) => void): void {
     let last = performance.now();
+    let shadowTick = 0;
     const loop = (now: number) => {
-      const dt = Math.min(0.05, Math.max(0.0001, (now - last) / 1000));
+      const rawDt = Math.max(0.0001, (now - last) / 1000);
       last = now;
+      const dt = Math.min(0.05, rawDt);
       onFrame(dt, now / 1000);
-      this.renderer.render(this.scene, this.camera);
+      // 自适应分辨率：持续低于 ~38fps 时逐级降 DPR（最低 0.6×），高帧且未满档时缓慢回升；不改变模拟步长/AI 结果
+      if (this.adaptive && rawDt > 0.002 && rawDt < 0.25) {
+        this.emaDt = this.emaDt * 0.88 + rawDt * 0.12;
+        this.qualityTimer += rawDt;
+        if (this.qualityTimer >= 1.4) {
+          this.qualityTimer = 0;
+          if (this.emaDt > 0.026 && this.qualityScale > 0.6) {
+            this.qualityScale = Math.max(0.6, this.qualityScale - 0.12);
+            this.applyPixelRatio();
+          } else if (this.emaDt < 0.0175 && this.qualityScale < 1) {
+            this.qualityScale = Math.min(1, this.qualityScale + 0.06);
+            this.applyPixelRatio();
+          }
+        }
+      }
+      if (!this.skipRender) {
+        if (this.renderer.shadowMap.enabled) {
+          // 阴影 30Hz 更新（每 2 帧刷新一次），首帧必刷；降低一半 shadow pass 开销
+          shadowTick++;
+          this.renderer.shadowMap.needsUpdate = (shadowTick % 2 === 1);
+        }
+        this.renderer.render(this.scene, this.camera);
+      }
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);

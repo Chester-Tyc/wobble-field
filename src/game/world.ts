@@ -1025,6 +1025,33 @@ export interface CoverPoint {
   nz: number;
   /** R2.1：生成时按统一身体参照给出的静态保护分类（低掩体 crouch-safe / partial-body；高掩体 high-safe) */
   protection?: CoverPointProtection;
+  /** WOBBLE-016：该掩体点由哪个碰撞体生成（可破坏掩体用） */
+  srcCollider?: Collider;
+  /** WOBBLE-016：所属掩体已被打掉 → AI 不再把它当掩体 */
+  removed?: boolean;
+}
+
+/** WOBBLE-016：可破坏掩体（木箱 / 沙袋）——独立网格 + 可移除碰撞 + 可失效掩体点 */
+export interface DestructibleDef {
+  id: number;
+  kind: 'crate' | 'sandbag';
+  /** 中心点（y 为几何中心） */
+  x: number;
+  y: number;
+  z: number;
+  /** 视觉中心 y（破坏/恢复时用于复位） */
+  cy: number;
+  w: number;
+  h: number;
+  d: number;
+  color: number;
+  hp: number;
+  maxHp: number;
+  mesh: THREE.Mesh;
+  colliders: Collider[];
+  /** 由该掩体生成的掩体点索引 */
+  coverIdxs: number[];
+  destroyed: boolean;
 }
 
 export interface ExplosiveDef {

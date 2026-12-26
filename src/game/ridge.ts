@@ -1,11 +1,34 @@
-// WOBBLE-002A · 断岭边境（Ridge Frontier）· 山谷实景重建
-// 低模但完整：北岭主次峰+鞍部、西支脊山口、东采石场阶梯岩壁、南低地+铁路路基/涵洞、西岸村镇。
-// 地形高度同时进入网格、支撑、碰撞、视线、导航与桥板碰撞体。
+// WOBBLE-003 / WOBBLE-003A · 断岭边境环境美术与 C 桥战术纵深
+// W003A 允许局部重构 C 西段：南弯反坡观察肩、高路短冲坡肩、明确下沟便道断口与桥头掩体；旗点/桥板/主路网/24v24 不变。
+// 地形高度同时进入网格、支撑、碰撞、视线、导航与桥板碰撞体；W003 只改表面材质、贴花与依附既有实体的细节。
 import * as THREE from 'three';
 import { BLUE, RED, COLORS, type Team } from './config';
 import { clamp, lerp, smoothstep } from './math';
 import { BODY_REF, canStandFireAt, evaluateCoverAt, evaluateHighShield, evaluateLowShield, type CoverEval } from './cover';
 import { rayCollider, type Collider, type CoverPoint, type ExplosiveDef, type MapRect, type RayHit } from './world';
+
+/** W003 环境色：降低屋面/墙体饱和度，阵营蓝红只保留给旗帜、制服与少量军用标识。 */
+const W3 = {
+  terracotta: 0x76514b,
+  terracottaDark: 0x573f3b,
+  slateRoof: 0x536977,
+  slateRoofDark: 0x3e505c,
+  limeRoof: 0xc6beac,
+  dustBrick: 0x80645a,
+  oldPlaster: 0xd2c0a0,
+  roadDirt: 0xa08d70,
+  roadGravel: 0x80796c,
+  tireWear: 0x6f675b,
+  rockWarm: 0x88796a,
+  rockLight: 0xa08f78,
+  rockDark: 0x655f57,
+  steel: 0x7d8890,
+  steelDark: 0x56616a,
+  bridgeOchre: 0xb99a58,
+  warning: 0xd3b24d,
+  signInk: 0x3d3024,
+  signPaper: 0xd9c89f,
+} as const;
 
 export interface RidgePoint {
   id: 'A' | 'B' | 'C' | 'D' | 'E';
@@ -82,19 +105,19 @@ interface HouseDef {
 }
 const housePad = (x: number) => Math.round((mainRoadY(x) + 0.05) * 100) / 100;
 const townHousesRaw: Omit<HouseDef, 'padY'>[] = [
-  // 北排 5 栋
-  { id: 'N1', label: '北排红瓦仓房', x: -178, z: 22, w: 10, d: 8, floors: 1, open: false, front: 's', wall: COLORS.brick, roof: COLORS.roofRed },
-  { id: 'N2', label: '两坡蓝顶民居（前后门+可上楼）', x: -164, z: 18, w: 9, d: 8, floors: 2, open: true, front: 's', upperWindow: true, stairs: true, wall: 0xe3d3b8, roof: COLORS.roofBlue },
-  { id: 'N3', label: '北排灰泥店屋', x: -150, z: 16, w: 10, d: 8, floors: 1, open: false, front: 's', wall: 0xd8c3a2, roof: COLORS.roofRed },
-  { id: 'N4', label: '北排石基民居', x: -136, z: 17, w: 9, d: 7, floors: 1, open: false, front: 's', wall: 0xbfb6a6, roof: COLORS.roofWhite },
-  { id: 'N5', label: '街角蓝顶小屋', x: -124, z: 9, w: 8, d: 7, floors: 1, open: false, front: 's', wall: 0xd6c4a4, roof: COLORS.roofBlue },
+  // 北排 5 栋：维修车间、住家、货栈错落，屋面避免整排高饱和红蓝
+  { id: 'N1', label: '北排货运仓房', x: -178, z: 22, w: 10, d: 8, floors: 1, open: false, front: 's', wall: W3.dustBrick, roof: W3.terracotta },
+  { id: 'N2', label: '两坡灰蓝顶民居（前后门+可上楼）', x: -164, z: 18, w: 9, d: 8, floors: 2, open: true, front: 's', upperWindow: true, stairs: true, wall: 0xe0d0b3, roof: W3.slateRoof },
+  { id: 'N3', label: '北排山货货栈', x: -150, z: 16, w: 10, d: 8, floors: 1, open: false, front: 's', wall: W3.oldPlaster, roof: W3.terracotta },
+  { id: 'N4', label: '北排石基民居', x: -136, z: 17, w: 9, d: 7, floors: 1, open: false, front: 's', wall: 0xb9b0a0, roof: W3.limeRoof },
+  { id: 'N5', label: '街角邮驿小铺', x: -124, z: 9, w: 8, d: 7, floors: 1, open: false, front: 's', wall: 0xd2c09f, roof: W3.slateRoof },
   // 南排 4 栋
-  { id: 'S1', label: '南排红瓦民居（前后门穿行）', x: -174, z: 45, w: 10, d: 8, floors: 1, open: true, front: 'n', wall: COLORS.brick, roof: COLORS.roofRed },
-  { id: 'S2', label: '南排蓝顶瓦房', x: -158, z: 42, w: 10, d: 8, floors: 1, open: false, front: 'n', wall: 0xe0cfb4, roof: COLORS.roofBlue },
-  { id: 'S3', label: '南排灰石长屋', x: -143, z: 41, w: 9, d: 8, floors: 1, open: false, front: 'n', wall: 0xc8bfae, roof: COLORS.roofRed },
-  { id: 'S4', label: '南排白顶屋', x: -131, z: 35, w: 8, d: 7, floors: 1, open: false, front: 'n', wall: 0xd2b48c, roof: COLORS.roofWhite },
-  // C 西桥头院小楼（不另铺 pad，由桥头院 pad 承担）
-  { id: 'CG', label: '桥头值守小楼', x: -40.8, z: -6.8, w: 5, d: 4.0, floors: 1, open: false, front: 's', wall: 0xb7a78f, roof: COLORS.roofRed, noPad: true },
+  { id: 'S1', label: '南排旧砖民居（前后门穿行）', x: -174, z: 45, w: 10, d: 8, floors: 1, open: true, front: 'n', wall: W3.dustBrick, roof: W3.terracotta },
+  { id: 'S2', label: '南排灰蓝顶货栈', x: -158, z: 42, w: 10, d: 8, floors: 1, open: false, front: 'n', wall: 0xddccb0, roof: W3.slateRoof },
+  { id: 'S3', label: '南排灰石长屋', x: -143, z: 41, w: 9, d: 8, floors: 1, open: false, front: 'n', wall: 0xc3baa9, roof: W3.terracottaDark },
+  { id: 'S4', label: '南排旧灰顶屋', x: -131, z: 35, w: 8, d: 7, floors: 1, open: false, front: 'n', wall: 0xcdb08a, roof: W3.limeRoof },
+  // W003A：值守小屋移到南弯外侧，作为入弯地标而不是堵在桥前的黑块；不另铺 pad，由坡肩/院 pad 与自身基础接地。
+  { id: 'CG', label: '南弯坡肩值守小屋', x: -50.5, z: -21.0, w: 5, d: 4.0, floors: 1, open: false, front: 'n', wall: 0xc4b69d, roof: 0x8a8175, noPad: true },
 ];
 export const RIDGE_TOWN_HOUSES_DEF: HouseDef[] = townHousesRaw.map((h) => ({ ...h, padY: h.noPad ? 5.5 : housePad(h.x) }));
 export const RIDGE_TOWN_HOUSES = RIDGE_TOWN_HOUSES_DEF.filter((h) => !h.noPad);
@@ -105,6 +128,11 @@ export const RIDGE_PADS: PadDef[] = [
   { name: 'A_plaza', x: -149, z: 31, hw: 7.5, hd: 4.8, y: Math.round((mainRoadY(-149) + 0.08) * 100) / 100, feather: 3.2 },
   { name: 'repair_shop', x: -118, z: 34, hw: 6.6, hd: 7.5, y: 4.62, feather: 3.0 },
   { name: 'C_bridgehead', x: -24, z: -8, hw: 12.5, hd: 10.5, y: 5.5, feather: 3.0 },
+  // W003A：南弯反坡观察肩，给高路短停/观察和 B 支援路汇入留出稳定地面。
+  { name: 'C_approach_shoulder', x: -41, z: -10, hw: 8.5, hd: 7.0, y: 5.02, feather: 3.4 },
+  // WOBBLE-004：B 泵站山肩高路观察台（只俯视 C 院/桥面，不压低沟），及东岸集结/转场台地。
+  { name: 'C_high_shoulder', x: -50, z: -29, hw: 6.2, hd: 5.2, y: 8.4, feather: 3.8 },
+  { name: 'E_stage', x: 41, z: 17, hw: 7.0, hd: 5.5, y: 4.6, feather: 4.2 },
   { name: 'B_pump', x: -52, z: -83, hw: 14.5, hd: 12.0, y: 14.55, feather: 4.0 },
   { name: 'D_yard', x: 48, z: 82, hw: 19, hd: 13.5, y: 1.1, feather: 3.2 },
   { name: 'E_yard', x: 150, z: -24, hw: 15, hd: 13.0, y: 5.7, feather: 3.2 },
@@ -193,34 +221,51 @@ export function ridgeClampToPoly(x: number, z: number, margin = 0.6): { x: numbe
 /* ---------------- 主干道 / 支路 / 沟坡 ---------------- */
 export const RIDGE_MAIN_ROAD_PTS: [number, number][] = [
   [-226, 35], [-208, 35], [-194, 35], [-180, 33], [-168, 31], [-156, 28], [-145, 27], [-135, 28],
-  [-127, 23], [-119, 14], [-113, 5], [-105, -5], [-90, -11], [-74, -14], [-55, -15], [-36, -12],
-  [-26, -9], [-18, -4], [-15, -1], [0, 0], [15, 1], [26, 5], [40, 7.5], [58, 6], [78, 0],
+  [-127, 23], [-119, 14], [-113, 5], [-105, -5], [-90, -11], [-74, -14], [-55, -15], [-47, -13],
+  [-40, -9], [-33, -5], [-28, -5.8], [-23, -3.4], [-18, -1.8], [-15, -1], [0, 0], [15, 1], [26, 5], [40, 7.5], [58, 6], [78, 0],
   [98, -7], [118, -14], [136, -20], [150, -24], [172, -28], [205, -32], [230, -35],
 ];
 export const RIDGE_ROADS: { pts: [number, number][]; width: number; color?: number }[] = [
-  { pts: RIDGE_MAIN_ROAD_PTS, width: 5.8, color: 0x9e9688 },
+  { pts: RIDGE_MAIN_ROAD_PTS, width: 5.8, color: W3.roadDirt },
   // 北巷→B 泵站盘山路
-  { pts: [[-156, 10], [-164, -6], [-152, -24], [-134, -42], [-112, -58], [-88, -68], [-68, -77], [-52, -83]], width: 3.8, color: 0xb29b78 },
-  // B→C 南坡支援路
-  { pts: [[-52, -83], [-48, -64], [-55, -42], [-66, -22], [-56, -14], [-36, -12], [-26, -9]], width: 3.5, color: 0xb29b78 },
+  { pts: [[-156, 10], [-164, -6], [-152, -24], [-134, -42], [-112, -58], [-88, -68], [-68, -77], [-52, -83]], width: 3.8, color: W3.roadDirt },
+  // B 泵站→北岭山肩→C 北侧高路（WOBBLE-004：独立于西侧主路，只从高处侧射 C 院/桥面）
+  { pts: [[-52, -83], [-48, -64], [-55, -44], [-52, -34], [-47, -28], [-40, -21], [-32, -16], [-26, -11]], width: 3.4, color: W3.roadDirt },
+  // rd_w1 北侧登肩小径：中央小队也可从反斜坡后方爬升到 B 山肩高路（不在正面暴露拐入）
+  { pts: [[-76, -14], [-73, -27], [-66, -37], [-55, -44]], width: 2.3, color: 0x95866b },
   // B→鞍部→北岩壁→E 北线
-  { pts: [[-52, -83], [-34, -88], [-16, -97], [6, -102], [28, -94], [50, -82], [74, -68], [98, -58], [120, -48], [140, -36], [150, -24]], width: 3.5, color: 0xb8a17d },
+  { pts: [[-52, -83], [-34, -88], [-16, -97], [6, -102], [28, -94], [50, -82], [74, -68], [98, -58], [120, -48], [140, -36], [150, -24]], width: 3.5, color: 0x9a886d },
   // 西镇街口→南巷→南农桥→D 货场
-  { pts: [[-145, 27], [-148, 40], [-148, 52], [-138, 59], [-116, 66], [-88, 68], [-60, 62], [-36, 54], [-4, 48], [9.1, 48], [22, 48], [34, 62], [42, 73], [48, 82]], width: 3.8, color: 0xc0a67c },
+  { pts: [[-145, 27], [-148, 40], [-148, 52], [-138, 59], [-116, 66], [-88, 68], [-60, 62], [-36, 54], [-4, 48], [9.1, 48], [22, 48], [34, 62], [42, 73], [48, 82]], width: 3.8, color: 0x9a886d },
   // D 货场→铁路涵洞→南低地
   { pts: [[48, 82], [50, 94], [52, 102], [52, railZ(52)], [52, 124], [61, 140], [86, 136], [102, 120], [82, 96], [68, 80]], width: 3.4, color: 0xb39d79 },
   // 采石场坑底维护道（视觉土路）
-  { pts: [[150, -24], [154, -8], [162, 4], [166, 12]], width: 2.8, color: 0xc2b08d },
-  // 西岸低沟→桥下浅滩→东岸（步行窄道，视觉碎石）
-  { pts: [[-29, -14], [-20, -12], [-11, -10], [-5, -7], [-3.6, 0], [3.6, 0], [5, 7], [12, 10], [20, 12], [28, 13]], width: 2.4, color: 0x9f9177 },
+  { pts: [[150, -24], [154, -8], [162, 4], [166, 12]], width: 2.8, color: 0xa08f72 },
+  // WOBBLE-004：rd_w2 南侧冲沟便道（分兵后下沟，避开 C_out 与 C 院正面）→桥西侧坡道→桥下浅滩
+  { pts: [[-55, -15], [-57, -9], [-54, -1], [-47, 6], [-38, 11], [-28, 13], [-20, 11], [-17.2, 7], [-16.2, 2.2], [-15, -1]], width: 2.4, color: 0x9f9177 },
+  { pts: [[-20, 11], [-12.5, 6.5], [-3.6, 0], [3.6, 0], [5, 7], [15, 11], [28, 13]], width: 2.1, color: 0x978a70 },
+  // 东岸集结台→D 货场北向转场路（WOBBLE-004：失桥方可经 D/东岸侧翼转场）
+  { pts: [[28, 13], [41, 17], [47, 31], [50, 50], [46, 68], [48, 82]], width: 2.8, color: 0xa59476 },
+  // 东岸集结台→桥东院短接线（反绕/回撤）
+  { pts: [[41, 17], [34, 11], [25, 6]], width: 2.2, color: 0x9c8d72 },
 ];
 const MAIN_ROAD_BLEND_PTS = RIDGE_MAIN_ROAD_PTS;
 
 interface RampDef { name: string; pts: [number, number, number][]; hw: number; feather: number; }
 const RIDGE_RAMPS: RampDef[] = [
-  { name: 'ditch_w', pts: [[-29, -14, 5.45], [-15, -11, 3.2], [-5, -7, CANAL_SHELF_Y], [-3.6, 0, -0.42]], hw: 3.0, feather: 3.8 },
-  { name: 'ditch_e', pts: [[3.6, 0, -0.42], [5, 7, CANAL_SHELF_Y], [15, 11, 3.2], [29, 13, 5.6]], hw: 3.0, feather: 3.8 },
-  { name: 'B_south', pts: [[-52, -83, 14.55], [-50, -68, 12.2], [-52, -56, 9.0], [-55, -42, 6.6], [-62, -24, 5.0], [-56, -14, 4.7], [-36, -12, 5.0]], hw: 3.4, feather: 4.0 },
+  // WOBBLE-004：rd_w2 南侧冲沟下切（低路主段），低地 1.1m 与 C 台地 5.5m 形成天然遮挡
+  { name: 'C_low_gully', pts: [[-55, -14.2, 4.72], [-57, -9, 3.5], [-54, -1, 1.65], [-47, 6, 1.15], [-38, 11, 1.1], [-28, 13, 1.08], [-20, 11, 1.08]], hw: 2.8, feather: 3.4 },
+  // 低路分叉：桥下浅滩绕后
+  { name: 'C_low_ford', pts: [[-20, 11, 1.08], [-13, 7, 1.0], [-8, 4.2, 0.35], [-3.6, 0, -0.42]], hw: 2.2, feather: 2.8 },
+  // 低路分叉：桥西侧坡道，出口直抵 C_bridge_w / 桥侧，不入 C_out
+  { name: 'C_low_ascent', pts: [[-20, 11, 1.08], [-17.2, 7, 2.1], [-16.2, 2.2, 4.05], [-15.2, -1, 5.5]], hw: 2.1, feather: 2.6 },
+  { name: 'ditch_e', pts: [[3.6, 0, -0.42], [5, 7, CANAL_SHELF_Y], [15, 11, 3.2], [29, 13, 5.5]], hw: 3.0, feather: 3.8 },
+  // WOBBLE-004：rd_w1 北侧登肩小径（与 B 泵站南坡在 high_bend 汇合）
+  { name: 'C_high_west', pts: [[-76, -14, 4.8], [-73, -27, 5.65], [-66, -37, 6.45], [-55, -44, 7.0]], hw: 2.4, feather: 3.0 },
+  // WOBBLE-004：B 泵站山肩高路（8.4m 观察台→北坡下切→C 北门），与低沟空间分离
+  { name: 'C_high', pts: [[-52, -83, 14.55], [-50, -74, 13.4], [-48, -64, 12.2], [-55, -44, 7.0], [-52, -34, 8.2], [-47, -28, 8.4], [-40, -21, 7.0], [-32, -16, 5.65], [-26, -11, 5.5]], hw: 3.0, feather: 3.8 },
+  // WOBBLE-004：东岸集结台（E_stage 4.6m）→D 货场北向转场坡
+  { name: 'east_flank', pts: [[46, 68, 1.1], [50, 50, 1.3], [47, 31, 1.45], [41, 17, 4.6], [36, 10, 5.4], [25, 6, 5.5]], hw: 3.0, feather: 3.8 },
   { name: 'B_west', pts: [[-156, 10, 3.55], [-164, -6, 4.0], [-152, -24, 4.6], [-134, -42, 5.0], [-112, -58, 5.4], [-88, -68, 6.2], [-72, -76, 9.2], [-60, -81, 13.0], [-52, -83, 14.55]], hw: 3.2, feather: 3.8 },
   { name: 'north_flank', pts: [[-52, -83, 14.55], [-34, -88, 14.2], [-16, -97, 14.8], [6, -102, 16.5], [28, -94, 12.4], [50, -82, 8.4], [74, -68, 6.4], [98, -58, 5.8], [120, -48, 5.7], [140, -36, 5.7], [150, -24, 5.7]], hw: 3.4, feather: 4.2 },
 ];
@@ -376,15 +421,19 @@ export const RIDGE_VANGUARD = [
 export const RIDGE_INITIAL_CONTROL = [1, 0, 0, 0, -1];
 export const RIDGE_TOWER = { x: -185, z: 9, baseY: ptY(-185, 9), height: 19.5, antenna: 3.2 };
 
-/* ---------------- 导航图 ---------------- */
+/* ---------------- 导航图（WOBBLE-004：西侧三路、东侧集结/反绕、D 货场转场） ---------------- */
 const RIDGE_NAV_DEF: [string, number, number][] = [
   ['W_base', -226, 35], ['W_gate', -210, 35], ['W_ent', -197, 35],
   ['town_w', -186, 34], ['town_sw', -178, 33], ['town_mid', -164, 30], ['town_ce', -152, 28.5],
   ['A', -148, 31], ['town_c2', -142, 27], ['town_e1', -132, 25], ['town_e2', -123, 18],
   ['pass_w', -116, 10], ['pass_cut', -107, 0], ['pass_e', -93, -10],
-  ['rd_w1', -76, -14], ['rd_w2', -55, -15], ['rd_w3', -36, -12], ['C_out', -27, -10],
+  ['rd_w1', -76, -14], ['high_foot', -73, -27], ['high_switch', -66, -37], ['rd_w2', -55, -15],
+  // 正面：rd_w2→反斜坡肩→前沿胸墙/岩体→C_out→C（短，暴露于桥面）
+  ['front_berm', -47, -11.5], ['rd_w3', -40, -9], ['front_trench', -35.5, -5.5], ['C_out', -30, -7],
   ['C', -24, -8], ['C_bridge_w', -15, -1], ['C_mid', 0, 0], ['C_bridge_e', 15, 1],
-  ['C_yard_e', 25, 6], ['rd_e1', 40, 7.5], ['rd_e2', 58, 6], ['rd_e3', 78, 0], ['rd_e4', 98, -7],
+  // 东岸集结台（4.6m）与东院、D 货场北向转场路
+  ['C_yard_e', 25, 6], ['east_stage', 41, 17], ['east_service_2', 47, 31], ['east_service_1', 50, 50],
+  ['rd_e1', 40, 7.5], ['rd_e2', 58, 6], ['rd_e3', 78, 0], ['rd_e4', 98, -7],
   ['rd_e5', 118, -14], ['E_w', 136, -20], ['E', 150, -24], ['E_e', 172, -28],
   ['E_base_w', 206, -33], ['E_base', 230, -35],
   // 北巷/屋内/后院
@@ -394,10 +443,11 @@ const RIDGE_NAV_DEF: [string, number, number][] = [
   ['S_alley_w', -186, 56], ['S1_back', -174, 54], ['S1_in', -174, 45], ['S1_front', -174, 39.5],
   ['S2_s', -158, 50], ['S3_s', -143, 49], ['S_alley_e', -122, 52], ['alley_gap', -150, 38], ['south_lane', -148, 52],
   ['Shop_front', -118, 24], ['Shop_in', -118, 33], ['Shop_back', -118, 41],
-  // 北线 B
+  // 北线 B 与 WOBBLE-004 高路：B_s→high_bend→...→high_gate→C
   ['n_toB_1', -164, -6], ['n_toB_2', -152, -24], ['n_toB_3', -134, -42], ['n_toB_4', -112, -58],
   ['n_toB_5', -88, -68], ['n_toB_6', -68, -77], ['B_w_gate', -62, -82], ['B', -52, -82],
-  ['B_s', -48, -64], ['B_c1', -55, -42], ['B_c2', -66, -22], ['B_c3', -56, -14], ['B_c4', -36, -12],
+  ['B_s', -48, -64], ['high_bend', -55, -44], ['high_shoulder', -52, -34], ['high_obs', -47, -28],
+  ['high_cut', -40, -21], ['high_gate', -32, -16],
   ['B_e', -34, -88], ['n_sad1', -16, -97], ['n_sad2', 6, -102], ['n_e1', 28, -94], ['n_e2', 50, -82],
   ['n_e3', 74, -68], ['n_e4', 98, -58], ['n_e5', 120, -48], ['n_e6', 140, -36], ['E_n', 150, -36],
   // 南线 & 铁路涵洞
@@ -406,20 +456,27 @@ const RIDGE_NAV_DEF: [string, number, number][] = [
   ['D_nw', 34, 62], ['D_w', 30, 68], ['D', 45, 82], ['D_n', 46, 68], ['D_e', 68, 80], ['D_s', 50, 95],
   ['cul_n', 52, 101], ['cul', 52, RIDGE_CULVERT.z], ['cul_s', 52, 124], ['south_flank', 61, 140],
   ['south_flank_e', 86, 136], ['south_flank2', 102, 120], ['D_seast', 82, 96],
-  // 桥下低沟（西坡→浅滩→东坡）
-  ['ditch_w_top', -29, -14], ['ditch_ramp_w', -15, -11], ['ditch_w', -5, -7], ['ford_w', -3.6, 0],
-  ['ford_e', 3.6, 0], ['ditch_e', 5, 7], ['ditch_ramp_e', 15, 11], ['ditch_e_top', 28, 13],
+  // 西侧低沟（WOBBLE-004：rd_w2 南侧冲沟→低地遮蔽段→桥西侧坡道/浅滩分叉）
+  ['low_entry', -57, -9], ['low_descent', -54, -1], ['low_floor_w', -47, 6], ['low_bend_w', -38, 11],
+  ['low_bend', -28, 13], ['low_bend_e', -20, 11], ['low_ascent', -17.2, 7], ['bridge_side_w', -16.2, 2.2],
+  ['low_ford', -12.5, 6.5], ['ford_w', -3.6, 0], ['ford_e', 3.6, 0],
+  ['ditch_e', 5, 7], ['ditch_ramp_e', 15, 11], ['ditch_e_top', 28, 13],
 ];
 const RIDGE_NAV_EDGE_LABELS: [string, string][] = [
-  // 西基地/主街/山口/东基地主链
+  // 西基地/主街/山口/正面/桥链与主路东链
   ['W_base', 'W_gate'], ['W_gate', 'W_ent'], ['W_ent', 'town_w'], ['town_w', 'town_sw'], ['town_sw', 'town_mid'],
   ['town_mid', 'town_ce'], ['town_ce', 'A'], ['A', 'town_c2'], ['town_ce', 'town_c2'], ['town_c2', 'town_e1'],
   ['town_e1', 'town_e2'], ['town_e2', 'pass_w'], ['pass_w', 'pass_cut'], ['pass_cut', 'pass_e'],
-  ['pass_e', 'rd_w1'], ['rd_w1', 'rd_w2'], ['rd_w2', 'rd_w3'], ['rd_w3', 'C_out'], ['C_out', 'C'],
-  ['C', 'C_bridge_w'], ['C_out', 'C_bridge_w'], ['C_bridge_w', 'C_mid'], ['C_mid', 'C_bridge_e'],
+  ['pass_e', 'rd_w1'], ['rd_w1', 'high_foot'], ['high_foot', 'high_switch'], ['high_switch', 'high_bend'],
+  ['rd_w1', 'rd_w2'], ['rd_w2', 'front_berm'], ['front_berm', 'rd_w3'],
+  ['rd_w3', 'front_trench'], ['front_trench', 'C_out'], ['C_out', 'C'],
+  ['C', 'C_bridge_w'], ['C_bridge_w', 'C_mid'], ['C_mid', 'C_bridge_e'],
   ['C_bridge_e', 'C_yard_e'], ['C_yard_e', 'rd_e1'], ['rd_e1', 'rd_e2'], ['rd_e2', 'rd_e3'],
   ['rd_e3', 'rd_e4'], ['rd_e4', 'rd_e5'], ['rd_e5', 'E_w'], ['E_w', 'E'], ['E', 'E_e'],
   ['E_e', 'E_base_w'], ['E_base_w', 'E_base'],
+  // 东岸集结台与转场/反绕支线
+  ['rd_e1', 'east_stage'], ['east_stage', 'C_yard_e'], ['east_stage', 'ditch_e_top'],
+  ['D_n', 'east_service_1'], ['east_service_1', 'east_service_2'], ['east_service_2', 'east_stage'],
   // 北巷
   ['town_w', 'N_alley_w'], ['N_alley_w', 'N1_n'], ['N1_n', 'N2_n'], ['N2_n', 'N_alley_1'], ['town_mid', 'N2_e'], ['N2_e', 'N_alley_1'], ['N_alley_1', 'N3_n'],
   ['N3_n', 'N4_n'], ['N4_n', 'N5_n'], ['N5_n', 'n_exit'], ['n_exit', 'pass_w'], ['n_exit', 'town_e2'],
@@ -429,10 +486,11 @@ const RIDGE_NAV_EDGE_LABELS: [string, string][] = [
   ['south_lane', 'alley_gap'], ['alley_gap', 'town_ce'], ['town_e1', 'Shop_front'], ['town_e2', 'Shop_front'], ['Shop_back', 'south_w0'],
   ['Shop_front', 'Shop_in'], ['Shop_back', 'S_alley_e'], ['S_alley_e', 'S3_s'],
   ['S_alley_e', 'south_w0'],
-  // 北线 B 与 B↔C、B↔鞍部↔E
+  // 北线 B 与高路 C_north（独立于低沟/西主路）
   ['N_alley_1', 'n_toB_1'], ['n_toB_1', 'n_toB_2'], ['n_toB_2', 'n_toB_3'], ['n_toB_3', 'n_toB_4'],
   ['n_toB_4', 'n_toB_5'], ['n_toB_5', 'n_toB_6'], ['n_toB_6', 'B_w_gate'], ['B_w_gate', 'B'],
-  ['B', 'B_s'], ['B_s', 'B_c1'], ['B_c1', 'B_c2'], ['B_c2', 'B_c3'], ['B_c3', 'B_c4'], ['B_c4', 'rd_w3'],
+  ['B', 'B_s'], ['B_s', 'high_bend'], ['high_bend', 'high_shoulder'], ['high_shoulder', 'high_obs'],
+  ['high_obs', 'high_cut'], ['high_cut', 'high_gate'], ['high_gate', 'C'],
   ['B', 'B_e'], ['B_e', 'n_sad1'], ['n_sad1', 'n_sad2'], ['n_sad2', 'n_e1'], ['n_e1', 'n_e2'],
   ['n_e2', 'n_e3'], ['n_e3', 'n_e4'], ['n_e4', 'n_e5'], ['n_e5', 'n_e6'], ['n_e6', 'E_n'], ['E_n', 'E'],
   // 南线/南农桥/D
@@ -442,10 +500,29 @@ const RIDGE_NAV_EDGE_LABELS: [string, string][] = [
   ['D', 'D_e'], ['D', 'D_s'], ['D_s', 'cul_n'], ['cul_n', 'cul'], ['cul', 'cul_s'], ['cul_s', 'south_flank'],
   ['south_flank', 'south_flank_e'], ['south_flank_e', 'south_flank2'], ['south_flank2', 'D_seast'],
   ['D_seast', 'D_e'], ['D_e', 'D'], ['D', 'D_nw'], ['D', 'D_w'],
-  // 桥下低沟
-  ['C_out', 'ditch_w_top'], ['ditch_w_top', 'ditch_ramp_w'], ['ditch_ramp_w', 'ditch_w'], ['ditch_w', 'ford_w'],
-  ['ford_w', 'ford_e'], ['ford_e', 'ditch_e'], ['ditch_e', 'ditch_ramp_e'], ['ditch_ramp_e', 'ditch_e_top'],
-  ['ditch_e_top', 'C_yard_e'], ['ditch_e_top', 'rd_e1'],
+  // WOBBLE-004 西侧低沟：rd_w2 分兵→沟底遮蔽→桥西坡道/浅滩分叉
+  ['rd_w2', 'low_entry'], ['low_entry', 'low_descent'], ['low_descent', 'low_floor_w'],
+  ['low_floor_w', 'low_bend_w'], ['low_bend_w', 'low_bend'], ['low_bend', 'low_bend_e'],
+  ['low_bend_e', 'low_ascent'], ['low_ascent', 'bridge_side_w'], ['bridge_side_w', 'C'], ['bridge_side_w', 'C_bridge_w'],
+  ['low_bend_e', 'low_ford'], ['low_ford', 'ford_w'], ['ford_w', 'ford_e'], ['ford_e', 'ditch_e'],
+  ['ditch_e', 'ditch_ramp_e'], ['ditch_ramp_e', 'ditch_e_top'],
+];
+/** WOBBLE-004：C 点按阵营实际基地方向的路线候选（胜率/拥堵/伤情评分后选一条）。 */
+export interface RidgeApproachSpec {
+  key: string; label: string; kind: 'front' | 'low' | 'high' | 'flank' | 'transfer';
+  entryName: string; side: 'west' | 'east'; requiresEastRear?: boolean; risk: number;
+}
+export const RIDGE_C_APPROACH_SPECS: RidgeApproachSpec[] = [
+  // 西基地阵营：正面反斜坡 / 冲沟低路 / B 山肩高路 / D 货场东岸转场（仅已在东岸南段）
+  { key: 'c_front', label: '反斜坡正面', kind: 'front', entryName: 'front_trench', side: 'west', risk: 0.9 },
+  { key: 'c_low', label: '冲沟低路', kind: 'low', entryName: 'bridge_side_w', side: 'west', risk: 0.15 },
+  { key: 'c_high', label: 'B 山肩高路', kind: 'high', entryName: 'high_gate', side: 'west', risk: 0.45 },
+  { key: 'c_d_transfer', label: 'D 货场东岸转场', kind: 'transfer', entryName: 'east_stage', side: 'west', requiresEastRear: true, risk: 0.2 },
+  // 东基地阵营：桥东直攻 / 东沟浅滩反绕 / 东岸集结台侧翼 / D 货场转场
+  { key: 'c_e_direct', label: '桥东直攻', kind: 'front', entryName: 'C_yard_e', side: 'east', risk: 0.8 },
+  { key: 'c_e_ford', label: '东沟浅滩反绕', kind: 'low', entryName: 'ditch_e_top', side: 'east', risk: 0.2 },
+  { key: 'c_e_stage', label: '东岸集结台侧翼', kind: 'flank', entryName: 'east_stage', side: 'east', risk: 0.3 },
+  { key: 'c_e_d_transfer', label: 'D 货场转场', kind: 'transfer', entryName: 'east_service_1', side: 'east', requiresEastRear: true, risk: 0.2 },
 ];
 const NODES = RIDGE_NAV_DEF.map(([, x, z]) => ({ x, z }));
 const NODE_ID: Record<string, number> = {};
@@ -453,16 +530,17 @@ RIDGE_NAV_DEF.forEach(([n], i) => { NODE_ID[n] = i; });
 const EDGES: [number, number][] = RIDGE_NAV_EDGE_LABELS.map(([a, b]) => [NODE_ID[a], NODE_ID[b]]);
 const idList = (labels: string[]) => labels.map((l) => NODE_ID[l]);
 const DECK_NODES = new Set(['C_bridge_w', 'C_mid', 'C_bridge_e', 'sb_w', 'sb_mid', 'sb_e']);
+const DECK_NODE_SET = new Set(idList([...DECK_NODES]));
 
 export const RIDGE_NAV_DEFS = RIDGE_NAV_DEF;
 export const RIDGE_POINT_NODE = idList(['A', 'B', 'C', 'D', 'E']);
 export const RIDGE_ENTRY_LANES: number[][][] = [
   // A 西镇：北巷 / 主街西口 / 镇东口与南巷
   [idList(['N1_n', 'N_alley_1', 'N3_n']), idList(['A', 'town_ce', 'town_c2']), idList(['town_e1', 'Shop_front', 'S3_s'])],
-  // B 泵站：北线盘山路 / 南坡 / 鞍部东侧
-  [idList(['B_w_gate', 'n_toB_6']), idList(['B_s', 'B_c1', 'B_c4']), idList(['B_e', 'n_sad1'])],
-  // C 桥头院：正门/主街 / 桥面与东岸 / 桥下低沟
-  [idList(['C_out', 'rd_w3']), idList(['C_yard_e', 'C_bridge_e', 'rd_e1']), idList(['ditch_w', 'ditch_e', 'ford_w', 'ford_e'])],
+  // B 泵站：北线盘山路 / 鞍部东侧 / B 南坡（高路起点）
+  [idList(['B_w_gate', 'n_toB_6']), idList(['B_e', 'n_sad1']), idList(['B_s'])],
+  // C 桥头院：正面反斜坡 / 桥西侧坡与东岸集结台 / 冲沟低路与东沟浅滩（阵营方向由 RIDGE_C_APPROACH_SPECS 细分）
+  [idList(['front_trench', 'front_berm']), idList(['bridge_side_w', 'east_stage', 'C_yard_e']), idList(['low_bend_e', 'low_ford', 'ditch_e_top'])],
   // D 南货场：南农桥 / 西北场口 / 铁路涵洞
   [idList(['D_nw', 'sb_e']), idList(['D_w', 'D_n', 'D_e']), idList(['D_s', 'cul_n', 'cul_s'])],
   // E 采石料场：西主路 / 北线山口 / 东入口
@@ -475,6 +553,7 @@ export function ridgeNavEdgeList(): { a: string; b: string; ax: number; az: numb
 export function ridgeNavNodeList(): { name: string; x: number; z: number }[] {
   return RIDGE_NAV_DEF.map(([name, x, z]) => ({ name, x, z }));
 }
+export function ridgeNavIndex(name: string): number { return NODE_ID[name] ?? -1; }
 
 let NAV_VALID: boolean[] | null = null;
 function edgeKey(a: number, b: number): string { return a < b ? `${a}:${b}` : `${b}:${a}`; }
@@ -488,7 +567,7 @@ export function ridgeNearestNav(x: number, z: number, maxD = 80): number {
   }
   return best;
 }
-function findPathLegal(from: number, to: number, avoid?: Set<string>): number[] | null {
+function findPathLegal(from: number, to: number, avoid?: Set<string>, forbidNode = -1, banDeck = false): number[] | null {
   const N = NODES.length;
   const dist = new Array<number>(N).fill(Infinity);
   const prev = new Array<number>(N).fill(-1);
@@ -505,7 +584,9 @@ function findPathLegal(from: number, to: number, avoid?: Set<string>): number[] 
       if (avoid && avoid.has(edgeKey(EDGES[e][0], EDGES[e][1]))) continue;
       const [a, b] = EDGES[e];
       const v = a === u ? b : b === u ? a : -1;
-      if (v < 0 || used[v]) continue;
+      if (v < 0 || used[v] || v === forbidNode) continue;
+      // WOBBLE-005A：桥下（低沟/浅滩）单位寻路禁走桥面节点，避免同 xz 投影被吸到上层桥面
+      if (banDeck && DECK_NODE_SET.has(v)) continue;
       const w = Math.hypot(NODES[a].x - NODES[b].x, NODES[a].z - NODES[b].z);
       if (dist[u] + w < dist[v]) { dist[v] = dist[u] + w; prev[v] = u; }
     }
@@ -516,33 +597,53 @@ function findPathLegal(from: number, to: number, avoid?: Set<string>): number[] 
   path.reverse();
   return path[0] === from ? path : null;
 }
-function nearestReachable(x: number, z: number, to: number, avoid?: Set<string>): number {
+function nearestReachable(x: number, z: number, to: number, avoid?: Set<string>, forbidNode = -1, banDeck = false): number {
   const order = NODES.map((n, i) => ({ i, d: Math.hypot(n.x - x, n.z - z) })).sort((a, b) => a.d - b.d);
   for (const o of order) {
     if (o.d > 110) break;
     if (o.i === to && o.d > 6 && NODES.length > 1) continue;
-    if (findPathLegal(o.i, to, avoid)) return o.i;
+    if (o.i === forbidNode) continue;
+    if (banDeck && DECK_NODE_SET.has(o.i)) continue;
+    if (findPathLegal(o.i, to, avoid, forbidNode, banDeck)) return o.i;
   }
   return -1;
 }
-export function ridgeGetPathToPoint(x: number, z: number, pointIdx: number, entry?: number, avoid?: Set<string>): { x: number; z: number }[] {
+export function ridgeGetPathToPoint(x: number, z: number, pointIdx: number, entry?: number, avoid?: Set<string>, refY?: number): { x: number; z: number; deck?: boolean }[] {
   const dest = RIDGE_POINT_NODE[pointIdx];
   if (dest === undefined) return [];
-  const toPts = (ns: number[]) => ns.map((n) => ({ x: NODES[n].x, z: NODES[n].z }));
+  const toPts = (ns: number[]) => ns.map((n) => ({ x: NODES[n].x, z: NODES[n].z, deck: DECK_NODE_SET.has(n) }));
+  const deckHere = ridgeBridgeSurface(x, z);
+  // refY 为当前单位脚底真实高度：只有确实在桥板下层（浅滩/桥下低沟）才禁走桥面节点；桥上或普通地面不受影响。
+  // 另外低沟/桥侧入口（东沟浅滩 ditch_e_top、西桥侧 bridge_side_w）整条路由强制走地面层，避免贴近桥头时被最近桥面节点吸上桥。
+  const entryName = entry !== undefined ? (RIDGE_NAV_DEF[entry]?.[0] ?? '') : '';
+  const forceGroundEntry = entryName === 'ditch_e_top' || entryName === 'bridge_side_w';
+  const banDeck = forceGroundEntry || (deckHere !== null && refY !== undefined && refY < deckHere - 1.5);
   if (entry !== undefined && entry !== dest) {
-    const from = nearestReachable(x, z, entry, avoid);
+    const destN = NODES[dest];
+    const entryN = NODES[entry];
+    const unitDistC = Math.hypot(x - destN.x, z - destN.z);
+    const entryDistC = Math.hypot(entryN.x - destN.x, entryN.z - destN.z);
+    // WOBBLE-004A：单位已经越过入口/贴近 C（比入口更靠近旗点）时直接回 C，禁止先折返到入口再回来
+    // （桥东/桥西过桥后若重算路径会出现在 C_yard_e↔桥面之间来回踱步、始终不进圈）。
+    if (unitDistC < entryDistC - 2 || unitDistC < 26) {
+      const fDirect = nearestReachable(x, z, dest, avoid, -1, banDeck);
+      if (fDirect >= 0) {
+        const pDirect = findPathLegal(fDirect, dest, avoid, -1, banDeck);
+        if (pDirect) return toPts(pDirect);
+      }
+    }
+    // WOBBLE-004：先到“阵营入口节点”的腿禁止经过目标旗点节点，避免路径穿过 C 再折返/被截断。
+    const from = nearestReachable(x, z, entry, avoid, dest, banDeck);
     if (from < 0) return [];
-    const a = findPathLegal(from, entry, avoid);
+    const a = findPathLegal(from, entry, avoid, dest, banDeck);
     if (!a) return [];
-    const hit = a.indexOf(dest);
-    if (hit >= 0) return toPts(a.slice(0, hit + 1));
-    const b = findPathLegal(entry, dest, avoid);
+    const b = findPathLegal(entry, dest, avoid, -1, banDeck);
     if (!b) return [];
     return toPts(a.concat(b.slice(1)));
   }
-  const from = nearestReachable(x, z, dest, avoid);
+  const from = nearestReachable(x, z, dest, avoid, -1, banDeck);
   if (from < 0) return [];
-  const nodes = findPathLegal(from, dest, avoid);
+  const nodes = findPathLegal(from, dest, avoid, -1, banDeck);
   return nodes ? toPts(nodes) : [];
 }
 export function ridgeMudSlow(x: number, z: number): number {
@@ -601,6 +702,44 @@ export interface CoverPointAudit {
   note: string;
 }
 
+const w3SignTextureCache = new Map<string, THREE.CanvasTexture>();
+
+function getW3SignTexture(title: string, subtitle: string, bg: number, ink: number): THREE.CanvasTexture {
+  const key = `${title}|${subtitle}|${bg}|${ink}`;
+  const cached = w3SignTextureCache.get(key);
+  if (cached) return cached;
+  const canvas = document.createElement('canvas');
+  canvas.width = 768;
+  canvas.height = subtitle ? 256 : 192;
+  const ctx = canvas.getContext('2d')!;
+  const bgHex = `#${bg.toString(16).padStart(6, '0')}`;
+  const inkHex = `#${ink.toString(16).padStart(6, '0')}`;
+  ctx.fillStyle = bgHex;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  // 旧木板/油漆深浅变化：程序化、无外部资源。
+  ctx.fillStyle = 'rgba(70,48,30,0.10)';
+  for (let i = 0; i < 18; i++) ctx.fillRect((i * 97) % 768, (i * 43) % canvas.height, 120 + (i % 5) * 34, 3);
+  ctx.strokeStyle = 'rgba(61,48,36,0.72)';
+  ctx.lineWidth = 14;
+  ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+  ctx.fillStyle = inkHex;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `900 ${subtitle ? 82 : 92}px "Microsoft YaHei", "PingFang SC", sans-serif`;
+  ctx.fillText(title, canvas.width / 2, subtitle ? 102 : canvas.height / 2 + 4, 690);
+  if (subtitle) {
+    ctx.font = `700 38px "Microsoft YaHei", "PingFang SC", sans-serif`;
+    ctx.globalAlpha = 0.78;
+    ctx.fillText(subtitle, canvas.width / 2, 184, 690);
+    ctx.globalAlpha = 1;
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  w3SignTextureCache.set(key, tex);
+  return tex;
+}
+
 export class RidgeWorld {
   scene: THREE.Scene;
   colliders: Collider[] = [];
@@ -639,12 +778,15 @@ export class RidgeWorld {
     this.scene = scene;
     this.validateNav();
     this.buildTerrainMesh();
+    this.buildSkyDome();
     this.buildBackdrop();
     this.buildCanal();
     this.buildRail();
     this.buildRoads();
+    this.buildRoadWear();
     this.buildBridge();
     this.buildTownA();
+    this.buildTownNarrative();
     this.buildPumpB();
     this.buildFreightD();
     this.buildYardE();
@@ -914,6 +1056,7 @@ export class RidgeWorld {
     const pos = geo.attributes.position as THREE.BufferAttribute;
     const col = new Float32Array(pos.count * 3);
     const c = new THREE.Color();
+    const dryC = new THREE.Color(0x9a9567);
     const e = 2.0;
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i), z = pos.getZ(i) + (z0 + z1) / 2;
@@ -923,21 +1066,39 @@ export class RidgeWorld {
       const cd = canalDist(x, z);
       const qd = Math.hypot(x - RIDGE_QUARRY.x, z - RIDGE_QUARRY.z);
       const rz = Math.abs(z - railZ(x));
+      const passCut = x > -127 && x < -86 && z > -35 && z < 35;
+      const cApproach = x > -51 && x < -8 && z > -23 && z < 9;
+      const strata = 0.5 + 0.5 * Math.sin(y * 1.38 + x * 0.052 - z * 0.027 + Math.sin(z * 0.08) * 0.8 + Math.sin(x * 0.17 + z * 0.11) * 0.9);
       let hex = 0x77a65a;
-      if (cd < CANAL_WATER_HALF + 0.7) hex = 0x6e6c5c;
-      else if (cd < 6.8) hex = 0x8e876d;
+      if (cd < CANAL_WATER_HALF + 0.7) hex = 0x625f52;
+      else if (cd < 6.8) hex = 0x8e8068;
       else if (qd < 56 && x > 105) {
         const band = Math.floor((y + 4) / 2.2) % 2;
-        hex = band === 0 ? 0x9d907a : 0xaaa08d;
-      } else if (x >= RIDGE_RAIL.startX && rz < 8.8) hex = 0x777268;
-      else if (y > 27 || slope > 0.72) hex = 0x837f75;
-      else if (y > 15) hex = slope > 0.5 ? 0x8d897d : 0x6f8f55;
-      else if (z < -44) hex = slope > 0.45 ? 0x8c8577 : 0x5f884c;
+        hex = band === 0 ? 0x928574 : 0xa79b86;
+      } else if (x >= RIDGE_RAIL.startX && rz < 8.8) hex = 0x706b61;
+      else if (y > 27 || slope > 0.72) hex = strata > 0.52 ? W3.rockLight : W3.rockWarm;
+      else if (y > 15) hex = slope > 0.5 ? (strata > 0.5 ? 0x8d8375 : 0x746d62) : 0x6f8f55;
+      else if (z < -44) hex = slope > 0.45 ? 0x81786b : 0x5f884c;
       else if (z > 72) hex = 0x86a863;
-      else if (z < -8 && x > -135 && x < -85) hex = slope > 0.5 ? 0x8b8678 : 0x6e9156;
+      else if (z < -8 && x > -135 && x < -85) hex = slope > 0.5 ? 0x81776a : 0x6e9156;
+      // 山口切坡：岩层走向、坡脚碎石和冲刷暗沟只改顶点色，不改地形高度/碰撞。
+      if (passCut && (slope > 0.28 || y > 5.2)) {
+        const wash = Math.pow(0.5 + 0.5 * Math.sin(z * 0.42 + x * 0.18 + Math.sin(x * 0.11) * 1.7), 5);
+        hex = wash > 0.58 ? W3.rockDark : (strata > 0.56 ? 0x9a8874 : 0x766b5e);
+      }
+      // W003A 桥头冲刷沟/桥台坡肩：只在真实沟岸、陡坡和冲刷带露岩，普通坡肩保留草土，避免整面条纹秃山。
+      if (cApproach && (cd < 9.2 || slope > 0.42)) {
+        const erosion = Math.pow(0.5 + 0.5 * Math.sin(x * 0.55 - z * 0.31 + Math.sin(z * 0.21) * 1.4), 3);
+        hex = erosion > 0.62 ? 0x756e62 : (slope > 0.55 ? 0x8b806f : 0x9a8b6d);
+      }
       // 山脚/林带轻微色差（不是贴图，是低模顶点色）
-      const shade = 0.92 + 0.08 * ((Math.sin(x * 0.13) + Math.cos(z * 0.11)) * 0.5 + 0.5);
+      const shade = 0.90 + 0.10 * ((Math.sin(x * 0.13) + Math.cos(z * 0.11)) * 0.5 + 0.5);
       c.setHex(hex);
+      if (slope < 0.34 && y < 18 && cd > 7.2) {
+        const dryPatch = 0.5 + 0.5 * Math.sin(x * 0.071 + z * 0.043 + Math.sin(x * 0.017) * 2.2);
+        c.lerp(dryC, dryPatch * 0.10);
+      }
+      if (passCut && slope > 0.32) c.multiplyScalar(0.92 + strata * 0.13);
       col[i * 3] = c.r * shade; col[i * 3 + 1] = c.g * shade; col[i * 3 + 2] = c.b * shade;
     }
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
@@ -1052,14 +1213,16 @@ export class RidgeWorld {
 
   private roadSurfaceY(x: number, z: number): number {
     const b = ridgeBridgeSurface(x, z);
-    if (b !== null) return b + 0.055;
-    return ridgeGround(x, z) + 0.055;
+    // 略高于地形三角面，避免道路采样点之间的地形凸面穿透路面；仅视觉抬升，碰撞仍走原地面/桥体。
+    if (b !== null) return b + 0.08;
+    return ridgeGround(x, z) + 0.1;
   }
   private buildRoads(): void {
     const mat = new THREE.MeshLambertMaterial({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
     const pos: number[] = [], col: number[] = [], idx: number[] = [];
     let base = 0;
     const c = new THREE.Color();
+    const edgeGravel = new THREE.Color(W3.roadGravel);
     for (const road of RIDGE_ROADS) {
       const smooth = sampleSmoothRidge(road.pts, 3);
       for (let i = 0; i < smooth.length; i++) {
@@ -1069,18 +1232,24 @@ export class RidgeWorld {
         const dx = q.x - o.x, dz = q.z - o.z, l = Math.hypot(dx, dz) || 1;
         const nx = -dz / l, nz = dx / l;
         const hw = road.width / 2;
-        for (const s of [-1, 1]) {
+        for (const s of [-1, 0, 1]) {
           const x = p.x + nx * hw * s, z = p.z + nz * hw * s;
           pos.push(x, this.roadSurfaceY(x, z), z);
-          c.setHex(road.color ?? 0xb6a07d);
+          const edgeWear = Math.abs(s) * (0.34 + 0.06 * (0.5 + 0.5 * Math.sin(p.x * 0.31 + p.z * 0.17)));
+          c.setHex(road.color ?? 0xb6a07d).lerp(edgeGravel, edgeWear);
           col.push(c.r, c.g, c.b);
         }
         if (i < smooth.length - 1) {
-          const a = base + i * 2;
-          idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+          const a = base + i * 3;
+          idx.push(
+            a, a + 1, a + 3,
+            a + 1, a + 4, a + 3,
+            a + 1, a + 2, a + 4,
+            a + 2, a + 5, a + 4,
+          );
         }
       }
-      base += smooth.length * 2;
+      base += smooth.length * 3;
     }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -1092,34 +1261,150 @@ export class RidgeWorld {
     this.scene.add(mesh);
   }
 
+  /** W003：路面砂砾路肩与双向车辙；纯贴花薄片，不新增碰撞、导航或掩体。 */
+  private addRoadRibbon(points: { x: number; z: number }[], offset: number, width: number, color: number, lift: number, opacity = 1): void {
+    const pos: number[] = [], idx: number[] = [];
+    for (let i = 0; i < points.length; i++) {
+      const p = points[i];
+      const q = points[Math.min(points.length - 1, i + 1)];
+      const o = points[Math.max(0, i - 1)];
+      const dx = q.x - o.x, dz = q.z - o.z, l = Math.hypot(dx, dz) || 1;
+      const nx = -dz / l, nz = dx / l;
+      for (const s of [-1, 1]) {
+        const off = offset + s * width / 2;
+        const x = p.x + nx * off, z = p.z + nz * off;
+        pos.push(x, this.roadSurfaceY(x, z) + lift, z);
+      }
+      if (i < points.length - 1) {
+        const a = i * 2;
+        idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setIndex(idx);
+    geo.computeVertexNormals();
+    const mat = new THREE.MeshLambertMaterial({
+      color,
+      transparent: opacity < 1,
+      opacity,
+      depthWrite: opacity >= 1,
+      polygonOffset: true,
+      polygonOffsetFactor: -4,
+      polygonOffsetUnits: -4,
+      side: THREE.DoubleSide,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.receiveShadow = true;
+    this.scene.add(mesh);
+  }
+
+  private buildRoadWear(): void {
+    const smooth = sampleSmoothRidge(RIDGE_MAIN_ROAD_PTS, 3);
+    // 宽砂砾层在主路面下方，仅在两侧露出 0.7m 左右，形成压过的路肩。
+    this.addRoadRibbon(smooth, 0, 7.25, W3.roadGravel, -0.012);
+    // 车辙保持低对比，避免变成两条导向箭头；桥上伸缩缝仍由桥体几何表达。
+    this.addRoadRibbon(smooth, -0.92, 0.22, W3.tireWear, 0.028, 0.12);
+    this.addRoadRibbon(smooth, 0.92, 0.22, W3.tireWear, 0.028, 0.12);
+    // 山口段两侧排水暗痕：顺着弯道提示出口，不制造实体沟墙。
+    const pass = smooth.filter((p) => p.x > -124 && p.x < -86);
+    if (pass.length > 3) {
+      this.addRoadRibbon(pass, -3.05, 0.14, 0x5d5b50, 0.026, 0.10);
+      this.addRoadRibbon(pass, 3.05, 0.14, 0x5d5b50, 0.026, 0.10);
+    }
+  }
+
+  private buildSkyDome(): void {
+    // 渐变在穹顶顶点预算，避免软件渲染下全屏片元 shader 的 pow/smoothstep 开销。
+    const geo = new THREE.SphereGeometry(1150, 32, 18);
+    const top = new THREE.Color(0x86b1cf);
+    const horizon = new THREE.Color(0xdde4e2);
+    const low = new THREE.Color(0xccd5d2);
+    const warm = new THREE.Color(0xffd0a0);
+    const sunDir = new THREE.Vector3(0.55, 0.42, 0.42).normalize();
+    const colors: number[] = [];
+    const v = new THREE.Vector3();
+    const c = new THREE.Color();
+    const smooth = (x: number, a: number, b: number) => {
+      const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+      return t * t * (3 - 2 * t);
+    };
+    for (let i = 0; i < geo.attributes.position.count; i++) {
+      v.fromBufferAttribute(geo.attributes.position, i).normalize();
+      const h = THREE.MathUtils.clamp(v.y * 0.5 + 0.5, 0, 1);
+      if (h < 0.54) c.copy(low).lerp(horizon, smooth(h, 0.42, 0.54));
+      else c.copy(horizon).lerp(top, smooth(h, 0.54, 0.96));
+      const dot = Math.max(0, v.dot(sunDir));
+      c.lerp(warm, Math.pow(dot, 9) * 0.045 + Math.pow(dot, 58) * 0.16);
+      colors.push(c.r, c.g, c.b);
+    }
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+    const mat = new THREE.MeshBasicMaterial({
+      vertexColors: true,
+      side: THREE.BackSide,
+      depthWrite: false,
+      fog: false,
+    });
+    const dome = new THREE.Mesh(geo, mat);
+    dome.frustumCulled = false;
+    dome.renderOrder = -10;
+    this.scene.add(dome);
+  }
+
   private buildBridge(): void {
     // 主桥：真实 0.65m 厚桥板碰撞体，阻断上下层视线/子弹；桥腹保持通行
     const b = RIDGE_MAIN_BRIDGE;
     const top = b.deckY, bottom = top - b.slabThickness;
     const minX = b.x - b.halfW, maxX = b.x + b.halfW, minZ = b.z - b.halfL, maxZ = b.z + b.halfL;
     // 桥板（碰撞+视觉）
-    this.addBoxBounds(minX, maxX, minZ, maxZ, bottom, top, COLORS.concrete, { shadow: true });
-    this.addBoxBounds(minX, maxX, minZ, maxZ, top, top + 0.04, 0xb8aa91, { collide: false, shadow: false });
-    // 红色边梁/护栏（外侧红白地标）
+    this.addBoxBounds(minX, maxX, minZ, maxZ, bottom, top, 0xb5afa2, { shadow: true });
+    this.addBoxBounds(minX, maxX, minZ, maxZ, top, top + 0.04, 0xa49a88, { collide: false, shadow: false });
+    // W003 承重关系：纵梁、横梁、支座与桥台水痕（均为依附桥板/桥台的视觉件，不新增空气碰撞）
+    for (const gz of [-3.25, 3.25]) {
+      this.addBoxBounds(minX + 0.8, maxX - 0.8, gz - 0.24, gz + 0.24, bottom - 0.48, bottom - 0.08, 0x56616a, { collide: false, shadow: true });
+      this.addBoxBounds(minX + 0.8, maxX - 0.8, gz - 0.42, gz + 0.42, bottom - 0.10, bottom - 0.02, W3.steel, { collide: false, shadow: false });
+    }
+    for (let x = -12; x <= 12; x += 3.0) {
+      this.addBox(x, 0, bottom - 0.42, 0.22, 0.30, 8.2, W3.steel, { collide: false, shadow: false, rect: false });
+    }
+    // 风化钢护栏：低饱和锈红，阵营色只留给旗面与军用标识
     for (const s of [-1, 1]) {
       const zc = b.z + s * (b.halfL - 0.22);
-      this.addBoxBounds(minX, maxX, zc - 0.22, zc + 0.22, top, top + 0.28, 0xb84a3a, { collide: false, shadow: true });
+      this.addBoxBounds(minX, maxX, zc - 0.22, zc + 0.22, top, top + 0.28, 0x8f4638, { collide: false, shadow: true });
       for (let x = -14; x <= 14; x += 3.5) {
-        this.addBox(x, zc, top + 0.28, 0.18, 0.85, 0.18, 0xf1ede2, { collide: false, rect: false });
+        this.addBox(x, zc, top + 0.28, 0.18, 0.85, 0.18, 0xd8d2c4, { collide: false, rect: false });
       }
-      this.addBoxBounds(minX, maxX, zc - 0.16, zc + 0.16, top + 0.9, top + 1.06, 0xb84a3a, { collide: false, shadow: true });
+      this.addBoxBounds(minX, maxX, zc - 0.16, zc + 0.16, top + 0.9, top + 1.06, 0x8f4638, { collide: false, shadow: true });
+      // 检修色带只在护栏外侧断续出现，避免整桥鲜红。
+      for (let x = -12; x <= 12; x += 6) {
+        this.addBox(x, zc + s * 0.18, top + 0.55, 2.1, 0.12, 0.045, W3.bridgeOchre, { collide: false, shadow: false, rect: false });
+      }
       // 护栏碰撞与视觉一致：低掩体，不挡桥面中段
       this.colliders.push({ kind: 'box', minX, maxX, minZ: s > 0 ? zc - 0.28 : zc - 0.28, maxZ: zc + 0.28, x: 0, z: zc, r: 4.6, minY: top, maxY: top + 1.06, cover: 'low' });
     }
-    // 两端桥台（实体，封住桥腹两侧，中间 x∈[-11.5,11.5] 可穿行）
+    // 两端桥台（实体，封住桥腹两侧，中间 x∈[-11.5,11.5] 可穿行）；WOBBLE-005A 桥台可作桥下高掩体（地面层）
     for (const s of [-1, 1]) {
       const ax = s * 13.3;
-      this.addBoxBounds(ax - 1.55, ax + 1.55, minZ - 0.3, maxZ + 0.3, -2.7, bottom, 0x9e9b90, {});
+      this.addBoxBounds(ax - 1.55, ax + 1.55, minZ - 0.3, maxZ + 0.3, -2.7, bottom, 0x969287, { cover: 'high' });
+      // 支座垫块与桥台帽梁
+      for (const bz of [-3.25, 3.25]) {
+        this.addBox(ax, bz, bottom - 0.24, 1.15, 0.24, 0.82, 0x56616a, { collide: false, rect: false });
+      }
+      this.addBoxBounds(ax - 1.72, ax + 1.72, minZ - 0.42, maxZ + 0.42, bottom - 0.34, bottom - 0.08, 0xaaa394, { collide: false, shadow: true });
       // 桥头台阶形护墙
       this.addBox(ax, 0, bottom - 0.05, 3.2, 0.3, 9.6, 0xa9a497, { collide: false, shadow: false, rect: false });
+      // 桥台迎水面水渍/冲刷痕（贴在 z 外表面，不形成可躲薄片）
+      for (const zs of [-1, 1]) {
+        const wz = zs * (b.halfL + 0.31);
+        for (let k = 0; k < 3; k++) {
+          this.addBox(ax - 0.8 + k * 0.72, wz, -1.9 + (k % 2) * 0.35, 0.22 + (k % 2) * 0.16, 2.5 + (k % 2) * 0.7, 0.035, 0x6f7068, { collide: false, shadow: false, rect: false });
+        }
+      }
     }
     // 桥面排水/伸缩缝视觉
     for (const x of [-10, 0, 10]) this.addBox(x, 0, top + 0.045, 0.16, 0.02, 8.4, 0x6f6b63, { collide: false, shadow: false, rect: false });
+    // 桥侧检修步道边缘磨耗线
+    for (const z of [-3.85, 3.85]) this.addBox(0, z, top + 0.047, 29.2, 0.018, 0.10, 0xc3b79d, { collide: false, shadow: false, rect: false });
 
     // 北检修木栈桥 / 南农桥（横跨水渠）
     for (const fb of RIDGE_BRIDGES.slice(1)) {
@@ -1377,6 +1662,39 @@ export class RidgeWorld {
   private addWallPier(x: number, z: number, h: number, color = 0xa59b88): void {
     this.groundBox('wall-pier', x, z, 0.58, h + 0.35, 0.58, color, { collide: false, rect: false });
     this.addBox(x, z, this.groundMinAt(x, z, 0.58, 0.58) + h + 0.33, 0.72, 0.12, 0.72, 0x8d8371, { collide: false, rect: false });
+  }
+
+  /** W003 依附实体墙面的中文旧招牌；只做平面贴花，不制造门洞或独立掩体。 */
+  private addWallText(
+    x: number, y: number, z: number, w: number, h: number,
+    title: string, face: 'z+' | 'z-' | 'x+' | 'x-',
+    subtitle = '', bg: number = W3.signPaper, ink: number = W3.signInk,
+  ): void {
+    const tex = getW3SignTexture(title, subtitle, bg, ink);
+    const mat = new THREE.MeshLambertMaterial({ map: tex, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+    mesh.position.set(x, y, z);
+    if (face === 'z-') mesh.rotation.y = Math.PI;
+    if (face === 'x+') mesh.rotation.y = Math.PI / 2;
+    if (face === 'x-') mesh.rotation.y = -Math.PI / 2;
+    mesh.receiveShadow = true;
+    this.scene.add(mesh);
+  }
+
+  private buildTownNarrative(): void {
+    // 西镇主街店招：坐标贴在 R1 已存在的招牌底板/门脸上。
+    this.addWallText(-150, mainRoadY(-150) + 0.17 + 2.43, 20.245, 2.46, 0.34, '山货货栈', 'z+');
+    this.addWallText(-124, mainRoadY(-124) + 0.17 + 2.43, 12.745, 2.34, 0.34, '断岭邮驿', 'z+');
+    // 修车铺宽门上方旧招牌（shopFloor=4.75，底板朝 -z）。
+    this.addWallText(-118, 7.98, 29.455, 3.86, 0.50, '西镇维修', 'z-', '货运 · 补胎 · 加油', 0xcbb783, 0x433124);
+    // 镇口运输线木牌朝东，玩家从出生点推进时可读。
+    const gateY = ridgeTerrain(-193, 35);
+    this.addWallText(-192.84, gateY + 3.35, 35, 3.35, 0.56, '断岭运输线', 'x+', '', 0xd5c39c, 0x4c3524);
+    // C 桥西桥台：承重/通行提示贴在真实桥台外表面。
+    this.addWallText(-14.88, 3.55, 0, 3.35, 0.72, 'C 跨谷桥', 'x-', '减速 · 单列通行', 0xc9b77d, 0x3f3427);
+    // W003A：岔路提示贴在下沟断口北侧较短、较平的挡墙段；长墙随坡降分段，不能用一个固定高度跨整段。
+    const forkSignY = ridgeTerrain(-32.8, -10.25) + 0.68;
+    this.addWallText(-32.46, forkSignY, -10.25, 2.35, 0.62, '桥面直行', 'x+', '沟底绕侧', 0xbda977, 0x3d3327);
   }
 
   private buildHouse(h: HouseDef): void {
@@ -1826,15 +2144,15 @@ export class RidgeWorld {
       this.addBox(RIDGE_TOWER.x + 2.4, RIDGE_TOWER.z, ty + yy, 0.42, 0.24, 4.8, 0x7a5b3a, { collide: false, rect: false });
     }
     this.addCyl(RIDGE_TOWER.x, RIDGE_TOWER.z, ty + 13.2, 3.4, 5.2, 0xdfe7ee, { collide: true, cover: 'high' });
-    this.addCone(RIDGE_TOWER.x, RIDGE_TOWER.z, ty + 18.4, 3.7, 2.8, COLORS.roofRed);
+    this.addCone(RIDGE_TOWER.x, RIDGE_TOWER.z, ty + 18.4, 3.7, 2.8, W3.terracottaDark);
     this.mapRects.push({ minX: RIDGE_TOWER.x - 3.4, maxX: RIDGE_TOWER.x + 3.4, minZ: RIDGE_TOWER.z - 3.4, maxZ: RIDGE_TOWER.z + 3.4 });
 
     // 山口路肩/斜向路堤沙袋（可蹲伏探头看桥，不封主路）
     // 第 4 项为可选长度（默认 3.2m）：原 [-108,9,true] 跨陡坡四段埋地，移到西支脊顶南肩 (-103,12.5) 并顺等高线缩短到 2.4m
     const coverSpots: [number, number, boolean, number?][] = [
       [-103, 12.5, true, 2.4], [-98, -15, true], [-84, -20, true], [-62, -10, true], [-46, -18, true],
-      [-29, -17, true], [-36, -4, false], [-13, -10, false],
-      [31, 0, false], [35, 12, true], [46, 12, true], [58, 12, true], [72, 6, true],
+      [-29, -17, true], [-13, -10, false],
+      [31, 0, false], [36, 22, true], [46, 12, true], [58, 12, true], [72, 6, true],
       [88, -12, true], [108, -18, true], [124, -25, true], [158, -29, true], [170, -34, true],
       [182, -41, true], [193, -28, true],
       [36, 94, true], [60, 96, true], [76, 102, true], [96, 100, true],
@@ -1851,21 +2169,52 @@ export class RidgeWorld {
     this.sandbag(-84, 42, ridgeTerrain(-84, 42), 3.4, false);
     this.sandbag(-58, 34, ridgeTerrain(-58, 34), 3.6, true);
     this.crate(-52, 35, ridgeTerrain(-52, 35), 1.2, COLORS.woodDark);
-    // C 桥头院：院内矮墙、门洞、箱子、爆炸桶（旗点 (-24,-8) 留空）
+    // C 桥头院（WOBBLE-004）：北墙留 8m 高路入口，西侧正面保留反斜坡缺口，南侧低路从桥西坡道绕出。
     const cy = 5.5;
     this.sandbag(-22, 0.5, cy, 3.0, true);
     this.crate(-18.5, -13.5, cy, 1.2, COLORS.wood);
-    this.crate(-27.5, -3.8, cy, 1.15, COLORS.containerTeal);
+    this.crate(-25.6, -14.1, cy, 1.15, COLORS.containerTeal);
     this.explosive(-19.5, -12.0, cy);
     const cWalls: [number, number, number, number, number][] = [
-      [-22, -17.2, 10.5, 0.55, 1.9], [-35.2, -16, 0.55, 4.0, 1.9], [-35.2, -5, 0.55, 6.0, 1.9], [-33.8, -16.5, 3.2, 0.55, 1.9], [-15.1, -7, 0.55, 5.8, 1.5],
+      // 北墙东段缩短到 x[-25,-17]，x[-33,-25] 留作高路北门；西段与西北折墙形成门柱。
+      [-21, -17.4, 8.0, 0.55, 1.9], [-35.4, -16.8, 0.55, 3.2, 1.9], [-34.0, -17.0, 2.8, 0.55, 1.9],
+      // 正面与高路之间的斜向胸墙（只作观察/侧射掩体，不挡正面入口）。
+      [-32.8, -11.4, 0.55, 4.4, 1.15],
+      // 桥西院墙：止于 z=-4.1，南侧留出低路桥侧出口（bridge_side_w→C_bridge_w）。
+      [-15.1, -7, 0.55, 5.8, 1.5],
     ];
     for (const [wx, wz, ww, wd, wh] of cWalls) {
       this.wall(wx, wz, cy, Math.max(ww, wd), ww >= wd, 0xaba08d, wh, wh > 1.6 ? 'high' : 'low');
     }
-    // 桥东岸小院掩体
+    // 桥东岸小院掩体 + 东岸集结台（E_stage）掩体/哨棚/地标
     this.sandbag(27, -3, ridgeTerrain(27, -3), 3.2, true);
     this.crate(23, 10, ridgeTerrain(23, 10), 1.2, COLORS.containerRed);
+    this.sandbag(36.2, 13.0, ridgeTerrain(36.2, 13.0), 2.8, false);
+    this.crate(44.2, 14.2, ridgeTerrain(44.2, 14.2), 1.25, COLORS.containerTeal);
+    this.crate(44.8, 21.6, ridgeTerrain(44.8, 21.6), 1.15, COLORS.wood);
+    this.sandbag(38.2, 21.0, ridgeTerrain(38.2, 21.0), 3.0, true);
+    this.hutSolid(37.0, 22.8, 4.6, 4.4, 3.4, 0xb9ad95, 0x7f7769, 2.7);
+
+    // WOBBLE-004 正面反斜坡胸墙：rd_w3→front_trench 之间，路肩外可停步观察；不切断 nav 边。
+    this.sandbag(-43.0, -13.4, ridgeTerrain(-43.0, -13.4), 2.8, true);
+    this.groundBox('front-trench-rock', -37.0, -3.4, 2.6, 1.0, 1.35, 0x8b8477, { cover: 'low', rotY: -0.25, rect: false });
+    this.sandbag(-32.6, -3.1, ridgeTerrain(-32.6, -3.1), 2.6, true);
+
+    // 高路：B 山肩观察位 / 北坡下切掩体（只俯视 C 院/桥，低沟被 C 台地遮挡）。
+    this.groundBox('high-obs-rock-a', -49.5, -34.5, 2.8, 1.15, 1.3, 0x898275, { cover: 'low', rotY: 0.2, rect: false });
+    this.groundBox('high-obs-rock-b', -45.8, -30.6, 2.2, 1.05, 1.2, 0x7e786d, { cover: 'low', rotY: -0.3, rect: false });
+    this.sandbag(-52.7, -31.2, ridgeTerrain(-52.7, -31.2), 2.8, false);
+    this.sandbag(-40.8, -24.0, ridgeTerrain(-40.8, -24.0), 2.8, false);
+    this.groundBox('high-gate-rock', -35.4, -19.0, 2.2, 1.0, 1.2, 0x8b8477, { cover: 'low', rotY: 0.35, rect: false });
+
+    // 西侧冲沟低路：沟底/坡脚旧护栏与岩体，提供停步观察和受压回撤掩护；避开低路 nav 边。
+    this.groundBox('low-gully-rock-a', -58.8, -5.0, 2.4, 1.05, 1.3, 0x807a6f, { cover: 'low', rotY: 0.28, rect: false });
+    this.groundBox('low-gully-rock-b', -45.4, 4.4, 2.6, 1.0, 1.25, 0x8b8477, { cover: 'low', rotY: -0.48, rect: false });
+    this.groundBox('low-gully-rail', -38.4, 13.8, 3.4, 0.78, 0.28, 0x777166, { cover: 'low', rotY: -0.08, rect: false });
+    this.groundBox('low-gully-rock-c', -29.8, 10.4, 2.4, 0.95, 1.15, 0x7f796e, { cover: 'low', rotY: 0.18, rect: false });
+    this.groundBox('low-gully-rock-d', -22.8, 13.2, 2.2, 0.9, 1.1, 0x898275, { cover: 'low', rotY: -0.4, rect: false });
+    this.groundBox('low-exit-rock', -19.6, 4.6, 2.0, 1.0, 1.2, 0x817b70, { cover: 'low', rotY: 0.6, rect: false });
+    this.sandbag(-12.0, 8.2, ridgeTerrain(-12.0, 8.2), 2.4, false);
   }
 
   private buildVegetation(): void {
@@ -2014,7 +2363,7 @@ export class RidgeWorld {
   }
 
   private buildClouds(): void {
-    const mat = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.86 });
+    const mat = new THREE.MeshBasicMaterial({ color: 0xe9e7dd, transparent: true, opacity: 0.58, depthWrite: false });
     for (let i = 0; i < 10; i++) {
       this.cloudDefs.push({ x: lerp(-230, 230, (i * 0.37) % 1), z: lerp(-140, 140, (i * 0.71) % 1), y: 122 + (i % 3) * 16, speed: 1.8 + (i % 4) * 0.5 });
     }
@@ -2049,10 +2398,23 @@ export class RidgeWorld {
       const flag = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.5), flagMat);
       flag.position.set(p.x + 1.35, p.y + 6.2, p.z);
       this.scene.add(flag);
-      const ringMat = new THREE.MeshBasicMaterial({ color: COLORS.ringNeutral, transparent: true, opacity: 0.55, side: THREE.DoubleSide });
-      const ring = new THREE.Mesh(new THREE.RingGeometry(9.1, 10.0, 40), ringMat);
-      ring.rotation.x = -Math.PI / 2;
-      ring.position.set(p.x, p.y + 0.15, p.z);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: COLORS.ringNeutral, transparent: true, opacity: 0.3, side: THREE.DoubleSide,
+        depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+      });
+      // W003A：C 点半径会跨过桥头坡肩/下沟，平面圆环会在沟坡上变成悬空白线；逐顶点贴真实地面/桥板。
+      const ringGeo = new THREE.RingGeometry(9.55, 9.85, 72, 1);
+      ringGeo.rotateX(-Math.PI / 2);
+      const ringPos = ringGeo.attributes.position as THREE.BufferAttribute;
+      for (let i = 0; i < ringPos.count; i++) {
+        const wx = p.x + ringPos.getX(i);
+        const wz = p.z + ringPos.getZ(i);
+        ringPos.setY(i, (ridgeBridgeSurface(wx, wz) ?? ridgeGround(wx, wz)) + 0.09);
+      }
+      ringPos.needsUpdate = true;
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.position.set(p.x, 0, p.z);
+      ring.renderOrder = 2;
       this.scene.add(ring);
       this.pointVisuals.push({ pole, flag, ring, flagMat, ringMat });
     }
@@ -2067,7 +2429,7 @@ export class RidgeWorld {
     };
     const sampDists = [5, 8, 12, 16, 20];
     const yawFan = [0, -0.32, 0.32, -0.62, 0.62];
-    const groundAt = (x: number, z: number) => ridgeBridgeSurface(x, z) ?? ridgeGround(x, z);
+    const groundAt = (x: number, z: number, deckLayer = false) => deckLayer ? (ridgeBridgeSurface(x, z) ?? ridgeGround(x, z)) : ridgeGround(x, z);
     const enemyDir = (nx: number, nz: number, a: number): [number, number] => {
       const c = Math.cos(a), s = Math.sin(a);
       // 敌人位于掩体外侧(-normal)方向；再绕法向做小角度扇形采样，避免只测一条死线
@@ -2081,7 +2443,7 @@ export class RidgeWorld {
      * 用统一 evaluateCoverAt 检查：蹲姿头心 1.12 是否被挡（safe 需所有采样都挡）、胸口/躯干是否部分遮挡、
      * 以及站起时本方枪口 1.58 能否打到对手胸口（反击）。头部暴露但身体有遮挡的点只收为 partial 次选。
      */
-    const lowEvalOk = (x: number, z: number, gy: number, nx: number, nz: number): LowGen => {
+    const lowEvalOk = (x: number, z: number, gy: number, nx: number, nz: number, deckLayer = false): LowGen => {
       let anyCounter = false;
       let anyHeadBlocked = false;
       let anyExposed = false;
@@ -2092,7 +2454,7 @@ export class RidgeWorld {
         for (const d of sampDists) {
           const ex = x + dx * d, ez = z + dz * d;
           if (!ridgeInBounds(ex, ez, 0.5)) continue;
-          const egy = groundAt(ex, ez);
+          const egy = groundAt(ex, ez, deckLayer);
           for (const crouched of [false, true]) {
             const ev = evaluateLowShield(this, { x, z, footY: gy }, { x: ex, z: ez, footY: egy, crouched });
             samples++;
@@ -2116,7 +2478,7 @@ export class RidgeWorld {
       return { ok: false, protection: 'exposed', anyCounter, samples };
     };
     /** R2.1 高掩体：真实敌方枪线到站姿头/胸被挡；侧探位按真实地形 + 统一站姿枪口到对手实际胸口评估 */
-    const highEvalOk = (x: number, z: number, gy: number, nx: number, nz: number): { ok: boolean; blocked: boolean } => {
+    const highEvalOk = (x: number, z: number, gy: number, nx: number, nz: number, deckLayer = false): { ok: boolean; blocked: boolean } => {
       const tx = -nz, tz = nx;
       let blockedSome = false;
       for (const a of yawFan) {
@@ -2124,7 +2486,7 @@ export class RidgeWorld {
         for (const d of sampDists) {
           const ex = x + dx * d, ez = z + dz * d;
           if (!ridgeInBounds(ex, ez, 0.5)) continue;
-          const egy = groundAt(ex, ez);
+          const egy = groundAt(ex, ez, deckLayer);
           for (const crouched of [false, true]) {
             const ev = evaluateHighShield(this, { x, z, footY: gy }, { x: ex, z: ez, footY: egy, crouched });
             if (!ev.standSafe) continue;
@@ -2133,7 +2495,7 @@ export class RidgeWorld {
               for (let off = 0.75; off <= 2.15; off += 0.45) {
                 const qx = x + tx * sd * off, qz = z + tz * sd * off;
                 if (!ridgeInBounds(qx, qz, 1.0)) continue;
-                const qy = groundAt(qx, qz);
+                const qy = groundAt(qx, qz, deckLayer);
                 if (Math.abs(qy - gy) > 0.85 || this.isBlocked(qx, qz, 0.4, qy)) continue;
                 if (canStandFireAt(this, { x: qx, z: qz, footY: qy }, { x: ex, z: ez, footY: egy, crouched })) return { ok: true, blocked: true };
               }
@@ -2143,18 +2505,21 @@ export class RidgeWorld {
       }
       return { ok: false, blocked: blockedSome };
     };
-    const add = (x: number, z: number, cover: 'high' | 'low', nx: number, nz: number) => {
+    const add = (x: number, z: number, cover: 'high' | 'low', nx: number, nz: number, deckLayer = false) => {
       if (cover === 'low') aud.candidatesLow++; else aud.candidatesHigh++;
       if (!ridgeInBounds(x, z, 1.5)) { aud.rejectedSpatial++; return; }
+      // WOBBLE-005A：按真实支撑面分层生成掩体点。C 主桥桥面（|x|<15.2,|z|<4.45）不生成掩体点（保留 005 桥面禁停）；
+      // 其它桥（南农桥/北栈桥）桥面与桥下地面层各自按真实层高评价，key 带 g/d 层前缀避免上下层撞键。
+      if (deckLayer && Math.abs(x) < 15.2 && Math.abs(z) < 4.45) { aud.rejectedSpatial++; return; }
       const stance = cover === 'low' ? 0 : 1;
-      const key = `${Math.round(x / 1.4)}_${Math.round(z / 1.4)}_${stance}`;
+      const key = `${deckLayer ? 'd' : 'g'}_${Math.round(x / 1.4)}_${Math.round(z / 1.4)}_${stance}`;
       if (seen.has(key)) return;
-      const gy = groundAt(x, z);
+      const gy = groundAt(x, z, deckLayer);
       if (inRect(x, z)) { aud.rejectedSpatial++; return; }
       if (this.isBlocked(x, z, 0.28, gy)) { aud.rejectedSpatial++; return; }
       let protection: NonNullable<CoverPoint['protection']> = cover === 'low' ? 'partial-body' : 'high-safe';
       if (cover === 'low') {
-        const v = lowEvalOk(x, z, gy, nx, nz);
+        const v = lowEvalOk(x, z, gy, nx, nz, deckLayer);
         if (!v.ok) {
           if (!v.anyCounter) {
             aud.rejectedLowNoCounter++;
@@ -2170,7 +2535,7 @@ export class RidgeWorld {
         if (v.protection === 'crouch-safe') aud.acceptedLowSafe++;
         else aud.acceptedLowPartial++;
       } else {
-        const v = highEvalOk(x, z, gy, nx, nz);
+        const v = highEvalOk(x, z, gy, nx, nz, deckLayer);
         if (!v.ok) { if (v.blocked) aud.rejectedHighNoSidePeek++; else aud.rejectedHighNoStandBlock++; return; }
         aud.acceptedHigh++;
       }
@@ -2180,6 +2545,9 @@ export class RidgeWorld {
     for (const c of this.colliders) {
       if (!c.cover) continue;
       const cover = c.cover;
+      // 判断该碰撞体是否属于某座桥的桥面层（栏杆/桥面附着物）；桥下桥台/地面石墩按地面层生成掩体
+      const br = RIDGE_BRIDGES.find((b) => Math.abs(c.x - b.x) <= b.halfW + 1.5 && Math.abs(c.z - b.z) <= b.halfL + 1.5);
+      const cDeck = !!br && c.minY >= br.deckY - 2.2 && c.maxY > br.deckY - 1.6;
       if (c.kind === 'box') {
         const w = c.maxX - c.minX, d = c.maxZ - c.minZ;
         if (w < 0.45 && d < 0.45) continue; // 孤立细柱不生成掩体点
@@ -2189,19 +2557,19 @@ export class RidgeWorld {
           const n = w > 7 ? 3 : w > 3.5 ? 2 : 1;
           for (const s of [-1, 1]) for (let k = 0; k < n; k++) {
             const t = n === 1 ? 0 : lerp(-0.32, 0.32, k / (n - 1));
-            add(cx + t * w, cz + s * off, cover, 0, s);
+            add(cx + t * w, cz + s * off, cover, 0, s, cDeck);
           }
         } else {
           const off = w / 2 + 0.98;
           const n = d > 7 ? 3 : d > 3.5 ? 2 : 1;
           for (const s of [-1, 1]) for (let k = 0; k < n; k++) {
             const t = n === 1 ? 0 : lerp(-0.32, 0.32, k / (n - 1));
-            add(cx + s * off, cz + t * d, cover, s, 0);
+            add(cx + s * off, cz + t * d, cover, s, 0, cDeck);
           }
         }
       } else {
         const off = c.r + 0.98;
-        for (const [nx, nz] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as [number, number][]) add(c.x + nx * off, c.z + nz * off, cover, nx, nz);
+        for (const [nx, nz] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as [number, number][]) add(c.x + nx * off, c.z + nz * off, cover, nx, nz, cDeck);
       }
     }
   }
@@ -2338,8 +2706,8 @@ export class RidgeWorld {
   evalCover(x: number, z: number, footY: number, enemyX: number, enemyZ: number, enemyFootY: number, enemyCrouched: boolean): CoverEval {
     return evaluateCoverAt(this, { x, z, footY }, { x: enemyX, z: enemyZ, footY: enemyFootY, crouched: enemyCrouched });
   }
-  getPathToPoint(x: number, z: number, pointIdx: number, entry?: number, avoid?: Set<string>): { x: number; z: number }[] {
-    return ridgeGetPathToPoint(x, z, pointIdx, entry, avoid);
+  getPathToPoint(x: number, z: number, pointIdx: number, entry?: number, avoid?: Set<string>, refY?: number): { x: number; z: number; deck?: boolean }[] {
+    return ridgeGetPathToPoint(x, z, pointIdx, entry, avoid, refY);
   }
   mudSlow(x: number, z: number): number { return ridgeMudSlow(x, z); }
   setCloudsHidden(v: boolean): void {
@@ -2359,7 +2727,7 @@ export class RidgeWorld {
     for (let i = 0; i < this.pointVisuals.length; i++) {
       const pv = this.pointVisuals[i];
       pv.flag.rotation.y = Math.sin(time * 1.8 + i) * 0.25;
-      pv.ring.position.y = ridgeGround(pv.ring.position.x, pv.ring.position.z) + 0.15;
+      // 占领环高度已烘焙到地形/桥面顶点，不能再按旗点中心整体抬升。
     }
   }
   setPointVisual(index: number, control: number, capTeam: Team | null, contested: boolean, time: number): void {
@@ -2370,12 +2738,14 @@ export class RidgeWorld {
     pv.flagMat.color.setHex(hex);
     if (contested) {
       pv.ringMat.color.setHex(0xffd23f);
-      pv.ringMat.opacity = 0.55 + 0.35 * Math.sin(time * 8);
+      pv.ringMat.opacity = 0.42 + 0.22 * Math.sin(time * 8);
     } else {
       pv.ringMat.color.setHex(capTeam === BLUE ? 0x63a0ff : capTeam === RED ? 0xff8a80 : COLORS.ringNeutral);
-      pv.ringMat.opacity = 0.5;
+      pv.ringMat.opacity = 0.28;
     }
-    pv.ring.scale.setScalar(contested ? 1.02 + 0.02 * Math.sin(time * 6) : 1);
+    const pulse = contested ? 1.02 + 0.02 * Math.sin(time * 6) : 1;
+    // 只做水平脉冲；y 是逐点地形高度，整体缩放会让沟坡环带再次悬空。
+    pv.ring.scale.set(pulse, 1, pulse);
   }
   /** 自测：每条导航边采样检查是否被实体掩体/建筑挡住（桥面边按桥面高度，桥下沟边按地面高度） */
   navAudit(): { a: string; b: string; x: number; z: number; t: number }[] {
@@ -2433,7 +2803,7 @@ export class RidgeWorld {
       if (y > maxY) maxY = y;
     }
     return {
-      map: 'ridge', name: '断岭边境', version: 'WOBBLE-002A-R2.1',
+      map: 'ridge', name: '断岭边境', version: 'WOBBLE-004B',
       groundAudit: this.groundAudit,
       groundAuditSummary: this.groundAuditSummary(),
       sandbagAudit: this.sandbagAudit,

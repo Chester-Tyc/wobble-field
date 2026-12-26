@@ -1,4 +1,5 @@
 /** 小工具函数 */
+import { gameRandom } from './gameRng';
 
 export function clamp(v: number, a: number, b: number): number {
   return v < a ? a : v > b ? b : v;
@@ -32,6 +33,14 @@ export function angleLerp(a: number, b: number, t: number): number {
   return a + d * clamp01(t);
 }
 
+/** 角度归一化到 (-π, π]（WOBBLE-015：载具朝向/炮塔角差用） */
+export function wrapAngle(a: number): number {
+  let d = a;
+  while (d > Math.PI) d -= Math.PI * 2;
+  while (d < -Math.PI) d += Math.PI * 2;
+  return d;
+}
+
 /** 确定性伪随机（地图摆设固定） */
 export function makeRng(seed: number): () => number {
   let s = seed >>> 0;
@@ -45,5 +54,5 @@ export function makeRng(seed: number): () => number {
 }
 
 export function randRange(a: number, b: number): number {
-  return a + Math.random() * (b - a);
+  return a + gameRandom() * (b - a);
 }

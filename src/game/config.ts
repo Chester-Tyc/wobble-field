@@ -77,7 +77,7 @@ export const SLOWMO_REAL_TIME = 2.5;
 export const SLOWMO_SCALE = 0.3;
 export const WATER_Y = -0.62;
 export const AI_RESPAWN_DELAY = 6;
-export const MAX_CORPSES = 14;
+export const MAX_CORPSES = 8;
 export const MAX_PARTICLES = 160;
 export const MAX_TRACERS = 90;
 export const TEAM_SIZE = 12; // 12 v 12（蓝队 = 玩家 + 11 AI）
@@ -118,3 +118,65 @@ export const AI_VIEW_DIST = 55;
 export const AI_VERT_DIST = 18;
 /** AI 友军分离：中心距离小于此值时互相推开，避免排成肉墙 */
 export const AI_SEPARATION_DIST = 1.7;
+
+/** ---- WOBBLE-010：战地规则（压制 / 倒地待救 / 弹药箱 / 小队指令） ---- */
+/** 玩家被子弹近失压制的持续时间与扩散/后坐倍率 */
+export const PLAYER_SUPPRESS_TIME = 1.7;
+export const PLAYER_SUPPRESS_SPREAD = 1.65;
+export const PLAYER_SUPPRESS_RECOIL = 1.3;
+/** 倒地待救窗口（秒） */
+export const REVIVE_WINDOW = 7.0;
+/** 救起后的生命值 */
+export const REVIVE_HP = 45;
+/** 医疗兵施救距离：玩家/AI 医疗兵离倒地者多近能救 */
+export const REVIVE_RANGE = 9.0;
+/** AI 医疗兵自动跑向倒地者：进入该距离后开始 1.0s 施救 */
+export const REVIVE_TOUCH = 2.6;
+export const REVIVE_HOLD = 1.0;
+export const REVIVE_SCORE = 100;
+/** 支援兵弹药箱 */
+export const AMMO_BOX_LIFETIME = 35;
+export const AMMO_BOX_RADIUS = 3.6;
+export const AMMO_BOX_COOLDOWN = 18;
+/** 玩家小队指令保持时间 */
+export const SQUAD_ORDER_HOLD = 45;
+
+/** ---- WOBBLE-012：侦察兵重生信标 + 结算分项 ---- */
+/** 信标寿命（秒） */
+export const BEACON_LIFETIME = 90;
+/** 信标血量（被打掉所需伤害：步枪约 3~4 发 / 爆炸直接摧毁） */
+export const BEACON_HP = 30;
+/** 玩家信标冷却（秒） */
+export const BEACON_COOLDOWN = 22;
+/** 玩家信标按住放置时间（秒） */
+export const BEACON_HOLD = 0.7;
+/** 信标头部命中球半径（m，球心离地 1.25m，罩住杆和灯头） */
+export const BEACON_HIT_R = 0.9;
+/** 每队同时最多存在的信标数 */
+export const BEACON_MAX_PER_TEAM = 4;
+export const SCORE_BEACON = 50;
+export const SCORE_BEACON_SPAWN = 25;
+export const SCORE_BEACON_DESTROY = 60;
+
+/** ---- WOBBLE-013：小队专精（Field Upgrade） + 突击兵战地医疗包 ---- */
+/** 小队专精经验来源 */
+export const SQUAD_XP_KILL = 12;
+export const SQUAD_XP_REVIVE = 18;
+export const SQUAD_XP_AMMO = 10;
+export const SQUAD_XP_BEACON = 12;
+export const SQUAD_XP_CAPTURE = 25;
+/** 三级阈值（累计经验） */
+export const SQUAD_LV_XP: [number, number, number] = [60, 160, 300];
+/** Lv1 小队补给：手雷补给间隔倍率 0.55（18s→9.9s）、弹药箱/医疗包冷却倍率 0.66 */
+export const SQUAD_LV1_NADE_K = 0.55;
+export const SQUAD_LV1_GADGET_CD_K = 0.66;
+/** Lv2 小队抗压：被压制时长倍率 0.65（-35%） */
+export const SQUAD_LV2_SUPPRESS_K = 0.65;
+/** Lv3 小队急速：移动 / 冲刺速度倍率 1.12 */
+export const SQUAD_LV3_SPEED_K = 1.12;
+/** 突击兵战地医疗包（对队友用） */
+export const MEDKIT_LIFETIME = 18;
+export const MEDKIT_RADIUS = 5.0;
+export const MEDKIT_COOLDOWN = 20;
+/** 医疗包治疗速度（HP/秒，范围 5m 内的队友与你自己一次 +4） */
+export const MEDKIT_HPS = 9;

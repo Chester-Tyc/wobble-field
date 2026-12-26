@@ -6,6 +6,9 @@ import type { WorldLike } from './types';
 // WOBBLE-001D：边界改为 world.ts 的 28 边不规则多边形（在 world.resolveCircle 里统一投影回界内）
 export const PLAY_RADIUS = 210;
 
+const _slideP = new THREE.Vector3();
+const _slideV = new THREE.Vector3();
+
 export interface MoveResult {
   grounded: boolean;
   inWater: boolean;
@@ -84,9 +87,29 @@ export function moveCharacter(
   vel.y -= GRAVITY * dt;
 
   // 水平位移 + 碰撞推挤
+  const px0 = pos.x, pz0 = pos.z;
   pos.x += vel.x * dt;
   pos.z += vel.z * dt;
   world.resolveCircle(pos, vel, radius);
+
+  // WOBBLE-025：贴墙滑行——正面顶住碰撞体时沿墙的切向滑过去，不再“卡死”
+  if (wl > 1e-5) {
+    const prog = (pos.x - px0) * wx + (pos.z - pz0) * wz;
+    const want = spd * dt;
+    if (want > 1e-4 && prog < want * 0.4) {
+      const slide = want * 0.9;
+      let bx = 0, bz = 0, bd = -1;
+      for (const sgn of [1, -1]) {
+        const tx = -wz * sgn, tz = wx * sgn;
+        _slideP.set(pos.x + tx * slide, pos.y, pos.z + tz * slide);
+        _slideV.set(0, 0, 0);
+        world.resolveCircle(_slideP, _slideV, radius);
+        const mv = Math.hypot(_slideP.x - pos.x, _slideP.z - pos.z);
+        if (mv > bd) { bd = mv; bx = _slideP.x; bz = _slideP.z; }
+      }
+      if (bd > 0.01) { pos.x = bx; pos.z = bz; }
+    }
+  }
 
   // 可玩区边界由 world.resolveCircle → clampToPoly（不规则多边形）处理
 

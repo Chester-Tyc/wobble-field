@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>摇摇战地 · WOBBLE FIELD</title>
+    <script type="module" crossorigin src="./assets/index-9dT7drc0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C8zj-OLS.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+
+      <!-- 战斗 HUD -->
+      <div id="hud" class="hidden">
+        <div id="topbar">
+          <div id="tickets">
+            <div class="ticket-team blue">
+              <span class="tname">蓝队</span>
+              <div class="tbar"><div id="tbar-blue" class="tfill"></div></div>
+              <span id="tnum-blue" class="tnum">250</span>
+            </div>
+            <div id="flags"></div>
+            <div class="ticket-team red">
+              <span id="tnum-red" class="tnum">250</span>
+              <div class="tbar"><div id="tbar-red" class="tfill"></div></div>
+              <span class="tname">红队</span>
+            </div>
+          </div>
+          <div id="bleed">双方据点 0 : 0</div>
+          <div id="caps"></div>
+        </div>
+        <div id="crosshair">
+          <span class="ch ch-t"></span>
+          <span class="ch ch-b"></span>
+          <span class="ch ch-l"></span>
+          <span class="ch ch-r"></span>
+          <span class="ch-dot"></span>
+          <span id="hitmarker"></span>
+        </div>
+        <div id="dmg-arc"><i></i></div>
+        <div id="score-pops"></div>
+        <div id="minimap-wrap">
+          <canvas id="minimap" width="420" height="420"></canvas>
+          <div id="minimap-tag">战术雷达</div>
+        </div>
+        <div id="kill-popup"></div>
+        <div id="toast"></div>
+        <div id="killfeed"></div>
+        <div id="vitals">
+          <div class="vlabel">生命</div>
+          <div class="vbar"><div id="hp-fill"></div></div>
+          <div id="hp-num">100</div>
+        </div>
+        <div id="weapon-panel">
+          <div id="wpn-name">玩具全自动步枪</div>
+          <div id="ammo"><span id="ammo-mag">30</span><span class="ammo-sep">/</span><span id="ammo-max">30</span></div>
+          <div id="reload-bar" class="hidden"><div id="reload-fill"></div></div>
+          <div id="nades"></div>
+          <div id="score-line">得分 <b id="score-num">0</b></div>
+          <div id="view-hint">视角 <b id="view-mode">FPS</b> · 按 V 切换</div>
+        </div>
+        <div id="mute-tag" class="hidden">已静音（按 M 恢复）</div>
+        <div id="hint-bar">
+          WASD 移动 · Shift 冲刺 · 空格 跳跃 · <b>C 蹲伏</b> · 左键开火 · 右键举镜 · <b>V 切换视角</b> · 1/2 武器 · R 换弹 · <b>按住 G 瞄准手雷 / 松开投掷</b> · <b>Q 标点</b> · Tab 战绩 · M 静音 · Esc 暂停
+        </div>
+      </div>
+
+      <!-- 阵亡慢镜提示 -->
+      <div id="death-banner" class="hidden">
+        <div class="db-title">被击倒！</div>
+        <div class="db-sub">慢镜头回放中…</div>
+      </div>
+
+      <!-- 俯视大地图部署 -->
+      <div id="deploy-screen" class="overlay hidden">
+        <div id="deploy-top">
+          <div class="d-title">高空部署 · 俯视战场</div>
+          <div class="d-sub">点击我方已占据点（或下方按钮）选择空降点，再点「空降部署」</div>
+        </div>
+        <div id="deploy-markers"></div>
+        <div id="deploy-bottom">
+          <div id="deploy-points">
+            <button id="btn-deploy-home" class="deploy-pt">西关基地</button>
+            <button id="btn-deploy-vanguard" class="deploy-pt">与前锋同行</button>
+          </div>
+          <button id="btn-deploy" class="btn primary" disabled>空降部署</button>
+        </div>
+      </div>
+
+      <!-- 开始界面：战地式选图大厅 -->
+      <div id="start-screen" class="overlay lobby-overlay">
+        <div class="lobby-shell">
+          <header class="lobby-header">
+            <div class="lobby-brand">
+              <div class="kicker">WOBBLE FIELD · TACTICAL DEPLOYMENT</div>
+              <h1>摇摇战地</h1>
+            </div>
+            <div class="lobby-version">
+              <span class="status-dot"></span>
+              <span id="lobby-build">WOBBLE-003A · 断岭边境</span>
+            </div>
+          </header>
+
+          <main class="lobby-grid">
+            <section class="stage-panel" aria-label="当前战场预览">
+              <div class="stage-media">
+                <img id="stage-image" src="./previews/duanling-front.jpg" alt="断岭边境前线预览" />
+                <div class="stage-shade"></div>
+                <div class="stage-corner">
+                  <span id="stage-mode" class="stage-pill primary">24 v 24 征服</span>
+                  <span class="stage-pill">低模战场</span>
+                </div>
+                <div class="stage-views" role="group" aria-label="预览类型">
+                  <button type="button" class="view-option active" data-view="front">前线</button>
+                  <button type="button" class="view-option" data-view="map">俯瞰</button>
+                </div>
+                <div class="stage-copy">
+                  <div class="stage-eyebrow" id="stage-eyebrow">正式战场 · 山谷纵深</div>
+                  <h2 id="stage-title">断岭边境</h2>
+                  <p id="stage-description">西岸村镇、北岭泵站、C 桥头院、南岸货场与采石场构成五条争夺线；高路强冲桥口，低沟迂回侧后。</p>
+                  <div id="stage-tags" class="stage-tags">
+                    <span>A–E 五据点</span>
+                    <span>C 桥高低两路</span>
+                    <span>村镇巷战</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="stage-actionbar">
+                <div class="size-switch" aria-label="对战规模">
+                  <span class="switch-label">规模</span>
+                  <a id="size-24" class="size-option" href="?map=ridge&size=24">24v24</a>
+                  <a id="size-12" class="size-option" href="?map=ridge&size=12">12v12</a>
+                </div>
+                <button id="btn-start" class="btn deploy-btn" type="button">
+                  <span>开始部署</span>
+                  <b>→</b>
+                </button>
+              </div>
+              <div class="stage-hint">点击开始后锁定鼠标；按 Esc 可释放指针并暂停。</div>
+            </section>
+
+            <aside class="map-library" aria-label="战场列表">
+              <div class="library-head">
+                <div>
+                  <h3>选择战场</h3>
+                  <p>切换后载入对应地形与兵力规模</p>
+                </div>
+                <span class="library-en">MAPS</span>
+              </div>
+
+              <a class="map-card active" data-map-card="ridge" href="?map=ridge&size=24" aria-current="page">
+                <div class="map-thumb">
+                  <img src="./previews/duanling-overview.jpg" alt="断岭边境战术俯瞰图" />
+                  <span class="thumb-badge">主推</span>
+                </div>
+                <div class="map-meta">
+                  <b>断岭边境</b>
+                  <small>24v24 · 山谷 / 桥梁 / 村镇</small>
+                  <span class="map-points">A · B · C · D · E</span>
+                </div>
+                <i class="map-check">✓</i>
+              </a>
+
+              <a class="map-card" data-map-card="valley" href="?map=valley&size=12">
+                <div class="map-thumb">
+                  <img src="./previews/border-valley-map.jpg" alt="玩具边境战术俯瞰图" />
+                  <span class="thumb-badge ghost">经典</span>
+                </div>
+                <div class="map-meta">
+                  <b>玩具边境 v3</b>
+                  <small>12v12 · 双溪 / 四桥 / 交通壕</small>
+                  <span class="map-points">A · B · C · D</span>
+                </div>
+                <i class="map-check">✓</i>
+              </a>
+
+              <div class="library-note">
+                <b>部署提示</b>
+                <span>进入后可在俯视地图选择据点或基地空降；C 桥正面与低沟绕侧是当前主要战术分叉。</span>
+              </div>
+            </aside>
+          </main>
+
+          <details class="controls-details">
+            <summary>操作速览 <span>移动 · 射击 · 手雷 · 指挥</span></summary>
+            <div class="controls-grid">
+              <div><kbd>W A S D</kbd> 移动</div>
+              <div><kbd>Shift</kbd> 冲刺</div>
+              <div><kbd>空格</kbd> 跳跃</div>
+              <div><kbd>C</kbd> 蹲伏降身位</div>
+              <div><kbd>鼠标</kbd> 瞄准 / 左键开火</div>
+              <div><kbd>右键</kbd> 举镜瞄准</div>
+              <div><kbd>V</kbd> FPS / TPS 切换</div>
+              <div><kbd>1 / 2</kbd> 步枪 / 手枪</div>
+              <div><kbd>R</kbd> 换弹</div>
+              <div><kbd>G</kbd> 按住瞄准手雷</div>
+              <div><kbd>Q</kbd> 战场标点</div>
+              <div><kbd>Tab</kbd> 战绩板 · <kbd>M</kbd> 静音</div>
+            </div>
+          </details>
+
+          <p id="map-desc" class="hidden">低模玩具兵征服模式——抢下据点，把对方 <b>250 票</b>打到归零。</p>
+          <div id="map-links" class="hidden">
+            <a href="?map=valley&size=12">旧图 · 玩具边境 v3（12v12）</a>
+            <a href="?map=ridge&size=24">断岭边境 · 24v24（山谷实景）</a>
+            <a href="?map=ridge&size=12">断岭边境 · 12v12 对照</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 暂停 -->
+      <div id="pause-screen" class="overlay hidden">
+        <div class="card pause-card">
+          <h2>已暂停</h2>
+          <p>鼠标指针已解锁。点击下方按钮回到战场。</p>
+          <button id="btn-resume" class="btn primary big">继续战斗</button>
+        </div>
+      </div>
+
+      <!-- 战绩板 -->
+      <div id="scoreboard" class="overlay hidden">
+        <div class="card board-card">
+          <h2>战绩板</h2>
+          <div id="board-body"></div>
+        </div>
+      </div>
+
+      <!-- 结算 -->
+      <div id="result-screen" class="overlay hidden">
+        <div class="card result-card">
+          <div class="kicker">征服模式 · 玩具河谷</div>
+          <div id="result-title">胜利！</div>
+          <div id="result-sub">红队兵力票归零</div>
+          <div id="result-tickets">
+            <div class="rt-row">
+              <span class="rt-name blue">蓝队</span>
+              <div class="rt-bar"><div id="rt-blue"></div></div>
+              <span id="rt-num-blue" class="rt-num">250</span>
+            </div>
+            <div class="rt-row">
+              <span class="rt-name red">红队</span>
+              <div class="rt-bar"><div id="rt-red"></div></div>
+              <span id="rt-num-red" class="rt-num">250</span>
+            </div>
+          </div>
+          <div id="result-stats"></div>
+          <div class="btn-row">
+            <button id="btn-again" class="btn primary">再来一局</button>
+            <button id="btn-menu" class="btn ghost">返回标题</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="vignette"></div>
+      <div id="nade-warn"></div>
+    </div>
+  </body>
+</html>

@@ -343,7 +343,7 @@ body {
 #kill-popup {
   position: absolute;
   left: 50%;
-  top: 34%;
+  top: 37%;
   transform: translate(-50%, -50%);
   font-size: 26px;
   font-weight: 900;
@@ -364,7 +364,7 @@ body {
 #toast {
   position: absolute;
   left: 50%;
-  top: 21%;
+  top: 29%;
   transform: translate(-50%, -50%);
   font-size: 20px;
   font-weight: 900;
@@ -560,7 +560,10 @@ body {
   left: 50%;
   bottom: 8px;
   transform: translateX(-50%);
-  font-size: 11px;
+  font-size: 10.5px;
+  max-width: calc(100vw - 20px);
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: rgba(255, 255, 255, 0.62);
   background: rgba(12, 18, 28, 0.28);
   padding: 2px 10px;
@@ -705,56 +708,630 @@ body {
   filter: none;
 }
 
-/* 开始界面 */
-#start-screen {
-  background: radial-gradient(ellipse at 50% 38%, rgba(12, 30, 60, 0.28), rgba(12, 30, 60, 0.62));
+/* ===================== 战地式选图大厅 ===================== */
+
+.lobby-overlay {
+  justify-content: flex-start;
+  padding: 24px;
+  overflow: hidden;
+  background: #08101d;
 }
-.start-card h1 {
-  margin: 6px 0 4px;
-  font-size: 62px;
-  font-weight: 900;
+
+.lobby-overlay::before {
+  content: '';
+  position: absolute;
+  inset: -24px;
+  z-index: 0;
+  background-image: var(--lobby-bg, linear-gradient(135deg, #172943, #08101d));
+  background-size: cover;
+  background-position: center;
+  filter: blur(8px) brightness(0.36) saturate(0.88);
+  transform: scale(1.05);
+}
+
+.lobby-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 22% 0%, rgba(83, 132, 214, 0.22), transparent 48%),
+    linear-gradient(180deg, rgba(5, 10, 20, 0.34), rgba(5, 10, 20, 0.76));
+}
+
+.lobby-shell {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, 96vw);
+  max-height: calc(100vh - 48px);
+  margin: auto;
+  overflow: auto;
+  padding: 2px 4px 8px;
+  color: #eaf2ff;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(159, 183, 221, 0.35) transparent;
+}
+
+.lobby-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0 4px 16px;
+}
+
+.lobby-brand .kicker {
+  color: #9db6dd;
+  font-size: 11.5px;
+  letter-spacing: 2.6px;
+}
+
+.lobby-header h1 {
+  margin: 5px 0 0;
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1;
+  font-weight: 950;
   letter-spacing: 8px;
-  color: var(--ink);
-  text-shadow: 0 4px 0 rgba(47, 107, 255, 0.25);
+  color: #fff;
+  text-shadow: 0 5px 24px rgba(0, 0, 0, 0.55), 0 3px 0 rgba(74, 126, 224, 0.28);
 }
-.tagline {
-  margin: 0 auto 16px;
+
+.lobby-version {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 9px 13px;
+  border: 1px solid rgba(160, 190, 235, 0.2);
+  border-radius: 999px;
+  background: rgba(9, 17, 31, 0.58);
+  color: #c8d7ef;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(10px);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #79e29b;
+  box-shadow: 0 0 12px rgba(121, 226, 155, 0.9);
+}
+
+.lobby-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(318px, 0.82fr);
+  gap: 16px;
+}
+
+.stage-panel,
+.map-library {
+  border: 1px solid rgba(160, 190, 235, 0.18);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(18, 29, 48, 0.86), rgba(9, 16, 29, 0.92));
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+}
+
+.stage-panel {
+  padding: 14px;
+}
+
+.stage-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #1d2b3e;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#stage-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.stage-panel:hover #stage-image {
+  transform: scale(1.025);
+}
+
+.stage-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(4, 9, 18, 0.12) 0%, rgba(4, 9, 18, 0.08) 38%, rgba(4, 9, 18, 0.94) 100%),
+    linear-gradient(90deg, rgba(4, 9, 18, 0.34), transparent 52%);
+}
+
+.stage-corner {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stage-pill {
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(7, 13, 25, 0.58);
+  color: #e7eefb;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  backdrop-filter: blur(8px);
+}
+
+.stage-pill.primary {
+  border-color: rgba(255, 210, 63, 0.55);
+  background: linear-gradient(180deg, #ffe071, #efb52e);
+  color: #2c2105;
+}
+
+.stage-views {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(7, 13, 25, 0.58);
+  backdrop-filter: blur(8px);
+}
+
+.view-option {
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 11px;
+  background: transparent;
+  color: #aebdd4;
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.view-option.active {
+  background: rgba(255, 255, 255, 0.9);
+  color: #172641;
+}
+
+.stage-copy {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 18px;
+}
+
+.stage-eyebrow {
+  margin-bottom: 5px;
+  color: #ffd968;
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.stage-copy h2 {
+  margin: 0 0 7px;
+  font-size: clamp(28px, 3.2vw, 42px);
+  line-height: 1.05;
+  font-weight: 950;
+  letter-spacing: 4px;
+  color: #fff;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
+}
+
+.stage-copy p {
+  margin: 0 0 10px;
+  max-width: 720px;
+  color: #d2def1;
+  font-size: 13.5px;
+  line-height: 1.65;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.stage-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.stage-tags span {
+  padding: 5px 9px;
+  border: 1px solid rgba(180, 205, 242, 0.2);
+  border-radius: 8px;
+  background: rgba(12, 22, 39, 0.62);
+  color: #c7d6ee;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.stage-actionbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 4px 2px;
+}
+
+.size-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.switch-label {
+  margin-right: 2px;
+  color: #8297b7;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.size-option {
+  min-width: 68px;
+  padding: 9px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #aebdd4;
+  text-align: center;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 900;
+  transition: all 0.15s ease;
+}
+
+.size-option:hover {
+  color: #fff;
+  border-color: rgba(159, 183, 221, 0.42);
+}
+
+.size-option.active {
+  border-color: #d9e7ff;
+  background: linear-gradient(180deg, #d9e8ff, #8fb4ff);
+  color: #172641;
+  box-shadow: 0 7px 18px rgba(74, 126, 224, 0.28);
+}
+/* WOBBLE-014：模式切换 */
+.mode-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mode-option {
+  min-width: 0;
+  padding: 9px 11px;
+  font-size: 12.5px;
+}
+.mode-option.active {
+  border-color: #ffe6a8;
+  background: linear-gradient(180deg, #ffe9b0, #ffc95a);
+  color: #3a2a08;
+  box-shadow: 0 7px 18px rgba(224, 168, 60, 0.3);
+}
+/* WOBBLE-014：顶部旗标状态 + 小地图图例 */
+.flag-token.mcom {
+  box-shadow: 0 0 0 3px rgba(255, 210, 63, 0.85), 0 0 14px rgba(255, 210, 63, 0.7);
+  animation: mcomPulse 0.9s ease-in-out infinite;
+}
+@keyframes mcomPulse {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(255, 210, 63, 0.6), 0 0 8px rgba(255, 210, 63, 0.45); }
+  50% { box-shadow: 0 0 0 4px rgba(255, 210, 63, 1), 0 0 18px rgba(255, 210, 63, 0.85); }
+}
+.flag-token.destroyed {
+  background: #4b5563 !important;
+  color: #ffd23f !important;
+  text-decoration: line-through;
+  opacity: 0.85;
+}
+.flag-token.inactive {
+  opacity: 0.32;
+  filter: grayscale(0.8);
+}
+
+.deploy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-width: 226px;
+  padding: 14px 28px;
+  font-size: 20px;
+}
+
+.deploy-btn b {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.stage-hint {
+  padding: 8px 4px 0;
+  color: #7185a4;
+  font-size: 11.5px;
+}
+
+.map-library {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 17px;
+}
+
+.library-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.library-head h3 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 950;
+  letter-spacing: 2px;
+}
+
+.library-head p {
+  margin: 5px 0 0;
+  color: #8297b7;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.library-en {
+  padding-top: 4px;
+  color: #526988;
+  font-size: 11px;
+  font-weight: 950;
+  letter-spacing: 1.8px;
+}
+
+.map-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.055);
+  color: #eaf2ff;
+  text-decoration: none;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.map-card:hover {
+  transform: translateY(-1px);
+  border-color: rgba(143, 180, 255, 0.55);
+  background: rgba(255, 255, 255, 0.085);
+}
+
+.map-card.active {
+  border-color: rgba(255, 210, 63, 0.82);
+  background: linear-gradient(180deg, rgba(255, 210, 63, 0.17), rgba(255, 210, 63, 0.055));
+  box-shadow: inset 0 0 0 1px rgba(255, 210, 63, 0.14), 0 10px 26px rgba(0, 0, 0, 0.2);
+}
+
+.map-thumb {
+  position: relative;
+  width: 132px;
+  height: 76px;
+  overflow: hidden;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #26384d;
+}
+
+.map-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumb-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe071, #efb52e);
+  color: #2c2105;
+  font-size: 9.5px;
+  font-weight: 950;
+}
+
+.thumb-badge.ghost {
+  background: rgba(116, 151, 205, 0.88);
+  color: #fff;
+}
+
+.map-meta {
+  min-width: 0;
+}
+
+.map-meta b {
+  display: block;
   font-size: 15.5px;
+  font-weight: 950;
+  letter-spacing: 0.8px;
+}
+
+.map-meta small {
+  display: block;
+  margin: 5px 0 6px;
+  color: #aebdd4;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.map-points {
+  color: #7890b4;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 1.1px;
+}
+
+.map-check {
+  display: none;
+  width: 20px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #ffd23f;
+  color: #2c2105;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 950;
+}
+
+.map-card.active .map-check {
+  display: inline-flex;
+}
+
+.library-note {
+  margin-top: auto;
+  padding: 12px 13px;
+  border: 1px solid rgba(143, 180, 255, 0.17);
+  border-radius: 14px;
+  background: rgba(47, 107, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.library-note b {
+  color: #dce8ff;
+  font-size: 12.5px;
+  letter-spacing: 0.8px;
+}
+
+.library-note span {
+  color: #9fb2cf;
+  font-size: 11.5px;
   line-height: 1.6;
-  color: #44546b;
-  max-width: 520px;
 }
-.tagline b {
-  color: var(--blue-deep);
+
+.controls-details {
+  margin-top: 14px;
+  padding: 11px 16px;
+  border: 1px solid rgba(160, 190, 235, 0.16);
+  border-radius: 16px;
+  background: rgba(8, 15, 28, 0.72);
+  color: #dce8ff;
 }
+
+.controls-details summary {
+  cursor: pointer;
+  list-style: none;
+  font-size: 13.5px;
+  font-weight: 950;
+  letter-spacing: 0.8px;
+}
+
+.controls-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.controls-details summary span {
+  margin-left: 8px;
+  color: #7185a4;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
 .controls-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px 22px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px 18px;
+  margin-top: 13px;
   text-align: left;
-  font-size: 13.5px;
-  color: #334155;
-  background: rgba(47, 107, 255, 0.07);
-  border-radius: 14px;
-  padding: 12px 16px;
-  margin-bottom: 20px;
+  font-size: 12px;
+  color: #b9c8e0;
 }
+
 kbd {
   display: inline-block;
-  font-family: var(--font);
-  font-weight: 800;
-  font-size: 12px;
-  color: #fff;
-  background: #2b3a52;
+  min-width: 22px;
+  margin-right: 5px;
+  padding: 2px 6px;
   border-radius: 6px;
-  padding: 2px 7px;
-  margin-right: 4px;
-  box-shadow: 0 2px 0 #131c2c;
+  background: #263650;
+  color: #fff;
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 900;
+  text-align: center;
+  box-shadow: 0 2px 0 #111a2b;
 }
-.footnote {
-  margin-top: 12px;
-  font-size: 12px;
-  color: #6b7a90;
+
+@media (max-width: 980px) {
+  .lobby-overlay {
+    padding: 14px;
+  }
+
+  .lobby-shell {
+    width: 100%;
+    max-height: calc(100vh - 28px);
+  }
+
+  .lobby-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .map-library {
+    order: 2;
+  }
+
+  .controls-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .lobby-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .stage-copy {
+    left: 15px;
+    right: 15px;
+    bottom: 13px;
+  }
+
+  .stage-copy p {
+    display: none;
+  }
+
+  .stage-actionbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .deploy-btn {
+    width: 100%;
+  }
+
+  .map-card {
+    grid-template-columns: 112px minmax(0, 1fr) 18px;
+  }
+
+  .map-thumb {
+    width: 112px;
+    height: 66px;
+  }
 }
 
 /* 暂停 / 战绩 / 结算 */
@@ -1081,9 +1658,9 @@ kbd {
 #minimap-wrap {
   position: absolute;
   left: 16px;
-  bottom: 82px;
-  width: 210px;
-  height: 210px;
+  bottom: 78px;
+  width: 240px;
+  height: 240px;
   border-radius: 16px;
   overflow: hidden;
   border: 2px solid rgba(255, 255, 255, 0.42);
@@ -1245,4 +1822,775 @@ kbd {
   color: var(--gold);
   font-size: 15px;
   font-variant-numeric: tabular-nums;
+}
+
+/* ---- WOBBLE-009 大厅兵种选择 ---- */
+.class-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 4px 0;
+}
+.class-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 20px;
+}
+.class-desc {
+  color: #c9d8ef;
+  font-size: 12.5px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+.class-options {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.class-option {
+  --cls-accent: #ffb648;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 8px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #aebdd4;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  border-top: 2px solid color-mix(in srgb, var(--cls-accent) 55%, transparent);
+}
+.class-option b {
+  color: #e7eefb;
+  font-size: 13px;
+  font-weight: 900;
+}
+.class-option small {
+  color: #8ea3c2;
+  font-size: 10px;
+  line-height: 1.3;
+}
+.class-option:hover {
+  border-color: color-mix(in srgb, var(--cls-accent) 70%, transparent);
+  background: rgba(255, 255, 255, 0.08);
+}
+.class-option.active {
+  border-color: var(--cls-accent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cls-accent) 26%, #10192a), color-mix(in srgb, var(--cls-accent) 10%, #0d1624));
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--cls-accent) 22%, transparent);
+}
+.class-option.active b { color: #fff; }
+.class-option.active small { color: #d6e2f4; }
+.class-option[data-class="assault"] { --cls-accent: #ffb648; }
+.class-option[data-class="medic"] { --cls-accent: #5fe08f; }
+.class-option[data-class="support"] { --cls-accent: #6db7ff; }
+.class-option[data-class="scout"] { --cls-accent: #c79bff; }
+.class-option[data-class="engineer"] { --cls-accent: #ff7a4d; }
+@media (max-width: 720px) {
+  .class-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---- WOBBLE-009A 局内部署界面换兵种 ---- */
+#deploy-classes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  max-width: 860px;
+}
+.dc-label {
+  color: #9fb2cf;
+  font-size: 12px;
+  font-weight: 800;
+  margin-right: 2px;
+}
+.deploy-cls {
+  --cls-accent: #ffb648;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 5px 10px 5px;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #c7d5ea;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: all 0.12s ease;
+  border-top: 2px solid color-mix(in srgb, var(--cls-accent) 60%, transparent);
+}
+.deploy-cls b { color: #eef4ff; font-size: 13px; font-weight: 900; line-height: 1.15; }
+.deploy-cls small { color: #93a7c4; font-size: 10px; line-height: 1.2; white-space: nowrap; }
+.deploy-cls:hover { background: rgba(255, 255, 255, 0.1); border-color: color-mix(in srgb, var(--cls-accent) 70%, transparent); }
+.deploy-cls.active {
+  border-color: var(--cls-accent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cls-accent) 30%, #14203a), color-mix(in srgb, var(--cls-accent) 12%, #0f1a2c));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--cls-accent) 40%, transparent);
+}
+.deploy-cls.active b { color: #fff; }
+.deploy-cls.active small { color: #e2ecfa; }
+.deploy-cls[data-cls="assault"] { --cls-accent: #ffb648; }
+.deploy-cls[data-cls="medic"] { --cls-accent: #5fe08f; }
+.deploy-cls[data-cls="support"] { --cls-accent: #6db7ff; }
+.deploy-cls[data-cls="scout"] { --cls-accent: #c79bff; }
+.deploy-cls[data-cls="engineer"] { --cls-accent: #ff7a4d; }
+.dc-desc {
+  flex-basis: 100%;
+  text-align: center;
+  color: #b9c9e0;
+  font-size: 11.5px;
+  line-height: 1.35;
+  min-height: 16px;
+}
+
+/* ===================== WOBBLE-010：战地规则（压制 / 倒地待救 / 小队面板 / 小队重生按钮） ===================== */
+/* 玩家被压制：四周泛白 + 暗角失焦（BF3 式 suppression），被压制期间准星扩散变大、自动回血暂停 */
+#suppress-ov {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 7;
+  opacity: 0;
+  transition: opacity 0.14s linear;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0) 18%, rgba(208, 218, 230, 0.46) 58%, rgba(8, 14, 22, 0.86) 100%),
+    linear-gradient(180deg, rgba(226, 236, 248, 0.34), rgba(226, 236, 248, 0) 20%, rgba(226, 236, 248, 0) 80%, rgba(226, 236, 248, 0.34));
+  box-shadow: inset 0 0 150px 70px rgba(6, 10, 16, 0.6);
+}
+
+/* 倒地待救横幅 */
+#downed-banner {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  transform: translate(-50%, -50%);
+  z-index: 13;
+  text-align: center;
+  pointer-events: none;
+  color: #fff;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.55), 0 0 24px rgba(0, 0, 0, 0.55);
+}
+.dn-title {
+  font-size: 46px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: #ffd23f;
+}
+.dn-sub {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+.dn-sub b {
+  color: #5fe08f;
+}
+.dn-bar {
+  margin: 10px auto 0;
+  width: 330px;
+  height: 10px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.42);
+  overflow: hidden;
+}
+.dn-bar i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #5fe08f, #ffd23f);
+}
+
+/* 小队面板（左下小地图上方）：队友名字/兵种/状态 + 当前小队指令 */
+#squad-panel {
+  position: absolute;
+  left: 16px;
+  bottom: 328px;
+  width: 244px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(16, 24, 38, 0.74);
+  border: 2px solid rgba(120, 230, 160, 0.34);
+  box-shadow: var(--shadow);
+  font-size: 12px;
+  color: #e8eef8;
+  pointer-events: none;
+  display: none;
+}
+#squad-panel.show {
+  display: block;
+}
+#squad-panel .sq-head {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #9fe0b0;
+  margin-bottom: 4px;
+}
+#squad-panel .sq-head b {
+  color: #ffd23f;
+}
+#squad-panel .sq-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 0;
+  font-weight: 700;
+}
+#squad-panel .sq-row .nm {
+  color: #d6ffe0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#squad-panel .sq-row .cls {
+  opacity: 0.72;
+  font-weight: 600;
+}
+#squad-panel .sq-row .st {
+  font-weight: 800;
+  color: #9fe0b0;
+}
+#squad-panel .sq-row.down .st,
+#squad-panel .sq-row.down .nm {
+  color: #ffb03a;
+}
+#squad-panel .sq-row.dead {
+  opacity: 0.42;
+}
+#squad-panel .sq-row.dead .st {
+  color: #ff8a80;
+}
+/* WOBBLE-013：小队专精等级条 */
+#squad-panel .sq-spec {
+  margin: 2px 0 5px;
+  padding: 3px 5px 4px;
+  border-radius: 8px;
+  background: rgba(255, 210, 63, 0.08);
+  border: 1px solid rgba(255, 210, 63, 0.25);
+}
+#squad-panel .sq-spec.lv2 {
+  background: rgba(109, 183, 255, 0.12);
+  border-color: rgba(109, 183, 255, 0.4);
+}
+#squad-panel .sq-spec.lv3 {
+  background: rgba(255, 120, 200, 0.12);
+  border-color: rgba(255, 140, 210, 0.45);
+}
+#squad-panel .sq-spec-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  color: #ffe08a;
+  margin-bottom: 3px;
+}
+#squad-panel .sq-spec.lv2 .sq-spec-top {
+  color: #a9d6ff;
+}
+#squad-panel .sq-spec.lv3 .sq-spec-top {
+  color: #ffb1e2;
+}
+#squad-panel .sq-spec .sq-xp {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+  font-weight: 700;
+  color: #e8eef8;
+}
+#squad-panel .sq-spec .sq-bar {
+  height: 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+#squad-panel .sq-spec .sq-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #ffd23f, #ffe98a);
+  transition: width 0.25s ease;
+}
+#squad-panel .sq-spec.lv2 .sq-bar i {
+  background: linear-gradient(90deg, #4e9dff, #a9d6ff);
+}
+#squad-panel .sq-spec.lv3 .sq-bar i {
+  background: linear-gradient(90deg, #ff6ec7, #ffb1e2);
+}
+#hud.deploy-mode #squad-panel,
+#hud.dead-mode #squad-panel {
+  display: none !important;
+}
+
+/* 部署界面：小队队友身边重生按钮 */
+#deploy-squad {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+#deploy-squad:empty {
+  display: none;
+}
+.deploy-sq {
+  font-family: var(--font);
+  font-weight: 800;
+  font-size: 13px;
+  color: #eaffef;
+  background: rgba(60, 190, 120, 0.22);
+  border: 2px solid rgba(110, 230, 160, 0.55);
+  border-radius: 12px;
+  padding: 7px 12px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+.deploy-sq.selected {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(255, 210, 63, 0.55);
+  background: rgba(255, 210, 63, 0.28);
+}
+.deploy-sq:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ===================== WOBBLE-012：侦察兵重生信标 + 结算分项 ===================== */
+#deploy-beacons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+#deploy-beacons:empty {
+  display: none;
+}
+.deploy-sq.deploy-beacon {
+  color: #e6fbff;
+  background: rgba(53, 224, 255, 0.16);
+  border-color: rgba(90, 220, 255, 0.62);
+}
+.deploy-sq.deploy-beacon.selected {
+  color: #fff8dc;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(255, 210, 63, 0.55);
+  background: rgba(255, 210, 63, 0.28);
+}
+/* 结算分项 */
+#result-stats {
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 12px;
+}
+#result-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+  text-align: left;
+}
+#result-breakdown:empty {
+  display: none;
+}
+.rb-sec {
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+.rb-title {
+  font-size: 13px;
+  font-weight: 900;
+  color: #1e293b;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+.rb-sub {
+  font-weight: 700;
+  color: #64748b;
+  font-size: 12px;
+}
+.rb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rb-chip {
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+  background: rgba(47, 107, 255, 0.1);
+  border-radius: 999px;
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+.rb-chip b {
+  font-weight: 900;
+  color: #1d4ed8;
+  font-variant-numeric: tabular-nums;
+  margin-left: 2px;
+}
+.rb-chip.dim {
+  color: #94a3b8;
+  background: rgba(148, 163, 184, 0.12);
+}
+.rb-mvp-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 13px;
+}
+.rb-mvp-tag {
+  font-size: 11px;
+  font-weight: 900;
+  color: #fff;
+  border-radius: 6px;
+  padding: 2px 7px;
+  flex: none;
+}
+.rb-mvp-tag.blue {
+  background: #2f6bff;
+}
+.rb-mvp-tag.red {
+  background: #e24b3f;
+}
+.rb-mvp-name {
+  font-weight: 900;
+  color: #0f172a;
+  white-space: nowrap;
+}
+.rb-mvp-name em {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 11px;
+  color: #64748b;
+  margin-left: 4px;
+}
+.rb-mvp-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ===================== WOBBLE-011：据点广播 / 击杀者名片 / 部署上次阵亡 ===================== */
+#cap-alert {
+  position: absolute;
+  left: 50%;
+  top: 118px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  z-index: 11;
+  pointer-events: none;
+}
+.cap-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 12px;
+  border-radius: 11px;
+  font-weight: 900;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 1px;
+  color: #fff;
+  background: rgba(16, 24, 38, 0.82);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+}
+.cap-row b {
+  color: var(--gold);
+}
+.cap-row .cap-ic {
+  font-size: 16px;
+}
+.cap-row .cap-bar {
+  width: 90px;
+  height: 8px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+.cap-row .cap-bar i {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+}
+.cap-row.enemy {
+  border-color: #ff6b5e;
+  background: rgba(70, 16, 16, 0.84);
+  animation: capPulse 0.45s infinite alternate;
+}
+.cap-row.enemy b {
+  color: #ff9d94;
+}
+.cap-row.enemy .cap-bar i {
+  background: #ff6b5e;
+}
+.cap-row.contest {
+  border-color: var(--gold);
+  animation: capPulse 0.5s infinite alternate;
+}
+.cap-row.push {
+  border-color: #ffd23f;
+}
+@keyframes capPulse {
+  from {
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
+  }
+  to {
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3), 0 0 18px rgba(255, 90, 80, 0.85);
+  }
+}
+.flag-token.enemy-push {
+  animation: flagBlink 0.38s infinite alternate;
+  border-color: #ffe08a;
+}
+@keyframes flagBlink {
+  from {
+    filter: brightness(1);
+  }
+  to {
+    filter: brightness(1.7) saturate(1.2);
+  }
+}
+
+#killer-card {
+  position: absolute;
+  left: 50%;
+  top: 33%;
+  transform: translate(-50%, -50%);
+  z-index: 13;
+  pointer-events: none;
+  text-align: center;
+  max-width: 780px;
+  white-space: normal;
+  color: #fff;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 0.5px;
+  background: rgba(16, 24, 38, 0.82);
+  border: 2px solid rgba(255, 107, 94, 0.6);
+  border-left: 8px solid #ff6b5e;
+  border-radius: 14px;
+  padding: 10px 22px;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+  white-space: normal;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+}
+#killer-card b.kname {
+  color: #ff8a80;
+  font-size: 19px;
+}
+#killer-card .kc-chip,
+#deploy-lastdeath .kc-chip {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 9px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 900;
+  background: rgba(255, 255, 255, 0.14);
+}
+#killer-card .kc-chip.head,
+#deploy-lastdeath .kc-chip.head {
+  background: #ffd23f;
+  color: #2a1c00;
+}
+#killer-card .kc-chip.low,
+#deploy-lastdeath .kc-chip.low {
+  background: rgba(95, 224, 143, 0.28);
+  color: #8dffb5;
+  border: 1px solid rgba(95, 224, 143, 0.6);
+}
+
+#deploy-lastdeath {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 11px;
+  background: rgba(70, 16, 16, 0.72);
+  border: 2px solid rgba(255, 107, 94, 0.55);
+  border-left: 7px solid #ff6b5e;
+  font-weight: 800;
+  font-size: 14px;
+  color: #ffd9d4;
+}
+#deploy-lastdeath b {
+  color: #ff9d94;
+}
+
+/* WOBBLE-011：阵亡慢镜时隐藏据点广播（避免叠在击杀者名片上方） */
+#hud.dead-mode #cap-alert {
+  display: none !important;
+}
+
+/* WOBBLE-011 自检补充：阵亡慢镜时隐藏击杀播报/Toast/据点广播，只留死亡横幅 + 击杀者名片 */
+#hud.dead-mode #killfeed,
+#hud.dead-mode #toast {
+  display: none !important;
+}
+
+/* ============================================================================
+ * WOBBLE-015《P2-3 载具轻量版》：驾驶面板 + 近车「按 E 上车」提示
+ * ========================================================================== */
+#veh-panel {
+  position: absolute;
+  left: 50%;
+  bottom: 104px;
+  transform: translateX(-50%);
+  min-width: 300px;
+  max-width: 420px;
+  padding: 8px 16px 9px;
+  border-radius: 14px;
+  background: rgba(14, 22, 36, 0.82);
+  border: 2px solid rgba(255, 210, 63, 0.5);
+  box-shadow: var(--shadow);
+  color: #fff;
+  text-align: center;
+  pointer-events: none;
+}
+#veh-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 5px;
+}
+#veh-name {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--gold, #ffd23f);
+}
+#veh-speed {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.92;
+}
+#veh-hpbar {
+  height: 9px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+#veh-hpfill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #ffd24a, #7fe08a);
+  transition: width 0.12s linear;
+}
+#veh-hpfill.low {
+  background: linear-gradient(90deg, #ff4b3a, #ff8a4a);
+}
+#veh-hpnum {
+  font-size: 11px;
+  opacity: 0.8;
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+#veh-keys {
+  font-size: 11px;
+  opacity: 0.78;
+  margin-top: 4px;
+}
+#veh-prompt {
+  position: absolute;
+  left: 50%;
+  bottom: 172px;
+  transform: translateX(-50%);
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: rgba(14, 22, 36, 0.86);
+  border: 2px solid rgba(255, 210, 63, 0.7);
+  box-shadow: var(--shadow);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: vehPromptPulse 1.1s ease-in-out infinite;
+}
+#veh-prompt b {
+  display: inline-block;
+  min-width: 24px;
+  padding: 1px 7px;
+  margin: 0 2px;
+  border-radius: 6px;
+  background: var(--gold, #ffd23f);
+  color: #1a2230;
+  text-align: center;
+}
+#veh-prompt .blue { color: #8fc2ff; }
+#veh-prompt .red { color: #ff8f7d; }
+@keyframes vehPromptPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 210, 63, 0.45), var(--shadow); }
+  50% { box-shadow: 0 0 0 7px rgba(255, 210, 63, 0), var(--shadow); }
+}
+#hud.deploy-mode #veh-panel,
+#hud.deploy-mode #veh-prompt,
+#hud.dead-mode #veh-panel,
+#hud.dead-mode #veh-prompt {
+  display: none !important;
+}
+
+/* WOBBLE-016：突袭 M-COM 炸药已安放（顶部旗标红闪） */
+.flag-token.planted {
+  background: #a81f1a !important;
+  color: #ffe08a !important;
+  animation: plantedBlink 0.5s steps(2, end) infinite !important;
+  box-shadow: 0 0 0 3px rgba(255, 70, 50, 0.95), 0 0 20px rgba(255, 60, 40, 0.85) !important;
+}
+@keyframes plantedBlink {
+  0%, 100% { filter: brightness(1.35); }
+  50% { filter: brightness(0.8); }
+}
+/* ---- WOBBLE-017：720p 短屏大厅紧凑化（新增第 5 张兵种卡后让底部「开始」按钮栏完整露出） ---- */
+@media (max-height: 780px) {
+  .lobby-header { margin-bottom: 8px; }
+  .lobby-header h1 { font-size: 40px; }
+  .class-picker { padding-top: 6px; gap: 5px; }
+  .class-head { min-height: 16px; }
+  .class-desc { font-size: 11px; line-height: 1.35; }
+  .class-option { padding: 6px 7px 6px; border-radius: 10px; }
+  .class-option b { font-size: 12.5px; }
+  .class-option small { font-size: 9.5px; }
+}
+
+/* WOBBLE-020：工程兵专精（反坦克地雷 / 战地焊工）按钮 */
+.espec-pick { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; flex-wrap: wrap; }
+.espec-pick .dc-label { color: #ffd08a; font-size: 11.5px; letter-spacing: 0.04em; }
+.espec-btn { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 4px 10px 5px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.06); color: #e8eef6; cursor: pointer; font: inherit; text-align: left; }
+.espec-btn b { font-size: 12px; line-height: 1.25; }
+.espec-btn small { font-size: 10px; color: #b9c6d6; line-height: 1.25; }
+.espec-btn:hover { background: rgba(255, 255, 255, 0.12); }
+.espec-btn.active { border-color: #ff7a4d; background: rgba(255, 122, 77, 0.22); box-shadow: 0 0 0 1px rgba(255, 122, 77, 0.45) inset; }
+.espec-btn.active small { color: #ffd9c4; }
+/* WOBBLE-026：大厅战场详情折叠——默认只显示一句话，点「详细」再展开长说明 */
+.stage-details { margin: 4px 0 8px; }
+.stage-details summary { cursor: pointer; display: inline-block; padding: 2px 10px; border-radius: 999px; border: 1px solid rgba(255,214,107,.55); color: #ffd66b; font-size: 12px; font-weight: 700; list-style: none; user-select: none; }
+.stage-details summary::-webkit-details-marker { display: none; }
+.stage-details[open] summary { margin-bottom: 6px; }
+.stage-details > p { margin: 0; max-height: 108px; overflow: auto; font-size: 12px; line-height: 1.55; color: #c6d3e8; }
+
+/* WOBBLE-028：窄屏 toast 防遮挡——限制宽度并下移，避开左上小队面板（x16..260）与顶部告警条（top 118） */
+#toast { max-width: min(560px, 46vw); text-align: center; pointer-events: none; }
+@media (max-width: 1100px), (max-height: 640px) {
+  #toast { top: 176px; font-size: 15px; max-width: 42vw; padding: 8px 14px; }
+}
+@media (max-width: 760px) {
+  #toast { top: 170px; font-size: 13px; max-width: 92vw; }
 }

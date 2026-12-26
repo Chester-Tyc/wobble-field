@@ -1,14 +1,30 @@
 import * as THREE from 'three';
 import { COLORS, MAX_PARTICLES, MAX_TRACERS, type Team } from './config';
-import { randRange } from './math';
 import type { WorldLike } from './types';
 import { MAP } from './mapRuntime';
+
+// W003A：纯视觉随机源。烟雾数量、粒子朝向、手雷翻滚不得消耗战斗/AI 的 Math.random 序列。
+let visualSeed = 0x573003a1;
+function fxRandom(): number {
+  visualSeed |= 0;
+  visualSeed = (visualSeed + 0x6d2b79f5) | 0;
+  let t = Math.imul(visualSeed ^ (visualSeed >>> 15), 1 | visualSeed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+function fxRange(a: number, b: number): number {
+  return a + fxRandom() * (b - a);
+}
+export function resetEffectsRandom(seed = 0x573003a1): void {
+  visualSeed = seed >>> 0;
+}
 
 /* ============================================================================
  * 武器数值（M1 突击兵：全自动步枪 + 手枪 + 破片手雷）
  * ========================================================================== */
 
-export type WeaponId = 'rifle' | 'pistol';
+// WOBBLE-017：smg（工程兵主武器）与 rpg（工程兵副武器·火箭筒，飞行弹道由 RocketManager 驱动，不走 hitscan）
+export type WeaponId = 'rifle' | 'pistol' | 'lmg' | 'carbine' | 'dmr' | 'smg' | 'rpg';
 
 export interface WeaponDef {
   id: WeaponId;
@@ -34,7 +50,7 @@ export interface WeaponDef {
   tracerSpeed: number;
 }
 
-export const WEAPON_ORDER: WeaponId[] = ['rifle', 'pistol'];
+export const WEAPON_ORDER: WeaponId[] = ['rifle', 'lmg', 'carbine', 'dmr', 'smg', 'rpg', 'pistol'];
 
 export const WEAPONS: Record<WeaponId, WeaponDef> = {
   rifle: {
@@ -81,6 +97,123 @@ export const WEAPONS: Record<WeaponId, WeaponDef> = {
     tracerColor: 0xfff1b0,
     tracerSpeed: 260,
   },
+  // ---- WOBBLE-009 四兵种主武器 ----
+  // 支援兵：弹匣大、连射稳但腰射散、换弹久、移速慢（classes.ts moveK 0.9）
+  lmg: {
+    id: 'lmg',
+    name: '支援兵 · 玩具轻机枪',
+    short: '轻机枪',
+    auto: true,
+    damage: 24,
+    headMult: 1.9,
+    fireInterval: 0.085,
+    magSize: 60,
+    reloadTime: 3.1,
+    spreadHip: 0.05,
+    spreadAds: 0.008,
+    recoil: 0.0085,
+    adsFov: 40,
+    range: 160,
+    falloffStart: 30,
+    falloffEnd: 75,
+    falloffMin: 0.72,
+    sfx: 'rifle',
+    tracerColor: 0xffd05a,
+    tracerSpeed: 320,
+  },
+  // 医疗兵：近距高射速卡宾，远了很飘、衰减重
+  carbine: {
+    id: 'carbine',
+    name: '医疗兵 · 玩具卡宾枪',
+    short: '卡宾枪',
+    auto: true,
+    damage: 21,
+    headMult: 2.0,
+    fireInterval: 0.075,
+    magSize: 32,
+    reloadTime: 1.45,
+    spreadHip: 0.028,
+    spreadAds: 0.009,
+    recoil: 0.011,
+    adsFov: 44,
+    range: 110,
+    falloffStart: 12,
+    falloffEnd: 38,
+    falloffMin: 0.55,
+    sfx: 'rifle',
+    tracerColor: 0xfff0a0,
+    tracerSpeed: 300,
+  },
+  // 侦察兵：半自动精确射手步枪，站定点射/开镜很准，腰射和移动射击很差
+  dmr: {
+    id: 'dmr',
+    name: '侦察兵 · 玩具精确步枪',
+    short: '精确步枪',
+    auto: false,
+    damage: 62,
+    headMult: 2.0,
+    fireInterval: 0.42,
+    magSize: 8,
+    reloadTime: 2.3,
+    spreadHip: 0.055,
+    spreadAds: 0.0012,
+    recoil: 0.032,
+    adsFov: 22,
+    range: 230,
+    falloffStart: 55,
+    falloffEnd: 140,
+    falloffMin: 0.85,
+    sfx: 'rifle',
+    tracerColor: 0xfff7c8,
+    tracerSpeed: 430,
+  },
+  // ---- WOBBLE-017 工程兵 ----
+  // 主武器：高射速冲锋枪，近距离泼水，远了衰减重
+  smg: {
+    id: 'smg',
+    name: '工程兵 · 玩具冲锋枪',
+    short: '冲锋枪',
+    auto: true,
+    damage: 20,
+    headMult: 1.8,
+    fireInterval: 0.072,
+    magSize: 34,
+    reloadTime: 1.65,
+    spreadHip: 0.03,
+    spreadAds: 0.011,
+    recoil: 0.0095,
+    adsFov: 46,
+    range: 95,
+    falloffStart: 12,
+    falloffEnd: 38,
+    falloffMin: 0.5,
+    sfx: 'rifle',
+    tracerColor: 0xffe6a0,
+    tracerSpeed: 300,
+  },
+  // 副武器：RPG 火箭筒（4 发，单发装填 3.2s；实际伤害由 RocketManager 命中 → explode(vehicleMult 2.6) 结算）
+  rpg: {
+    id: 'rpg',
+    name: '工程兵 · RPG 火箭筒',
+    short: 'RPG',
+    auto: false,
+    damage: 125,
+    headMult: 1,
+    fireInterval: 0.9,
+    magSize: 4,
+    reloadTime: 3.2,
+    spreadHip: 0.004,
+    spreadAds: 0.0012,
+    recoil: 0.03,
+    adsFov: 40,
+    range: 240,
+    falloffStart: 240,
+    falloffEnd: 240,
+    falloffMin: 1,
+    sfx: 'rifle',
+    tracerColor: 0xffc46a,
+    tracerSpeed: 520,
+  },
 };
 
 export const ENEMY_TRACER_COLOR = 0xff9a6a;
@@ -118,6 +251,7 @@ interface Particle {
   size: number;
   spin: number;
   rot: THREE.Euler;
+  kind: 'debris' | 'smoke';
 }
 
 interface FlashFx {
@@ -138,8 +272,18 @@ export class Effects {
   private tracerCursor = 0;
   private particleCursor = 0;
   private boxGeo = new THREE.BoxGeometry(1, 1, 1);
+  private smokeGeo = new THREE.IcosahedronGeometry(1, 1);
   private sphereGeo = new THREE.SphereGeometry(1, 10, 8);
   private ringGeo: THREE.RingGeometry;
+  private smokeEnabled = true;
+
+  setSmokeEnabled(on: boolean): void {
+    this.smokeEnabled = on;
+  }
+
+  visualChance(p: number): boolean {
+    return fxRandom() < p;
+  }
 
   constructor(scene: THREE.Scene) {
     this.ringGeo = new THREE.RingGeometry(0.82, 1, 36);
@@ -188,6 +332,7 @@ export class Effects {
         size: 0.1,
         spin: 0,
         rot: new THREE.Euler(),
+        kind: 'debris',
       });
     }
     // 爆炸闪光池（球 ×2 + 地面冲击环）
@@ -253,25 +398,30 @@ export class Effects {
     gravity = 16,
     dirBias?: THREE.Vector3,
   ): void {
+    const smokeBurst = gravity < 0;
+    if (smokeBurst && !this.smokeEnabled) return;
     for (let i = 0; i < count; i++) {
       const pt = this.particles[this.particleCursor];
       this.particleCursor = (this.particleCursor + 1) % MAX_PARTICLES;
       pt.active = true;
+      const isSmoke = smokeBurst;
+      pt.kind = isSmoke ? 'smoke' : 'debris';
+      pt.mesh.geometry = isSmoke ? this.smokeGeo : this.boxGeo;
       pt.mat.color.setHex(color);
-      pt.mat.opacity = 1;
+      pt.mat.opacity = isSmoke ? 0.30 : 1;
       pt.mesh.visible = true;
       pt.mesh.position.copy(pos);
-      const a = Math.random() * Math.PI * 2;
-      const up = Math.random();
-      pt.vel.set(Math.cos(a) * speed * (0.4 + Math.random() * 0.6), up * speed * 0.9, Math.sin(a) * speed * (0.4 + Math.random() * 0.6));
+      const a = fxRandom() * Math.PI * 2;
+      const up = fxRandom();
+      pt.vel.set(Math.cos(a) * speed * (0.4 + fxRandom() * 0.6), up * speed * 0.9, Math.sin(a) * speed * (0.4 + fxRandom() * 0.6));
       if (dirBias) pt.vel.addScaledVector(dirBias, 0.6);
-      pt.life = life * (0.6 + Math.random() * 0.5);
+      pt.life = life * (0.6 + fxRandom() * 0.5);
       pt.maxLife = pt.life;
       pt.gravity = gravity;
-      pt.size = size * (0.6 + Math.random() * 0.7);
-      pt.spin = randRange(-8, 8);
-      pt.rot.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
-      pt.mesh.scale.setScalar(pt.size);
+      pt.size = size * (0.6 + fxRandom() * 0.7);
+      pt.spin = fxRange(-8, 8);
+      pt.rot.set(fxRandom() * 3, fxRandom() * 3, fxRandom() * 3);
+      pt.mesh.scale.setScalar(isSmoke ? pt.size * 1.25 : pt.size);
       pt.mesh.rotation.copy(pt.rot);
     }
   }
@@ -325,8 +475,9 @@ export class Effects {
     this.spawnBurst(pos, 0xff6b1a, 12, 8.5, 0.24, 0.52, 14);
     const smokePos = pos.clone();
     smokePos.y += 0.65;
-    this.spawnBurst(smokePos, 0x3b3d42, 14, 3.8, 0.72, 1.85, -1.8);
-    this.spawnBurst(smokePos, 0x6f747c, 10, 4.6, 0.58, 1.5, -1.2);
+    // 低饱和不规则烟团：数量克制、快速膨胀并降低不透明度，避免方块烟墙遮住交火区。
+    this.spawnBurst(smokePos, 0x555a60, 8, 3.0, 0.62, 1.45, -1.1);
+    this.spawnBurst(smokePos, 0x7a7f84, 6, 3.8, 0.52, 1.20, -0.8);
     this.spawnBurst(pos, COLORS.woodDark, 10, 8.5, 0.16, 0.95, 24);
   }
 
@@ -362,11 +513,24 @@ export class Effects {
         p.mesh.visible = false;
         continue;
       }
-      p.vel.y -= p.gravity * dt;
-      p.mesh.position.addScaledVector(p.vel, dt);
-      p.mesh.rotation.x += p.spin * dt;
-      p.mesh.rotation.y += p.spin * 0.7 * dt;
-      p.mat.opacity = Math.min(1, p.life / (p.maxLife * 0.55));
+      if (p.kind === 'smoke') {
+        const age = 1 - p.life / p.maxLife;
+        p.vel.y -= p.gravity * dt; // gravity 为负，烟团获得缓慢上浮
+        p.vel.multiplyScalar(1 - Math.min(0.9, 1.35 * dt));
+        p.mesh.position.addScaledVector(p.vel, dt);
+        p.mesh.rotation.y += p.spin * 0.18 * dt;
+        const grow = p.size * (1.15 + age * 2.15);
+        p.mesh.scale.setScalar(grow);
+        const fadeIn = Math.min(1, age / 0.16);
+        const fadeOut = Math.min(1, p.life / (p.maxLife * 0.52));
+        p.mat.opacity = 0.26 * fadeIn * fadeOut;
+      } else {
+        p.vel.y -= p.gravity * dt;
+        p.mesh.position.addScaledVector(p.vel, dt);
+        p.mesh.rotation.x += p.spin * dt;
+        p.mesh.rotation.y += p.spin * 0.7 * dt;
+        p.mat.opacity = Math.min(1, p.life / (p.maxLife * 0.55));
+      }
     }
     // 闪光
     for (const f of this.flashes) {
@@ -479,7 +643,7 @@ export class GrenadeManager {
     g.team = team;
     g.ownerIsPlayer = ownerIsPlayer;
     g.ownerId = ownerId;
-    g.spin = randRange(6, 12);
+    g.spin = fxRange(6, 12);
     g.mat.color.setHex(0x3f5d3a);
     g.mesh.visible = true;
     g.mesh.position.copy(origin);
@@ -583,6 +747,140 @@ export class GrenadeManager {
   activeCount(): number {
     let n = 0;
     for (const g of this.pool) if (g.active) n++;
+    return n;
+  }
+}
+/* ============================================================================
+ * WOBBLE-017：RPG 火箭弹（直线高速飞行 · 撞到墙/掩体/敌方士兵/敌方载具即爆）
+ * 只负责弹道与模型；伤害结算由 Game 的 onImpact 回调走 explode(...)
+ * ========================================================================== */
+
+export interface RocketShot {
+  mesh: THREE.Mesh;
+  glow: THREE.Mesh;
+  active: boolean;
+  pos: THREE.Vector3;
+  dir: THREE.Vector3;
+  speed: number;
+  life: number;
+  team: Team;
+  ownerIsPlayer: boolean;
+  ownerId: number;
+  trailT: number;
+  spin: number;
+}
+
+export const ROCKET_SPEED = 64;
+const ROCKET_LIFE = 3.4;
+const _r1 = new THREE.Vector3();
+
+export class RocketManager {
+  pool: RocketShot[] = [];
+  private bodyGeo = new THREE.BoxGeometry(0.14, 0.14, 0.72);
+  private noseGeo = new THREE.ConeGeometry(0.09, 0.24, 6);
+  private glowGeo = new THREE.SphereGeometry(0.16, 6, 5);
+
+  constructor(scene: THREE.Scene) {
+    for (let i = 0; i < 8; i++) {
+      const root = new THREE.Mesh(this.bodyGeo, new THREE.MeshLambertMaterial({ color: 0x5b6340, flatShading: true }));
+      root.castShadow = true;
+      const nose = new THREE.Mesh(this.noseGeo, new THREE.MeshLambertMaterial({ color: 0xd9a13b, flatShading: true }));
+      nose.rotation.x = Math.PI / 2;
+      nose.position.z = 0.46;
+      root.add(nose);
+      const glow = new THREE.Mesh(this.glowGeo, new THREE.MeshBasicMaterial({ color: 0xffb347, transparent: true, opacity: 0.9 }));
+      glow.position.z = -0.44;
+      glow.scale.set(1.0, 1.0, 1.9);
+      glow.visible = false;
+      root.add(glow);
+      root.visible = false;
+      scene.add(root);
+      this.pool.push({
+        mesh: root, glow, active: false, pos: new THREE.Vector3(), dir: new THREE.Vector3(0, 0, 1),
+        speed: ROCKET_SPEED, life: 0, team: 0, ownerIsPlayer: false, ownerId: -1, trailT: 0, spin: 0,
+      });
+    }
+  }
+
+  private acquire(): RocketShot | null {
+    for (const r of this.pool) if (!r.active) return r;
+    return null;
+  }
+
+  spawn(origin: THREE.Vector3, dir: THREE.Vector3, team: Team, ownerIsPlayer: boolean, ownerId: number): boolean {
+    const r = this.acquire();
+    if (!r) return false;
+    r.active = true;
+    r.pos.copy(origin);
+    r.dir.copy(dir).normalize();
+    r.life = ROCKET_LIFE;
+    r.team = team;
+    r.ownerIsPlayer = ownerIsPlayer;
+    r.ownerId = ownerId;
+    r.trailT = 0;
+    r.spin = fxRange(-2, 2);
+    r.mesh.visible = true;
+    r.mesh.position.copy(r.pos);
+    r.glow.visible = true;
+    r.mesh.lookAt(_r1.copy(r.pos).addScaledVector(r.dir, 4));
+    return true;
+  }
+
+  /**
+   * 推进每一发火箭：probe(from, dir, maxT, team) 返回最近命中点距离（墙/可破坏掩体/敌方士兵/敌方载具），无命中返回 null。
+   * 命中 → onImpact(命中点)；超时/出界 → onImpact(当前位置)；onTrail 供冒烟。
+   */
+  update(
+    dt: number,
+    world: WorldLike,
+    probe: (from: THREE.Vector3, dir: THREE.Vector3, maxT: number, team: Team) => number | null,
+    onImpact: (pos: THREE.Vector3, team: Team, ownerIsPlayer: boolean, ownerId: number) => void,
+    onTrail?: (pos: THREE.Vector3) => void,
+  ): void {
+    for (const r of this.pool) {
+      if (!r.active) continue;
+      r.life -= dt;
+      const step = r.speed * dt;
+      const hitT = probe(r.pos, r.dir, step + 0.12, r.team);
+      let boom = false;
+      if (hitT !== null && hitT <= step + 0.12) {
+        r.pos.addScaledVector(r.dir, Math.max(0, hitT - 0.12));
+        boom = true;
+      } else {
+        r.pos.addScaledVector(r.dir, step);
+        if (!MAP.inBounds(r.pos.x, r.pos.z, 1.5)) boom = true;
+        // 贴地/钻地保护：低于支撑面就算撞地
+        const sup = world.support(r.pos.x, r.pos.z, r.pos.y);
+        if (r.pos.y <= sup + 0.05) { r.pos.y = sup + 0.06; boom = true; }
+      }
+      r.mesh.position.copy(r.pos);
+      r.mesh.lookAt(_r1.copy(r.pos).addScaledVector(r.dir, 4));
+      r.mesh.rotateZ(r.spin * dt);
+      r.trailT -= dt;
+      if (r.trailT <= 0 && !boom) {
+        r.trailT = 0.028;
+        onTrail?.(r.pos);
+      }
+      if (boom || r.life <= 0) {
+        onImpact(r.pos.clone(), r.team, r.ownerIsPlayer, r.ownerId);
+        r.active = false;
+        r.mesh.visible = false;
+        r.glow.visible = false;
+      }
+    }
+  }
+
+  clear(): void {
+    for (const r of this.pool) {
+      r.active = false;
+      r.mesh.visible = false;
+      r.glow.visible = false;
+    }
+  }
+
+  activeCount(): number {
+    let n = 0;
+    for (const r of this.pool) if (r.active) n++;
     return n;
   }
 }

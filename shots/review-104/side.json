@@ -1,0 +1,1782 @@
+{
+  "generatedAt": "2026-12-26T13:52:40.870Z",
+  "runs": [
+    {
+      "size": 16,
+      "seed": 42,
+      "swap": 0,
+      "first": {
+        "0": {
+          "A": 5.4,
+          "C": 14.4,
+          "B": 35.4,
+          "D": 52.4,
+          "E": 131.4
+        },
+        "1": {
+          "E": 4.4,
+          "D": 32.4,
+          "C": 73.4,
+          "A": 153.4
+        }
+      },
+      "held": {
+        "0": {
+          "A": 169,
+          "B": 139,
+          "C": 159,
+          "D": 0,
+          "E": 36,
+          "total": 503
+        },
+        "1": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 144,
+          "E": 122,
+          "total": 266
+        }
+      },
+      "firstMaj": {
+        "0": 42.4
+      },
+      "deaths": 98,
+      "bucket": {
+        "0": {
+          "A": 2,
+          "B": 5,
+          "C": 21,
+          "D": 3,
+          "E": 3,
+          "field": 16
+        },
+        "1": {
+          "A": 3,
+          "B": 2,
+          "C": 25,
+          "D": 4,
+          "E": 4,
+          "field": 10
+        }
+      },
+      "finalTickets": [
+        202,
+        150
+      ],
+      "finalOwners": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "routeFails": 0,
+      "entrySwitches": 27,
+      "stuck": 3,
+      "routeFailLog": [],
+      "dur": 180.4
+    },
+    {
+      "size": 16,
+      "seed": 42,
+      "swap": 1,
+      "first": {
+        "0": {
+          "E": 4.5,
+          "C": 11.5,
+          "D": 112.5
+        },
+        "1": {
+          "A": 5.5,
+          "C": 13.5,
+          "B": 49.5,
+          "D": 59.5
+        }
+      },
+      "held": {
+        "0": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 52,
+          "E": 158,
+          "total": 210
+        },
+        "1": {
+          "A": 155,
+          "B": 127,
+          "C": 160,
+          "D": 64,
+          "E": 0,
+          "total": 506
+        }
+      },
+      "firstMaj": {
+        "1": 54.5
+      },
+      "deaths": 97,
+      "bucket": {
+        "0": {
+          "A": 2,
+          "B": 2,
+          "C": 15,
+          "D": 3,
+          "E": 2,
+          "field": 27
+        },
+        "1": {
+          "A": 1,
+          "B": 1,
+          "C": 20,
+          "D": 5,
+          "E": 9,
+          "field": 10
+        }
+      },
+      "finalTickets": [
+        137,
+        212
+      ],
+      "finalOwners": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "routeFails": 3,
+      "entrySwitches": 17,
+      "stuck": 6,
+      "routeFailLog": [
+        {
+          "t": 129.5,
+          "where": "repath_fail",
+          "unit": 21,
+          "team": 1,
+          "target": 4,
+          "entry": -1,
+          "lane": 0,
+          "squad": 5,
+          "x": -120,
+          "z": 9
+        },
+        {
+          "t": 131,
+          "where": "repath_fail",
+          "unit": 21,
+          "team": 1,
+          "target": 4,
+          "entry": -1,
+          "lane": 0,
+          "squad": 5,
+          "x": -120,
+          "z": 9
+        },
+        {
+          "t": 143,
+          "where": "repath_fail",
+          "unit": 21,
+          "team": 1,
+          "target": 4,
+          "entry": -1,
+          "lane": 0,
+          "squad": 5,
+          "x": -120,
+          "z": 9
+        }
+      ],
+      "dur": 180.5
+    },
+    {
+      "size": 16,
+      "seed": 777,
+      "swap": 0,
+      "first": {
+        "0": {
+          "A": 5.3,
+          "C": 15.3,
+          "D": 41.3,
+          "B": 48.3
+        },
+        "1": {
+          "E": 4.3,
+          "C": 11.3,
+          "B": 48.3
+        }
+      },
+      "held": {
+        "0": {
+          "A": 145,
+          "B": 0,
+          "C": 97,
+          "D": 135,
+          "E": 0,
+          "total": 377
+        },
+        "1": {
+          "A": 0,
+          "B": 123,
+          "C": 53,
+          "D": 0,
+          "E": 168,
+          "total": 344
+        }
+      },
+      "firstMaj": {
+        "0": 46.3,
+        "1": 128.3
+      },
+      "deaths": 61,
+      "bucket": {
+        "0": {
+          "A": 3,
+          "B": 10,
+          "C": 5,
+          "D": 5,
+          "E": 3,
+          "field": 10
+        },
+        "1": {
+          "A": 1,
+          "B": 3,
+          "C": 11,
+          "D": 6,
+          "E": 1,
+          "field": 3
+        }
+      },
+      "finalTickets": [
+        198,
+        198
+      ],
+      "finalOwners": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "routeFails": 0,
+      "entrySwitches": 20,
+      "stuck": 8,
+      "routeFailLog": [],
+      "dur": 180.3
+    },
+    {
+      "size": 16,
+      "seed": 777,
+      "swap": 1,
+      "first": {
+        "0": {
+          "E": 4.5,
+          "C": 36.5,
+          "B": 41.5
+        },
+        "1": {
+          "A": 5.5,
+          "C": 13.5,
+          "B": 31.5,
+          "D": 36.5
+        }
+      },
+      "held": {
+        "0": {
+          "A": 0,
+          "B": 37,
+          "C": 0,
+          "D": 0,
+          "E": 170,
+          "total": 207
+        },
+        "1": {
+          "A": 151,
+          "B": 105,
+          "C": 104,
+          "D": 139,
+          "E": 0,
+          "total": 499
+        }
+      },
+      "firstMaj": {
+        "1": 42.5
+      },
+      "deaths": 100,
+      "bucket": {
+        "0": {
+          "A": 1,
+          "B": 5,
+          "C": 19,
+          "D": 2,
+          "E": 0,
+          "field": 19
+        },
+        "1": {
+          "A": 3,
+          "B": 0,
+          "C": 32,
+          "D": 3,
+          "E": 0,
+          "field": 16
+        }
+      },
+      "finalTickets": [
+        139,
+        199
+      ],
+      "finalOwners": [
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "routeFails": 1,
+      "entrySwitches": 16,
+      "stuck": 0,
+      "routeFailLog": [
+        {
+          "t": 127,
+          "where": "repath_fail",
+          "unit": 19,
+          "team": 1,
+          "target": 4,
+          "entry": -1,
+          "lane": 1,
+          "squad": 4,
+          "x": 18,
+          "z": 63
+        }
+      ],
+      "dur": 180.5
+    },
+    {
+      "size": 16,
+      "seed": 160,
+      "swap": 0,
+      "first": {
+        "0": {
+          "A": 5.2,
+          "C": 16.2,
+          "B": 35.2,
+          "D": 45.2,
+          "E": 148.2
+        },
+        "1": {
+          "E": 4.2,
+          "C": 50.2,
+          "B": 87.2
+        }
+      },
+      "held": {
+        "0": {
+          "A": 143,
+          "B": 69,
+          "C": 0,
+          "D": 129,
+          "E": 0,
+          "total": 341
+        },
+        "1": {
+          "A": 0,
+          "B": 70,
+          "C": 0,
+          "D": 0,
+          "E": 153,
+          "total": 223
+        }
+      },
+      "firstMaj": {
+        "0": 52.2
+      },
+      "deaths": 105,
+      "bucket": {
+        "0": {
+          "A": 1,
+          "B": 5,
+          "C": 29,
+          "D": 2,
+          "E": 3,
+          "field": 16
+        },
+        "1": {
+          "A": 2,
+          "B": 3,
+          "C": 31,
+          "D": 1,
+          "E": 2,
+          "field": 10
+        }
+      },
+      "finalTickets": [
+        200,
+        183
+      ],
+      "finalOwners": [
+        0,
+        1,
+        null,
+        0,
+        1
+      ],
+      "routeFails": 3,
+      "entrySwitches": 25,
+      "stuck": 8,
+      "routeFailLog": [
+        {
+          "t": 21,
+          "where": "repath_fail",
+          "unit": 25,
+          "team": 1,
+          "target": 3,
+          "entry": -1,
+          "lane": 2,
+          "squad": 6,
+          "x": 120,
+          "z": 4
+        },
+        {
+          "t": 134.5,
+          "where": "repath_fail",
+          "unit": 21,
+          "team": 1,
+          "target": 2,
+          "entry": -1,
+          "lane": 0,
+          "squad": 5,
+          "x": -32,
+          "z": -68
+        },
+        {
+          "t": 136,
+          "where": "repath_fail",
+          "unit": 21,
+          "team": 1,
+          "target": 2,
+          "entry": -1,
+          "lane": 0,
+          "squad": 5,
+          "x": -32,
+          "z": -68
+        }
+      ],
+      "dur": 180.2
+    },
+    {
+      "size": 16,
+      "seed": 160,
+      "swap": 1,
+      "first": {
+        "0": {
+          "E": 4.3,
+          "D": 28.3,
+          "B": 52.3,
+          "C": 60.3
+        },
+        "1": {
+          "A": 5.3,
+          "C": 13.3,
+          "B": 36.3,
+          "D": 80.3
+        }
+      },
+      "held": {
+        "0": {
+          "A": 0,
+          "B": 64,
+          "C": 0,
+          "D": 137,
+          "E": 165,
+          "total": 366
+        },
+        "1": {
+          "A": 84,
+          "B": 75,
+          "C": 128,
+          "D": 7,
+          "E": 0,
+          "total": 294
+        }
+      },
+      "firstMaj": {
+        "0": 117.3,
+        "1": 97.3
+      },
+      "deaths": 93,
+      "bucket": {
+        "0": {
+          "A": 3,
+          "B": 4,
+          "C": 16,
+          "D": 8,
+          "E": 1,
+          "field": 16
+        },
+        "1": {
+          "A": 0,
+          "B": 2,
+          "C": 19,
+          "D": 4,
+          "E": 1,
+          "field": 19
+        }
+      },
+      "finalTickets": [
+        198,
+        189
+      ],
+      "finalOwners": [
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "routeFails": 1,
+      "entrySwitches": 23,
+      "stuck": 1,
+      "routeFailLog": [
+        {
+          "t": 73.9,
+          "where": "repath_fail",
+          "unit": 24,
+          "team": 1,
+          "target": 3,
+          "entry": -1,
+          "lane": 2,
+          "squad": 6,
+          "x": 8,
+          "z": 72
+        }
+      ],
+      "dur": 180.3
+    },
+    {
+      "size": 16,
+      "seed": 161,
+      "swap": 0,
+      "first": {
+        "0": {
+          "A": 5.2,
+          "C": 52.2,
+          "B": 53.2,
+          "D": 149.2
+        },
+        "1": {
+          "E": 4.2,
+          "D": 36.2,
+          "B": 38.2,
+          "C": 71.2
+        }
+      },
+      "held": {
+        "0": {
+          "A": 169,
+          "B": 63,
+          "C": 65,
+          "D": 14,
+          "E": 0,
+          "total": 311
+        },
+        "1": {
+          "A": 0,
+          "B": 74,
+          "C": 39,
+          "D": 125,
+          "E": 145,
+          "total": 383
+        }
+      },
+      "firstMaj": {
+        "0": 118.2,
+        "1": 44.2
+      },
+      "deaths": 78,
+      "bucket": {
+        "0": {
+          "A": 7,
+          "B": 7,
+          "C": 7,
+          "D": 10,
+          "E": 2,
+          "field": 15
+        },
+        "1": {
+          "A": 4,
+          "B": 4,
+          "C": 8,
+          "D": 6,
+          "E": 1,
+          "field": 7
+        }
+      },
+      "finalTickets": [
+        177,
+        210
+      ],
+      "finalOwners": [
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "routeFails": 3,
+      "entrySwitches": 22,
+      "stuck": 5,
+      "routeFailLog": [
+        {
+          "t": 102.4,
+          "where": "repath_fail",
+          "unit": 13,
+          "team": 0,
+          "target": 1,
+          "entry": -1,
+          "lane": 1,
+          "squad": 3,
+          "x": -121,
+          "z": 9
+        },
+        {
+          "t": 125.2,
+          "where": "repath_fail",
+          "unit": 11,
+          "team": 0,
+          "target": 3,
+          "entry": -1,
+          "lane": 2,
+          "squad": 2,
+          "x": -117,
+          "z": 13
+        },
+        {
+          "t": 131.2,
+          "where": "repath_fail",
+          "unit": 11,
+          "team": 0,
+          "target": 3,
+          "entry": -1,
+          "lane": 2,
+          "squad": 2,
+          "x": -116,
+          "z": 9
+        }
+      ],
+      "dur": 180.2
+    },
+    {
+      "size": 16,
+      "seed": 161,
+      "swap": 1,
+      "first": {
+        "0": {
+          "E": 4.2,
+          "D": 31.2,
+          "C": 69.2
+        },
+        "1": {
+          "A": 5.2,
+          "C": 13.2,
+          "B": 31.2,
+          "D": 166.2
+        }
+      },
+      "held": {
+        "0": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 143,
+          "E": 7,
+          "total": 150
+        },
+        "1": {
+          "A": 170,
+          "B": 142,
+          "C": 123,
+          "D": 0,
+          "E": 0,
+          "total": 435
+        }
+      },
+      "firstMaj": {
+        "1": 58.2
+      },
+      "deaths": 85,
+      "bucket": {
+        "0": {
+          "A": 2,
+          "B": 3,
+          "C": 14,
+          "D": 5,
+          "E": 1,
+          "field": 21
+        },
+        "1": {
+          "A": 2,
+          "B": 2,
+          "C": 19,
+          "D": 4,
+          "E": 4,
+          "field": 8
+        }
+      },
+      "finalTickets": [
+        164,
+        212
+      ],
+      "finalOwners": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "routeFails": 1,
+      "entrySwitches": 12,
+      "stuck": 7,
+      "routeFailLog": [
+        {
+          "t": 163.5,
+          "where": "repath_fail",
+          "unit": 11,
+          "team": 0,
+          "target": 2,
+          "entry": -1,
+          "lane": 2,
+          "squad": 2,
+          "x": 10,
+          "z": 63
+        }
+      ],
+      "dur": 180.2
+    },
+    {
+      "size": 16,
+      "seed": 240,
+      "swap": 0,
+      "first": {
+        "0": {
+          "A": 5.3,
+          "C": 13.3,
+          "B": 36.3,
+          "D": 51.3,
+          "E": 140.3
+        },
+        "1": {
+          "E": 4.3,
+          "C": 31.3,
+          "B": 41.3
+        }
+      },
+      "held": {
+        "0": {
+          "A": 171,
+          "B": 43,
+          "C": 23,
+          "D": 125,
+          "E": 27,
+          "total": 389
+        },
+        "1": {
+          "A": 0,
+          "B": 80,
+          "C": 126,
+          "D": 0,
+          "E": 142,
+          "total": 348
+        }
+      },
+      "firstMaj": {
+        "0": 58.3,
+        "1": 101.3
+      },
+      "deaths": 100,
+      "bucket": {
+        "0": {
+          "A": 4,
+          "B": 5,
+          "C": 11,
+          "D": 5,
+          "E": 1,
+          "field": 32
+        },
+        "1": {
+          "A": 1,
+          "B": 7,
+          "C": 19,
+          "D": 6,
+          "E": 0,
+          "field": 9
+        }
+      },
+      "finalTickets": [
+        176,
+        189
+      ],
+      "finalOwners": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "routeFails": 2,
+      "entrySwitches": 15,
+      "stuck": 5,
+      "routeFailLog": [
+        {
+          "t": 18,
+          "where": "repath_fail",
+          "unit": 1,
+          "team": 0,
+          "target": 2,
+          "entry": -1,
+          "lane": 1,
+          "squad": 0,
+          "x": -117,
+          "z": 10
+        },
+        {
+          "t": 79.5,
+          "where": "repath_fail",
+          "unit": 25,
+          "team": 1,
+          "target": 3,
+          "entry": -1,
+          "lane": 2,
+          "squad": 6,
+          "x": 9,
+          "z": -6
+        }
+      ],
+      "dur": 180.3
+    },
+    {
+      "size": 16,
+      "seed": 240,
+      "swap": 1,
+      "first": {
+        "0": {
+          "E": 4.2,
+          "D": 34.2,
+          "C": 89.2
+        },
+        "1": {
+          "A": 5.2,
+          "C": 14.2,
+          "E": 23.2,
+          "B": 31.2
+        }
+      },
+      "held": {
+        "0": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 140,
+          "E": 0,
+          "total": 140
+        },
+        "1": {
+          "A": 152,
+          "B": 144,
+          "C": 141,
+          "D": 0,
+          "E": 77,
+          "total": 514
+        }
+      },
+      "firstMaj": {
+        "1": 40.2
+      },
+      "deaths": 91,
+      "bucket": {
+        "0": {
+          "A": 2,
+          "B": 2,
+          "C": 25,
+          "D": 2,
+          "E": 1,
+          "field": 13
+        },
+        "1": {
+          "A": 0,
+          "B": 2,
+          "C": 32,
+          "D": 3,
+          "E": 1,
+          "field": 8
+        }
+      },
+      "finalTickets": [
+        139,
+        204
+      ],
+      "finalOwners": [
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "routeFails": 0,
+      "entrySwitches": 23,
+      "stuck": 3,
+      "routeFailLog": [],
+      "dur": 180.2
+    },
+    {
+      "size": 16,
+      "seed": 241,
+      "swap": 0,
+      "first": {
+        "0": {
+          "A": 5.3,
+          "C": 13.3,
+          "B": 32.3,
+          "D": 72.3
+        },
+        "1": {
+          "E": 4.3,
+          "C": 11.3,
+          "D": 40.3,
+          "B": 82.3
+        }
+      },
+      "held": {
+        "0": {
+          "A": 147,
+          "B": 55,
+          "C": 74,
+          "D": 96,
+          "E": 0,
+          "total": 372
+        },
+        "1": {
+          "A": 0,
+          "B": 87,
+          "C": 0,
+          "D": 38,
+          "E": 153,
+          "total": 278
+        }
+      },
+      "firstMaj": {
+        "0": 85.3
+      },
+      "deaths": 85,
+      "bucket": {
+        "0": {
+          "A": 2,
+          "B": 1,
+          "C": 24,
+          "D": 3,
+          "E": 2,
+          "field": 9
+        },
+        "1": {
+          "A": 3,
+          "B": 3,
+          "C": 24,
+          "D": 4,
+          "E": 0,
+          "field": 10
+        }
+      },
+      "finalTickets": [
+        210,
+        181
+      ],
+      "finalOwners": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "routeFails": 6,
+      "entrySwitches": 17,
+      "stuck": 5,
+      "routeFailLog": [
+        {
+          "t": 31.9,
+          "where": "repath_fail",
+          "unit": 3,
+          "team": 0,
+          "target": 2,
+          "entry": -1,
+          "lane": 1,
+          "squad": 0,
+          "x": -120,
+          "z": 12
+        },
+        {
+          "t": 37.5,
+          "where": "repath_fail",
+          "unit": 24,
+          "team": 1,
+          "target": 3,
+          "entry": -1,
+          "lane": 2,
+          "squad": 6,
+          "x": 11,
+          "z": 60
+        },
+        {
+          "t": 43.9,
+          "where": "repath_fail",
+          "unit": 3,
+          "team": 0,
+          "target": 2,
+          "entry": -1,
+          "lane": 1,
+          "squad": 0,
+          "x": -120,
+          "z": 9
+        },
+        {
+          "t": 118.5,
+          "where": "repath_fail",
+          "unit": 11,
+          "team": 0,
+          "target": 1,
+          "entry": -1,
+          "lane": 2,
+          "squad": 2,
+          "x": 11,
+          "z": 63
+        },
+        {
+          "t": 124.5,
+          "where": "repath_fail",
+          "unit": 11,
+          "team": 0,
+          "target": 1,
+          "entry": -1,
+          "lane": 2,
+          "squad": 2,
+          "x": 15,
+          "z": 63
+        },
+        {
+          "t": 126,
+          "where": "repath_fail",
+          "unit": 11,
+          "team": 0,
+          "target": 1,
+          "entry": -1,
+          "lane": 2,
+          "squad": 2,
+          "x": 15,
+          "z": 63
+        }
+      ],
+      "dur": 180.3
+    },
+    {
+      "size": 16,
+      "seed": 241,
+      "swap": 1,
+      "first": {
+        "0": {
+          "E": 4.2,
+          "C": 20.2,
+          "B": 35.2,
+          "D": 123.2,
+          "A": 175.2
+        },
+        "1": {
+          "A": 5.2,
+          "D": 38.2,
+          "B": 91.2,
+          "C": 139.2
+        }
+      },
+      "held": {
+        "0": {
+          "A": 0,
+          "B": 38,
+          "C": 120,
+          "D": 49,
+          "E": 170,
+          "total": 377
+        },
+        "1": {
+          "A": 152,
+          "B": 77,
+          "C": 12,
+          "D": 88,
+          "E": 0,
+          "total": 329
+        }
+      },
+      "firstMaj": {
+        "0": 66.2,
+        "1": 104.2
+      },
+      "deaths": 84,
+      "bucket": {
+        "0": {
+          "A": 3,
+          "B": 2,
+          "C": 24,
+          "D": 2,
+          "E": 0,
+          "field": 5
+        },
+        "1": {
+          "A": 3,
+          "B": 0,
+          "C": 14,
+          "D": 2,
+          "E": 0,
+          "field": 29
+        }
+      },
+      "finalTickets": [
+        203,
+        186
+      ],
+      "finalOwners": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "routeFails": 1,
+      "entrySwitches": 24,
+      "stuck": 4,
+      "routeFailLog": [
+        {
+          "t": 138.5,
+          "where": "repath_fail",
+          "unit": 9,
+          "team": 0,
+          "target": 1,
+          "entry": -1,
+          "lane": 2,
+          "squad": 2,
+          "x": 17,
+          "z": 63
+        }
+      ],
+      "dur": 180.2
+    },
+    {
+      "size": 24,
+      "seed": 42,
+      "swap": 0,
+      "first": {
+        "0": {
+          "A": 5.2,
+          "B": 31.2,
+          "C": 32.2,
+          "D": 40.2
+        },
+        "1": {
+          "E": 4.2,
+          "D": 30.2,
+          "C": 33.2,
+          "B": 40.2
+        }
+      },
+      "held": {
+        "0": {
+          "A": 171,
+          "B": 0,
+          "C": 0,
+          "D": 108,
+          "E": 0,
+          "total": 279
+        },
+        "1": {
+          "A": 0,
+          "B": 127,
+          "C": 63,
+          "D": 37,
+          "E": 169,
+          "total": 396
+        }
+      },
+      "firstMaj": {
+        "1": 54.2
+      },
+      "deaths": 147,
+      "bucket": {
+        "0": {
+          "A": 0,
+          "B": 8,
+          "C": 23,
+          "D": 9,
+          "E": 1,
+          "field": 37
+        },
+        "1": {
+          "A": 2,
+          "B": 8,
+          "C": 33,
+          "D": 5,
+          "E": 0,
+          "field": 21
+        }
+      },
+      "finalTickets": [
+        152,
+        192
+      ],
+      "finalOwners": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "routeFails": 2,
+      "entrySwitches": 24,
+      "stuck": 1,
+      "routeFailLog": [
+        {
+          "t": 24,
+          "where": "repath_fail",
+          "unit": 9,
+          "team": 0,
+          "target": 3,
+          "entry": -1,
+          "lane": 2,
+          "squad": 2,
+          "x": -121,
+          "z": 13
+        },
+        {
+          "t": 91.5,
+          "where": "repath_fail",
+          "unit": 10,
+          "team": 0,
+          "target": 2,
+          "entry": -1,
+          "lane": 2,
+          "squad": 2,
+          "x": 16,
+          "z": 73
+        }
+      ],
+      "dur": 180.2
+    },
+    {
+      "size": 24,
+      "seed": 42,
+      "swap": 1,
+      "first": {
+        "0": {
+          "E": 4.3,
+          "D": 32.3,
+          "C": 38.3,
+          "B": 99.3
+        },
+        "1": {
+          "A": 5.3,
+          "C": 14.3,
+          "B": 31.3,
+          "D": 47.3
+        }
+      },
+      "held": {
+        "0": {
+          "A": 0,
+          "B": 56,
+          "C": 0,
+          "D": 0,
+          "E": 171,
+          "total": 227
+        },
+        "1": {
+          "A": 158,
+          "B": 88,
+          "C": 160,
+          "D": 130,
+          "E": 0,
+          "total": 536
+        }
+      },
+      "firstMaj": {
+        "1": 37.3
+      },
+      "deaths": 124,
+      "bucket": {
+        "0": {
+          "A": 1,
+          "B": 12,
+          "C": 20,
+          "D": 5,
+          "E": 0,
+          "field": 25
+        },
+        "1": {
+          "A": 1,
+          "B": 10,
+          "C": 32,
+          "D": 3,
+          "E": 0,
+          "field": 15
+        }
+      },
+      "finalTickets": [
+        115,
+        192
+      ],
+      "finalOwners": [
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "routeFails": 2,
+      "entrySwitches": 18,
+      "stuck": 7,
+      "routeFailLog": [
+        {
+          "t": 12,
+          "where": "repath_fail",
+          "unit": 25,
+          "team": 1,
+          "target": 2,
+          "entry": -1,
+          "lane": 1,
+          "squad": 6,
+          "x": -121,
+          "z": 9
+        },
+        {
+          "t": 16.5,
+          "where": "repath_fail",
+          "unit": 25,
+          "team": 1,
+          "target": 2,
+          "entry": -1,
+          "lane": 1,
+          "squad": 6,
+          "x": -121,
+          "z": 9
+        }
+      ],
+      "dur": 180.3
+    },
+    {
+      "size": 24,
+      "seed": 777,
+      "swap": 0,
+      "first": {
+        "0": {
+          "A": 5.2,
+          "C": 22.2,
+          "B": 31.2,
+          "D": 41.2
+        },
+        "1": {
+          "E": 4.2,
+          "C": 37.2,
+          "B": 174.2
+        }
+      },
+      "held": {
+        "0": {
+          "A": 170,
+          "B": 145,
+          "C": 152,
+          "D": 125,
+          "E": 0,
+          "total": 592
+        },
+        "1": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 172,
+          "total": 172
+        }
+      },
+      "firstMaj": {
+        "0": 36.2
+      },
+      "deaths": 144,
+      "bucket": {
+        "0": {
+          "A": 3,
+          "B": 6,
+          "C": 30,
+          "D": 2,
+          "E": 2,
+          "field": 15
+        },
+        "1": {
+          "A": 2,
+          "B": 10,
+          "C": 36,
+          "D": 5,
+          "E": 4,
+          "field": 29
+        }
+      },
+      "finalTickets": [
+        201,
+        82
+      ],
+      "finalOwners": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "routeFails": 2,
+      "entrySwitches": 19,
+      "stuck": 5,
+      "routeFailLog": [
+        {
+          "t": 59.2,
+          "where": "repath_fail",
+          "unit": 9,
+          "team": 0,
+          "target": 4,
+          "entry": -1,
+          "lane": 2,
+          "squad": 2,
+          "x": 11,
+          "z": 63
+        },
+        {
+          "t": 155.9,
+          "where": "repath_fail",
+          "unit": 21,
+          "team": 0,
+          "target": 4,
+          "entry": -1,
+          "lane": 2,
+          "squad": 5,
+          "x": 15,
+          "z": 63
+        }
+      ],
+      "dur": 180.2
+    },
+    {
+      "size": 24,
+      "seed": 777,
+      "swap": 1,
+      "first": {
+        "0": {
+          "E": 4.3,
+          "D": 27.3,
+          "C": 33.3,
+          "B": 48.3
+        },
+        "1": {
+          "A": 5.3,
+          "C": 15.3,
+          "B": 31.3,
+          "D": 47.3
+        }
+      },
+      "held": {
+        "0": {
+          "A": 0,
+          "B": 18,
+          "C": 0,
+          "D": 0,
+          "E": 169,
+          "total": 187
+        },
+        "1": {
+          "A": 134,
+          "B": 125,
+          "C": 159,
+          "D": 127,
+          "E": 0,
+          "total": 545
+        }
+      },
+      "firstMaj": {
+        "1": 47.3
+      },
+      "deaths": 121,
+      "bucket": {
+        "0": {
+          "A": 0,
+          "B": 11,
+          "C": 37,
+          "D": 6,
+          "E": 2,
+          "field": 5
+        },
+        "1": {
+          "A": 1,
+          "B": 9,
+          "C": 35,
+          "D": 2,
+          "E": 0,
+          "field": 13
+        }
+      },
+      "finalTickets": [
+        109,
+        202
+      ],
+      "finalOwners": [
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "routeFails": 15,
+      "entrySwitches": 24,
+      "stuck": 11,
+      "routeFailLog": [
+        {
+          "t": 39,
+          "where": "repath_fail",
+          "unit": 20,
+          "team": 0,
+          "target": 3,
+          "entry": -1,
+          "lane": 2,
+          "squad": 5,
+          "x": 8,
+          "z": 56
+        },
+        {
+          "t": 116.7,
+          "where": "repath_fail",
+          "unit": 38,
+          "team": 1,
+          "target": 4,
+          "entry": -1,
+          "lane": 1,
+          "squad": 9,
+          "x": 15,
+          "z": 63
+        },
+        {
+          "t": 118.2,
+          "where": "repath_fail",
+          "unit": 38,
+          "team": 1,
+          "target": 4,
+          "entry": -1,
+          "lane": 1,
+          "squad": 9,
+          "x": 15,
+          "z": 63
+        },
+        {
+          "t": 119.7,
+          "where": "repath_fail",
+          "unit": 38,
+          "team": 1,
+          "target": 4,
+          "entry": -1,
+          "lane": 1,
+          "squad": 9,
+          "x": 15,
+          "z": 63
+        },
+        {
+          "t": 121.2,
+          "where": "repath_fail",
+          "unit": 38,
+          "team": 1,
+          "target": 4,
+          "entry": -1,
+          "lane": 1,
+          "squad": 9,
+          "x": 15,
+          "z": 63
+        },
+        {
+          "t": 122.7,
+          "where": "repath_fail",
+          "unit": 38,
+          "team": 1,
+          "target": 4,
+          "entry": -1,
+          "lane": 1,
+          "squad": 9,
+          "x": 15,
+          "z": 63
+        },
+        {
+          "t": 124.2,
+          "where": "repath_fail",
+          "unit": 38,
+          "team": 1,
+          "target": 4,
+          "entry": -1,
+          "lane": 1,
+          "squad": 9,
+          "x": 15,
+          "z": 63
+        },
+        {
+          "t": 125.7,
+          "where": "repath_fail",
+          "unit": 38,
+          "team": 1,
+          "target": 4,
+          "entry": -1,
+          "lane": 1,
+          "squad": 9,
+          "x": 15,
+          "z": 64
+        },
+        {
+          "t": 136.2,
+          "where": "repath_fail",
+          "unit": 38,
+          "team": 1,
+          "target": 4,
+          "entry": -1,
+          "lane": 1,
+          "squad": 9,
+          "x": 14,
+          "z": 63
+        },
+        {
+          "t": 139.2,
+          "where": "repath_fail",
+          "unit": 38,
+          "team": 1,
+          "target": 4,
+          "entry": -1,
+          "lane": 1,
+          "squad": 9,
+          "x": 10,
+          "z": 63
+        },
+        {
+          "t": 143.7,
+          "where": "repath_fail",
+          "unit": 38,
+          "team": 1,
+          "target": 4,
+          "entry": -1,
+          "lane": 1,
+          "squad": 9,
+          "x": 11,
+          "z": 63
+        },
+        {
+          "t": 146.7,
+          "where": "repath_fail",
+          "unit": 38,
+          "team": 1,
+          "target": 4,
+          "entry": -1,
+          "lane": 1,
+          "squad": 9,
+          "x": 15,
+          "z": 63
+        },
+        {
+          "t": 149.7,
+          "where": "repath_fail",
+          "unit": 38,
+          "team": 1,
+          "target": 4,
+          "entry": -1,
+          "lane": 1,
+          "squad": 9,
+          "x": 10,
+          "z": 63
+        },
+        {
+          "t": 158.7,
+          "where": "repath_fail",
+          "unit": 38,
+          "team": 1,
+          "target": 4,
+          "entry": -1,
+          "lane": 1,
+          "squad": 9,
+          "x": 16,
+          "z": 63
+        },
+        {
+          "t": 163.2,
+          "where": "repath_fail",
+          "unit": 38,
+          "team": 1,
+          "target": 4,
+          "entry": -1,
+          "lane": 1,
+          "squad": 9,
+          "x": 11,
+          "z": 69
+        }
+      ],
+      "dur": 180.3
+    }
+  ],
+  "agg": {
+    "side": {
+      "16": {
+        "n": 12,
+        "sideWin": {
+          "W": 7,
+          "E": 4,
+          "tie": 1
+        },
+        "westTickets": 197.1,
+        "eastTickets": 174.3,
+        "westHeld": 405.8,
+        "eastHeld": 274.3,
+        "westGotMajority": 12,
+        "eastGotMajority": 5
+      },
+      "24": {
+        "n": 4,
+        "sideWin": {
+          "W": 3,
+          "E": 1,
+          "tie": 0
+        },
+        "westTickets": 186.8,
+        "eastTickets": 124.5,
+        "westHeld": 488,
+        "eastHeld": 245.5,
+        "westGotMajority": 3,
+        "eastGotMajority": 1
+      }
+    },
+    "team": {
+      "16": {
+        "n": 12,
+        "teamWin": {
+          "B": 5,
+          "R": 6,
+          "tie": 1
+        },
+        "blueTickets": 178.6,
+        "redTickets": 192.8,
+        "blueHeld": 311.9,
+        "redHeld": 368.3
+      },
+      "24": {
+        "n": 4,
+        "teamWin": {
+          "B": 1,
+          "R": 3,
+          "tie": 0
+        },
+        "blueTickets": 144.3,
+        "redTickets": 167,
+        "blueHeld": 321.3,
+        "redHeld": 412.3
+      }
+    }
+  },
+  "errors": []
+}

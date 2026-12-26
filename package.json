@@ -21,7 +21,11 @@
     "test:e2e:002a": "node tests/e2e-002a.mjs",
     "test:e2e:002a:r1": "node tests/e2e-002a-r1.mjs",
     "test:e2e:002a:r2": "node tests/e2e-002a-r2.mjs",
-    "test:e2e:002a:r21": "node tests/e2e-002a-r21.mjs"
+    "test:e2e:002a:r21": "node tests/e2e-002a-r21.mjs",
+    "test:e2e:003": "node tests/e2e-003-regression.mjs",
+    "test:e2e:003a": "node tests/e2e-003a-regression.mjs",
+    "test:routes:003a": "node tests/ai-routes-003a.mjs",
+    "test:rng:003a": "node tests/rng-isolation-003a.mjs"
   },
   "dependencies": {
     "three": "0.170.0"

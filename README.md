@@ -20,6 +20,9 @@ npm run test:e2e:m1d   # 需先 build：WOBBLE-001D v3 地图 + 手雷 2.0 自�
 npm run test:accept:002 # 需先 build：WOBBLE-002 6 固定种子正常/换边 180s + 完整结算重开 + 12v12 回归 → shots/ridge/accept-002.json
 npm run test:e2e:002   # 需先 build：WOBBLE-002 浏览器实测（19 项）+ 21 张截图 → shots/ridge/
 npm run test:e2e:002a  # 需先 build：WOBBLE-002A 返修版 29 项浏览器实测 + 截图/高程 SVG/6 种子 AI 数据 → shots/ridge-002a/
+npm run test:e2e:003a  # 需先 build：WOBBLE-003A C 桥纵深/掩体/六种子回归 → shots/ridge-003a/
+npm run test:rng:003a  # W003A 视觉随机隔离与烟雾开关战斗一致性
+npm run test:routes:003a # W003A 90s AI 高路/低沟真实穿越统计
 ```
 
 - 需要 Node 18+（开发时用 v22.23.2）与支持 WebGL2 的桌面浏览器；默认键鼠操作。
@@ -113,18 +116,20 @@ apps/wobble-field/
 - `god(true)` 与 `explodeNearest()` 等仅用于自动化验收，正常游玩不会触发。
 ## 在线试玩与发布更新
 
-- **在线试玩（doubao.link）**：https://jqahvhmh51w.doubao.link/app/app_17me130bmzv
+- **在线试玩（doubao.link，WOBBLE-004B，新应用）**：https://ocn1pcqtcrg3.doubao.link/app/app_17mj39n22t7
+- **旧应用（历史版本，当前账号无更新权限）**：app_17me130bmzv（仅保留记录）
 - **GitHub 公开仓库**：https://github.com/Chester-Tyc/wobble-field
 
-更新线上版本（同一应用覆盖发布，app_id：`app_17me130bmzv`）：
+更新线上版本（当前 WOBBLE-004B 应用 `app_17mj39n22t7`）：
 
 ```bash
 npm run build
-lark-cli apps +html-publish --app-id app_17me130bmzv --path ./dist
-# 轮询发布状态直到 finished：lark-cli apps +release-get --app-id app_17me130bmzv --release-id <release_id>
+Set-Location -LiteralPath "D:\Workspaces\豆包小游戏\apps\wobble-field\dist"
+lark-cli apps +deploy --file-path ./index.html --app-id app_17mj39n22t7
+# 轮询发布状态直到 finished：lark-cli apps +release-get --app-id app_17mj39n22t7 --release-id <release_id>
 ```
 
-> 豆包发布走整目录打包（`--path ./dist`，含 index.html 与 assets/），不要只传单文件；首次建应用用 `lark-cli apps +deploy --file-path ./index.html`，之后一律带 `--app-id` 覆盖。
+> 豆包发布走整目录打包（当前 dist 含 index.html、assets/ 与 previews/，`+deploy` 首次部署自动打包 7 个文件）；首次建应用用 `+deploy --file-path ./index.html`（不带 app-id），之后带 `--app-id` 覆盖。
 
 更新代码仓库：
 
@@ -142,7 +147,7 @@ git add -A && git commit -m "..." && git push
 - **小队 AI**：每队 3 支 3–4 人小队（先锋/北线/南线）共享目标与路线；前排进圈、后排掩护、占点留人守来路、被争夺最近可用小队回援、主路受阻且 C 被敌方占据时派一组走南线侧翼；开局先锋从 A/D 外侧集结，玩家新增基地/「与前锋同行」安全部署，丢失或被争夺据点不再刷 AI；蓝方收到「X 遭反攻 · N 名队友回援」提示。
 - **验证入口**：`npm run test:e2e:m1e`（23 项浏览器检查 + 截图）、`npm run test:analysis:m1e`（6 种子新旧各 120s 对比 → `shots/m1e/analysis.json` + 轨迹/指标图）、`npm run test:shots:m1e`（第一视角补充图、C 连续争夺 3 帧、整局实跑）。
 
-证据与报告见 `shots/m1e/` 与 `D:\Workspaces\豆包小游戏\我和豆包的对话.md` 末尾 `WOBBLE-001E`。
+证据与报告见 `shots/m1e/` 与 `apps/wobble-field/我和豆包的对话.md` 中的 `WOBBLE-001E`（该专项对话文件由根目录共享文件拆分而来）。
 
 ---
 
@@ -384,3 +389,460 @@ git add -A && git commit -m "..." && git push
 - 与 R2 差异：`coverPoints 470(258低+212高) → 554(342低[9安全+333部分]+212高)`；低掩体不再以“站姿眼 1.55 可见 + 蹲姿 0.95 被挡”直接视为可蹲藏，改按真实枪口→真实蹲姿头/胸/站起反击判定；R2 的 `rejectedLowNoCrouchBlock=33 / rejectedLowNoStandPeek=19` 在 R2.1 中语义为 `rejectedLowExposed / rejectedLowNoCounter`（旧字段兼容保留）。
 - `npm run typecheck` ✅；`npm run build` ✅；`npm run test:e2e:002a:r21`：**14 PASS / 0 FAIL / 0 console/page error**（`shots/ridge-002a-r21/accept-002a-r21.json`）。
 - 证据目录：`accept-002a-r21.json`、`diff-r21-vs-r2.json`、`fixed-cover-eval-r21.json`、`natural-cover-r21.json`、`ai-6seeds-double-r21.json`、`world-002a-r21.json`、`e2e-run.log`。未发布 doubao.link，未 git commit/push；等待 Codex 复核。
+
+---
+
+## WOBBLE-003《断岭边境环境美术实装》· 2026-12-22
+
+版本号 `WOBBLE-003`，最终构建 `dist/assets/index-efoP_O9j.js`。本轮只改 `apps/wobble-field` 的环境表现、贴花、光照与粒子反馈；地形高度、旗位、道路折线、导航、碰撞、掩体评价、AI 与 24v24 规则保持 R2.1 边界。未发布 doubao.link、未 push。
+
+### 1. 实装内容
+
+- **西镇色彩与叙事**：新增 W003 低饱和色板，把整排高饱和红屋顶/砖墙压成旧陶土、灰蓝石板、石灰顶与尘土砖；阵营蓝红主要保留给旗帜、制服和少量军用容器。新增 Canvas 中文店招/桥头提示：`山货货栈`、`断岭邮驿`、`西镇维修 / 货运·补胎·加油`、`断岭运输线`、`C 跨谷桥 / 减速·单列通行`、`桥面直行 沟底绕侧`。所有文字均为依附既有墙面/招牌底板的平面贴花，不新增门洞、碰撞体或假掩体。
+- **山口与道路表面**：地形顶点色增加岩层走向、切坡、冲刷暗沟和草土过渡；主路增加砂砾路肩、低对比车辙与山口排水痕。道路网格改为左/中/右三列顶点，中心保持原色、边缘向砂砾色过渡，避免旧两顶点方案把整条路混色并在弯道形成块状色斑。
+- **C 桥可读性**：补充桥腹纵梁、横梁、支座垫块、桥台帽梁与水渍；护栏改为风化锈红并加断续赭黄检修色带、伸缩缝和磨耗线。桥头文字贴在既有西桥台与桥头院东墙，帮助玩家区分桥面正攻和桥下低沟绕侧；新增视觉件均不承担碰撞，真实桥板/桥台/护栏碰撞不变。
+- **光照、天空与烟团**：全局改为冷天光 + 低角度暖斜阳，降低曝光与远山饱和；新增顶点色渐变天空穹顶和低面数云层，避免全屏片元渐变在软件渲染下增加额外开销。爆炸烟从方块粒子改为低面数、膨胀上浮并淡出的烟团，数量由 24 个压缩到 14 个，减少烟墙遮交火区；火花、泥石和爆炸反馈保留。
+
+### 2. 玩家视角自检与连续推进
+
+- 六组同种子、同坐标、同朝向、同 FOV 的 R2.1 before / W003 after 对照位于 `shots/ridge-003/`：
+  `01-town-street`、`02-pass-entry`、`03-pass-exit-bridge`、`04-bridgehead-fork`、`05-under-bridge`、`06-east-bank-lookback`；机位与渲染信息见 `cameras-before.json` / `cameras-after.json`。
+- 自检中发现并修正：斜阳初始方向使西镇临街面背光、天空暖色过重；桥底钢构死黑；屋面在暖光下仍偏鲜红；山口车辙/排水痕对比过重且道路边缘混色形成折角块。最终压低屋面/支路饱和度、调亮钢构、降低贴花透明度，并把道路改为三列顶点过渡。
+- 正常模拟速度、HUD 可见、不传送、不锁血的连续帧位于 `shots/ridge-003/walk-hud/`，索引 `walk.json`。自动转向只负责沿既有 19 个路线点看路，移动仍走真实 `KeyW+ShiftLeft` 输入与 `handlePlayerInput/updateSim`。本次 21.17s 推进到 C 西桥头 `(-27.48,5.19,-10.10)` 后阵亡，共 22 张时间戳帧和死亡镜头；按要求保留死亡，不用无敌跑图替代。自检发现桥头起伏路面有地形三角面穿透，已把道路视觉贴花相对地面抬升 0.10m（桥面 0.08m），碰撞和导航高度不变，并重采最终帧。
+
+### 3. 回归、掩体审计与性能
+
+- `npm run build`（含 `tsc --noEmit`）通过。
+- 最终回归：`npm run test:e2e:003`（等价 `node tests/e2e-003-regression.mjs`；由 R2.1 冻结套件复制，仅更新版本断言、输出文件名和证据目录）→ **14 PASS / 0 FAIL**。掩体几何、固定山口/B、AI 到达复核、近距离撤离、六种子双跑和浏览器错误检查全部通过：`coverPoints=554`、沙袋 131 段且中心/端部埋地 0、`nav 107/125/0`、总脱困 A/B=12（独立单位 8）、`routeFails=0`、岩石签名 `28:dca03108`。完整日志：`shots/ridge-003/regression-final.log`，机器报告：`accept-003.json`，汇总：`regression-summary-003.json`。
+- 新增自然局逐条掩体审计 `tests/cover-audit-003.mjs`：90s、seed 777，28 次首次落脚（`stand-safe 3 / exposed 12 / crouch-safe 9 / partial-body 4`）；9 条 `crouch-safe` 的头、胸、站起反击条件异常为 **0**，浏览器错误 0。证据：`shots/ridge-003/natural-cover-audit-003.json`。
+- 同路线性能对照使用 R2.1 `57b1ae5` 独立 worktree 构建和同一 19 点路线；最终 R2.1/W003 在同一轮软件渲染负载下顺序重跑，god 仅用于完成全程性能跑图，不替代上面的非无敌实战证据。结果见 `route-performance-compare-003.json`：draw call 中位数 417→427（+2.4%），5 步模拟 CPU 27.5→27.6ms（+0.4%），P95 58.2→52.5ms（-9.8%），同步渲染提交中位数均为 8.2ms。该数据来自无头 SwiftShader，绝对值受主机负载、首次 shader/资源编译和战斗随机序列影响，不能代表真机 GPU 帧率；`cameras-*.json` 的静态 rAF 帧间隔同样受软件渲染/后台节流影响，最终批次六机位中位数约 534.7→227.8ms，只能作为同脚本粗采样。
+
+### 4. 遗留问题
+
+1. 西镇南巷与主街相交处仍有一条 R2.1 已存在的浅色支路/路口带，本轮只压低支路色，未重构路口铺装层级；近看仍略像浅色贴带。
+2. C 桥主体在出弯机位仍会被桥头小楼、旗柱和地形分散注意力；当前通过护栏锈红/检修色带和桥腹梁系增强识别，后续若继续打磨可调整 CG 小楼高度或旗柱位置，但这会触及既有阵地布局，本轮未动。
+3. 桥下冷阴影仍偏暗；为保证暗处士兵可见性没有继续压暗环境光，真机色调需在有 GPU 的浏览器复核。
+4. 未做载具、兵种、新地图区块、真机性能与 doubao.link 发布；W003 仅交付断岭边境第一段运输线的环境美术实装和回归证据。
+
+---
+
+## WOBBLE-003A《C 桥战术纵深与高低两路》· 2026-12-22
+
+版本号 `WOBBLE-003A`，最终构建 `dist/assets/index-DtMOlacD.js`。本轮按 Codex 验收意见局部重构山口至 C 桥西桥头的接近段：保留 C 旗 `(-24,-8)`、主桥 `(0,0)`、原路网连接、24v24 规则、桥板碰撞与既有山谷/村镇成果；不发布 doubao.link、不 push。
+
+### 1. 动线与地形改造
+
+- 原较直的 C 西段接近线改为南弯 S 形高路：`-55,-15 → -47,-13 → -40,-9 → -33,-5 → -28,-5.8 → -23,-3.4 → -18,-1.8 → -15,-1`，再接主桥。B 南坡支援路、西沟 ramp、导航节点与 C 院墙体同步改位，避免道路视觉、地形槽、导航和碰撞各说各话。
+- 新增 `C_approach_shoulder` 反坡观察/短停平台；路肩外布置真实 collider 的岩石、旧挡墙和桥头残墙。高路最后短冲段增加坡肩残墙与桥台高掩体，低沟侧保留 `ditch-rail-west/mid` 旧护栏断口。
+- C 西南原挡高路视线的长高墙拆为院墙南段与下沟胸墙；下沟墙北端故意留断口，墙面提示改为短墙段上的双行牌「桥面直行 / 沟底绕侧」。青绿色箱子从主路边缘移入院内南侧，避免占路。
+- 值守小屋 CG 最终移至 `(-50.5,-21.0)`，墙面提亮为 `0xc4b69d`、屋面改为风化灰褐 `0x8a8175`，缓解入弯即被深色建筑贴脸的问题。
+- 地形顶点色增加 C 接近段冲刷沟/桥台裸土判定，但只在沟岸、陡坡或强噪声处露岩；全局岩层条纹增加噪声频率，缓解规则“条纹山皮”。这些只改颜色，不改碰撞高度。
+
+### 2. 自检中额外修复的视觉问题
+
+- 九机位复拍后确认岔口/下沟画面的横向“悬空白线”不是道路，而是 C 点平面占领环：C 半径环跨过桥头坡肩和下沟时仍按旗点中心高度铺平。占领环已改为逐顶点采样 `ridgeBridgeSurface ?? ridgeGround`，水平脉冲不再缩放烘焙后的 y；环宽由 0.9m 收窄到 0.3m，常态透明度降到 0.28，争夺时才增强脉动。
+- 下沟指引牌原先跨在随坡分段的长墙上，固定高度导致牌面上半段悬空；已移到北端较短较平墙段并按真实地形高度落地。
+
+### 3. 视觉随机与战斗确定性隔离
+
+- `weapons.ts` 新增模块级视觉随机源 `fxRandom/fxRange` 与固定视觉种子；粒子数量、初速度、寿命、尺寸、旋转、手雷视觉 spin、墙面尘土概率均不再消耗全局 `Math.random()`。
+- `Effects.setSmokeEnabled()` 可关闭烟团用于对照；`tests/rng-isolation-003a.mjs` 验证同步爆炸/粒子期间全局 `Math.random` 调用为 0，并用两个全新页面、相同种子和固定 30s `debugRunSim` 对比烟雾开关。最终两局 tickets `[248,246]`、据点 `[0,null,null,null,1]`、存活 43、`coverEntries=9/coverArrives=1/crouchHides=1` 完全一致。同页 `restart()` 会残留 AI/小队上下文，因此确定性对照必须使用独立页面。
+
+### 4. 双路推进与 AI 可用性
+
+- 第一人称连续推进脚本 `tests/walk-sim-003a.mjs` 支持 `W003A_ROUTE=high|low`、`W003A_GOD=1` 和 `W003A_OUT`，保留 HUD、30Hz 固定步长、真实输入与自动转向。
+- **无锁血实战证据不美化**：高路 21.33s 阵亡于 `(-29.05,5.37,-5.51)`，最后可见 C 占领约 59%、敌兵在桥前并有手雷提示；低路 22.5s 阵亡于 `(-25.10,4.39,-12.89)`，到达下沟入口 `ditch_top`，濒死视角仍被入口墙体占据较多画面。
+- god 只用于阵亡后的可走性补充：高路 24.67s 到 `C_mid`，低路 25.67s 到浅滩 `ford_w`，均未卡死、`minHp=100`。这不能表述为无锁血通关或实战存活。
+- 新增 `tests/ai-routes-003a.mjs`：固定种子 90s 自然对局按真实 AI 坐标/高度分区统计，高路桥面区域 20 个独立 AI、低沟区域 18 个独立 AI（高路样本为红队 20；低路蓝 3/红 15）。该数据证明两条路都有真实 AI 穿越，但 90s 战局队伍分布不均衡，不能当作双方使用率平衡结论。
+
+### 5. 回归与证据
+
+- `npm run build`（含 `tsc --noEmit`）通过。
+- `npm run test:e2e:003a`：**14 PASS / 0 FAIL**，报告 `shots/ridge-003a/accept-003a.json`，日志 `regression-final.log`。
+- 导航/掩体/地面：`navNodes=107`、`navEdges=125`、非法边 0；掩体点 565（低 356：安全蹲藏 10、部分遮挡 346；高 209）；沙袋 131 段、中心/端部埋地 0、最小中心露高 0.252m；地面审计 651 个对象，over10cm/over50cm 均为 0。
+- 自然对局首次落脚复核 46 次：`crouch-safe=15`、`partial-body=18`、`stand-safe=5`、`exposed=8`。六种子 `[12345,20261222,777,42,9001,31415]` 双跑一致，总脱困 A/B 均为 10、独立单位 9、`routeFails=0`，未提高 ≤30 警戒线。
+- 九张最终第一人称机位位于 `shots/ridge-003a/01-s-bend-entry.png` 至 `09-east-bank-exit.png`，机位数据为 `cameras-003a.json`；HUD 小地图、占点进度、受击红屏和手雷提示保留在 `walk-high/`、`walk-low/` 关键帧中。
+- 汇总索引：`shots/ridge-003a/regression-summary-003a.json`；专项数据：`rng-isolation.json`、`ai-two-routes.json`、`natural-cover-r21.json`、`ai-6seeds-double-r21.json` 与四个 `walk-*` 目录。
+- god 跑图的 SwiftShader 粗采样：高路 draw median 412/max 438、5 个模拟步 update median 18.1ms/P95 30.7ms；低路 426/474、15.9ms/30.0ms。软件渲染数据只作同机趋势参考，不代表真机 GPU 帧率。
+
+### 6. 仍需 Codex/实机继续验收的问题
+
+1. 无锁血自动推进在高低两路均于 C 桥头防区阵亡；路线可达，但桥头交火难度、烟雾/手雷压迫和低路入口引导仍需真人手感验证。
+2. 低路濒死自动转向会偏向墙体/泵站方向；虽然 god 模式可沿沟底走到浅滩，真实玩家在慌乱中的入口可读性仍未完全解决。
+3. AI 两路穿越统计受单局战线压制影响，高路样本全部来自红队；后续应增加换边/多种子统计，而不是用一个 90s 样本宣称平衡。
+4. 本轮未发布 doubao.link、未 commit/push；旧地图与 W003 证据目录均保留。
+
+---
+
+## WOBBLE-004 · 断岭边境中段与小队联动重构（2026-12-23）
+
+### 1. 范围与结论
+
+本轮保留旧图（valley）与 24v24 五点征服，不新增兵种/载具、不加血、不削枪；旧 W003A 基线保存在 `tests/baseline-003a-dist/` 与 `shots/ridge-004/baseline-003a/`。本轮不发布、不 commit、不 push。
+
+核心结果：
+
+- 西侧从 `rd_w1` 开始真正分兵：正面 `c_front`（反斜坡→前沿胸墙）、高路 `c_high`（`C_high_west` 登肩→B 泵站山肩 `high_obs`→北坡下切）、低沟 `c_low`（冲沟底→浅滩/坡道→`bridge_side_w`）；东侧有 `c_e_direct` / `c_e_stage` / `c_e_ford` 三个入口与东岸集结台（`east_stage`）、服务道与 D 货场转场。
+- 小队路线改为按入口风险/长度、战略价值、任务偏好、共享节点、友军密度、近 22s 真实阵亡、前队受阻与自身压力动态评分；先由任务决定直攻/侧翼，再选路线；冷却 12~16s，单队最多 3 次换路，换目标后的首条路线也进入 12s 冷却。12 局里开局 C 点双方均为 **3/3 条不同路线**，第 3 支 C 队不再重复正面（W003A 为 1/1 条入口）。
+- AI 交火改为“前组就近掩体/停火、探头短点射；后组一人 `bound` 绕侧/前出、另一人保持射界”；近失弹/被压制触发找掩体，玩家压住窗口后缩回并换角度/换掩体；丢失视野只对最后真实目击点盲射 1.8s；<8m 保留近战冲击，8m 以上不再集体直线压上。
+- 修了一个真实卡死根因：队伍展开偏移让后组停靠点落在路点 2.4m 推进半径之外，导致后组在墙角/路点前“差 0.3m”原地抖动；现在接近路点 4.2m 内偏移渐收拢到 0，并通过 `stuckTimer`/脱困日志复测。
+
+### 2. 中段地形/导航与灰模比选
+
+- 灰模对比：`tests/wo004-gray.mjs` 生成 `shots/ridge-004/gray/comparison.json` 与 `plan-a.{svg,png}`、`plan-b.{svg,png}`。方案 A 用 003A 现状作对照（3 支 C 队均同入口，两条蓝路线共享尾巴 1.0、最近 102m 以外就汇合；红 142m）；方案 B 为实装三线展翼（蓝/红各 3 条不同入口，蓝共享尾巴 0.09、只在 C 终点 6~11m 内汇合；红最大共享尾巴 0.5 来自两路都必须过桥面，低沟 `c_e_ford` 在 east_stage 后下沟分离）。据此采用方案 B。说明：这是用 003A 实机基线 + 004 实装路网做的工程灰模比对，没有另建第二套可玩地形。
+- 导航：121 节点 / 142 边 / `navInvalid=0`；所有 C 路线审计终点到 C 且中途不提前经过 C（`routeAuditViolations=0`）。
+- 视线：`tests/wo004-los.mjs` 写入 `shots/ridge-004/los-audit.json`。在 C 桥头/旗圈/桥东院 280 个可站防守位做“是否完整看穿某类入口 C 外 5~48m 全部路点”采样，**单一防守位最多完整看穿 2 类（正面+低沟），没有任何一点能同时看穿全部 4 类**。专项：`high_obs` 看 C 可见，但到低沟底命中 23.3m（距离 34m，被遮挡）、低沟坡道 31.24/45.97m、西侧出生点 126.03/189.76m 均被挡；`C_out` 看低沟（命中 7.18/21.4m、7.01/20.1m）也被挡。
+- 掩体/地面/沙袋：585 掩体点（低 375：安全蹲藏 11、部分遮挡 364；高 210）；地面审计 658 个对象，over10cm/over50cm 均为 0；沙袋 142 段，中心/端部埋地 0，最小中心露高 0.252m；C 北墙/桥西院墙/胸墙与 E 集结台哨棚/沙袋均落地并与碰撞/掩体/导航/小地图同源。
+
+### 3. 六种子双阵营模拟（AI 模拟，不是真人实战）
+
+脚本 `tests/wo004-sim.mjs`；六种子 `[42,777,12345,20261222,9001,31415]` × 换边 `0,1` × 90s，30Hz 固定步长，浏览器错误 **0**。玩家仅作为不操作的无敌观察者（不用于宣称真人体验）。输出：`shots/ridge-004/sim/summary.json`、12 份单局 JSON、24 张 0-25s/0-90s 轨迹 SVG、`post-loss-distribution.json`。
+
+| 指标（12 局） | W003A 基线 | W004 |
+|---|---|---|
+| C 点开局不同入口/路线（每局双方） | 1/1、1/1 | **3/3、3/3（12/12 局）** |
+| 平均阵亡/局 | 41.92 | **17.08** |
+| 平均接敌次数/局 | 432.83 | 383.08 |
+| 平均 coverEntries/局 | 290.25 | 295.83 |
+| 累计脱困（≤30 线） | 30 | **17**（swap0=1、swap1=16） |
+| routeFails | 0 | **0** |
+| C 控制平均（蓝/红/争夺）/90s | 33.05 / 27.32 / 29.63 | 29.62 / 24.55 / 35.83 |
+| 首次接敌→掩体中位（所有取样） | 仅统计首次全局 | 平均 4.20s；3s 内进入掩体 261/509（51.3%） |
+| 路线评分换路/受阻换路/前队受阻避让 | 无此机制 | 48 / 24 / 11，保留 144 次 | 
+| 冷却/提前折返审计 | — | 冷却违规 0；路线越点折返 0 |
+| 同一次存活 入口→中段→出口 | 未统计 | 73 条连续链；其中侧翼链 21：有效侧击 13、纯过路 8 |
+
+其他行为统计（12 局累计）：后组 bound 前出 724 次、盲射压制 5381 次、压制射弹 7151 发、掩体换位 441 次、近邻队友阵亡警觉等见单局 `stats`。同路拥堵最大同入口小队数多为 1~2，swap0 少数局达 3；12m 网格同时人数最高 3，不再出现开局全队叠一条线。
+
+失守后分流：共 17 次 C 归属翻转；翻转后 20s 内丢点方仍能铺开 3 条不同路线 10/17 次，2 条 1/17，仅 1 条 6/17（多为残队/邻近据点已占后转场的小队）。明细见 `post-loss-distribution.json`。
+
+最差局说明：
+
+- 最大分差：`seed-20261222-swap-0` 蓝 235:207 红（+28），蓝占 C 63.6s；红三路均到达（接敌 245 次、阵亡 13），但蓝中段掩体/换位后稳定控桥，红后队未夺回 C（本局 C 仅 null→蓝一次）。
+- 最差失利：`seed-42-swap-0` 蓝 230:240（-10），C 仅红拿 2.4s、争夺/中立 87.6s；蓝阵亡 20 vs 红 9，蓝 6 次受阻换路仍未拿下 C，属本轮最差对抗结果；仍无 routeFails，脱困 0。
+
+### 4. 实机脚本取证（HUD/眼高/非无敌；脚本输入，不是真人）
+
+`tests/wo004-live.mjs` 四场景输出在 `shots/ridge-004/live/{front,flank,defend,observe}/`（各含 `live.json`、连续帧 `frame-*.jpg`、`contact.png`）。**全部为脚本逐帧输入 + 自动瞄准的无人值守实机片段，非真人手打；清楚标注，不冒充手感验收。** `god=false`，保留 HUD、FPS 视角、伤害与阵亡。
+
+| 场景 | 开场方式 | 关键结果 |
+|---|---|---|
+| `front` 正面点射压制/停火观察 | 21s 后定位到前沿低掩体（蹲伏）复现正面交火 | 36 帧；存活 HP100、2 击杀；主动短点射 31 个采样、停火观察 77 个采样；敌方被压制后藏掩体 2 次、停火后再探头 1 次；玩家射击期间近失弹提醒 +95、敌方 coverRepositions +6 |
+| `flank` 跟蓝队低路侧翼 | **真实基地出生、不传送**，W+Shift 跟蓝队低路 | 17 帧；到达 23/24 路点，30.87s 低沟入口、33.37s 沟底、36.37s 低沟弯、38.7s 低坡、40.2s 桥侧；与 sq4 距离 <22m 采样 208/230、最近 0.8m；存活 HP18.4、2 击杀 |
+| `defend` 东岸/桥东防守（swap=1） | 24s 后定位桥东院复现防守 | 32 帧；存活 HP100；停火观察后敌人再探头 2 次、压制藏掩体 8 次、近失弹 +53；从桥东向西守 C/桥面 |
+| `observe` 一组掩护另一组移动（普通 AI 对局观察） | 普通 24v24，玩家不参战；定位到己方小队后方观察 | 16 帧；t=22s sq0 前排 2 号在掩体/短点射（7.5s 窗内仅移动 1.2m），后组 3 号换位 3.3m：`(-33.4,-13.9)→(-34.2,-13)` / `(-36.5,-13.3)→(-36.7,-16.6)` |
+
+### 5. 回归、性能与构建
+
+- `tests/wo004-restart.mjs` → `restart-isolation.json`：**PASS**。同页打 45s（2 次阵亡、16 个掩体占用、AI 状态/冷却/压制/包抄标记已脏）后 `restart()`，与全新页对比：stats 恢复初始基线、战斗残留全 0、deathLog/coverClaims 清零、12 队目标/入口/路线/routeVersion 完全一致、46 个 AI 全部干净、重开后 10s 无错误。
+- `tests/wo004-rng.mjs` → `rng-isolation.json`：**PASS**。粒子同步调用全局 `Math.random` 次数 0；同种子 30s 烟雾开/关两局 tickets/owners/control/stats/stuckLog/轨迹完全一致（tickets `[248,249]`、存活 45）。
+- `tests/wo004-regression.mjs` → `regression-extra.json`：**PASS**。valley 12v12 60s 与 ridge 12v12 60s 均无浏览器错误、路径全可达、coverEntries 85/106、routeFails 0。
+- `tests/wo004-perf.mjs` → `perf.json`（无头 SwiftShader 粗测，不代表真机 GPU）：W003A→W004 30s/900 步 update avg 2.06→2.33ms、P95 4.0→4.3ms、max 15.6ms（仍远低于 33.3ms 帧预算）；draw calls 736→816、triangles 175342→178972。
+- `npm run build`（`tsc --noEmit && vite build`）通过；大厅卡片构建标识更新为 `WOBBLE-004 · 断岭边境`。本轮未发布。
+
+### 6. 证据索引与遗留
+
+- 模拟总表：`shots/ridge-004/sim/summary.json`；逐局轨迹：`sim/seed-*-swap-*.json`、`*-opening.svg`、`*-full.svg`；失守分流：`sim/post-loss-distribution.json`。
+- 基线对照：`shots/ridge-004/baseline-003a/`（含 `aggregate.json`）。
+- 灰模：`shots/ridge-004/gray/comparison.json`、`plan-a.png`、`plan-b.png`、SVG。
+- 视线/导航/掩体：`shots/ridge-004/los-audit.json`。
+- 实机：`shots/ridge-004/live/{front,flank,defend,observe}/`。
+- 回归：`restart-isolation.json`、`rng-isolation.json`、`regression-extra.json`、`perf.json`。
+- 测试脚本：`tests/wo004-{sim,los,gray,restart,rng,regression,perf,live}.mjs`。
+
+诚实遗留：
+
+1. 实机证据是脚本输入+自动瞄准（非真人）；`front`/`defend`/`observe` 为复现交火做了开场定位，`flank` 从基地连续跑图；仍需要真人验收手感/难度/引导。
+2. 灰模为 003A 基线 vs 004 路网的工程比对与平面灰模图，不是两套完整可玩地形对照。
+3. swap=1 仍有 16 次脱困记录（总 17 ≤30）；部分来自 D 点附近南渠/守卫小队的短停，已无 routeFails，但值得后续定位。
+4. 失守后 6/17 次丢点方只能以 1 条路线回夺（残队/邻近点占用），高路/低沟链中纯过路 8 条 vs 有效侧击 13 条，侧翼价值仍需真人局放大样本。
+5. 本轮未 commit/push/发布；Codex 的 `shots/review003a-88e850/`、`shots/review003-cdf618/` 与旧 W003A 证据未覆盖。
+
+
+---
+
+## WOBBLE-004A · 小队协同、先遣援护与交接掩护（交付记录）
+
+范围：保留《断岭边境》004 地形、三路分路、24v24 五点与既有武器伤害，不新开图、不加新系统、不改枪伤；只校正证据口径并修正协同/交火/寻路。本轮未 commit、未 push、未发布、未付费；`shots/ridge-004/` 与 `shots/review*` 原始证据保留未覆盖。最终构建：`dist/assets/index-DpE4gI-1.js`（818.45 kB / gzip 238.70 kB）+ `index-C8zj-OLS.css`，大厅/世界标识更新为 `WOBBLE-004A · 断岭边境`。
+
+### 1. 证据口径校正（确定性/换边换出生/归属口径）
+
+- 基线冻结：`tests/baseline-004-dist/` 为 W004 生产构建副本。`tests/wo004a-determinism.mjs` 在 baseline 上 45s seed42 跑 7 个变体，输出 `shots/ridge-004a/determinism-before.json`：`swap1_clean_A` 与重复 B 完全一致，`swap0_after_swap1` 与独立 swap0 一致；但 `renderCam_every5` 在 t=1.0s 首次分歧、`initOnlySeed` 在 t=0.2s 首次分歧。
+- 根因：`game.ts` 相机/闪焰/HUD feed/布娃娃/`audio.ts`/`soldier.ts`/`ragdoll.ts` 消耗全局 `Math.random`；AI 气泡 `say()` 的冷却也消耗玩法随机；首次出现的新气泡懒创建 THREE 材质时 `generateUUID()` 内部再用全局 `Math.random`，导致相机渲染路径间接扰动 AI 随机序列。另 `ridgePlayerSpawn(BLUE)` 固定西岸，swap=1 时玩家出生在敌方基地实际附近，牵制红队造成 W004 swap1 票数/脱困/C 归属异常（baseline swap1 45s 西基地附近仍有 17 个红方存活单位）。
+- 修复：新增 `src/game/visualRng.ts`（视觉/音频/HUD/布娃娃独立 mulberry32）与 `src/game/gameRng.ts`（玩法专用 mulberry32，`?seed=` 可复现）；`game.ts resetMatch` 只播种一次玩法 RNG；AI 气泡、相机抖动、闪焰、HUD、布娃娃、音效全部迁移到视觉随机；AI 战斗/寻路/出生/散布/气泡冷却迁移到玩法随机；`mapRuntime.ts` 出生按 `MAP.teamHome[team]` 选岸。
+- 修复后复测：`determinism-after-spawnfix.json`（中间记录）、`determinism-after-rngfix.json`（RNG 修复后）与最终 `determinism-final.json`（最终构建，45s seed42）7 变体 **全部 IDENTICAL**：`swap0_clean_A` tickets 243:236、stuck1、玩家出生 `(-192.1,35)`；`swap1_clean_A` tickets 235:244、stuck1、玩家出生 `(195.9,-32)`；`renderCam_every5` / `initOnlySeed` / `noGod` / `swap0_after_swap1` 全部逐样本一致，`swap0` 时西基地附近红方存活 0。`tests/wo004a-rng-split.mjs` 的 clean/consumeV/camera0 三模式同样 IDENTICAL。
+- C 归属口径（`wo004a-sim` 自动分类）：`first_capture` 仅 null→某队首次占领；`enemy_to_enemy` 仅明确一队→另一队；`from_neutral` 单列；结束仍中立/争夺计 `windowInsufficient`。本轮 12 局：18 次 C 归属变化 = **12 次首次占领 + 6 次真正一队→另一队回夺**，0 次 from_neutral，0 局 `windowInsufficient`；换边双向都出现真实回夺（swap0 5 局蓝→红，swap1 seed42 红→蓝）。
+- 侧翼口径：入口分配/实际分离分开统计；过境（进入/经过中段）、真实开火、命中、迫使反应分开；`forcedReactions` 只计 `combatLog kind=suppress 且 wasSuppressed=false` 的新压制事件，不看“有入口分配”冒充侧击。同一目标同一生命链用 `targetId+targetLife`（按死亡前阵亡数计）汇总，样例在 `summary.json` 各局 `sampleChains`。
+
+### 2. 六种子双向 90s 模拟（`tests/wo004a-sim.mjs`，真实 24v24 AI，30Hz）
+
+输出：`shots/ridge-004a/sim/{summary.json,seed-*-swap-*.json}`。12 局 0 错误；累计接触 4942 次、阵亡 397；票数均值 210:218.8；`routeFails=0`；脱困 7 次（最多单局 2 次，旧 W004 复核为 17；位置见最差案例）。
+
+| 指标 | W004 问题/基线口径 | WOBBLE-004A 实测（12 局） |
+|---|---|---|
+| C 首次占领 | 12 局中 10 次首次 + 7 次一队→一队（但含证据污染） | 12 次首次占领，全部在 22.5~27.4s |
+| C 真正回夺（enemy→enemy） | 口径混杂 | **6/12 局**；发生在 62.9~77.3s；双向均有（5 局蓝→红 + seed42 swap1 红→蓝）；0 局窗口不足 |
+| C 第一/第二支 C 小队接敌时差 | W004 约 13~20s（Codex 复核） | 24 个阵营样本 **1.7~5.8s，中位 3.9s** |
+| 首队首次阵亡时最近援队距受害者 | W004 约 60~70m | 24 样本 **4.5~28.0m，中位 17.6m**（摘要口径；简单中位 18.6m） |
+| 先遣支援呼叫 | 无 | 呼叫 46、援队到达 39、其余 7 为释放/超时/转守（`supportCallLog` 含 call/release/arrival 时间、距离、原因） |
+| 侧翼实际过境 → 有效交火 | 纯过路 8 vs 有效侧击 13（旧口径） | 过境单位 160、近 C 单位 77；侧翼射弹 4039、命中 393、新压制 192、有效单位 105、纯过路未开火 47 |
+| 交替掩护事件 | W004 boundSamples=0 | 状态机记录 277 次事件：有效成功 52（成功54）、失败 136（no_spot 76 / aborted 34 / no_takeover 14 / no_suppression 8 / timeout 4）、目标先阵亡 75、结束时进行中 12；去除目标先亡/进行中后可判 190 次，有效成功 52/190（27.4%），单局 3%~35% |
+
+协同/交火行为实现要点：
+- **先遣观察/呼叫支援**：C 非我方、C 外 48m 内、至少 2 人且有真实接触（可见/受压/争夺/近期 sight）且不在圈内时，若最近援队仍在 24m 外且距上次呼叫>8s，先遣进入最多 6.5s 的掩体观察/压制并呼叫援队改为 `reinforce` C；援队到 24m/22m 内或超时/接触丢失/占点/转守即释放并给短压上窗口。空点不触发、直接抢；不是全员停走。
+- **初始到场/分流**：C 三支中心小队（先锋/高路/低沟）错峰 `startDelay 0/2.2/4.4s`，从集结区附近合法 nav 节点错开出生，避免落在建筑碰撞；三队共用 `vanguardRally` 评分锚点但从分路入口即按高/低/正面分开。`ridgeGetPathToPoint` 修复过桥后重算路径折返入口（`C_yard_e↔桥面`）的问题，单位越过入口或已贴近 C 时直走 C。
+- **侧翼短冲**：高路/低沟/东岸侧翼接近至 30m 内且真实接敌时只给一次 2.2s 短冲，之后仍按掩体/推进规则，不改成全员冲锋。
+- **交替掩护状态机**：由真实开火（0.35s 内有真实 `lastShotTargetId`）或真实受压（`suppressT>0` 且持续目击同一威胁<2.2s）触发；同小队≥2 人、按 slot 分两组轮换；压制组留原射位对同一威胁继续真射（额外散布+0.055），移动组借机移动到 2.3~9.5m 内不同有效射位（新掩体边缘 peek 或绕威胁侧翼，要求站姿射线可达、非阻挡、与压制组角度≥4°、距压制者≥1.8m）；移动组途中禁止进掩体，到达后需对同一 enemyId 真实射弹≥2 发且压制组在到达前/时有真实压制射弹才算成功；否则保留失败原因（`no_distinct_effective_firing_spot` / `mover_arrived_no_followup_fire` / `insufficient_suppression` / `timeout_total` / `movers_down` / `target_down` 等）。旧单人随机 bound 已删除。
+- 示例成功事件（seed42 swap0，`squadBoundLog` id1）：sq0 在 21.9s 因受压触发；压制组 unit1/2，移动组 unit3；威胁 enemy#25 位于 `(2.3,-0.6)`；unit3 从 `(-34.2,-10.6)` 用 2.07s 移动到 `(-25.6,-12.55)` 的新掩体 419（位移 8.8m，角度差 14°）；压制组对 #25 真实射弹 21 发；unit3 到达后 24.47s 对同一 #25 接替开火 2 发，24.6s 判定 success（`mover_took_over_firing`）。失败样例：seed42 swap0 23.2s sq6 触发但 mover 到达后无接替开火（`failed_no_takeover`），24.3s sq4 无可用新射位（`failed_no_spot`），24.1s sq4 mover 到达后无开火（`failed_no_takeover`），22.1s sq0 压制 20 发但任务转 guard 中止（`failed_aborted/task_guard`）。
+- **回夺时各小队**（自然回夺，非额外夹具）：例如 seed777 swap0 红方 68.4s 回夺，红 sq6/7 分别在 68.0/68.2s 已进 C 圈（首接敌 35.2/34.6s，距离 53.2/54.7m）；seed12345 swap0 77.0s 红 sq10 76.6s 进圈（首接敌 42.3s/49.3m，sq6/7 42.6s/46.8m、54.1m）；seed20261222 swap0 74.7s sq10 79.8s 进圈；seed9001 swap0 62.9s sq6 62.4s 进圈；seed31415 swap0 69.9s sq7/10 69.4s 同时进圈；seed42 swap1 77.3s 蓝 sq0 78.8s 进圈（sq1 82.2s）。我方回夺样本也出现首队先倒/后队补上，非零散单人偷点。
+
+### 3. 实机脚本取证（HUD、第一人称、非无敌；不是真人手打）
+
+`tests/wo004a-live.mjs` 三场景在 `shots/ridge-004a/live/{follow,suppress,manual}/`（各含 `live.json`、连续帧 `frame-*.jpg`、`contact.png`）。全部 `god=false`、`?seed=42`、保留 HUD 与阵亡；**脚本逐帧输入，不是真人，不冒充手感验收**。
+
+| 场景 | 输入/瞄准说明 | 关键结果 |
+|---|---|---|
+| `follow` 正常出生跟队：分路→合击 | 西基地正常出生（`(-192.1,35)`），W+Shift 沿合法路线跟蓝队先锋/中心小队；遇可见敌人<42m 用**辅助瞄准**短点射（明确标注） | 21 帧；存活 HP100、2 击杀；t=17.67s 小队实际分离（不同 approach 且距离≥28m），t=20.33s 合击（至少两队进 C 26m 内），t=27.7s 蓝首次占领 C（队旗提示）；与 sq0 最近 2.5m、<24m 采样 68/210；本局同时发生 6 次 bound 事件（未被玩家直接目击的仅记日志） |
+| `suppress` 正常出生跟到接触线→玩家压制→目标离位再暴露 | 正常出生跟队，接触线后蹲伏不冲圈；对掩体后目标 #32 做 ADS 单发**近失弹**点射（`chooseAim` 用真实射线避开掩体，瞄准点距胸心<1.5m，不直接改伤害）；停火观察 | 39 帧；玩家 HP100 存活；t=49.67s 锁定 #32（掩体429），t=51.3/51.5s 产生两条 `byPlayer suppress` 记录（距离1.2/1.0m，modeBefore=cover）；t=52.17s 目标切 advance 离开掩体429，随后短暂进掩体428再离开，t=55.33s 回到掩体429，t=55.5s 在玩家视野重新暴露；`coverAtSup=429`、`leftCoverT=52.17`、`newPeekT=55.5`。**限制**：该目标此前已被 AI 压制（`wasSuppressed=true`，HP 已 54），`avoidCoverIdx` 未置位，本片段不能证明“单因玩家压制导致换位”（同时有 AI 交火），只证明玩家近失弹压制确实作用于掩体后目标，并观察到他随后离位再暴露 |
+| `manual` 不自动瞄准的玩家视角 | 正常出生；W+Shift 跟路点，视线只朝路点 + 自然摆动，16~36s 按固定节奏盲式点射；**不读取/不追随敌人坐标**（`aimAssist:false`） | 18 帧；t=0.17s 西基地出生，沿西镇/主路推进到 C 外围；玩家在 35.8s 阵亡（非无敌真实结果，未开无敌、未改血量），帧覆盖至 34.17s，HUD 完整 |
+
+### 4. 回归、确定性、视线与性能
+
+- 确定性：`shots/ridge-004a/determinism-final.json`（最终构建 45s seed42 7 变体全部 IDENTICAL）；另保留 `determinism-before.json`（W004 基线定位）、`determinism-after-spawnfix.json`、`determinism-after-rngfix.json` 为中间记录。
+- `tests/wo004-restart.mjs --out shots/ridge-004a/restart-isolation.json`：**PASS**（issues=0）。同页 45s 后 restart 与全新页 10s 对比，stats 完全恢复初始基线（本轮补清零 004A 新统计），12 队目标/入口/路线/routeVersion 一致，重开 10s 无错误。
+- `tests/wo004-rng.mjs` → `rng-isolation.json`：**PASS**（粒子同步调用全局 Math.random 0 次；同种子烟雾开/关 30s 完全一致，tickets 246:245，42 存活）。
+- `tests/wo004-regression.mjs` → `regression-extra.json`：**PASS**。valley 12v12 60s alive24/squads6/coverEntries28/stuck1/routeFails0/tickets243:241；ridge 12v12 60s alive22/squads6/coverEntries100/stuck1/routeFails0/tickets243:245；badPaths 0。
+- `tests/wo004-los.mjs --out shots/ridge-004a/los-audit.json`：errors0、routeViolations0、gridPositions280、maxKindsFullyVisible2；waypoints front5/low9/high5/east14；高观察台不可见低沟底/低路爬升/西出生点，只俯视 C 院/桥面。
+- `tests/wo004-perf.mjs` → `perf.json`（无头 SwiftShader 粗测）：W003A→当前 update avg 2.59→4.14ms、P95 4.9→9.7ms、max 16.2→23.6ms（均低于33.3ms 帧预算）；render median 10.7→10.3ms；drawCalls 735→842、triangles 175340→179272。
+- `npm run build`（`tsc --noEmit && vite build`）通过。
+
+### 5. 最差案例与诚实限制
+
+1. **回夺覆盖不均**：6/12 局出现真实回夺，另 6 局仍只有首次占领（如 seed42 swap0 90s 内蓝守住 C，红方多次接近未夺回）；不是每局都能打出拉锯，需要更长局时或真人/多局样本继续放大。
+2. **首队倒下时援队仍可能较远**：最差 seed12345 swap1 红低路 sq10 21.6s 接敌、26.8s 首亡，最近援队 sq6 仍距受害者 **28.0m**（距 C 11.7m）；24 样本中位 17.6m、最大 28m，说明“接应”已收紧但未做到贴身同攻。
+3. **交替掩护成功率仍偏低**：277 次事件中有效成功 52、失败 136（no_spot 76 最多），另 75 次目标先阵亡、12 次进行中；单局有效成功率 3%~35%。`failed_no_spot` 主要是交火距离 30~40m 且掩体可用位置有限；`failed_aborted` 多为 mover 阵亡/任务转 guard；`failed_no_takeover` 为 mover 到达后未对同一目标补射≥2 发。机制已真实执行并有失败记录，但仍需继续打磨可用射位/接替射击。
+4. **脱困 7 次**：`seed-12345-swap-0` 2 次（(-49,-37) 掩体后组、(-55,-67) 转点守卫）、`seed-42-swap-0` 1 次（(-47,-20) 掩体后组）、`seed-20261222-swap-0` 1 次（(-10,-5) 桥东前排）、`seed-42-swap-1` 1 次（(-47,-20) 后排）、`seed-20261222-swap-1` 1 次（(-55,-67) 后排转点）、`seed-31415-swap-1` 1 次（(-42,-67) 后排转点）；均 3s 后脱困，`routeFails=0`，无无限卡死，但转点/掩体边缘仍有短停。
+5. **侧翼纯过路仍存在**：过境 160、近 C 77；有效单位 105，但仍有 47 个侧翼单位仅过境未开火；`forcedReactions` 192 全部来自 `wasSuppressed=false` 的新压制事件，但侧翼射弹 4039 中命中 393，说明侧翼更多是威慑/牵制，击杀贡献仍需真人局放大。
+6. **实机证据边界**：`follow`/`suppress` 使用脚本输入+辅助瞄准；`manual` 不自动瞄准但在 35.8s 阵亡（非无敌真实结果）；`suppress` 的目标同时受 AI 压制影响，不能宣称单一因果；全部非真人手打，手感和难度仍需叉烧包实机验收。
+7. **未做的事**：未新开图、未改枪伤、未加新系统、未 commit/push、未发布、未付费；`WOBBLE-004` 原始 `shots/ridge-004/` 与 Codex review 目录均未覆盖。
+
+### 6. 证据索引
+
+- 模拟总表与逐局：`shots/ridge-004a/sim/summary.json`、`seed-*-swap-*.json`。
+- 确定性：`shots/ridge-004a/determinism-before.json`、`determinism-after-spawnfix.json`、`determinism-after-rngfix.json`、`determinism-final.json`。
+- 实机：`shots/ridge-004a/live/follow/`、`suppress/`、`manual/`（各 `live.json` + 帧 + `contact.png`）。
+- 回归/审计：`shots/ridge-004a/{rng-isolation,restart-isolation,regression-extra,los-audit,perf}.json`。
+- 脚本：`tests/wo004a-{sim,determinism,rng-split,live}.mjs`；旧回归 `tests/wo004-{rng,restart,regression,los,perf}.mjs`（输出已改到 `ridge-004a`，不覆盖 W004 证据）。
+
+### 细节修复 · 降落伞伞绳方向（2026-12-23）
+
+- 问题：旧代码 4 根伞绳的倾斜符号反了——上端收在伞顶中心附近、下端反而向人物外侧 ±2m 散开，像倒扣的伞架；且伞绳挂在 `root` 下，不随 `wobble` 摆动，人物晃动时会与身体脱节。
+- 修复：`soldier.ts` 改为 8 根细圆柱伞绳，上端固定在伞衣内缘（r=2.36m, y≈5.36m），下端收拢到人物双肩/腋下挂点 `(±0.37, 1.58, 0.02)`（`wobble` 局部空间）；新增 `updateParachuteLines(rig)`，在 `game.ts` 空降每帧按 `wobble` 旋转/位移实时重连两端，人物左右摆动时伞绳始终跟肩不脱节。
+- 实机对比（同一 C 点空降场景，1280×720，游戏 HUD）：`shots/ridge-004a/chute/before/frame-01.jpg`（旧版四散）vs `shots/ridge-004a/chute/after/frame-01.jpg`（新版收拢到人物肩部），另有三帧摆动状态 `frame-02..04.jpg` 验证跟随。最终构建 `dist/assets/index-D1NX-W_P.js`（818.95 kB / gzip 238.93 kB）。
+
+---
+
+## WOBBLE-004B · 收尾小队协作（2026-12-23）
+
+范围：只做 WOBBLE-004A 验收意见的收尾；保留《断岭边境》004 地形/三路/24v24 五点/枪伤，不新开图、不改伤害、不加新系统。保留 004A 基线 `tests/baseline-004a-dist/`、`shots/ridge-004a/` 及 `shots/ridge-004b/sim-baseline-004a/` 原始证据；未 commit/push/发布/付费。最终构建 `dist/assets/index-D2Jd2yJQ.js`（822.54 kB / gzip 240.05 kB）+ `index-C8zj-OLS.css`，版本标识 `WOBBLE-004B · 断岭边境`。
+
+### 1. 实现要点（`src/game/ai.ts` / `types.ts`）
+
+- **独立射位与预留**：同一 bound 事件的 mover 按 slot 顺序分配并即时写入 `coverClaims`；同事件禁止共用 `coverIdx`，射位坐标间距 ≥2.4m，终点距其他 mover 站位 ≥1.05m；走位路径每 0.42m 采样检查 `world.isBlocked(0.38)`、相邻步高差 ≤1.0m、距其他 mover 路径 ≥0.45m、距压制队友 ≥0.75m、距已预留射位 ≥1.25m，并保留 `canStandFireAt` 射线与角度差 ≥4° 检查。同一事件只剩一处可用射位时，已分配者移动，其余记入 `heldBackIds` 并留守原掩体（`boundRole='suppress'`）。单位阵亡、事件撤销、任务/目标变化、事件结束时释放预留与角色。
+- **严格接替口径**：到位 = 距新射位 ≤0.95m 且相对起点真实位移 ≥2m；到位前队友对同一 `enemyId` 真实压制射弹 ≥2 发，到位后本人对同一 `enemyId` 真实射弹 ≥2 发，才记 `takeoverShooterId` 为实际接替者并判 `success`；否则 `takeoverShooterId=null` 保留失败原因。`shots[]` 记录真实 `targetId` 与全精度时间，新增 `moverArrived/moverStart/moverMovedAtArrival/takeoverByMover`（`arrivedAt,movedAtArrival,movedAtEnd,shotsAtEnemyAfterArrival,firstShotT,secondShotT,suppressSameTargetAtOrBeforeArrival` 等）全精度字段，289/289 事件字段齐全。审计核对 `takeoverMismatch=0`、`firstShooterMismatch=0`、`firstFireVsActualMismatch=0`。
+- **no_spot 记忆**：失败时记 `triggerX/Z`、`enemyX/Z`、`enemyId` 与 `boundCd=time+4.5s`；14s 内同小队且触发位置/敌人位置移动 <3m 则跳过重算、保持掩护；成功/任务/目标变化清空记忆。审计口径为同小队同地点(<3m)同敌人(<3m) 14s 内重复重算数。
+
+### 2. 六种子双向 90s 审计对比（`shots/ridge-004b/sim-baseline-004a/` vs `sim/`，`audit.json`）
+
+12 局均 0 错误、`routeFails=0`；总计 289 次 bound 事件（004A 277）。
+
+| 指标 | 004A baseline | 004B 当前 | 说明 |
+|---|---:|---:|---|
+| 重复射位事件 / 对数 | 13 / 13 | **0 / 0** | 相同 `coverIdx` 或同坐标移动目标 |
+| 射位最小间距 / 中位 | 0m / 5.589m | **2.86m / 11.615m** | 间距<2.4m：12 → 0 |
+| 同组多 mover / 留守 | — / 0 | 多 mover 正常；**17 事件 17 单位** `heldBack` | 仅一处可用射位时一人移动一人留守 |
+| 记录 success / 严格满足 | 54 / 27 | **48 / 48** | 004A 有 27 条记录成功不满足严格接替；004B 记录成功全部满足 |
+| `successButNotStrict` / `strictButRecordedFail` | 27 / 0 | **0 / 0** | 口径不再不一致 |
+| `failed_no_spot` | 76 | **94**（+18） | 更严格独立射位/路径检查淘汰重复或不安全位；未靠放回旧位压数 |
+| 同地点同敌人 14s 内重复重算 | 3 | **0** | noSpot 记忆生效 |
+| 脱困 `stuck` | 7 | **6** | 分布：seed42-swap0 1、seed31415-swap0 1、seed777-swap1 2、seed31415-swap1 2；routeFails 0 |
+| 逻辑耗时 P95 中位 / 最大 | 11.35ms / 12.8ms | **8.85ms / 22.8ms** | 中位比 0.780；最大 22.8ms 出现在 2 局（`seed-12345-swap-0` P95=22.8、`seed-20261222-swap-1` P95=21.8），其余 10 局 7.3~9.4ms，存在抖动，未隐藏 |
+| 异向同时交火 1s 窗口（12 局有交火局数） | 704（12/12） | **735（12/12）** | 不同 approachKind 小队真实开火；同目标窗口 801 → 805 |
+| C 首次占领 / 真正回夺 | 12 / 6 | **12 / 3** | 不把首次/旗色当合击；回夺数下降，如实记录 |
+
+结果分布（004B）：`success 48 / target_down 86 / failed_no_spot 94 / failed_aborted 35 / failed_no_takeover 14 / active 5 / failed_timeout 2 / failed_no_suppression 5`。004A 为 `success 54 / target_down 75 / no_spot 76 / aborted 34 / active 12 / no_takeover 14 / no_suppression 8 / timeout 4`。表面记录 success 54→48 是判定收紧（004A 27 条不满足严格口径），严格接替成功 27→48（+21）；不刷成功率。
+
+### 3. no_spot 高频地点抽查与最差案例
+
+- 004B `failed_no_spot` 共 94（各局 4~15，最多 `seed-31415-swap-1` 15），top bin：`(5,0)=6`、`(-5,0)=4`、`(0,0)=4`、`(15,0)=4`、`(10,-5)=4`，集中在 C 桥头/桥东正面窄口。样本：`seed-42-swap-0` t=24.63 sq4 触发 `(-28.6,8.9)` 敌 `(7,8.6)`；`seed-42-swap-0` t=26.2 红 sq7 触发 `(5.7,2)` 敌 `(-20.4,12.2)`；`seed-42-swap-0` t=29.37 红 sq6 触发 `(-9.8,3.3)` 敌 `(-34.9,-20.7)`。方向归因：桥面/桥头掩体已被同队或别队占用、2.4m 间距与走位路径检查在窄口淘汰了原可用的重复/穿越障碍位；系统选择记 `failed_no_spot`、保持掩护并等待 4.5s 冷却/条件变化再换，不放回冲突位。004A 原本 13 起重复点中有 12 起间距<2.4m，本轮全部清零；代价是 no_spot 76→94。
+- 失败样例（原始日志）：`failed_no_spot` seed42-swap0 ev3 sq4（movers[18,19]，`no_distinct_effective_firing_spot`，t=24.6）；`failed_no_takeover` seed42-swap0 ev12 sq1（mover6 到位 52.9s、位移 8.81m、压制 4 发，但到位后未对同一目标补射≥2发，`mover_arrived_no_followup_fire`，51.3~55.1s）；`failed_timeout` seed12345-swap0 ev11 sq1（mover7 位移 5.10m 但未到达新射位，45.7~49.3s）；`failed_no_suppression` seed9001-swap0 ev7 sq6（mover24 到位 35.6s、位移 2.93m，压制 0 发，`no_suppressing_fire`，35.1~36.5s）。
+- 留守样例：seed42-swap0 ev4 sq10 movers[42] held[43]；seed777-swap0 ev15 sq7 movers[31] held[30]；seed777-swap0 ev17 sq1 movers[4] held[5]。
+- 脱困 6 次：seed42-swap0 t60 `(-47,-20)`；seed31415-swap0 t33 `(-47,-20)`；seed777-swap1 t46.5 `(-13,-6)` 与 t55.5 `(-14,-6)`；seed31415-swap1 t69.6 `(-14,-8)` 与 t76.3 `(-13,-5)`。
+
+### 4. 实机连续玩家视角（`tests/wo004b-live.mjs`，`shots/ridge-004b/live/manual-follow/`）
+
+正常出生、`nonGod=true`、`aimAssist=false`、`usesEnemyCoordinatesForAim=false`；seed42，58s，37 帧（`frame-*.jpg`、`contact.png`、`trajectory.svg/png`、`live.json`）。玩家从西基地 `(-192.1,35.0)` 出发，W+Shift 沿合法路点跟蓝队 C 小队，接触线外 40m 内蹲伏观察，镜头只沿路点/朝 C 方向缓慢平移并固定节奏点射；脚本逐帧输入，不是真人手打。结束 t=58s 玩家存活 HP100、位置 `(-62.9,-12.7)`、蹲伏、ammo22、kills0。
+
+- 分列指标各自独立：**集结** t=4.33s sq0 3 人最大成员间距 19.8m、邻队质心距 5.3m（只表示接触前同区推进，不代表交火/合击）；**分散** t=17.33s 三队不同 approach=`front/high/low`，质心最大距离 26.3m（sq0 `(-53,-13)`、sq1 `(-71,-28)`、sq4 `(-56,-6)`）；**换位** t=22.0s sq0 mover3（event1）`(-34.1,-11.1)→(-33,-15.7)`，距玩家 28.8m；**异向交火** 1s 不同 approach 窗口 16 个、同目标交叉窗口 12 个；**占领** t=46.8s 红队占 C（单独列出，不当作交火/合击）。
+- 本局蓝队 C 小队 bound 事件 7 次：id1 success takeover3、id7 success takeover6、id10 success takeover4；id3/id12/id15 为 `failed_no_spot`；id13 `target_down`。轨迹图（`trajectory.png`）用粗线画三队首个成员路径、细淡线画同队其他成员，白实线为玩家，白虚箭头为队友 mover 起点→新射位，能看清分路与 C 外换位。
+
+### 5. 回归与验证
+
+- 确定性：`shots/ridge-004b/determinism-final.json`（最终构建 45s seed42，7 变体）全部 **IDENTICAL**；swap0 tickets 241:248，swap1 233:242，`redAliveNearWestBase=0`。
+- 重开隔离：`shots/ridge-004b/restart-isolation.json` **PASS**（issues=0）。
+- RNG 隔离：`shots/ridge-004b/rng-isolation.json` **PASS**（burstRandomCalls=0、mismatches=0、errors=0）。
+- 额外回归：`shots/ridge-004b/regression-extra.json` **PASS**；valley 12v12 60s errors0/stuck0/routeFails0/243:241；ridge 12v12 60s errors0/coverEntries73/stuck0/routeFails0/241:244；badPaths0。
+- `npm run build`（`tsc --noEmit && vite build`）通过；`shots/ridge-004a/` 与 `shots/ridge-004/` 未覆盖。
+
+### 6. 证据索引
+
+- 模拟原始与汇总：`shots/ridge-004b/sim-baseline-004a/`、`shots/ridge-004b/sim/`、`shots/ridge-004b/audit.json`。
+- 实机：`shots/ridge-004b/live/manual-follow/{live.json,trajectory.json,trajectory.svg,trajectory.png,contact.png,frame-*.jpg,run.log}`。
+- 回归：`shots/ridge-004b/{determinism-final,restart-isolation,rng-isolation,regression-extra}.json`。
+- 脚本：`tests/wo004b-{sim,audit,live}.mjs`。
+---
+
+## 热修 · C 桥不再当掩体停车场（2026-12-23）
+
+用户试玩反馈“一堆人在 C 桥堵桥”。定位：`ridge.ts` 的 C 主桥栏杆碰撞体带 `cover:'low'`，`buildCoverPoints()` 因此在桥面生成了 6 个掩体点（x=-9.6/0/9.6，z=±3），加之 `rearOverwatch` 与 `supportHold` 可在桥面停步，交火时 AI 会停在桥面打掩护（12 局模拟中单局桥面同时最多 13 人，40s 左右常驻 5–12 人）。修复：
+
+- `ridge.ts buildCoverPoints()`：C 主桥桥面 `|x|<15.2 && |z|<4.45` 不生成任何掩体点（栏杆碰撞/掩体遮挡对射线仍保留）；桥面不再吸引 cover/bound 驻留。
+- `ai.ts`：新增 `onCBridgeDeck()`；桥面进入 `bridgeTransit` 通行模式——右侧单车道（向 +x 走 z≈+1.8，向 -x 走 z≈-1.8）、取消楔形散开、保持小跑；桥面禁用 `rearOverwatch`/先遣 `holding` 停步；桥面友军分离力降到 0.35 且只保持主方向（0.82 原方向 + 0.35 分离）；兜底：任何非占领状态在桥面 `wantMove=false` 时立刻沿路径继续走；禁止桥面站桩互挤。
+- 结果（`shots/ridge-005/sim/` vs `shots/ridge-004b/sim/`，12 局 90s，errors 0）：桥面平均存活人数 3.38→**1.76**（-48%）；桥面上 `cover` 状态单位采样均值 1.58→**0.49**（-69%）；单局峰值 13→**10**，剩余高峰样本几乎全是 `advance` 跑动过桥而非停桥架枪；`stuck` 9、routeFails 0；C 真正回夺 0（本轮表现为首占后守住，如实记录）。
+- 实机 sanity：`shots/ridge-005/live/manual-follow/` 正常出生无锁血 58s 37 帧，errors 0；构建 `dist/assets/index-woRm2kdN.js`（823.27 kB / gzip 240.24 kB）。已发布到试玩应用 `app_17mj39n22t7`（release `7722453830163762108` finished）。
+---
+
+## WOBBLE-005A · 桥上桥下分层与 C 点反攻（2026-12-23）
+
+只改本项目；保留 005 基线（`tests/baseline-005-dist/`，`index-woRm2kdN.js`）、`shots/ridge-005/`、`shots/ridge-004b/`、`shots/ridge-004a/` 原始证据；不 commit/push/发布/推送/付费。最终构建：`dist/assets/index-CNAUPJQq.js`（825.97 kB / gzip 241.29 kB）+ `index-C8zj-OLS.css`，`npm run build`（tsc --noEmit && vite build）通过。所有本轮数据均来自该最终构建（`wo005a-sim.mjs` 归档标记 `dist`）。
+
+### 1. 实现摘要
+
+- **按真实支撑层/脚底 y 分层（`ridge.ts` / `ai.ts`）**：新增 `DECK_NODE_SET`、`ridgeGetPathToPoint(..., refY?)`；脚底低于桥板 1.5m 或入口为 `ditch_e_top` / `bridge_side_w` 时强制 `banDeck` 地面路由，桥面与桥下同 xz 投影返回不同路径（桥面 3 节点含 deck，桥下 6 节点无 deck）。`onCBridgeDeck(x,z,feetY)`、`layerSurfaceY`、`unitBridgeLayer` 取代仅 xz 的旧判断；单位 `path` / `Squad.route` 保留 `deck` 标记，寻路、选掩体、peek、走位碰撞、卡住绕障、open_flank、桥面右行分道、分离/强制移动均用真实支撑面高度。
+- **桥面只通行，桥下独立掩护**：主桥面 `|x|<15.2 && |z|<4.45` 不生成掩体点（保留 005 禁停）；掩体生成按支撑层分层（key 带 `d/g` 前缀），桥台改高掩体并新增 2 个桥下投影内高掩体（`(-10.8,1.3,3.1)`、`(10.8,1.1,3.1)`, stance=1）；总掩体点 579→**585**。AI 在桥面立即清 cover 且禁选新 cover；`findCoverFor` 过滤 `|cp.y - unit.pos.y| > 2.6` 的错层点；`trySpot` 拒绝 `onCBridgeDeck` 射位；桥下保留独立路线、减速通行与低掩体。
+- **C 点反攻（`game.ts` / `ai.ts` / `mapRuntime.ts`）**：`cSpawnSafe()` 限制敌人在 C 46m 内存活时 AI 不得在 C 附近复活（消除首占方贴身无限复活）。敌对占 C 时，目标为 C 的阵亡小队成员先在己方二线重整点复活（西 `(-93,-10)` / `(-76,-14)`，东 `(40,7.5)` / `(58,6)`），带 `rallyHoldUntil=7.5s`：等 2 名同队 C 目标友军进入 25m（≥3 人）或超时后一起压上，遇敌/C 回己方立即取消；未改伤害、未刷兵、未强制翻旗。
+- **路线稳定与协同**：C 目标路线评分粘性 -1.15→-3.6；同 kind 换入口 +1.2、low/high/flank 转其它 +4.2、front 转其它 +2.4；同队 2.5s 内换路串行化；任何成员在桥面时禁止换路；C 占领后桥面成员延迟换目标避免桥中掉头。修复 004B 遗留：`boundRole='suppress'` 仅 `visible || suppressT>0 || dEnemy<=30` 才站定，远离威胁的压制者继续推进，不再原地冻结。
+- **04B 现成机制保留**：独立射位（不共用 coverIdx、≥2.4m、走位碰撞/预留检查）、严格同目标接替（≥2 压制 + 到位后 ≥2 同目标开火）、失败保持、no_spot 记忆、脱困、小队交替掩护全部保留。
+
+### 2. 分层/低沟验证（`wo005a-layers.mjs`）
+
+`shots/ridge-005a/layers-baseline-005.json` → `layers-current.json`、`low-ditch-traces.json`（errors 0）：
+
+- 005 基线：coverPoints 579、主桥面投影内 0、同 xz(0,0) 仅桥面 6；deck/ground 路径相同（3 节点）。当前：coverPoints **585**、主桥面 0、桥下投影内 2 个 stance1 高掩体；同 xz(0,0) 支撑桥面 6 / 桥下 -0.42；射线向下 2 / 向上 4.85；deck 路径 3 节点含桥面，ground 路径 6 节点无桥面，`pathsDiffer=true`。
+- 低沟玩家夹具（正常移动、全程无敌仅用于通行夹具）：西→东 9.4s / 281 步 / 投影内 77 采样 / y[-0.42,0.55] / 最大台阶 0.27m，终点 `(38.5,4.79,16.3)`；东→西 11.8s / 355 步 / 76 采样 / y[-0.42,0.44] / 0.29m，终点 `(-22.7,5.69,-5.6)`；完整 30Hz 轨迹见 `low-ditch-traces.json`。
+
+### 3. 180 秒主对照（005 基线 vs 005A，六种子双向 12 局，`comparison-180.json`）
+
+两侧均 **errors 0 / routeFails 0 / 窗口不足 0**；当前 total 12 局 C 首次归属 **6:6**（005 基线 3:9）。基线记录 `shots/ridge-005a/sim-baseline-005/`，当前 `sim-180/`。
+
+| 指标 | 005 基线 180s | 005A 180s |
+|---|---:|---:|
+| C 首次占领蓝:红 | 3 : 9 | **6 : 6** |
+| 首占后真正回夺局数 | 4 / 12 | **11 / 12** |
+| 首占→攻方首次进圈中位 [min,max] | 67.3s [48.7,144.4] | **20.9s [3.6,38.5]** |
+| 争夺中位秒数 / 攻方 C 内峰值中位 | 0s / 3 | **0.3s / 5** |
+| 攻方复活距 C 中位 / 守方 | 117.2m / 80.6m | **110.3m / 82.3m** |
+| 攻方复活→首次进 C 中位 | 52.0s | **21.0s** |
+| 平均票数（蓝:红） | 133.3 : 174.7 | **155.9 : 148.3** |
+| 桥面掩体状态采样 | 4723 / 13867（34.1%） | **127 / 23274（0.55%）** |
+| 桥面低速<0.7 采样 / 通行≥1.2 采样 | 398（2.87%）/12851（92.7%） | **545（2.34%）/21938（94.3%）** |
+| 桥面平均存活 / 峰值 | 1.3 / 9 | 2.2 / 11（回夺更多、过桥流量 1.68×） |
+| 桥面连续停留 max / >4s / >8s | 53.8s / 226 / 118 | 57.2s / 547 / 171 |
+| 桥下存活采样 / 桥下掩体采样 | 4662 / 540 | **6179 / 880** |
+| 桥下完整横穿 E→W / W→E | 26 / 20 | **33 / 10** |
+| 桥区过渡 y（3~4.6）采样 | 89 | 158 |
+| bound 记录成功/严格满足 | 123 / 123 | **143 / 143** |
+| 重复射位事件 / 对数 / 最小间距 | 0 / 0 / 2.619m | **0 / 0 / 2.421m** |
+| no_spot / 同地点14s内重复重算 | 388 / 1 | **353 / 0** |
+| heldBack / firstFireMismatch | 51 / 3 | **68 / 2** |
+| 脱困 stuck / routeFails | 58 / 0 | **23 / 0** |
+| 逻辑帧耗时 P95 中位 / 最大 | 13.85ms / 32.1ms | **10.8ms / 26.0ms** |
+
+- 180 秒结论：初始归属 3:9→6:6；回夺 4→11/12；共发生 **21 次** `enemy_to_enemy` 易手（含多局反复拉锯），攻方首次进圈中位 67.3→20.9s，复活到 C 中位 52→21s；no_spot 388→353（-35）、stuck 58→23、逻辑耗时下降；桥面掩体采样降 97.3%，剩余主要是通行/慢行（`coverDeckSamples` 127），桥下通行/掩体均明显增加。
+- 桥面停留：`deckAvg` 1.3→2.2、停留>4s/8s 次数随过桥流量（deckUnitSamples 13867→23274）增加，单局桥面连续停留峰值 53.8→57.2s（seed42-swap1 最长 57.2s，>8s 4 次；其余 44s/37.2s）；不是新增停车场，桥面掩体占比 34.1%→0.55%；`deckMaxDwell` 仍偏高，列为后续可继续压的指标。
+
+### 4. 90 秒可比数据与等人数对照
+
+- **12 局 90s**（基线沿用 `shots/ridge-005/sim/` 原始 005 90s，当前 `shots/ridge-005a/sim-90/`）：双方 errors 0；基线 12 次首占、真正回夺 **0**；当前首占 6:6、真正回夺 **9/12**、总易手 22 次；当前 bound 49/340（全部严格满足）、support 44/33/9、stuck 6、routeFails 0；桥面 12612 采样 avg 2.3、coverDeck 50、slow 307、transit 11901（94.3%）、maxDwell 29.8s；桥下 2967、underCover 208、E→W 20 / W→E 4。`audit-90.json`：基线→当前 duplicate 0→0、minSpacing 3.16→2.86、noSpot 103→154、同地点重复 0→0、heldBack 21→31、strict 53/53→49/49、mismatch 0→0、firstFireMismatch 1→0、stuck 9→6、routeFails 0→0；P95 中位 9.3→14.15ms（最大 9.9→39.3ms，批量运行抖动）；单独隔离重跑 seed9001-swap1 当前 avg 8.53ms / p95 25.0ms，基线同条件 avg 8.46ms / p95 17.6ms，avg 基本持平、p95 有尖峰，180s 批量 P95 当前反低。
+- **90s 最差局**：`seed42-swap0` 蓝 77.9s 才首占、90s 内无回夺；`seed42-swap1` 红 24.4s 首占，蓝攻方仅 3 次敌占期进圈、C 内最高 1 人、控制最低 +0.9（未逼近翻旗）、复活 18 次到 C 中位 33.4m；`seed31415-swap0` 攻方 15 次进圈、C 内最高 2、控制最低 -0.5、26 次复活到 C 中位 25.7m，仍差一步。
+- **等人数对照（`--equal 1`，禁 1 名红 AI 使 AI 23v23，玩家无敌不动不计前线；seed777，90s；`equal-{base,cur}-c{0,1}`）**：cOwner=0（C 初始蓝、红进攻）：基线 swap0/1 红分别在 56.1s / 30.0s 攻下，当前 75.8s / 29.8s 攻下；cOwner=1（C 初始红、蓝进攻）：基线 27.3s / 71.0s 攻下，当前 27.3s / 55.8s 攻下。四组合双方/两侧均能在 90s 内攻下（当前 4/4，蓝东侧 71.0→55.8s 更快；红西侧 56.1→75.8s 变慢），说明回夺改善不依赖“守方人多”，但等人数夹具只有单一 seed、蓝多 1 名 AI，不冒充全局平衡结论。
+
+### 5. 180s 最差局与真实限制
+
+- **唯一未回夺：`seed31415-swap0`**（蓝 23.2s 首占）。红攻方在敌占期进 C 圈 **48 次**、C 内最多 4 人、控制最低 **-0.96**（只差 0.04 未翻旗）、复活 88 次到 C 中位 22.1m、18m 内阵亡 70 人（守方 22），但蓝守方始终没让控制归零；记录为 `retaken=false`，不把接近翻旗算回夺，也不强造结果。
+- **最慢回夺**：`seed42-swap1` 红 24.4s 首占，蓝 145.8s 才回夺（延迟 121.4s），随后红 178.6s 再占；`seed42-swap0` 蓝 77.9s 首占，红 171.8s 回夺（延迟 93.9s）。
+- **回夺分布**：11 局回夺中 9 局延迟 23.9~55.0s 完成，另 2 局为 93.9s 与 121.4s；10 局在首占后继续出现 2 次易手（seed777/12345/20261222/9001/31415 双 swap 多为首占→回夺→再反占），共 21 次 enemy_to_enemy，不再是首占即定局。
+- 限制：自然对局仍是观察模式（玩家无敌不动，有人数/占位影响，不等同真人 48 人平衡）；6 种子样本不代表全部；桥面 maxDwell 57.2s 仍偏高，桥下 W→E 横穿 10 次低于 E→W 33 次（东岸浅滩反绕是强制地面路线主要使用者，西侧 c_low 在桥西侧直接进 C，不需要横穿桥下）；`suppress` 站定条件调整后 `failed_no_suppression` 14，压制质量仍可继续打磨；脚本实机为逐帧输入非真人手打。
+
+### 6. 实机取证（`tests/wo005a-live.mjs` → `shots/ridge-005a/live/`）
+
+正常出生、`nolock=1`、`debugGod(false)`、无辅助瞄准、不读取敌人坐标瞄准、不传送；脚本逐帧输入 W/Shift/蹲伏与固定节奏点射，不是真人手打。每场景输出连续帧 `frame-*.jpg`、`contact.png`、`run.json`（30Hz 轨迹）、`trajectory.svg/png`。
+
+- **under 桥下绕行**（seed777 swap=1，蓝队东岸正常出生 `(196.0,-32.1)`）：沿 `ditch_e_top` 强制地面路线 W+Shift 实际走到桥下，帧 #20/#22 位于 `(5.7,4.4)` y=-0.34 与 `(-1.5,1.0)` y=-0.42（桥板 y≈6.0m，投影内桥下），随后从西侧 `(-15.9,5.8)` 出沟；24 帧（桥下 4 / 地面 20），C 于 22.9s 红占；玩家 31.5s 在 C 口阵亡（HP 归零，非锁血），errors 0。
+- **deck 桥上通行**（seed777 swap=1，蓝队东岸正常出生）：沿 `C_yard_e` 桥东直攻路线 W+Shift 上桥，帧 #21/#23/#25 位于桥面 `(5.3,6.0,0.6)`→`(-3.2,6.0,-0.1)`→`(-10.1,6.0,-0.6)`，可见桥面栏杆/桥板/队友；25 帧（桥面 7 / 地面 18）；30.3s 在桥西口阵亡，errors 0。
+- **head 桥头攻守**（seed777 swap=0，蓝队西岸正常出生 `(-192.0,34.9)`）：沿 `front_trench` 正面反斜坡到距 C 约 44m 的 `(-66.9,4.77,-14.1)` 后蹲伏观察，镜头只朝 C 轻摆、固定节奏点射；40 帧全地面；58s 结束存活 HP100，HUD 记录蓝队 26.6s 占领 C 桥头院，errors 0。
+
+### 7. 回归与性能
+
+- 确定性：`determinism-final.json` 45s seed42 7 变体，5 组比较全部 `IDENTICAL`（swap0 241:240、swap1 236:244、重渲染/仅初始化/无神/换边后返回均一致）。
+- 重开隔离：`restart-isolation.json` **PASS**（issues=0；重开 10s 与全新页一致）。
+- RNG 隔离：`rng-isolation.json` **PASS**（burstRandomCalls=0、mismatches=0、errors=0）。
+- 额外回归：`regression-extra.json` **PASS**；valley 12v12 60s errors0/alive23/coverEntries37/stuck0/routeFails0/badPaths0/243:241；ridge 12v12 60s errors0/alive21/coverEntries82/stuck0/routeFails0/badPaths0/227:240。
+- `npm run build` 通过；未覆盖任何旧 `shots/ridge-004a`、`ridge-004b`、`ridge-005` 原始证据；临时 `_diag*`/`_perf*` 已清理。
+
+### 8. 证据索引
+
+- 脚本：`tests/wo005a-{sim,layers,live,report,rng,regression}.mjs` + `tests/wo004b-audit.mjs`（复用）；`tests/baseline-005-dist/` 005 基线。
+- 数据：`shots/ridge-005a/{sim-baseline-005,sim-90,sim-180,equal-base-c0,equal-base-c1,equal-cur-c0,equal-cur-c1}/`、`{comparison-180,audit-90,audit-180,layers-baseline-005,layers-current,low-ditch-traces,determinism-final,restart-isolation,rng-isolation,regression-extra}.json`。
+- 实机：`shots/ridge-005a/live/{under,deck,head}/{contact.png,trajectory.svg,trajectory.png,run.json,frame-*.jpg}`、`live/summary.json`。
+
+---
+
+## 性能热修 · WOBBLE-005A 上线与卡顿优化（2026-12-24）
+
+用户试玩反馈“有点卡”，且此前线上仍是 005 桥面热修版。先做性能优化并发布 005A + 优化到试玩应用 `app_17mj39n22t7`。最终构建：`dist/assets/index-DK98_AP2.js`（827.43 kB / gzip 241.64 kB）+ `index-C8zj-OLS.css`；release `7722546459698449619` 状态 `finished`，online_url：`https://ocn1pcqtcrg3.doubao.link/app/app_17mj39n22t7`。
+
+### 优化内容
+
+- **玩具兵模型合批/减负（`soldier.ts`）**：左右豆豆眼合并为 1 个网格、左右瞳孔合并为 1 个网格（每名士兵可见网格 15→10）；第三人称士兵隐藏仅用于第一人称 ADS 的镜筒/照门座；手臂/步枪/手枪不再投影；仅腿×2/躯干/头盔 4 件参与实时阴影。角色总网格 1296→1056 量级，全场 castShadow 569→281。
+- **距离 LOD（`game.ts`）**：38m 外隐藏眼睛、30m 外隐藏瞳孔；55m 外关闭该士兵小件阴影；近处保持完整外观。
+- **渲染档位（`engine.ts`）**：默认 DPR 上限 2→1.5；阴影 2048 PCFSoft→1024 PCF；阴影由每帧更新改为 30Hz（隔帧刷新）；新增自适应分辨率（连续低于约 38fps 时按 1.4s 步长逐级降 DPR，最低 0.6×，高帧时缓慢回升）；暂停时跳过场景渲染；新增 `?lowfx=1` 低配档（关闭阴影与抗锯齿、DPR 上限 1）。可用 `?adaptive=0` 关闭自适应。
+- **尸体上限**：`MAX_CORPSES` 14→8，减少后期尸体网格与 draw call 累积。
+- 不改变 AI/伤害/票数/随机源；确定性、重开、RNG、额外回归全部保持通过。
+
+### 性能对照（无头 SwiftShader 1280×720 稳态 rAF，`tests/wo005b-perf.mjs`）
+
+| 指标 | 优化前（`tests/baseline-005-dist`） | 优化后（默认，DPR 1） | 优化后 lowfx |
+|---|---:|---:|---:|
+| draw calls | 550 | **340（-38%）** | 340 |
+| triangles | 156,754 | 145,694 | 145,694 |
+| castShadow 对象 | 569 | **281（-51%）** | 281（阴影关闭） |
+| scene meshes | 1704 | 1608 | 1608 |
+| render avg / p95 | 11.9 / 15.2 ms | **8.7 / 10.3 ms**（默认自适应 0.76× 时 8.1 / 12.5） | **5.7 / 6.8 ms** |
+| 稳态 fps（软件渲染） | ~4.3 | 4.3（默认自适应 4.8） | **10.9** |
+
+> 无头 SwiftShader 仅作相对参考、不代表真机 GPU；低配设备可用链接后加 `?lowfx=1`。`shots/ridge-005b/perf-probe-before.json` / `perf-probe.json`。
+
+### 验证与发布
+
+- 视觉自检：`shots/ridge-005b/visual-check/{lobby,fps-spawn,tps-spawn}.png`，errors 0；豆豆眼/头盔/枪械/阴影正常。
+- `shots/ridge-005b/determinism-final.json` 5 组比较全部 IDENTICAL；`restart-isolation.json` PASS；`shots/ridge-005b/rng-isolation.json` PASS；`shots/ridge-005b/regression-extra.json` PASS。
+- `npm run build` 通过；已发布到 `app_17mj39n22t7`（release `7722546459698449619` finished），005A 的桥上下分层、C 反攻与本次性能优化现已在试玩链接生效。
+
+---
+
+## WOBBLE-006R · 《断岭边境》五区全图重构（2026-12-24，本地交付，未发布）
+
+按 `WOBBLE-006R.md` 重做现有 ridge：新增 `src/game/ridge006r.ts`（旧 `ridge.ts` 保留参考），五区 A 河谷镇 / B 山腰泵站 / C 断桥海关 / D 铁路货场 / E 采石场；可玩约 x±176、z±108。005B 可回退构建备份在 `tests/baseline-005b-dist/`（`index-DK98_AP2.js`）；本轮 dist 为 `index-DiNnzS0c.js`，**未发布/未推送/未付费**。
+
+- **地形与桥**：统一 `ridgeTerrain`（北背景山脊、B 南缘弧脊、南堤、果园浅坳、河槽/五区整平）；C 斜主桥面 7.8m / 沟底~1.9m / 两端 5m 坡；南溪便桥 3.25m / 沟底~1.0m，新增两端 6m 引桥坡（修复此前南桥头 1m 落差导致 AI 不敢过桥）；D 涵洞顶板与河槽切坡。
+- **场景**：静态低模 + 4 组 InstancedMesh（地形网格约 9k 顶点、12 条道路带、河道水带、房屋 14 栋/可穿行 3 栋、泵房/水塔/水池、海关关楼/检查棚、货棚 2 座/橙龙门吊/站台、采石机棚/输送机/料堆/岩壁、114 余树 20 组岩石，`staticTris≈21k`）；588 个掩体点（高 360/低 228）；6 条 nav 障碍边已清零（`navAudit=[]`）。
+- **AI/规则**：每方 6 小队开局 B×2、D×2、C×2 立即出发（删除 19/8.4s 等待）；移除 C `+0.9` 永久加权；`chooseNextTarget` 改为全入口最短实际路长 + 旗态/多数/争夺/拥堵（C 拥堵权重 1.5）；`assignSquadRoute` 全局入口比较；修复 `bridgeTransit` 把南桥士兵拉向 C 桥 z±3 的硬编码（仅 C 主桥右行分道）；C 旗 `levelTol=1.2`，桥面/桥下不能隔层占旗，桥侧查验院可占；增援令保持到抵达或 12s，减少抖动；修复 6 条被建筑/水池/石块压住的 nav 边与出生点贴墙问题。
+- **P0 实测**（`shots/ridge-006r/{map-topdown.png,profile-BCD.svg,profile-ACE.svg,p0-metrics.json,audit.json}`）：B/D 旗心各 4 合法站位对 C 桥两端/桥中/两岸/北坡共 6 目标、每侧 24 条胸高枪线，**通视 0/24（0%）**；B 南岩肩观察口只看得到桥中东段/东院（3/6）。主要路线 A→B 133m、B→E 150m、A→D 160m、D→E 127m、A→C 104m、C→E 156m、B→C 99m、D→C 126m；W/E 基地到 B 167/192m、到 D 198/171m、到 C 177/210m；A—B—E 与 A—D—E 外环不经过 C。桥面 mid 表面 7.8m/沟底 2.0m；under 支撑 2.0m、deck 支撑 7.8m。
+- **P1 12 局 180s（6 种子×双换边，玩家无敌留基地，故蓝为 23 AI+1 玩家、红 24 AI）**：`sim-A/B.json`、`sim-summary.json`：C 区阵亡占比 **23.4–46.2%，均值 32.2%（12/12 低于一半，旧 005A 约 76%）**；B 双方 35m 内同时在场窗口 12/12 局（最少 15 窗=30s，均值 39.4）、双方均有阵亡 12/12；D 同场窗口 12/12（最少 13 窗，均值 43.5）、双方均有阵亡 12/12；总阵亡 1290；首批易手时间 C 32–36s、B 34–40s、D 32–44s（按 2s 采样，部分为蓝/红谁近谁先占）；C 出现首占→反抢（如 42/0：t68 蓝占 C、t140 红反占；777/0：t34 蓝占 C、t64 红反占），D 出现蓝方后手夺占/易手（42/0 t42 蓝占 D、777/0 t94、12345/0 t38、9001/0 t36），B 亦被红反抢（42/0 t56、9001/0 t68）；蓝方票数胜 3/12。
+- **P1 玩家影响**（`player-impact.json`，seed777，同种子分支）：基线 60s owners `[蓝,蓝,蓝,红,红]` 票 229:227；玩家开局守 C：**15s 即蓝占 C**（基线 15s 中立），蓝 squad5 立即从 C 转 B，60s 票 **240:211**；玩家单人偷 B：**10s 即占 B**（基线 34–45s），t10 蓝 squad3 转 C，60s 票 **235:207**；玩家偷 D 后 30s 离场：60s owners `[蓝,红,蓝,蓝,红]`（B 被红反抢、D 留蓝，顾此失彼失败分支）；玩家 12s 占 C 后离场：AI 接管守卫，60s C 仍蓝（237:208）。注：玩家为脚本传送/无敌，不等同真人操作。
+- **P2 美术**：`shots/ridge-006r/visual/*.png` 五区第一人称带/去 HUD 各≥2 张（A-town-street/yard、B-pump-north/yard、C-bridge-west/customs-east、D-rail-yard/west、E-quarry-west/south）；`shots/ridge-006r/smoke/{lobby,fps-spawn}.png`；大厅预览已换 `public/previews/duanling-front.png` / `duanling-overview.png`，文案与小地图更新到 006R。
+- **P2 性能**（`perf-probe.json` 对照 `shots/ridge-005b/perf-probe.json`，同无头 SwiftShader）：default draw calls 460（旧550，-16%）、tris 102,924（旧156,754，-34%）、castShadow 277（旧569，-51%）、update avg/p95 1.56/2.7ms（旧2.22/3.6）、render avg/p95 8.99/12.5ms（旧11.83/13.5）；lowfx render p95 7.9（旧8.0）。逻辑/渲染/绘制量无>15%恶化。
+- **回归**：`wo006r-regression.mjs` PASS：valley 12v12 60s、ridge 12v12 30s、ridge 24v24 30s 均 errors0、navAudit0、coverEntries>0、同种子重开 owners/tickets/alive 一致。`npm run build` 通过（`index-DiNnzS0c.js` 783.52kB/gzip 225.0kB + `index-C8zj-OLS.css`）。
+- **未完成/限制（如实）**：① 未做“正常出生→首次交火→转场”的北线/南线两段连续实机视频或时间戳帧（只做了模拟与定点/去 HUD 静态图）；② 未沿南北主通道每 5m 连续采样 C 覆盖长度，只做了 B/D 旗心及岩肩的 48+6 条枪线与大范围路线检查；③ 未做旧 `wo005a-live` 式逐帧输入试玩与辅助瞄准对照；④ 模拟中蓝队少 1 名 AI（玩家无敌不动），平衡结论仅限此样本；⑤ 未发布到 doubao.link，按要求停等复核。
+- **下次最值得试玩路线**：① 开局直接沿 A 南线过南溪便桥（(-109,12)→(-110,30)→(-72,55)→(-46,57)→(0,63)→D）观察 D 货棚间近战与蓝/红对抢；② 西镇 A 后巷穿旧车行→果园低路→C 西查验院，确认桥面只通行不占旗；③ C 东岸 customs 院→北坡岩肩/涵洞到 B/D 两条侧线。
