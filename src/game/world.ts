@@ -18,7 +18,7 @@ const _tmpDir = new THREE.Vector3();
  * ========================================================================== */
 
 export interface PointDef {
-  id: 'A' | 'B' | 'C' | 'D';
+  id: 'A' | 'B' | 'C' | 'D' | 'E';
   name: string;
   desc: string;
   x: number;
@@ -44,13 +44,15 @@ export const POINTS: PointDef[] = [
   { id: 'B', name: 'B 北林', desc: '北线松林', x: -18, y: 0.8, z: -86 },
   { id: 'C', name: 'C 铁塔山', desc: '信号铁塔山', x: 0, y: HILL_C.topY, z: 0 },
   { id: 'D', name: 'D 加油站', desc: '东线加油站', x: 116, y: 0.5, z: 8 },
+  // WOBBLE-029：补回 E 点 —— 南线外环上的南农舍（s_farm），与北线 B 北林对称：B 略靠蓝、E 略靠红，五据点结构平衡
+  { id: 'E', name: 'E 东南农舍', desc: '南线农舍谷仓', x: 48, y: 0.5, z: 88 },
 ];
 
 /** control ∈ [-1, 1]：+1 蓝队完全占领，-1 红队完全占领，0 中立 */
 /** WOBBLE-001E：部署选项 = A～D 我方据点 + 西关基地 + 与前锋同行（安全集结点） */
 export const DEPLOY_HOME = POINTS.length;
 export const DEPLOY_VANGUARD = POINTS.length + 1;
-export const INITIAL_CONTROL = [1, 0, 0, -1];
+export const INITIAL_CONTROL = [1, 0, 0, -1, 0]; // WOBBLE-029：五据点 = A 蓝初始 / D 红初始 / B·C·E 中立
 export const POINT_NODE = [0, 1, 2, 3];
 export const HOME_BASE = { W: { x: -192, z: -4 }, E: { x: 192, z: 6 } };
 export const SOUTH_FARM = { x: 26, z: 92 };
@@ -766,6 +768,8 @@ const NAV_ID: Record<string, number> = {};
 NAV_DEF.forEach(([label], i) => {
   NAV_ID[label] = i;
 });
+// WOBBLE-029：E 点占点节点 = 南线农舍节点 s_farm（26,82）
+POINT_NODE.push(NAV_ID['s_farm_e']);
 const NAV_EDGES: [number, number][] = NAV_EDGE_LABELS.map(([a, b]) => {
   const ia = NAV_ID[a];
   const ib = NAV_ID[b];

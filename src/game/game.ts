@@ -80,7 +80,7 @@ import { MAP, ridgeRespawnRally, ridgeSquadSpawnPos, setRuntimeMap, type MapId }
 import { Effects, GrenadeManager, RocketManager, WEAPONS, WEAPON_ORDER, ENEMY_TRACER_COLOR, ROCKET_SPEED, type WeaponId, type WeaponDef } from './weapons';
 import { CLASSES, classOfSlot, parseClassId, type ClassId } from './classes';
 import { Sfx } from './audio';
-import { animateRigAlive, buildRig, buildViewmodel, setRigKind, setRigLod, resetRigPose, updateParachuteLines, type Rig, type Viewmodel } from './soldier';
+import { animateRigAlive, buildRig, buildViewmodel, setRigKind, setRigLod, resetRigPose, updateParachuteLines, WEAPON_KINDS, type Rig, type Viewmodel, type WeaponKind } from './soldier';
 import { spawnRagdoll, updateRagdoll, recycleRagdoll, type Ragdoll } from './ragdoll';
 import { moveCharacter } from './physics';
 import { VEHICLE_SPECS, vehicleLineup, newVehicle, disposeVehicleMesh, stepVehiclePhysics, vehicleSurfaceY, computeVehicleSpawns, findRoadPath, GUNNER_WPN, seatOffset, type Vehicle, type VehicleKind, type VehiclePhysicsEnv } from './vehicles';
@@ -1554,7 +1554,7 @@ export class Game {
       ? '征服突击：你是攻方 · 占满 5 点即胜（红方无基地，只能从旗点重生）'
       : this.mode === 'rush'
         ? '突袭：分 3 阶段摧毁 A·B → C·D → E 的 M-COM 站；攻方票 120，站进旗圈推进'
-        : this.mapId === 'ridge' ? this.spawnBrief() : '抢下 A～D 四座据点，把红队 250 票打空！G 按住瞄准手雷落点';
+        : this.mapId === 'ridge' ? this.spawnBrief() : '抢下 A～E 五座据点，把红队 250 票打空！G 按住瞄准手雷落点';
     this.hud.showToast(intro, 3.2, 3); // WOBBLE-028：开局简报=最高优先级，低优先级提示让位
     this.engine.requestLock();
   }
@@ -1582,7 +1582,7 @@ export class Game {
     this.timeScale = 1;
     this.engine.input.reset();
     this.hud.syncPhase();
-    this.hud.showToast(this.mapId === 'ridge' ? '新一局开始！A～E 五座据点重新洗牌' : '新一局开始！A～D 四座据点重新洗牌', 2.6);
+    this.hud.showToast(this.mapId === 'ridge' ? '新一局开始！A～E 五座据点重新洗牌' : '新一局开始！A～E 五座据点重新洗牌', 2.6);
     this.engine.requestLock();
   }
 
@@ -1810,7 +1810,7 @@ export class Game {
     ps.shake = 0;
     ps.bobAmt = 0;
     const rig = this.acquireRig(BLUE);
-    setRigKind(rig, ps.weapon === 'pistol' ? 'pistol' : 'rifle');
+    setRigKind(rig, ps.weapon);
     this.applyClassRig(rig, this.playerClass);
     rig.chute.visible = drop;
     rig.root.position.copy(p.pos);
@@ -2054,16 +2054,17 @@ export class Game {
 
   private updateViewmodel(realDt: number): void {
     const ps = this.playerState;
-    // WOBBLE-009：主武器（步枪/轻机枪/卡宾/精确步枪）共用第一人称模型，按兵种改体量；手枪单独模型
-    const isPistol = ps.weapon === 'pistol';
-    this.vm.rifle.visible = !isPistol;
-    this.vm.pistol.visible = isPistol;
-    const clsScale = this.playerClass === 'support' ? [1.2, 1.12, 1.06] : this.playerClass === 'medic' ? [0.95, 0.96, 0.84] : this.playerClass === 'scout' ? [0.94, 1.0, 1.28] : [1, 1, 1];
-    this.vm.rifle.scale.set(clsScale[0], clsScale[1], clsScale[2]);
+    // WOBBLE-029：每件武器独立第一人称模型（步枪/卡宾/机枪/精确步枪/冲锋枪/RPG/手枪轮廓各不相同）
+    const kind: WeaponKind = ps.weapon as WeaponKind;
+    for (const k of WEAPON_KINDS) this.vm.weapons[k].visible = k === kind;
+    const isPistol = kind === 'pistol';
+    // WOBBLE-029：各枪模型体量不同，第一人称按枪种适配缩放/偏移，避免大枪（机枪/精确步枪/RPG）糊住准星
+    const fit: [number, number, number, number] = kind === 'lmg' ? [0.82, 0.05, -0.025, 0] : kind === 'dmr' ? [0.72, 0.05, -0.03, 0] : kind === 'rpg' ? [0.74, 0.06, -0.035, 0] : kind === 'carbine' ? [0.96, 0, 0, 0] : kind === 'smg' ? [0.98, 0, 0, 0] : [1, 0, 0, 0];
+    this.vm.weapons[kind].scale.setScalar(fit[0]);
     const adsK = ps.adsAmt;
     // ADS 时隐藏腰射装饰件（玩具镜筒 / 照门座）：实心模型不能挡在准星前
     const hideDecor = adsK > 0.5;
-    for (const m of this.vm.adsHidden) m.visible = !hideDecor && !isPistol;
+    for (const k of WEAPON_KINDS) for (const m of this.vm.adsHidden[k]) m.visible = k === kind && !hideDecor;
     // ADS 姿态：枪移到屏幕中线、前推离开相机，机械准星（照门两耳 + 准星柱顶 y=0.13/0.115 × 0.78）落在准星点下方约 12mm 处，不遮准星
     // 腰射 (0.26, -0.25, -0.56) → 开镜：主武器 (0, -0.113, -0.66) / 手枪 (0, -0.102, -0.52)
     const adsY = !isPistol ? -0.113 : -0.102;
@@ -2079,6 +2080,8 @@ export class Game {
       y -= 0.05;
     }
     z += ps.recoilKick * 0.07;
+    x += fit[1] * (1 - adsK * 0.6);
+    y += fit[2] * (1 - adsK * 0.6);
     const reloadK = ps.reloading ? Math.sin(clamp01(1 - ps.reloadT / ps.reloadTotal) * Math.PI) : 0;
     const switchK = clamp01(ps.switchT / 0.38);
     y -= reloadK * 0.15 + switchK * 0.22;
@@ -2091,14 +2094,13 @@ export class Game {
       lerp(0.045, 0, adsK) + (ps.sprinting ? 0.32 : 0) + ps.swayX,
       reloadK * 0.35 + ps.swayX * 0.6,
     );
-    const flash = this.vm.flashes[isPistol ? 'pistol' : 'rifle'];
-    const other = isPistol ? 'rifle' : 'pistol';
-    this.vm.flashes[other].visible = false;
+    const flash = this.vm.flashes[kind];
+    for (const k of WEAPON_KINDS) if (k !== kind) this.vm.flashes[k].visible = false;
     if (this.player.flashTimer > 0) {
       flash.visible = true;
       flash.rotation.z = visualRandom() * 6.28;
       flash.scale.setScalar((!isPistol ? 1 : 0.72) * visualRange(0.8, 1.25));
-      const fm = this.vm.flashMats[isPistol ? 1 : 0];
+      const fm = this.vm.flashMats[kind];
       if (fm) fm.opacity = 0.95;
     } else {
       flash.visible = false;
@@ -2607,14 +2609,15 @@ export class Game {
     ps.switchT = 0.38;
     ps.ads = false;
     ps.adsAmt = Math.min(ps.adsAmt, 0.3);
-    if (this.player.rig) setRigKind(this.player.rig, id === 'pistol' ? 'pistol' : 'rifle');
+    if (this.player.rig) setRigKind(this.player.rig, id);
     this.sfx.click();
   }
 
   /** WOBBLE-009：按兵种给持枪模型做体量差异（支援机枪更大、医疗卡宾更短、侦察精确步枪更长） */
   private applyClassRig(rig: Rig, cls: ClassId): void {
-    const s = cls === 'support' ? [1.2, 1.12, 1.06] : cls === 'medic' ? [0.95, 0.96, 0.84] : cls === 'scout' ? [0.94, 1.0, 1.28] : cls === 'engineer' ? [0.84, 0.96, 0.8] : [1, 1, 1];
-    rig.weaponRoot.scale.set(s[0], s[1], s[2]);
+    // WOBBLE-029：模型已按兵种/武器分别建模（尺寸各不同），不再靠统一缩放“假装差异”
+    rig.weaponRoot.scale.set(1, 1, 1);
+    setRigKind(rig, CLASSES[cls].weapon as WeaponKind);
   }
 
   /** 重置兵种统计（每局开始） */
@@ -3323,10 +3326,20 @@ export class Game {
     let downMedic: Unit | null = null;
     if (opts.cause !== 'explode') {
       // 玩家 12m 内有医疗兵即进入倒地待救；AI 13m 内有医疗兵（医疗兵会真位移跑过去）
+      // WOBBLE-029：玩家医疗兵也算“附近可救人”——此前循环直接跳过 m.isPlayer，
+      // 导致玩家自己选医疗兵时（附近没有 AI 医疗兵）队友直接阵亡，永远没有可救目标。
       const range = victim.isPlayer ? REVIVE_RANGE + 3 : REVIVE_RANGE + 4;
+      const playerRange = 34; // 玩家医疗兵有 7 秒窗口跑过去，给足够距离
       let bd = range;
       for (const m of this.units) {
-        if (m === victim || !m.alive || m.team !== victim.team || m.cls !== 'medic' || m.isPlayer || m.isChuting) continue;
+        if (m === victim || !m.alive || m.team !== victim.team || m.cls !== 'medic' || m.isChuting) continue;
+        if (m.isPlayer) {
+          if (victim.isPlayer) continue; // 玩家自己倒地时仍只能等 AI 医疗兵来拉
+          if (this.isUnitRiding(m.id)) continue;
+          const dp = Math.hypot(m.pos.x - victim.pos.x, m.pos.z - victim.pos.z);
+          if (dp < playerRange && dp < bd) { bd = dp; downMedic = m; }
+          continue;
+        }
         if (this.isUnitRiding(m.id)) continue; // WOBBLE-015：坐在载具上的医疗兵救不了人
         if (this.aiDowned.some((d) => d.medicId === m.id)) continue;
         const d = Math.hypot(m.pos.x - victim.pos.x, m.pos.z - victim.pos.z);
@@ -4271,7 +4284,7 @@ export class Game {
     const gy = this.world.support(p.pos.x, p.pos.z, p.pos.y + 0.8);
     p.pos.y = gy;
     const rig = this.acquireRig(BLUE);
-    setRigKind(rig, ps.weapon === 'pistol' ? 'pistol' : 'rifle');
+    setRigKind(rig, ps.weapon);
     this.applyClassRig(rig, this.playerClass);
     rig.chute.visible = false;
     rig.root.position.copy(p.pos);
@@ -4345,7 +4358,8 @@ export class Game {
         continue;
       }
       let medic = d.medicId >= 0 ? this.units[d.medicId] ?? null : null;
-      if (medic && (!medic.alive || medic.cls !== 'medic' || medic.team !== u.team)) medic = null;
+      // WOBBLE-029：玩家医疗兵由玩家自己操作，AI 绝不能把玩家位置往倒地者拖
+    if (medic && (!medic.alive || medic.cls !== 'medic' || medic.team !== u.team || medic.isPlayer)) medic = null;
       if (!medic) {
         medic = this.aliveMedicFor(u.team, u.pos.x, u.pos.z, 22, false);
         if (medic && this.aiDowned.some((o) => o !== d && o.medicId === medic!.id)) medic = null;

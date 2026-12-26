@@ -83,7 +83,7 @@ export interface MapRuntime {
 const VALLEY_PLAN: SquadPlanItem[] = [
   { lane: 1, targetHint: 'center', startDelay: 0, name: '先锋队' },
   { lane: 0, targetHint: 'north', startDelay: 1.4, name: '北线队' },
-  { lane: 2, targetHint: 'south', startDelay: 2.6, name: '南线队' },
+  { lane: 2, targetHint: 'south', targetPoint: 4, startDelay: 2.6, name: '南线队' }, // WOBBLE-029：南线队改打南农舍（E）
 ];
 
 export const MAP: MapRuntime = {

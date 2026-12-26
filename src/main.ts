@@ -13,7 +13,7 @@ const descEl = document.getElementById('map-desc');
 if (descEl) {
   descEl.innerHTML = MAP.id === 'ridge'
     ? `低模玩具兵 <b>${game.teamSize} v ${game.teamSize}</b> 征服模式 ·「断岭边境」007《边境界》：A 河谷镇（西侧外环）、B 北岭泵站（可争山顶）、C 断桥海关（中央路口）、D 南塬货场（林缘低地）、E 采石场（东岭外环）。东岭与折岭把长直平原切成山坡与山坳，A—C—E 主路与 A—D—E 外环同时开打。抢下 <b>A～E</b> 五座据点把对方 <b>250 票</b>打到归零。`
-    : '低模玩具兵 <b>12 v 12</b> 征服模式 ·「玩具边境 v3 · 里海回声」：西线检查站与东线加油站隔图相望，北线松林仓库、中线信号铁塔山，双溪四桥两浅滩、八段交通壕把战场切成北中南三条战线——抢下 <b>A～D</b> 四座据点，把对方 <b>250 票</b>打到归零。';
+    : '低模玩具兵 <b>12 v 12</b> 征服模式 ·「玩具边境 v3 · 里海回声」：西线检查站（A 蓝）与东线加油站（D 红）隔图相望，北线松林仓库（B）、中线信号铁塔山（C）、南线农舍谷仓（E）三座中立据点，双溪四桥两浅滩、八段交通壕把战场切成北中南三条战线——抢下 <b>A～E</b> 五座据点，把对方 <b>250 票</b>打到归零。';
 }
 
 type LobbyMapId = 'ridge' | 'valley';
@@ -34,7 +34,7 @@ interface LobbyMapInfo {
 
 const lobbyMaps: Record<LobbyMapId, LobbyMapInfo> = {
   ridge: {
-    build: 'WOBBLE-027 · 路线 · 换边 · HUD 降载',
+    build: 'WOBBLE-029 · 五据点 · 医疗兵 · 枪械美术',
     eyebrow: '正式战场 · 断岭边境',
     title: '断岭边境',
     description: '五据点全中立开局：C 海关路口居中，B 泵站 · D 货场南北牵制，A 西镇 / E 采石场外环两端。',
@@ -51,7 +51,7 @@ const lobbyMaps: Record<LobbyMapId, LobbyMapInfo> = {
     title: '玩具边境 v3',
     description: '西线检查站 · 东线加油站 · 北线松林 · 中线铁塔山，双溪四桥三线推进。',
     details: '西线检查站与东线加油站隔图相望，北线松林仓库、中线信号铁塔山形成主轴；双溪四桥、浅滩与交通壕把战场切成北中南三条推进线。',
-    tags: ['A–D 四据点', '12v12 征服', '双溪四桥两浅滩', '交通壕三线作战'],
+    tags: ['A–E 五据点', '12v12 征服', '双溪四桥两浅滩', '交通壕三线作战'],
     front: 'previews/border-front.jpg',
     overview: 'previews/border-valley-map.jpg',
     defaultView: 'map',

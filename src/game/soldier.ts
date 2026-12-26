@@ -10,7 +10,8 @@ import {
 import { clamp } from './math';
 import { visualRandom } from './visualRng';
 
-export type WeaponKind = 'rifle' | 'pistol';
+export type WeaponKind = 'rifle' | 'carbine' | 'lmg' | 'dmr' | 'smg' | 'rpg' | 'pistol';
+export const WEAPON_KINDS: WeaponKind[] = ['rifle', 'carbine', 'lmg', 'dmr', 'smg', 'rpg', 'pistol'];
 
 export interface Rig {
   team: Team;
@@ -27,6 +28,8 @@ export interface Rig {
   weaponRoot: THREE.Group;
   weaponRifle: THREE.Group;
   weaponPistol: THREE.Group;
+  /** WOBBLE-029：每件武器独立模型（rifle/carbine/lmg/dmr/smg/rpg/pistol） */
+  weapons: Record<WeaponKind, THREE.Group>;
   muzzle: THREE.Object3D;
   flash: THREE.Mesh;
   muzzles: Record<WeaponKind, THREE.Object3D>;
@@ -146,6 +149,130 @@ function vcMaterial(mats?: THREE.MeshLambertMaterial[]): THREE.MeshLambertMateri
  * ========================================================================== */
 
 /** 第一人称武器模型返回结构：scope / sightBlock 在 ADS 时由 Game 隐藏，避免实心镜筒/照门座挡住准星 */
+interface GunBuild {
+  group: THREE.Group;
+  muzzle: THREE.Object3D;
+  flash: THREE.Mesh;
+  flashMat: THREE.MeshBasicMaterial;
+  /** 仅第一人称 ADS 需要隐藏的装饰网格（镜筒/照门座等） */
+  decor: THREE.Mesh[];
+}
+
+/** WOBBLE-029：每件武器独立轮廓（按兵种主武器 + 手枪 + RPG） */
+function buildGun(kind: WeaponKind, mats: THREE.MeshLambertMaterial[], flashMats: THREE.MeshBasicMaterial[], cast = true): GunBuild {
+  if (kind === 'pistol') {
+    const p = buildPistol(mats, flashMats, cast);
+    return { group: p.group, muzzle: p.muzzle, flash: p.flash, flashMat: flashMats[flashMats.length - 1], decor: [] };
+  }
+  if (kind === 'rifle') {
+    const r = buildRifle(mats, flashMats, cast);
+    return { group: r.group, muzzle: r.muzzle, flash: r.flash, flashMat: flashMats[flashMats.length - 1], decor: [r.scope, r.sightBlock] };
+  }
+  const group = new THREE.Group();
+  const decor: THREE.Mesh[] = [];
+  let parts: MergePart[] = [];
+  let muzzleY = 0.02;
+  let muzzleZ = 0.9;
+  if (kind === 'carbine') {
+    // 医疗兵卡宾：短枪管 + 短直弹匣 + 白色顶条/红十字医疗标识 + 折叠短托
+    parts = [
+      { geo: BOX, color: GUN_DARK, sx: 0.115, sy: 0.15, sz: 0.5, z: 0.02 },
+      { geo: CYL, color: GUN_DARKER, sx: 0.034, sy: 0.36, sz: 0.034, y: 0.02, z: 0.44, rx: Math.PI / 2 },
+      { geo: BOX, color: GUN_WOOD, sx: 0.095, sy: 0.11, sz: 0.26, y: -0.005, z: 0.3 },
+      { geo: BOX, color: 0xf2f2ee, sx: 0.105, sy: 0.035, sz: 0.2, y: 0.086, z: 0.02 },
+      { geo: BOX, color: 0xd94a3c, sx: 0.1, sy: 0.016, sz: 0.055, y: 0.1, z: 0.0 },
+      { geo: BOX, color: GUN_DARKER, sx: 0.08, sy: 0.26, sz: 0.13, y: -0.18, z: 0.03, rx: 0.2 },
+      { geo: BOX, color: GUN_DARKER, sx: 0.08, sy: 0.2, sz: 0.1, y: -0.15, z: -0.12, rx: -0.3 },
+      { geo: BOX, color: GUN_DARKER, sx: 0.08, sy: 0.14, sz: 0.24, y: -0.02, z: -0.32 },
+      { geo: BOX, color: GUN_DARKER, sx: 0.018, sy: 0.06, sz: 0.03, y: 0.095, z: 0.58 },
+    ];
+    muzzleZ = 0.64;
+  } else if (kind === 'lmg') {
+    // 支援机枪：厚重机匣 + 长重枪管 + 喇叭口消焰器 + 圆盘弹鼓 + 两脚架
+    parts = [
+      { geo: BOX, color: GUN_DARK, sx: 0.15, sy: 0.2, sz: 0.78, z: 0.02 },
+      { geo: CYL, color: GUN_DARKER, sx: 0.05, sy: 0.78, sz: 0.05, y: 0.02, z: 0.78, rx: Math.PI / 2 },
+      { geo: CYL, color: GUN_DARKER, sx: 0.085, sy: 0.14, sz: 0.085, y: 0.02, z: 1.05, rx: Math.PI / 2 },
+      { geo: CYL, color: 0xb08a3e, sx: 0.27, sy: 0.14, sz: 0.27, y: -0.2, z: 0.06, rx: Math.PI / 2 },
+      { geo: BOX, color: GUN_DARKER, sx: 0.1, sy: 0.3, sz: 0.12, y: -0.2, z: -0.16, rx: -0.3 },
+      { geo: BOX, color: GUN_WOOD, sx: 0.12, sy: 0.18, sz: 0.42, y: -0.04, z: -0.5 },
+      { geo: BOX, color: GUN_DARKER, sx: 0.03, sy: 0.26, sz: 0.03, x: -0.09, y: -0.16, z: 0.86 },
+      { geo: BOX, color: GUN_DARKER, sx: 0.03, sy: 0.26, sz: 0.03, x: 0.09, y: -0.16, z: 0.86 },
+      { geo: BOX, color: GUN_DARKER, sx: 0.02, sy: 0.09, sz: 0.035, y: 0.115, z: 0.96 },
+    ];
+    muzzleY = 0.02;
+    muzzleZ = 1.14;
+  } else if (kind === 'dmr') {
+    // 侦察精确步枪：细长枪身 + 超长枪管 + 大瞄准镜（开镜隐藏）+ 脚架 + 托腮板
+    parts = [
+      { geo: BOX, color: GUN_DARK, sx: 0.1, sy: 0.13, sz: 0.64, z: 0.04 },
+      { geo: CYL, color: GUN_DARKER, sx: 0.03, sy: 0.92, sz: 0.03, y: 0.02, z: 0.86, rx: Math.PI / 2 },
+      { geo: BOX, color: GUN_WOOD, sx: 0.09, sy: 0.1, sz: 0.3, y: -0.005, z: 0.46 },
+      { geo: BOX, color: GUN_WOOD, sx: 0.1, sy: 0.2, sz: 0.46, y: -0.04, z: -0.46 },
+      { geo: BOX, color: GUN_DARKER, sx: 0.08, sy: 0.13, sz: 0.12, y: -0.13, z: 0.06 },
+      { geo: BOX, color: GUN_DARKER, sx: 0.08, sy: 0.2, sz: 0.1, y: -0.15, z: -0.14, rx: -0.3 },
+      { geo: BOX, color: GUN_DARKER, sx: 0.026, sy: 0.24, sz: 0.026, x: -0.07, y: -0.14, z: 0.82 },
+      { geo: BOX, color: GUN_DARKER, sx: 0.026, sy: 0.24, sz: 0.026, x: 0.07, y: -0.14, z: 0.82 },
+      { geo: BOX, color: GUN_DARKER, sx: 0.03, sy: 0.07, sz: 0.2, y: 0.115, z: 0.02 },
+      { geo: BOX, color: GUN_DARKER, sx: 0.03, sy: 0.07, sz: 0.2, y: 0.115, z: 0.36 },
+      { geo: BOX, color: GUN_DARKER, sx: 0.018, sy: 0.05, sz: 0.03, y: 0.09, z: 1.26 },
+    ];
+    const scope = new THREE.Mesh(
+      mergeParts([
+        { geo: CYL, color: GUN_DARK, sx: 0.06, sy: 0.42, sz: 0.06, y: 0.2, z: 0.12, rx: Math.PI / 2 },
+        { geo: CYL, color: GUN_DARKER, sx: 0.076, sy: 0.06, sz: 0.076, y: 0.2, z: 0.32, rx: Math.PI / 2 },
+        { geo: CYL, color: GUN_DARKER, sx: 0.072, sy: 0.05, sz: 0.072, y: 0.2, z: -0.08, rx: Math.PI / 2 },
+      ]),
+      vcMaterial(mats),
+    );
+    scope.castShadow = cast;
+    group.add(scope);
+    decor.push(scope);
+    muzzleZ = 1.34;
+  } else if (kind === 'smg') {
+    // 工程兵冲锋枪：短粗枪身 + 长直弹匣 + 橙色工程条 + 金属折叠托
+    parts = [
+      { geo: BOX, color: GUN_DARK, sx: 0.12, sy: 0.16, sz: 0.46, z: 0.0 },
+      { geo: CYL, color: GUN_DARKER, sx: 0.04, sy: 0.26, sz: 0.04, y: 0.02, z: 0.42, rx: Math.PI / 2 },
+      { geo: BOX, color: GUN_DARKER, sx: 0.07, sy: 0.42, sz: 0.1, y: -0.28, z: 0.04 },
+      { geo: BOX, color: 0xe08a2a, sx: 0.1, sy: 0.03, sz: 0.18, y: 0.095, z: 0.02 },
+      { geo: BOX, color: GUN_DARKER, sx: 0.08, sy: 0.2, sz: 0.1, y: -0.15, z: -0.12, rx: -0.3 },
+      { geo: BOX, color: GUN_DARKER, sx: 0.03, sy: 0.05, sz: 0.42, y: 0.0, z: -0.44 },
+      { geo: BOX, color: GUN_DARKER, sx: 0.09, sy: 0.18, sz: 0.05, y: -0.06, z: -0.64 },
+      { geo: BOX, color: GUN_DARKER, sx: 0.018, sy: 0.06, sz: 0.03, y: 0.1, z: 0.2 },
+      { geo: BOX, color: GUN_DARKER, sx: 0.016, sy: 0.05, sz: 0.03, x: -0.03, y: 0.1, z: -0.14 },
+      { geo: BOX, color: GUN_DARKER, sx: 0.016, sy: 0.05, sz: 0.03, x: 0.03, y: 0.1, z: -0.14 },
+    ];
+    muzzleZ = 0.56;
+  } else {
+    // RPG 火箭筒：粗发射筒 + 喇叭口 + 外露锥形火箭弹头 + 前后握把
+    parts = [
+      { geo: CYL, color: 0x5f6d4f, sx: 0.13, sy: 1.1, sz: 0.13, y: 0.02, z: 0.2, rx: Math.PI / 2 },
+      { geo: CYL, color: 0x4c5540, sx: 0.17, sy: 0.12, sz: 0.17, y: 0.02, z: -0.36, rx: Math.PI / 2 },
+      { geo: CYL, color: 0x4c5540, sx: 0.16, sy: 0.1, sz: 0.16, y: 0.02, z: 0.76, rx: Math.PI / 2 },
+      { geo: CYL, color: 0x8a3e33, sx: 0.1, sy: 0.26, sz: 0.1, y: 0.02, z: 0.94, rx: Math.PI / 2 },
+      { geo: BOX, color: 0x8a3e33, sx: 0.07, sy: 0.07, sz: 0.14, y: 0.02, z: 1.12 },
+      { geo: BOX, color: GUN_DARKER, sx: 0.06, sy: 0.2, sz: 0.06, y: -0.16, z: 0.1 },
+      { geo: BOX, color: GUN_DARKER, sx: 0.06, sy: 0.2, sz: 0.06, y: -0.16, z: -0.18 },
+      { geo: BOX, color: GUN_DARKER, sx: 0.05, sy: 0.1, sz: 0.16, y: 0.2, z: 0.1 },
+    ];
+    muzzleZ = 1.2;
+  }
+  const body = new THREE.Mesh(mergeParts(parts), vcMaterial(mats));
+  body.castShadow = cast;
+  group.add(body);
+  const muzzle = new THREE.Object3D();
+  muzzle.position.set(0, muzzleY, muzzleZ);
+  group.add(muzzle);
+  const fmat = new THREE.MeshBasicMaterial({ color: 0xffe27a, transparent: true, opacity: 0.95, depthWrite: false });
+  flashMats.push(fmat);
+  const flash = new THREE.Mesh(FLASH_GEO, fmat);
+  flash.position.copy(muzzle.position);
+  flash.visible = false;
+  group.add(flash);
+  return { group, muzzle, flash, flashMat: fmat, decor };
+}
+
 function buildRifle(
   mats: THREE.MeshLambertMaterial[],
   flashMats: THREE.MeshBasicMaterial[],
@@ -374,15 +501,15 @@ export function buildRig(team: Team, kind: WeaponKind = 'rifle', seed = visualRa
   weaponRoot.position.set(0, -0.64, 0.08);
   weaponRoot.rotation.x = 1.25;
   armR.add(weaponRoot);
-  const rifle = buildRifle(mats, flashMats, false);
-  const pistol = buildPistol(mats, flashMats, false);
-  // 性能：第三人称士兵不显示仅用于第一人称 ADS 的镜筒/照门座（每名士兵少 2 个可见网格）
-  rifle.scope.visible = false;
-  rifle.sightBlock.visible = false;
-  rifle.group.position.set(0, -0.04, 0.08);
-  pistol.group.position.set(0, -0.04, 0.12);
-  weaponRoot.add(rifle.group);
-  weaponRoot.add(pistol.group);
+  // WOBBLE-029：每件武器独立模型（此前所有兵种主武器共用同一个步枪模型）
+  const guns = {} as Record<WeaponKind, GunBuild>;
+  for (const wk of WEAPON_KINDS) {
+    const g = buildGun(wk, mats, flashMats, false);
+    for (const d of g.decor) d.visible = false; // 第三人称不显示枪镜/装饰网格
+    g.group.position.set(0, -0.04, wk === 'pistol' ? 0.12 : 0.08);
+    weaponRoot.add(g.group);
+    guns[wk] = g;
+  }
 
   // ---- 降落伞（空降时显示）----
   const chute = new THREE.Group();
@@ -456,12 +583,13 @@ export function buildRig(team: Team, kind: WeaponKind = 'rifle', seed = visualRa
     legL,
     legR,
     weaponRoot,
-    weaponRifle: rifle.group,
-    weaponPistol: pistol.group,
-    muzzle: rifle.muzzle,
-    flash: rifle.flash,
-    muzzles: { rifle: rifle.muzzle, pistol: pistol.muzzle },
-    flashes: { rifle: rifle.flash, pistol: pistol.flash },
+    weaponRifle: guns.rifle.group,
+    weaponPistol: guns.pistol.group,
+    weapons: Object.fromEntries(WEAPON_KINDS.map((k) => [k, guns[k].group])) as Record<WeaponKind, THREE.Group>,
+    muzzle: guns[kind].muzzle,
+    flash: guns[kind].flash,
+    muzzles: Object.fromEntries(WEAPON_KINDS.map((k) => [k, guns[k].muzzle])) as Record<WeaponKind, THREE.Object3D>,
+    flashes: Object.fromEntries(WEAPON_KINDS.map((k) => [k, guns[k].flash])) as Record<WeaponKind, THREE.Mesh>,
     eyes,
     pupils,
     mats,
@@ -513,45 +641,49 @@ export function setRigLod(rig: Rig, far: boolean): void {
 
 export interface Viewmodel {
   group: THREE.Group;
-  rifle: THREE.Group;
-  pistol: THREE.Group;
-  /** 开镜时要隐藏的腰射装饰件（玩具镜筒 / 照门座） */
-  adsHidden: THREE.Mesh[];
+  /** WOBBLE-029：每件武器独立第一人称模型 */
+  weapons: Record<WeaponKind, THREE.Group>;
+  /** 开镜时要隐藏的腰射装饰件（镜筒 / 照门座），按武器分组 */
+  adsHidden: Record<WeaponKind, THREE.Mesh[]>;
   muzzles: Record<WeaponKind, THREE.Object3D>;
   flashes: Record<WeaponKind, THREE.Mesh>;
+  flashMats: Record<WeaponKind, THREE.MeshBasicMaterial>;
   mats: THREE.MeshLambertMaterial[];
-  flashMats: THREE.MeshBasicMaterial[];
+  flashMatsList: THREE.MeshBasicMaterial[];
 }
 
-/** 第一人称右下角手持武器模型（与士兵手里的玩具枪同款） */
+/** 第一人称右下角手持武器模型：突击步枪 / 医疗卡宾 / 支援机枪 / 侦察精确步枪 / 工程冲锋枪 / RPG / 手枪 各自独立模型 */
 export function buildViewmodel(): Viewmodel {
   const mats: THREE.MeshLambertMaterial[] = [];
-  const flashMats: THREE.MeshBasicMaterial[] = [];
+  const flashMatsList: THREE.MeshBasicMaterial[] = [];
   const group = new THREE.Group();
-  const rifle = buildRifle(mats, flashMats);
-  const pistol = buildPistol(mats, flashMats);
-  group.add(rifle.group);
-  group.add(pistol.group);
-  return {
-    group,
-    rifle: rifle.group,
-    pistol: pistol.group,
-    adsHidden: [rifle.scope, rifle.sightBlock],
-    muzzles: { rifle: rifle.muzzle, pistol: pistol.muzzle },
-    flashes: { rifle: rifle.flash, pistol: pistol.flash },
-    mats,
-    flashMats,
-  };
+  const weapons = {} as Record<WeaponKind, THREE.Group>;
+  const adsHidden = {} as Record<WeaponKind, THREE.Mesh[]>;
+  const muzzles = {} as Record<WeaponKind, THREE.Object3D>;
+  const flashes = {} as Record<WeaponKind, THREE.Mesh>;
+  const flashMats = {} as Record<WeaponKind, THREE.MeshBasicMaterial>;
+  for (const kind of WEAPON_KINDS) {
+    const g = buildGun(kind, mats, flashMatsList, true);
+    group.add(g.group);
+    weapons[kind] = g.group;
+    adsHidden[kind] = g.decor;
+    muzzles[kind] = g.muzzle;
+    flashes[kind] = g.flash;
+    flashMats[kind] = g.flashMat;
+  }
+  return { group, weapons, adsHidden, muzzles, flashes, flashMats, mats, flashMatsList };
 }
 
 export function setRigKind(rig: Rig, kind: WeaponKind): void {
   rig.kind = kind;
+  for (const k of WEAPON_KINDS) {
+    rig.weapons[k].visible = k === kind;
+    if (k !== kind) rig.flashes[k].visible = false;
+  }
   rig.weaponRifle.visible = kind === 'rifle';
   rig.weaponPistol.visible = kind === 'pistol';
   rig.muzzle = rig.muzzles[kind];
   rig.flash = rig.flashes[kind];
-  const other = kind === 'rifle' ? 'pistol' : 'rifle';
-  rig.flashes[other].visible = false;
 }
 
 export function setRigOpacity(rig: Rig, o: number): void {

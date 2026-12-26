@@ -1,0 +1,268 @@
+{
+  "steps": {
+    "points": {
+      "mapId": "valley",
+      "mapName": "玩具边境 v3",
+      "count": 5,
+      "pts": [
+        {
+          "id": "A",
+          "desc": "西线检查站",
+          "x": -112,
+          "y": 0.5,
+          "z": -6
+        },
+        {
+          "id": "B",
+          "desc": "北线松林",
+          "x": -18,
+          "y": 0.8,
+          "z": -86
+        },
+        {
+          "id": "C",
+          "desc": "信号铁塔山",
+          "x": 0,
+          "y": 6,
+          "z": 0
+        },
+        {
+          "id": "D",
+          "desc": "东线加油站",
+          "x": 116,
+          "y": 0.5,
+          "z": 8
+        },
+        {
+          "id": "E",
+          "desc": "南线农舍谷仓",
+          "x": 48,
+          "y": 0.5,
+          "z": 88
+        }
+      ],
+      "eGround": 0.49,
+      "eTerrain": 0.49,
+      "eInBounds": true,
+      "eNavPathFromFarm": [
+        {
+          "x": 62,
+          "z": 76
+        },
+        {
+          "x": 48,
+          "z": 88
+        }
+      ],
+      "navNodesType": 86,
+      "initialControl": [
+        1,
+        0,
+        0,
+        -1,
+        0
+      ]
+    },
+    "sim": {
+      "samples": 150,
+      "finalOwners": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "ctrlE": {
+        "E": {
+          "blue": 0,
+          "red": 103,
+          "neutral": 47
+        },
+        "firstBlue": null,
+        "firstRed": null
+      },
+      "nearE": {
+        "max": 4,
+        "avg": 0.99
+      },
+      "ownersEvery10s": [],
+      "tickets": [
+        202,
+        236
+      ],
+      "stuck": 0,
+      "routeFail": 0
+    },
+    "medic": {
+      "cls": "medic",
+      "weapon": "carbine",
+      "victim": {
+        "id": 2,
+        "name": "小钴",
+        "cls": "engineer",
+        "x": -88,
+        "z": 18
+      },
+      "afterKill": {
+        "alive": false,
+        "downed": 1,
+        "medicId": 0,
+        "playerId": 0
+      },
+      "playerReviveTarget": 2,
+      "revived": true,
+      "health": 51,
+      "playerRevives": 1,
+      "playerMoved": 0,
+      "downedLeft": 0
+    },
+    "guns": {
+      "playerWeapon": "carbine",
+      "playerRigKind": "carbine",
+      "vm": {
+        "rifle": {
+          "size": [
+            0.32,
+            0.59,
+            1.56
+          ],
+          "visible": false,
+          "meshes": 4
+        },
+        "carbine": {
+          "size": [
+            0.32,
+            0.48,
+            1.06
+          ],
+          "visible": true,
+          "meshes": 2
+        },
+        "lmg": {
+          "size": [
+            0.54,
+            0.63,
+            1.88
+          ],
+          "visible": false,
+          "meshes": 2
+        },
+        "dmr": {
+          "size": [
+            0.32,
+            0.54,
+            2.01
+          ],
+          "visible": false,
+          "meshes": 3
+        },
+        "smg": {
+          "size": [
+            0.32,
+            0.65,
+            1.22
+          ],
+          "visible": false,
+          "meshes": 2
+        },
+        "rpg": {
+          "size": [
+            0.34,
+            0.51,
+            1.61
+          ],
+          "visible": false,
+          "meshes": 2
+        },
+        "pistol": {
+          "size": [
+            0.22,
+            0.42,
+            0.57
+          ],
+          "visible": false,
+          "meshes": 2
+        }
+      },
+      "rigKinds": {
+        "medic": {
+          "carbine": 6
+        },
+        "engineer": {
+          "smg": 2
+        },
+        "scout": {
+          "dmr": 6
+        },
+        "assault": {
+          "rifle": 5
+        },
+        "support": {
+          "lmg": 4
+        }
+      },
+      "afterPistol": {
+        "rifle": false,
+        "carbine": true,
+        "lmg": false,
+        "dmr": false,
+        "smg": false,
+        "rpg": false,
+        "pistol": false
+      },
+      "afterBack": {
+        "rifle": false,
+        "carbine": true,
+        "lmg": false,
+        "dmr": false,
+        "smg": false,
+        "rpg": false,
+        "pistol": false
+      }
+    },
+    "fp_assault": {
+      "cls": "assault",
+      "weapon": "rifle",
+      "rigKind": "rifle",
+      "vis": [
+        "rifle"
+      ]
+    },
+    "fp_medic": {
+      "cls": "medic",
+      "weapon": "carbine",
+      "rigKind": "carbine",
+      "vis": [
+        "carbine"
+      ]
+    },
+    "fp_support": {
+      "cls": "support",
+      "weapon": "lmg",
+      "rigKind": "lmg",
+      "vis": [
+        "lmg"
+      ]
+    },
+    "fp_scout": {
+      "cls": "scout",
+      "weapon": "dmr",
+      "rigKind": "dmr",
+      "vis": [
+        "dmr"
+      ]
+    },
+    "fp_engineer": {
+      "cls": "engineer",
+      "weapon": "smg",
+      "rigKind": "smg",
+      "vis": [
+        "smg"
+      ]
+    },
+    "fp_rpg": [
+      "rpg"
+    ]
+  },
+  "errors": []
+}
