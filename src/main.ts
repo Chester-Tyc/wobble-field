@@ -2,6 +2,7 @@ import './style.css';
 import * as THREE from 'three';
 import { Game } from './game/game';
 import { MAP } from './game/mapRuntime';
+import { AI_POLICY, AI_PRESETS, setAIStrategy } from './game/ai';
 import { CLASSES } from './game/classes';
 import { WEAPONS } from './game/weapons';
 import { ridgeNavNodeList, ridgeNavEdgeList } from './game/ridge006r';
@@ -34,7 +35,7 @@ interface LobbyMapInfo {
 
 const lobbyMaps: Record<LobbyMapId, LobbyMapInfo> = {
   ridge: {
-    build: 'WOBBLE-029 · 五据点 · 医疗兵 · 枪械美术',
+    build: 'WOBBLE-107 · AI 战略 · 南环路',
     eyebrow: '正式战场 · 断岭边境',
     title: '断岭边境',
     description: '五据点全中立开局：C 海关路口居中，B 泵站 · D 货场南北牵制，A 西镇 / E 采石场外环两端。',
@@ -265,6 +266,9 @@ document.querySelectorAll<HTMLAnchorElement>('[data-map-card]').forEach((card) =
   deployLabel: (i: number) => game.deployLabel(i),
   squads: () => (game as unknown as { aiCtx: { squads?: unknown[] } }).aiCtx.squads ?? [],
   navAudit: () => (game.world as unknown as { navAudit?: () => unknown[] }).navAudit?.() ?? [],
+  // WOBBLE-107：AI 战略实验开关（真实对局对比用；不带参数只看当前值）
+  aiStrategy: (preset?: string) => (preset === undefined ? { ...AI_POLICY } : { ...setAIStrategy(preset) }),
+  aiPresets: () => Object.keys(AI_PRESETS),
   weapons: () => WEAPONS,
   classDefs: () => CLASSES,
   navNodes: () => ridgeNavNodeList(),

@@ -176,6 +176,11 @@ export interface Squad {
   entryNode: number;
   route: { x: number; z: number; deck?: boolean }[];
   routeVersion: number;
+  /** WOBBLE-107：战略新逻辑字段（放弃目标冷却 / 团灭挂起重分配 / 上帧存活数） */
+  bannedPoint?: number;
+  bannedUntil?: number;
+  wipedPending?: boolean;
+  prevAlive?: number;
   /** 当前路线首节点是哪个小组锚点（用于判断路线是否还通） */
   anchorX: number;
   anchorZ: number;
@@ -468,6 +473,8 @@ export interface AIContext {
     offroadFails?: number;
     offroadArrivals?: number;
     offroadSwitches?: number;
+    attackTimeouts?: number;
+    wipeRedistributions?: number;
   };
   /** WOBBLE-008：越野路线派发/抵达/自愈日志 */
   offroadLog?: { t: number; team: Team; squadId: number; tactic: SquadTactic; side: number; pointIdx: number; kind: 'assign' | 'arrive' | 'fail' | 'reroll' | 'repair'; x: number; z: number; len: number; n: number }[];

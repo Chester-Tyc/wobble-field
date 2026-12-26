@@ -19,6 +19,47 @@ import { BODY_REF, canStandFireAt, evaluateCoverAt, evaluateHighShield, evaluate
 import type { AIContext, AIState, Squad, SquadBoundEvent, SquadTactic, SquadTask, Unit } from './types';
 import { ridgeCrestVia, ridgeForestVia, ridgeOffroadPath, ridgeSurfaceY, ridgeWalkableAt } from './offroad';
 
+/* ============================================================================
+ * WOBBLE-107：AI 战略实验开关（用真实对局多轮对比选出的赢法，再固化为默认）
+ *   0 基线 / 1 配额+进攻超时+团灭重分配 / 2 +弱侧打击 / 3 +避险选路（南环中转）
+ * ========================================================================== */
+export interface AIStrategyPolicy {
+  /** 同队同点硬配额（不让 3~4 支小队堆在同一个点） */
+  quota: boolean;
+  maxPerTarget: number;
+  /** 挤堆惩罚权重（每有一支友军小队打同一点，分数等价多少米） */
+  crowdW: number;
+  /** 进攻超时：advance 到某点超过该秒数还没进圈、且受压/有友军同点 → 换目标（0=关闭） */
+  attackTimeout: number;
+  /** 团灭后重新分配目标（不自动冲回阵亡点） */
+  wipeRedistribute: boolean;
+  /** 弱势方“打弱侧”权重（0=关闭） */
+  weakSide: number;
+  /** 避险选路权重：C 不在己方手里时，经过 C 枢纽 28m 内的路线加罚 + 经 D 南环中转（0=关闭） */
+  avoidHotHub: number;
+}
+const POLICY_BASE: AIStrategyPolicy = { quota: false, maxPerTarget: 99, crowdW: 5.4, attackTimeout: 0, wipeRedistribute: false, weakSide: 0, avoidHotHub: 0 };
+// WOBBLE-107 实验结论（round3 对比 + round4 加测，见 shots/review-107/WOBBLE-107-AI战略多轮实验与南环路修复.md）：p2 胜出 -> 固化为默认
+//   p2 = 同点配额(≤2, crowdW 9) + 进攻 30s 超时换点 + 团灭重分配 + 弱势打弱侧 1.2；避险选路(avoidHotHub) 仅保留实验开关
+const POLICY_DEFAULT: AIStrategyPolicy = { quota: true, maxPerTarget: 2, crowdW: 9, attackTimeout: 30, wipeRedistribute: true, weakSide: 1.2, avoidHotHub: 0 };
+export const AI_POLICY: AIStrategyPolicy = { ...POLICY_BASE, ...POLICY_DEFAULT };
+export const AI_PRESETS: Record<string, Partial<AIStrategyPolicy>> = {
+  '0': {},
+  '1': { quota: true, maxPerTarget: 2, crowdW: 9, attackTimeout: 30, wipeRedistribute: true },
+  '2': POLICY_DEFAULT,
+  '2raw': { quota: true, maxPerTarget: 2, crowdW: 9, attackTimeout: 30, wipeRedistribute: true, weakSide: 1.2 },
+  '3': { quota: true, maxPerTarget: 2, crowdW: 9, attackTimeout: 30, wipeRedistribute: true, weakSide: 1.2, avoidHotHub: 2.6 },
+  'Q': { quota: true, maxPerTarget: 2, crowdW: 9 },
+  'T': { attackTimeout: 30 },
+  'W': { wipeRedistribute: true },
+  'S': { weakSide: 1.2 },
+  'R': { avoidHotHub: 2.6 },
+};
+export function setAIStrategy(p: Partial<AIStrategyPolicy> | string): AIStrategyPolicy {
+  const o = typeof p === 'string' ? (AI_PRESETS[p] ?? {}) : p;
+  Object.assign(AI_POLICY, POLICY_BASE, o);
+  return AI_POLICY;
+}
 const _eye = new THREE.Vector3();
 const _tgt = new THREE.Vector3();
 const _base = new THREE.Vector3();
@@ -693,6 +734,31 @@ function assignSquadRoute(squad: Squad, ctx: AIContext, laneOverride?: 0 | 1 | 2
     }
     cands.push({ entry, route, len, score: len + crowd * 7.0 + (squad.lane === lane ? 0 : 0) });
   }
+  // WOBBLE-107：避险选路——目标 A/E、己方在远端、C 不在己方手里时：加“经 D 南环”的无 C 备选，并给经过 C 枢纽的路线加风险罚分
+  if (AI_POLICY.avoidHotHub > 0 && MAP.id === 'ridge' && ctx.pointOwner[2] !== squad.team) {
+    const via = point === 0 && anchor.x > 0 ? { p: 3, e1: MAP.entryLanes[3][2][0], e2: MAP.entryLanes[0][2][0] }
+      : point === 4 && anchor.x < 0 ? { p: 3, e1: MAP.entryLanes[3][0][0], e2: MAP.entryLanes[4][2][0] } : null;
+    if (via) {
+      const r1 = ctx.getPathToPoint(anchor.x, anchor.z, via.p, via.e1);
+      const mid = MAP.points[via.p];
+      const r2 = r1.length ? ctx.getPathToPoint(mid.x, mid.z, point, via.e2) : [];
+      if (r1.length && r2.length) {
+        const routeV = [...r1, ...r2.slice(1)];
+        const lenV = routeLenFrom(anchor, routeV);
+        let crowdV = 0;
+        for (const o of ctx.squads ?? []) { if (o !== squad && o.team === squad.team && o.targetPoint === point && o.task !== 'guard') crowdV++; }
+        cands.push({ entry: via.e2, route: routeV, len: lenV, score: lenV + crowdV * 7.0 });
+      }
+    }
+    if (point !== 2) {
+      const hot = ctx.contested[2] ? 2.2 : 1.5;
+      for (const cd of cands) {
+        let minC = 1e9;
+        for (const p of cd.route) { const dc = Math.hypot(p.x + 7, p.z + 5); if (dc < minC) minC = dc; }
+        if (minC < 28) cd.score += AI_POLICY.avoidHotHub * (28 - minC) * hot;
+      }
+    }
+  }
   if (cands.length > 0) {
     cands.sort((a, b) => a.score - b.score);
     const best = cands[0];
@@ -769,6 +835,11 @@ function chooseNextTarget(squad: Squad, ctx: AIContext, exclude?: number): void 
   const c = squadCentroid(squad, ctx);
   let best = -1;
   let bestScore = Infinity;
+  let fbBest = -1; // WOBBLE-107：配额/冷却把候选全过滤掉时的兜底（退化为基线评分）
+  let fbScore = Infinity;
+  const ownPts = ctx.pointOwner.filter((o) => o === squad.team).length;
+  const enemyPts = ctx.pointOwner.filter((o) => o !== null && o !== squad.team).length;
+  const behind = ownPts < enemyPts;
   for (let i = 0; i < MAP.points.length; i++) {
     if (i === exclude) continue;
     if (ctx.pointOwner[i] === squad.team) continue;
@@ -799,11 +870,25 @@ function chooseNextTarget(squad: Squad, ctx: AIContext, exclude?: number): void 
       secure = nearEnemy === 0 && crowd >= 1;
     }
     const laneBias = MAP.id === 'valley' ? (squad.lane === 0 && i === 1 ? -14 : squad.lane === 0 && i === 2 ? 8 : 0) : 0;
-    const value = pointStrategicValue(squad.team, i, ctx);
-    const crowdW = MAP.id === 'ridge' ? 5.4 : 4.2;
+    let value = pointStrategicValue(squad.team, i, ctx);
+    // WOBBLE-107：弱势方“打弱侧”——优先未被争夺、敌方近处人少的敌占点（换家/偷点）
+    if (AI_POLICY.weakSide > 0 && MAP.id === 'ridge' && behind && ctx.pointOwner[i] !== null && ctx.pointOwner[i] !== squad.team) {
+      let nearEnemy = 0;
+      for (const u of ctx.units) if (u.alive && u.team !== squad.team && Math.hypot(u.pos.x - p.x, u.pos.z - p.z) < 38) nearEnemy++;
+      value += AI_POLICY.weakSide * (1.1 - Math.min(1.1, nearEnemy * 0.28) - (ctx.contested[i] ? 0.35 : 0));
+      if (value < 0) value = 0;
+    }
+    const crowdW = MAP.id === 'ridge' ? AI_POLICY.crowdW : 4.2;
     const score = d / 6.2 + crowd * crowdW - value * 4.0 + (secure ? 8 : 0) + laneBias * 0.2;
+    if (score < fbScore) { fbScore = score; fbBest = i; }
+    // WOBBLE-107：硬配额 + 放弃目标冷却
+    if (AI_POLICY.quota && MAP.id === 'ridge') {
+      if (squad.bannedPoint === i && ctx.time < (squad.bannedUntil ?? 0)) continue;
+      if (crowd >= AI_POLICY.maxPerTarget) continue;
+    }
     if (score < bestScore) { bestScore = score; best = i; }
   }
+  if (best < 0) best = fbBest;
   if (best < 0) { squad.lastBlockedT = ctx.time; return; }
   squad.targetPoint = best;
   squad.task = 'advance';
@@ -1806,6 +1891,25 @@ export function updateSquads(ctx: AIContext, dt: number): void {
   for (const sq of squads) {
     const team = sq.team;
     const ms = aliveMembers(sq, ctx);
+    // WOBBLE-107：团灭重分配——整队阵亡先挂起目标，成员重生后不自动冲回阵亡点，而是按当前战况换点
+    if (AI_POLICY.wipeRedistribute && MAP.id === 'ridge' && sq.playerOrder < 0) {
+      if (ms.length === 0) {
+        if ((sq.prevAlive ?? 1) > 0) sq.wipedPending = true;
+        sq.prevAlive = 0;
+        continue;
+      }
+      if (sq.wipedPending) {
+        sq.wipedPending = false;
+        sq.prevAlive = ms.length;
+        sq.bannedPoint = sq.targetPoint;
+        sq.bannedUntil = ctx.time + 20;
+        const stW = ctx.stats as { wipeRedistributions?: number };
+        stW.wipeRedistributions = (stW.wipeRedistributions ?? 0) + 1;
+        chooseNextTarget(sq, ctx, sq.targetPoint);
+        continue;
+      }
+      sq.prevAlive = ms.length;
+    }
     if (ms.length === 0) continue;
 
     // WOBBLE-010：玩家对小队下达的攻/守指令（P0-4）——指令有效期内不自动换目标，先把玩家指的点打下来
@@ -1924,6 +2028,23 @@ export function updateSquads(ctx: AIContext, dt: number): void {
     // 路线丢失/为空 → 重新分配入口（只在失败时切换），不重抽目标
     if (sq.route.length === 0) {
       if (!assignSquadRoute(sq, ctx)) chooseNextTarget(sq, ctx, tp);
+    }
+    // WOBBLE-107：进攻超时换目标——打了 30s 还进不了圈、且受压/有友军同点，就别再添油，换下一个点（该点冷却 25s）
+    if (AI_POLICY.attackTimeout > 0 && MAP.id === 'ridge' && sq.playerOrder < 0 && (sq.task === 'advance' || sq.task === 'capture') && ctx.pointOwner[tp] !== team && ctx.time - sq.targetSince > AI_POLICY.attackTimeout + 2) {
+      const pT = MAP.points[tp];
+      const inside = ms.some((m) => Math.hypot(m.pos.x - pT.x, m.pos.z - pT.z) < CAPTURE_RADIUS + 2);
+      const pressure = ctx.time - sq.lastBlockedT < 12 || ctx.time - sq.lastCasualtyT < 15;
+      const mateOnSame = squads.some((o) => o !== sq && o.team === team && o.targetPoint === tp && o.task !== 'guard' && aliveMembers(o, ctx).length > 0);
+      if (!inside && (pressure || mateOnSame)) {
+        const beforeTp = sq.targetPoint;
+        sq.bannedPoint = tp;
+        sq.bannedUntil = ctx.time + 25;
+        (ctx.stats as { attackTimeouts?: number }).attackTimeouts = ((ctx.stats as { attackTimeouts?: number }).attackTimeouts ?? 0) + 1;
+        chooseNextTarget(sq, ctx, tp);
+        // 换不到别的目标（例如全图只剩这一个敌点）：把下次评估推迟 15s，避免每帧反复触发
+        if (sq.targetPoint === beforeTp && sq.targetSince <= ctx.time - AI_POLICY.attackTimeout) sq.targetSince = ctx.time - (AI_POLICY.attackTimeout - 15);
+        continue;
+      }
     }
 
     // 2.3) WOBBLE-008：僵持/受阻 14s+ 且 16s 没换过战术 → 重掷战术（大路换野路、野路换侧翼或换口味），不让一队死磕同一条路

@@ -342,6 +342,8 @@ const RIDGE_NAV_EDGE_LABELS: [string, string][] = [
   // WOBBLE-027：删除 ['D','D_shed_w']（跨西货棚东墙的非法捷径，改走棚内 D_shed_e→D_shed_in→D_shed_w）
   // 与 ['D','D_e']（直穿 (35,63) 低矮残墙，改走 D_n 中转）
   ['D_n', 'D'], ['D_w', 'D_shed_w'], ['D_shed_w', 'D_shed_in'], ['D_shed_in', 'D_shed_e'], ['D_shed_e', 'D'],
+  // WOBBLE-107：恢复南环出入口 —— D 东坡道 D_e 与北入口 D_n 之间新增合法边（沿 z=58 的场院北沿，不穿 (35,63) 残墙）；红方/蓝方外环不必再绕 C 桥
+  ['D_e', 'D_n'],
   ['D_w', 'D_w2'], ['D_w2', 'Pont_ramp_e'], ['Pont_ramp_e', 'Pont_e'], ['Pont_e', 'Pont_mid'], ['Pont_mid', 'Pont_w'], ['Pont_w', 'South_w2'], ['South_w2', 'South_w1'], ['South_w1', 'A_s'],
   ['D_e', 'Ramp_s'], ['Ramp_s', 'Quarry_s'], ['Quarry_s', 'E_s'], ['E_s', 'E'], ['E_s', 'E_e'],
   // E 院内、北鞍入口与东营两门
